@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "pack": "cairn-observed",
+  "version": "2026-09-04",
+  "provenance": {
+    "author": "cairn, from this deployment's own recorded build receipts",
+    "upstream": null
+  },
+  "license": "MIT",
+  "applies_to": [
+    {"dimension": "cann", "comparator": {"kind": "is", "value": "9.1.0-beta.1"}}
+  ],
+  "requested_exposure": "organic-reasoning-safe"
+}

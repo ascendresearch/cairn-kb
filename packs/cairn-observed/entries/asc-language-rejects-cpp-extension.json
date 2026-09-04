@@ -1,0 +1,16 @@
+{
+  "id": "asc-language-rejects-cpp-extension",
+  "tier": "fact",
+  "key": {"subject": "cmake-asc-language", "attribute": "accepted-source-extension"},
+  "statement": "CMake's ASC language does not claim the .cpp extension. A target whose only source is a .cpp file leaves CMake unable to determine a link language, and configuration fails before any compiler runs. Name an Ascend C kernel source .asc.",
+  "boundary": "Established from one build on this deployment, with only the ASC language enabled via find_package(ASC). The set of extensions ASC does claim was not enumerated: what is established is that .cpp is not among them, and that the path which reached the compiler used .asc. Says nothing about projects that also enable CXX, and nothing about any other toolchain release.",
+  "claim": {"kind": "capability", "reference": "authority"},
+  "provenance": "Observed on this deployment on 2026-09-04: a candidate submitted source/src/scale_clamp.cpp and the build failed at configure time. One revision round changed the diagnostic by nothing at all.",
+  "applies_to": [],
+  "symptoms": [
+    {"source": "compiler-diagnostic", "pattern": "Cannot determine link language"}
+  ],
+  "anchors": [],
+  "body": null,
+  "lineage": null
+}
