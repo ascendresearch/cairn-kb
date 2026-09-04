@@ -1,0 +1,43 @@
+{
+  "id": "fact-cuda-matmul-te-correct",
+  "tier": "fact",
+  "key": {
+    "subject": "gemm",
+    "attribute": "capability verdict"
+  },
+  "statement": "gemm: PASS: hand-tiled Te-API Cube GEMM verified correct. Separate flag IDs for L1 (MTE1_MTE2/MTE2_MTE1 on ID0) and L0 (M_MTE1/MTE1_M on ID1). Single-buffer pipeline: GM→L1(NZ)→L0A(NZ)/L0B(ZN)→Mmad→L0C(NZ,C0=16)→GM. baseM=baseN=256, baseK=64, kL1=256. verdict. Measured by: oracle: rel_l2=4.08e-7 vs noise floor 4.08e-7, max_abs=1.22e-4 vs floor 1.07e-4 (both within limits). Key Te-API patterns: L0A uses NZLayoutPtn, L0B uses ZNLayoutPtn, L0C uses NZLayoutPtn with C0=16 (NOT 32/sizeof(fp32)=8 — Cube hardware always uses 16). CopyL12L0A/L0B with default traits (no .with()). MmadParams passed as last arg to Mmad(), not via .with(). MakeLayoutAL1/BL1 from mm_te_common.h give correct NZ layouts for non-transposed case.",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on 2026-07-24, by orchestrate/project_ops.py verify. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "capability",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe orchestrate/project_ops.py verify on 2026-07-24, carried from the predecessor project's knowledge base record cuda-matmul-te-correct.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [],
+  "body": null,
+  "lineage": null
+}

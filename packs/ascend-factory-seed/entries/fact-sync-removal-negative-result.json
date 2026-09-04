@@ -1,0 +1,52 @@
+{
+  "id": "fact-sync-removal-negative-result",
+  "tier": "fact",
+  "key": {
+    "subject": "UniLat3D 512^3 decode",
+    "attribute": "compute ms saved"
+  },
+  "statement": "UniLat3D 512^3 decode: 0 ms saved. Measured by: deleted gratuitous int(device_scalar) in _flatten_keys; wall 648->663ms (noise). NEGATIVE RESULT, and the reason matters: time blocked in .item() is NOT wasted -- the device is draining queued work. A sync's real cost is FORBIDDING RUN-AHEAD: wall = host_dispatch + device_busy instead of max(...). So sync COUNT is irrelevant, PRESENCE is what serializes. Removing 3/4 of them buys nothing; you must clear the hot path entirely. Corollary: blocked_ms/wall is NOT a valid 'sync-bound' metric (it overlaps device time). The real headroom is device_idle = wall - device_busy.",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on 2026-07-12, by specimens/unilat3d/ul3d_ops.py hostprof. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "performance",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe specimens/unilat3d/ul3d_ops.py hostprof on 2026-07-12, carried from the predecessor project's knowledge base record sync-removal-negative-result.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [
+    {
+      "label": "ms saved",
+      "kind": {
+        "kind": "quantity",
+        "tolerance_ppm": 50000
+      },
+      "expected": "0"
+    }
+  ],
+  "body": null,
+  "lineage": null
+}

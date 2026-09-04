@@ -1,0 +1,52 @@
+{
+  "id": "fact-bw-pcie-d2h",
+  "tier": "fact",
+  "key": {
+    "subject": "GM->host",
+    "attribute": "bandwidth GB/s"
+  },
+  "statement": "GM->host: 57.9 GB/s. Measured by: torch pinned D2H 256MB. ~PCIe Gen5 x16",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on 2026-07-11, by probes/bench_io_model.py. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "performance",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe probes/bench_io_model.py on 2026-07-11, carried from the predecessor project's knowledge base record bw-pcie-d2h.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [
+    {
+      "label": "GB/s",
+      "kind": {
+        "kind": "quantity",
+        "tolerance_ppm": 50000
+      },
+      "expected": "57.9"
+    }
+  ],
+  "body": null,
+  "lineage": null
+}

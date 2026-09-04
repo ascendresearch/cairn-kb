@@ -1,0 +1,52 @@
+{
+  "id": "fact-bw-gm2ub-load",
+  "tier": "fact",
+  "key": {
+    "subject": "GM->UB",
+    "attribute": "bandwidth TB/s"
+  },
+  "statement": "GM->UB: 1.58 TB/s. Measured by: isolated pure-load kernel, 56 AIV, >L2. single-direction ~= 1.6 spec peak",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on 2026-07-11, by probes/asc_add channels mode0. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "performance",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe probes/asc_add channels mode0 on 2026-07-11, carried from the predecessor project's knowledge base record bw-gm2ub-load.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [
+    {
+      "label": "TB/s",
+      "kind": {
+        "kind": "quantity",
+        "tolerance_ppm": 50000
+      },
+      "expected": "1.58"
+    }
+  ],
+  "body": null,
+  "lineage": null
+}

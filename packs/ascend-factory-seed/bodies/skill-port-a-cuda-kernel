@@ -1,0 +1,58 @@
+# Skill · port a CUDA kernel to Ascend-C
+
+For a HOT custom kernel — a `.cu` with no `torch_npu` equivalent — that must be re-written by hand as
+an Ascend-C kernel. This is the OTHER kind of port: not a call-site recipe (that is `port-a-project`,
+for the 95% of a model that `torch_npu` already covers), but a kernel you author and iterate against
+the oracle.
+
+**The CUDA source is a SPEC, not a translation input.** You are not transliterating threads and shared
+memory. You read the `.cu` to learn WHAT FUNCTION it computes (the math, the shapes, the dtype), and
+then you compute that same function on Ascend's units. The CUDA threading model is how CUDA did it; it
+is not what you must reproduce. There is ONE migration — spec → Ascend-C — not a line-by-line rewrite.
+
+## 0. Read the spec  (`bash cat spec/<name>.cu`)
+What closed-form function? What dtype (match it — a fidelity port matches the source's dtype)? What
+shapes? Ignore `threadIdx`/`blockIdx`/`__shared__` as *instructions*; keep them only as evidence of the
+math. If you cannot state the function in one line, you are not ready to write a kernel.
+
+## 1. See what is PROVIDED vs what you WRITE  (`bash cat kernel_src/op_kernel/<name>_kernel.asc`)
+The build system, the host launch harness, and the tiling ABI are already committed (commit-1 of the
+port) — that is the sandbox, not your work. **You write ONE file: the kernel (`op_kernel/*_kernel.asc`),
+the on-chip compute.** Read the stub: it names the entry signature the host calls and the tiling struct
+the host fills. Keep that signature exactly, or the host will not link.
+
+## 2. Learn the Ascend-C LANGUAGE from the vendor, not from guessing  (`vendor_skill`, `skill PRINCIPLES`)
+The Ascend-C programming model (the pipe, the on-chip queues, the data-movement and vector intrinsics,
+tiling) is not something to reinvent under budget pressure. `vendor_skill action=list grep=ascendc` and
+read the direct-invoke / tiling-design skills; `skill PRINCIPLES` for the shape laws (an idiom that is
+natural in CUDA is often the WRONG shape on Ascend — that is the whole recurring lesson of this
+factory). The docs are authoritative about the SUPPORTED PATH and unreliable about what is fast (P14/P15).
+
+## 3. Write it, build it, read the compiler  (`kernel_write` → `project_run --variant port`)
+`kernel_write` commits your kernel (each attempt is a commit — revertable, bisectable). `project_run
+--variant port` builds it ON THE NPU and hands you back the compile log. **A compile error is yours to
+fix** — read the log, `kernel_write` again. Do not guess around a build error; the log is ground truth.
+
+## 4. Judge it against the math — CORRECTNESS FIRST  (`project_run --variant reference` ×2, `project_verify`)
+Run `reference` and `reference2` (the second is not redundant — the oracle refuses to judge without a
+noise floor). Then `project_verify --target port`. This is a CORRECTNESS gate against the mathematical
+truth: for a plain fp32 op the bar is essentially bit-exact, so "close" is not "right." **Iterate on the
+kernel until it PASSES.** A fast wrong kernel is not a kernel — the oracle exists precisely to stop the
+fast-but-wrong one, and in this factory it has caught exactly that more than once.
+
+## 5. Only THEN ask if it is fast enough  (`project_profile`, `project_roofline`)
+Perf is a SEPARATE question from correctness, and it comes second. The metric is **% of the roofline**,
+not speedup-vs-anything (a CUDA→Ascend port is heterogeneous — "speedup over the GPU" is meaningless).
+An op already at the HBM/compute roof cannot be beaten by a cleverer kernel — that is the ROI stop.
+Record what you learn (`kb_propose_fact`, `kb_propose_case`), especially the dead ends.
+
+## BOUNDARY — where this procedure is WRONG
+- **Only for a HOT kernel with no `torch_npu` path.** Most of a real model's graph IS covered — hand
+  writing a kernel for a covered op is wasted effort and a new correctness surface you did not need.
+  Check first; if `torch_npu` has it, this is the wrong skill (use a recipe).
+- **It assumes the sandbox exists** (build + host + ABI committed). Onboarding a kernel with no skeleton
+  is observer setup, not this loop.
+- **It assumes the spec IS the truth** — a closed-form function you can reproduce from the math alone.
+  For a kernel whose correctness rides on a TRAINED reference (P16 — a shim the weights were trained
+  through), the math is NOT the spec, and "verify against the definition" will refute a correct port.
+  There, the authority is the original library, not the equation.

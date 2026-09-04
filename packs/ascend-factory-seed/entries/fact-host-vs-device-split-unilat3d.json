@@ -1,0 +1,52 @@
+{
+  "id": "fact-host-vs-device-split-unilat3d",
+  "tier": "fact",
+  "key": {
+    "subject": "UniLat3D 512^3 mesh decode",
+    "attribute": "compute ms"
+  },
+  "statement": "UniLat3D 512^3 mesh decode: 1119 ms. Measured by: decode wall vs torch_npu profiler device total vs host dispatch profile. wall 1119ms = device 831ms (74%) + host ~290ms. The bottleneck FLIPPED twice: device-bound (AI_CPU ops) -> host-bound (scatter_reduce host fallback, device idle 80%) -> device-bound again. Never assume which side you are on; measure both every round. Remaining device time is 54% SearchSorted (AI_CPU) = the Ascend-C kernel target.",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on 2026-07-12, by specimens/unilat3d/ul3d_ops.py profile+hostprof. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "performance",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe specimens/unilat3d/ul3d_ops.py profile+hostprof on 2026-07-12, carried from the predecessor project's knowledge base record host-vs-device-split-unilat3d.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [
+    {
+      "label": "ms",
+      "kind": {
+        "kind": "quantity",
+        "tolerance_ppm": 50000
+      },
+      "expected": "1119"
+    }
+  ],
+  "body": null,
+  "lineage": null
+}

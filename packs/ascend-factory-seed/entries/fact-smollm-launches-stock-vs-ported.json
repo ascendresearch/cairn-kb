@@ -1,0 +1,43 @@
+{
+  "id": "fact-smollm-launches-stock-vs-ported",
+  "tier": "fact",
+  "key": {
+    "subject": "smollm-launches-stock-vs-ported",
+    "attribute": "op-behavior launches"
+  },
+  "statement": "smollm-launches-stock-vs-ported: {'stock': 287368, 'ported_rmsnorm_rope': 179976, 'reduction': 107392, 'reduction_pct': 37.4} launches. Measured by: project_hostprof aten_op_launches count — exact, zero noise, cross-confirmed across two runs each. Launch-bound LLM decode: 37.4% launch reduction via two torch_npu fused kernels (npu_rms_norm + npu_rotary_mul). Wall speedup 1.87x but wall is noisy on shared box; launch count is exact.",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on 2025-07-13, by orchestrate/project_ops.py hostprof. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "mechanism",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe orchestrate/project_ops.py hostprof on 2025-07-13, carried from the predecessor project's knowledge base record smollm-launches-stock-vs-ported.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [],
+  "body": null,
+  "lineage": null
+}

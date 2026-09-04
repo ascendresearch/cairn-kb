@@ -1,0 +1,52 @@
+{
+  "id": "fact-op-scatter-reduce-host-fallback",
+  "tier": "fact",
+  "key": {
+    "subject": "torch.scatter_reduce(dim=0, reduce=mean)",
+    "attribute": "op-behavior ms"
+  },
+  "statement": "torch.scatter_reduce(dim=0, reduce=mean): 3205 ms. Measured by: UniLat3D 512^3 decode, 2 calls, host-side dispatch profile (ul3d_ops.py hostprof). HOST-CPU FALLBACK (no NPU kernel): 1600 ms PER CALL, and INVISIBLE in the device profiler (op_statistic.csv) because it never reaches the device. Detector: ms-per-call >> launch overhead. FIX: T2 scatter-reduce-index-add -> 3975ms decode becomes 1119ms.",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on 2026-07-12, by specimens/unilat3d/ul3d_ops.py hostprof. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "mechanism",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe specimens/unilat3d/ul3d_ops.py hostprof on 2026-07-12, carried from the predecessor project's knowledge base record op-scatter-reduce-host-fallback.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [
+    {
+      "label": "ms",
+      "kind": {
+        "kind": "quantity",
+        "tolerance_ppm": 50000
+      },
+      "expected": "3205"
+    }
+  ],
+  "body": null,
+  "lineage": null
+}

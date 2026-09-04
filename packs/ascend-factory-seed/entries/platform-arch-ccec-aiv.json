@@ -1,0 +1,43 @@
+{
+  "id": "platform-arch-ccec-aiv",
+  "tier": "platform",
+  "key": {
+    "subject": "ascend-950pr arch",
+    "attribute": "ccec_aiv"
+  },
+  "statement": "arch.ccec_aiv is \"dav-c310\".",
+  "boundary": "Read from the vendor platform file shipped with CANN 9.1.0-beta.3. Carried across from the predecessor project's records and not re-scraped on this deployment's toolchain, so it states what that file declared rather than what this build image contains.",
+  "claim": {
+    "kind": "capability",
+    "reference": "authority"
+  },
+  "provenance": "Machine-scraped from /usr/local/Ascend/latest/x86_64-linux/data/platform_config/Ascend950PR_9579.ini on CANN 9.1.0-beta.3 at 2026-07-12T11:51:00, by the predecessor project's scraper. Regenerable; never hand-edited.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [],
+  "body": null,
+  "lineage": null
+}

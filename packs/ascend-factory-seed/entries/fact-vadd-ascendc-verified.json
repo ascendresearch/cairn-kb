@@ -1,0 +1,43 @@
+{
+  "id": "fact-vadd-ascendc-verified",
+  "tier": "fact",
+  "key": {
+    "subject": "vectorAdd",
+    "attribute": "capability verdict"
+  },
+  "statement": "vectorAdd: PASS: bit-exact against numpy reference (max_abs=0.0, rel_l2=0.0) verdict. Measured by: Ascend-C kernel-direct invoke, verified by project_verify oracle at 1e-6 tol. First CUDA->Ascend-C kernel port. 0.46ms for 1M fp32 elements on 52 blocks. Patterns: GlobalTensor.SetGlobalBuffer, TQue depth-1 InitBuffer num=2, DataCopyPad Ext, AscendC::Add. One compile fix: static_cast<uint32_t> on size_t->uint32_t in DataCopyExtParams.",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on 2026-07-24, by orchestrate/project_ops.py verify. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "capability",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe orchestrate/project_ops.py verify on 2026-07-24, carried from the predecessor project's knowledge base record vadd-ascendc-verified.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [],
+  "body": null,
+  "lineage": null
+}

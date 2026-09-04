@@ -1,0 +1,52 @@
+{
+  "id": "fact-bw-ub-copy",
+  "tier": "fact",
+  "key": {
+    "subject": "UB<->UB",
+    "attribute": "bandwidth TB/s"
+  },
+  "statement": "UB<->UB: 15.3 TB/s. Measured by: isolated ub-copy kernel, 56 AIV. on-chip SRAM ~10x HBM, ~273 GB/s per core",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on 2026-07-11, by probes/asc_add channels mode2. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "performance",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe probes/asc_add channels mode2 on 2026-07-11, carried from the predecessor project's knowledge base record bw-ub-copy.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [
+    {
+      "label": "TB/s",
+      "kind": {
+        "kind": "quantity",
+        "tolerance_ppm": 50000
+      },
+      "expected": "15.3"
+    }
+  ],
+  "body": null,
+  "lineage": null
+}

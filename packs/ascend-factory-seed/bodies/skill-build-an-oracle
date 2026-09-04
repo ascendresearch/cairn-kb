@@ -1,0 +1,80 @@
+# Skill · build an oracle
+
+**A port is a verified search. No oracle → the loop diverges and you ship a fast wrong answer.**
+
+## The reference is not automatically trustworthy
+
+1. **Can the reference even run?** A big model may not fit on CPU. Then the judge is
+   NO-REGRESSION: reference = the *unmodified* code on the *same device*.
+2. **Is the reference stable against ITSELF?** Run it twice and diff. If the two runs differ, that
+   difference is the **noise floor**, and exact-match is not a valid gate.
+   *Measured on UniLat3D: two runs of the unmodified decoder differ (684,778 vs 684,779 verts) —
+   float accumulation order perturbs the SDF and flips a marching-cubes vertex at the zero crossing.*
+3. **Gate:** the port may deviate from the reference no more than the reference deviates from itself
+   (plus a small absolute floor). `project_verify` implements exactly this and REFUSES to judge
+   without the second reference run.
+
+## If the reference is DETERMINISTIC, a repeat gives you a USELESS floor (P9)
+
+Run the reference twice and get bit-identical output? Then your noise floor is **zero**, and the gate
+you just built demands **bit-exactness** — which no real optimisation can pass. A fused kernel changes
+the arithmetic on purpose; on a chaotic task (greedy decode) that flips a token and cascades.
+
+**Calibrate against a BENIGN PERTURBATION instead**: a run you KNOW is correct and that is numerically
+different — a different path to the same answer. Prefill in two chunks instead of one; reassociate a
+reduction; change a tile size. How far THAT run drifts from the reference is how much drift the task
+actually tolerates, and that is the number your gate needs. Declare it as a variant in the manifest and
+point `oracle.noise_floor` at it.
+
+Measure both floors if you can: *reference vs a repeat* answers "is it deterministic?", *reference vs a
+benign perturbation* answers "how much drift is allowed?". Use the larger.
+
+## Validate the METRIC before you trust the verdict
+
+> **A metric that cannot tell the system apart from itself cannot judge anything.**
+
+Compute your metric on (reference vs reference). If it reports a difference where there is none,
+the metric is broken — fix the metric, not the port. *A quantized vertex-set intersection invented
+~170 mismatches between two runs of the same model: 1e-8 of noise pushes a vertex across a bin edge.
+Bin-edge artifacts are not geometry.*
+
+Prefer metrics that are: exact when they can be (elementwise rel_l2 when shapes match), and
+count/order-agnostic when they must be (Chamfer / Hausdorff). Report BOTH.
+
+## Divergence, not agreement
+The harness gates every metric with `<=`. So the adapter must return **divergences** (0 = identical).
+Invert anything shaped like an "agreement" in the adapter, never in the gate.
+
+## When the numbers move more than the noise
+Say so plainly. Passing on the ABSOLUTE tolerance is not the same as passing at the noise floor —
+e.g. an index_add rewrite changes accumulation order and sits at 2x the noise floor while still being
+200x below the tolerance. That is acceptable *and* worth stating.
+
+
+## And the clock is a metric too (P10)
+
+Wall time on a shared box has run-to-run noise — measured here at **±20% between processes** while being
+under 1% within one. **An improvement smaller than that band is not a result, it is a coin flip.**
+`project_measure` reports the band and whether your effect clears it; the promotion gate refuses
+anything inside it. When you cannot beat the noise, **measure something exact instead**: for
+launch-bound work, `aten_op_launches` is a *count* — it has no noise at all.
+
+
+## A stronger correctness gate exists — take it (`vendor_skill` → `ops/ops-precision-standard`)
+
+Our tolerance is hand-picked. Theirs is derived, and it is better specified in three ways we should adopt:
+
+- **Dtype-derived thresholds** instead of a magic rtol: pass = `MERE < T` **and** `MARE < 10·T`, where
+  T = **FP16 2⁻¹⁰, BF16 2⁻⁷, FP32 2⁻¹³**. (MARE = max relative error, MERE = mean.)
+- **The small-value-domain rule** — and this is a real bug class in *any* relative-error oracle. Below a
+  dtype threshold (FP16 2⁻¹¹, FP32 2⁻¹⁴), relative error is numerically unstable and **must not be used on
+  those elements**; score them by an absolute **ErrorCount** instead, *in parallel* with MARE/MERE on the rest.
+- **A flaky-failure protocol.** A single failing case does not fail the gate: re-run **N ≥ 200** with different
+  seeds, take the median error ratio, bootstrap a 95% CI over 2000 resamples, and **fail only if
+  CI_lower > 1.0**. Under 200 samples it is an automatic fail. That is the statistical spine a differential
+  oracle needs in order not to be a coin flip — and it is exactly the class of rigour our noise-floor work
+  (P8/P9/P10) was groping toward.
+
+There is also an INF/NAN truth table, plus a chip gotcha: `INF_NAN_MODE_ENABLE` decides whether inf must
+match at all. **An oracle that asserts on inf without knowing that flag is testing the environment, not the
+port.**

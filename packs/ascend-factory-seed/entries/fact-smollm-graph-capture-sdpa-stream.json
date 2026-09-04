@@ -1,0 +1,43 @@
+{
+  "id": "fact-smollm-graph-capture-sdpa-stream",
+  "tier": "fact",
+  "key": {
+    "subject": "npugraph_ex capture",
+    "attribute": "capability verdict"
+  },
+  "statement": "npugraph_ex capture: FAIL: error 107025 — rtStreamEndCapture: capture model contains a stream that was not joined to the original stream verdict. Measured by: Compiled smollm-360m with npugraph_ex, dynamic=True, static pre-allocated KV cache (512 tokens, in-place scatter_update), full cache returns, SDPA attention. Eager decode path verified correct first. Graph capture compiles but fails at capture_end with stream error.. The FA operator uses multiple streams internally. npugraph_ex capture requires all ops on single stream. Vendor docs mention: Stream同步 not supported. This was the vendor-documented path: decode-only + static KV cache + dynamic=True.",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on 2026-07-12, by probes/agent/smollm-graph-dynamic-true.py. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "capability",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe probes/agent/smollm-graph-dynamic-true.py on 2026-07-12, carried from the predecessor project's knowledge base record smollm-graph-capture-sdpa-stream.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [],
+  "body": null,
+  "lineage": null
+}

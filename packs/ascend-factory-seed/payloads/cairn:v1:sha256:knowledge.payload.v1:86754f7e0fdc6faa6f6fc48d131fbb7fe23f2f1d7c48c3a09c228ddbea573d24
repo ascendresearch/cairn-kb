@@ -1,0 +1,72 @@
+# Skill · port a project
+
+The loop. Every step has a gate; none of them are optional.
+
+## 0. Read the manifest  (`project_info`)
+It names the variants, the reference, the oracle's noise-floor run and the tolerance. **Every other
+project tool takes its names from there — start here, do not go hunting the filesystem.**
+If a project has no manifest and no adapter, it cannot be ported by this factory yet: say so plainly
+rather than improvising around it.
+
+## 1. Establish the baseline AND the noise floor  (`project_run`)
+Run the reference variant. Then run it AGAIN (`stock2`). **Both.** The second run is not redundant:
+it measures whether the reference is even stable against itself. `project_verify` will refuse to
+judge without it. → load `build-an-oracle`.
+
+## 2. Find out where the time actually goes  (`project_profile` + `project_hostprof`)
+Two profilers, complementary blind spots, **cross-read them**. An op that is huge on the host and
+absent from the device profile is executing on the host CPU. → load `profile-and-attribute`.
+**Attribute every hot spot to a SOURCE LINE before you touch anything.** (PRINCIPLES P5.)
+
+## 3. Consult the KB before proposing anything  (`kb_query`, `kb/t2/PRINCIPLES.md`)
+Most "new" problems are a known principle meeting a new spelling. Check the principles first, the
+recipes second, your intuition never.
+
+**If the KB does not know what you need — MEASURE IT (`probe`). Do not fall back on a generic guess.**
+This is not optional politeness; it is the step that keeps the factory from being a lookup table. An
+earlier run diagnosed a launch-bound decode perfectly, suspected the platform had fused kernels, could
+not confirm what they were worth — and shipped a generic guess instead of a measured fix. Load
+`write-a-probe`.
+
+## 4. Patch  (`project_patch --recipe a,b,c`)
+A port is a STACK of recipes, not one. **Read `NOT_covered` in the output.** A refusal is a finding:
+on UniLat3D the one call a recipe correctly refused was the #2 hot spot. (PRINCIPLES P6.)
+
+## 5. Verify — the mandatory gate  (`project_verify`)
+Not PASS = not shipped, not measured, not discussed as a win. If it FAILs, read `first_divergence`.
+
+**One unproven change at a time (P11).** Stack recipes once each is proven; while any of them is still
+a hypothesis, apply them singly. The oracle answers one question — *did the output change?* — so if you
+patch with three candidates and it says FAIL, it cannot tell you WHICH one broke it, and you have burned
+three runs to learn nothing. *That happened: three fused-kernel candidates went in together, the oracle
+failed them, and all three had to be thrown away though two may have been fine.*
+
+## 6. Measure  (`project_measure`)
+Accept only if oracle-PASS **and** faster. Report the number honestly, including which side of the
+noise floor it sits on.
+
+## 7. Re-profile — THE BOTTLENECK HAS MOVED
+It moved four times on UniLat3D (device → host → device → serialized). "Last round's #1" is the
+least reliable prior in this system. Go back to step 2 until `roofline-roi` says stop.
+
+## Before every write-back: REFLECT (load `reflect`)
+
+Any conclusion — a win, a refutation, a "this is impossible" — goes through the `reflect` checklist
+FIRST. It is seven versions of one question: *what does this trust, and is that verified or assumed?*
+The factory's whole history is conclusions that skipped this and had a hole. One turn of reflection is
+cheaper than a retracted KB fact.
+
+## Write back — CONTINUOUSLY, not at the end  (`kb_propose_fact` / `_recipe` / `_case`)
+
+**Do not save this for last. You will not get to last.** Two earlier runs completed the entire port
+correctly and then hit their turn limit with everything they had learned still unrecorded — because
+"write back" was step 8 and step 8 never arrived.
+
+Record the moment there is something to record:
+- an oracle PASS on a fix → `kb_propose_case` right then (one call, ~30 seconds of budget)
+- a fix that will recur elsewhere → `kb_propose_recipe` (load `author-a-recipe` first — the gate is strict)
+- a number you measured that nobody had measured → `kb_propose_fact`
+- **something you REFUTED** → `kb_propose_case`. A refutation is as valuable as a win and far cheaper
+  to record than to rediscover.
+
+A port whose knowledge never reached the KB is a port the next agent pays for again, in full.

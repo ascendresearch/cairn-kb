@@ -1,0 +1,52 @@
+{
+  "id": "fact-ifa-decode-attention-fusion",
+  "tier": "fact",
+  "key": {
+    "subject": "npu_fused_infer_attention_score (IFA, S=1 decode)",
+    "attribute": "op-behavior x fewer aten launches"
+  },
+  "statement": "npu_fused_infer_attention_score (IFA, S=1 decode): 7 x fewer aten launches. Measured by: decode-shaped q[1,H,1,D] k/v[1,H,64,D] fp16 on the box: IFA = 1 aten launch replacing the eager attention subgraph's 7. Op-level correctness vs eager: max_abs 4.88e-4, rel 8.7e-4 (just under the FP16 tolerance 2^-10=9.8e-4).. ★ THE launch-bound lever that needs NO graph mode: IFA fuses the whole decode attention into one op. CANDIDATE, not proven: op-level rel is borderline-fp16 and greedy decode is chaotic (P9) -- must verify END-TO-END on smollm (token_mismatch within the benign noise floor) before it is a recipe. Distinct from graph capture (backlogged). NOTE npu_advance_step_flashattn does NOT fit us -- its slot_mapping/block_tables are vLLM paged-attention, which our HF greedy loop has none of; the vendor review's 'best rung for us' framing was for a serving loop, not ours.",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on 2026-07-12, by probes/agent/ifa-vs-eager-decode.py. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "mechanism",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe probes/agent/ifa-vs-eager-decode.py on 2026-07-12, carried from the predecessor project's knowledge base record ifa-decode-attention-fusion.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [
+    {
+      "label": "x fewer aten launches",
+      "kind": {
+        "kind": "quantity",
+        "tolerance_ppm": 50000
+      },
+      "expected": "7"
+    }
+  ],
+  "body": null,
+  "lineage": null
+}

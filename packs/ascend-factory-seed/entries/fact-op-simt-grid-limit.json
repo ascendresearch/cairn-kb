@@ -1,0 +1,52 @@
+{
+  "id": "fact-op-simt-grid-limit",
+  "tier": "fact",
+  "key": {
+    "subject": "SIMT kernel launch",
+    "attribute": "op-behavior blocks"
+  },
+  "statement": "SIMT kernel launch: 65535 blocks. Measured by: bpg=65536 -> launch_err=107000; verbatim one-thread-per-element breaks, needs grid-stride. Ascend SIMT grid limit << CUDA; 1:1 CUDA migration relying on huge grids fails without grid-stride",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on 2026-07-11, by simt_vadd. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "mechanism",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe simt_vadd on 2026-07-11, carried from the predecessor project's knowledge base record op-simt-grid-limit.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [
+    {
+      "label": "blocks",
+      "kind": {
+        "kind": "quantity",
+        "tolerance_ppm": 50000
+      },
+      "expected": "65535"
+    }
+  ],
+  "body": null,
+  "lineage": null
+}

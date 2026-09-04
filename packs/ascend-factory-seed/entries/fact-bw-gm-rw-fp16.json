@@ -1,0 +1,52 @@
+{
+  "id": "fact-bw-gm-rw-fp16",
+  "tier": "fact",
+  "key": {
+    "subject": "GM<->UB combined",
+    "attribute": "bandwidth TB/s"
+  },
+  "statement": "GM<->UB combined: 1.45 TB/s. Measured by: host-timed Add, working set >L2, 56 AIV; also torch 1.43. read+write share HBM bus -> below single-direction",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on 2026-07-11, by probes/asc_add bw. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "performance",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe probes/asc_add bw on 2026-07-11, carried from the predecessor project's knowledge base record bw-gm-rw-fp16.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [
+    {
+      "label": "TB/s",
+      "kind": {
+        "kind": "quantity",
+        "tolerance_ppm": 50000
+      },
+      "expected": "1.45"
+    }
+  ],
+  "body": null,
+  "lineage": null
+}

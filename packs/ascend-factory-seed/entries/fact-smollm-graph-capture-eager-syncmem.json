@@ -1,0 +1,43 @@
+{
+  "id": "fact-smollm-graph-capture-eager-syncmem",
+  "tier": "fact",
+  "key": {
+    "subject": "npugraph_ex capture",
+    "attribute": "capability verdict"
+  },
+  "statement": "npugraph_ex capture: FAIL: error 107030 — MemCopySync: operation not permitted when a stream is capturing (capture mode is not RELAXED) verdict. Measured by: Compiled smollm-360m with npugraph_ex, dynamic=False, conf._attn_implementation='eager', static KV cache. Compilation succeeds but capture hits sync memcpy (kind=1, D2H) from inside create_causal_mask or related code path.. Even without FA multi-stream, capture fails due to synchronized host-device memcpy during capture. Capture mode is GLOBAL (strict), which forbids sync memcpy. RELAXED mode would allow it but npugraph_ex backend doesn't expose capture_error_mode option.",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on 2026-07-12, by probes/agent/smollm-graph-eager-attn.py. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "capability",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe probes/agent/smollm-graph-eager-attn.py on 2026-07-12, carried from the predecessor project's knowledge base record smollm-graph-capture-eager-syncmem.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [],
+  "body": null,
+  "lineage": null
+}

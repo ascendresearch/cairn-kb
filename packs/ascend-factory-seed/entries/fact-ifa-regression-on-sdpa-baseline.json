@@ -1,0 +1,43 @@
+{
+  "id": "fact-ifa-regression-on-sdpa-baseline",
+  "tier": "fact",
+  "key": {
+    "subject": "npu_fused_infer_attention_score",
+    "attribute": "capability verdict"
+  },
+  "statement": "npu_fused_infer_attention_score: REGRESSION: IFA 3.8x slower than SDPA at decode shape. Only a win vs EAGER, which modern HF models do not use by default. verdict. Measured by: probes/agent/sdpa-vs-ifa-decode-v2.py: head-to-head at smollm decode shape. SDPA=0.022ms, IFA=0.085ms. Stock confirmed to use SDPA at runtime.. UPDATES existing KB facts: 'ifa-decode-attention-fusion' (claims 7x launch reduction, THE launch-bound lever) and 'ifa-decode-correct-e2e-smollm' (calls it a 'valid recipe, modest lever'). Both compare IFA to EAGER — a baseline smollm stock does NOT use. Stock uses SDPA (fused). IFA replaces one fused op with a slower one. DO NOT apply IFA to a model that already uses SDPA — it is a guaranteed regression. The recipe ifa-decode-attention was RETRACTED for this reason.",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on 2026-07-13, by probes/agent/sdpa-vs-ifa-decode-v2.py. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "capability",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe probes/agent/sdpa-vs-ifa-decode-v2.py on 2026-07-13, carried from the predecessor project's knowledge base record ifa-regression-on-sdpa-baseline.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [],
+  "body": null,
+  "lineage": null
+}

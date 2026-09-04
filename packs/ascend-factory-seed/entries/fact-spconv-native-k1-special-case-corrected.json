@@ -1,0 +1,43 @@
+{
+  "id": "fact-spconv-native-k1-special-case-corrected",
+  "tier": "fact",
+  "key": {
+    "subject": "SubMConv3d.k1_special_case",
+    "attribute": "capability verdict"
+  },
+  "statement": "SubMConv3d.k1_special_case: CORRECT: shim's k=1 special case (feats @ weight.reshape(Cin, Cout)) matches real spconv 2.3.8 BIT-EXACTLY on all three checkpoint 1x1 conv weights (max_err=0.0000000000). The earlier refutation (id: spconv-native-k1-special-case-refuted) was WRONG: it used a dense conv3d oracle as the authority, but the checkpoint was trained with real spconv, whose k=1 forward uses the reshape(Cin,Cout) convention — NOT the mathematically-correct reshape(Cout,Cin).t(). These two reshapes differ whenever Cin != Cout (and all checkpoint 1x1 convs have Cin != Cout). The dense conv3d oracle computes the mathematically correct result; spconv computes a different but internally-consistent result. Since the model was trained with spconv, the shim MUST match spconv, not the dense oracle. verdict. Measured by: Compared real spconv 2.3.8 SubMConv3d(k=1) forward against shim SubMConv3d(k=1) forward, and against both possible matmul formulations (reshape(Cin,Cout) and reshape(Cout,Cin).t()), using real checkpoint weights from meshdecoder_512_365k.safetensors. Autocast disabled to force float32. All three skip_connection weights tested: upsample.0 (96->48), v3_model.upsample.0 (768->192), v3_model.upsample.1 (192->96).. SUPERSEDES spconv-native-k1-special-case-refuted which is FALSE. The shim's k=1 special case IS correct — it matches real spconv exactly. The dense conv3d oracle is NOT the right reference for a shim of a library whose forward pass uses a non-standard convention. The verify-a-shim skill's claim 'you do not need the original library' is what caused this error — it should say 'the original library IS the authority.'",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on 2026-07-14, by probes/agent/settle-spconv-k1-final.py. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "capability",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe probes/agent/settle-spconv-k1-final.py on 2026-07-14, carried from the predecessor project's knowledge base record spconv-native-k1-special-case-CORRECTED.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [],
+  "body": null,
+  "lineage": null
+}

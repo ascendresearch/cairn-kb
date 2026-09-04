@@ -1,0 +1,43 @@
+{
+  "id": "fact-swiglu-npu-smollm-regression",
+  "tier": "fact",
+  "key": {
+    "subject": "npu_swiglu",
+    "attribute": "capability verdict"
+  },
+  "statement": "npu_swiglu: REGRESSION: 221.1 -> 279.7 ms (0.79x, +58 ms). Oracle PASS but slower. Claimed 1.62x was artifact of stacked measurement. verdict. Measured by: Isolated measurement: project_run stock + ported (swiglu-npu alone), project_measure.",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on an unrecorded date, by harness receipts on smollm: stock.json, ported.json, verify_ported.json. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "capability",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe harness receipts on smollm: stock.json, ported.json, verify_ported.json on an unrecorded date, carried from the predecessor project's knowledge base record swiglu-npu-smollm-regression.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [],
+  "body": null,
+  "lineage": null
+}

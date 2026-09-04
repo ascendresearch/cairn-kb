@@ -1,0 +1,42 @@
+# Skill · reflect (run before you commit a conclusion)
+
+You are about to write something down as true — a refutation, a measured fact, a "this works", a "this
+is impossible", a new gate or map. **STOP and run this, because the person building this factory keeps
+recording conclusions that had a hole in them.** See CLAUDE.md → THE ONE MISTAKE. This skill is that
+mistake made into a checklist.
+
+## The one question, seven ways
+
+**What does this conclusion TRUST, and has that thing been verified or merely assumed?**
+
+1. **Record, not applicant.** Do my numbers come from a harness receipt / a probe file that exists — or
+   from someone's self-report (mine, the model's, a vendor doc)? If self-reported, it is a claim. Go get
+   the record. *(We believed `oracle:PASS, after_ms:0` typed by a model that never ran the oracle.)*
+
+2. **Impossible? Prove the control and read the path.** If I'm declaring a dead end: does the TRIVIAL
+   case work (the control, P13)? Did I read the vendor's supported path (`vendor_skill`, P14)? A
+   refutation is only as strong as the best route I tried. *(We killed graph capture on 5 naive routes;
+   a 2-op module captures fine.)*
+
+3. **Does my perturbation perturb?** If I built a noise floor / a calibration, did I check it actually
+   moves the numbers? *(Our first noise floor was bit-identical — a zero dressed as a floor.)*
+
+4. **Noise vs effect.** Is my effect bigger than my measurement noise? If not, I have no result —
+   measure something exact instead (P10). *(±20% process noise; a launch COUNT has none.)*
+
+5. **Map completeness.** If I'm trusting an index/map/list, does it just LOOK complete? What family did
+   I not open? *(NAVIGATION listed ops/ and missed graph/ and model/ — where the answer was.)*
+
+6. **Self-consistency.** Does this gate/rule contradict a principle I already hold, or another vendor
+   doc? A contradiction is not noise — it IS the finding; record it, resolve it with a probe (P15).
+
+7. **Ownership.** Does this point at something I can't `git clone` — a home dir, a live path, an
+   un-vendored dep? Then it's a bet, not a fact. Vendor it or reproduce it in bootstrap first.
+
+## Then
+
+- Passed all seven → write it, WITH its provenance (the receipt / probe / control that backs it).
+- Failed one → it's a **candidate**, not a fact. Write it as a T3 case or a candidate recipe, and note
+  which check it hasn't cleared.
+- **Found a bug in my own tool/gate/map?** That's the highest-value outcome. Fix the tool, and record
+  the failure (P13) — a negative fact with a control is the cheapest thing you can give the next agent.

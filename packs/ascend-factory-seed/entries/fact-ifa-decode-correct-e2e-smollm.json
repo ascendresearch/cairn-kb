@@ -1,0 +1,52 @@
+{
+  "id": "fact-ifa-decode-correct-e2e-smollm",
+  "tier": "fact",
+  "key": {
+    "subject": "npu_fused_infer_attention_score (decode-only)",
+    "attribute": "op-behavior token_mismatch_frac (e2e)"
+  },
+  "statement": "npu_fused_infer_attention_score (decode-only): 0.0 token_mismatch_frac (e2e). Measured by: monkeypatched eager_attention_forward -> IFA for S=1 decode only (prefill stays eager), ran 32-token greedy on smollm, compared tokens+logits to eager. token_mismatch=0.0, logits_rel_l2=1.61e-2 (within smollm ~1.9e-2 benign floor). REQUIRED: actual_seq_lengths_kv or IFA tiling-fails (ret -1), as model-infer-kvcache documents.. IFA correct e2e for decode once actual_seq_lengths_kv is passed. Solo impact modest: fuses attention's ~7 aten ops -> 1 = ~4% of the decode's ~180k launches. Valid recipe, modest lever; big launch wins remain graph capture (backlogged) or fusing more. A promoted recipe should validate on the launch-count drop (P10), not the noisy wall clock.",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on 2026-07-12, by probes/agent/ifa-e2e-smollm.py. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "mechanism",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe probes/agent/ifa-e2e-smollm.py on 2026-07-12, carried from the predecessor project's knowledge base record ifa-decode-correct-e2e-smollm.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [
+    {
+      "label": "token_mismatch_frac (e2e)",
+      "kind": {
+        "kind": "quantity",
+        "tolerance_ppm": 50000
+      },
+      "expected": "0.0"
+    }
+  ],
+  "body": null,
+  "lineage": null
+}

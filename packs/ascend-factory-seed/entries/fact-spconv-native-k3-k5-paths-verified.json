@@ -1,0 +1,43 @@
+{
+  "id": "fact-spconv-native-k3-k5-paths-verified",
+  "tier": "fact",
+  "key": {
+    "subject": "SubMConv3d.k_gt_1",
+    "attribute": "capability verdict"
+  },
+  "statement": "SubMConv3d.k_gt_1: PASS: submanifold conv for k=3 and k=5 matches dense conv3d oracle exactly (max_err < 1e-6). Both sort-based and dense-grid rulebooks produce bit-identical output. Empty input handled correctly. verdict. Measured by: Dense conv3d oracle: scatter features to dense grid, F.conv3d, gather at active sites. Tested k=3 (bias/no-bias, batch=1/2), k=5, both rulebook variants, empty input. All pass.. The k=3 code path ALSO computes the correct result for k=1 weights (tested by embedding k=1 weight as center tap of a k=3 conv with zeroed non-center taps). The bug is isolated to the k=1 special case, not the general path.",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on 2026-07-14, by probes/agent/verify-spconv-shim.py. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "capability",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe probes/agent/verify-spconv-shim.py on 2026-07-14, carried from the predecessor project's knowledge base record spconv-native-k3-k5-paths-verified.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [],
+  "body": null,
+  "lineage": null
+}

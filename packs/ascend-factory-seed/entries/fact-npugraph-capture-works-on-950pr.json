@@ -1,0 +1,43 @@
+{
+  "id": "fact-npugraph-capture-works-on-950pr",
+  "tier": "fact",
+  "key": {
+    "subject": "npugraph-capture-WORKS-on-950pr",
+    "attribute": "capability verdict"
+  },
+  "statement": "npugraph-capture-WORKS-on-950pr: WORKS — a trivial module captures and replays bit-identically verdict. Measured by: THE CONTROL for a refutation we had filed and had to RETRACT. A 2-op nn.Module (Linear+ReLU+mul) compiled with backend='npugraph_ex', fullgraph=True, dynamic=False: captured, replayed twice, max|diff| vs eager = 0.00e+00.. ★ This settles what our earlier 'dead end' could not. The vendor doc says npugraph_ex supports 'Atlas A2/A3' and does not list 950PR — but it DOES capture here. So graph capture is NOT dead on this chip, and our LLM decode's failure is about OUR GRAPH, not the hardware. The two blockers are concrete and located: (1) 107025 = ACL_ERROR_RT_STREAM_UNJOINED -- npu_fusion_attention forks a side stream that is never joined back before capture closes; the vendor's model-infer-multi-stream says under npugraph_ex you MUST express fork/join with torch.npu.Event + record_stream and must NOT mix in GE's in-graph stream API. (2) 107030 = CAPTURE_MODE_NOT_SUPPORT -- a synchronous D2H memcpy inside the captured region. OUR OWN hostprof D2H-sync detector is exactly the tool to find (2). Separately: backend='npu' (GE/torchair) is BROKEN on this box -- ImportError op_broadcast from torchair._ge_concrete_graph -- an install problem, not a capability verdict.",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on 2026-07-12, by probes/agent/npugraph-trivial-control.py. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "capability",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe probes/agent/npugraph-trivial-control.py on 2026-07-12, carried from the predecessor project's knowledge base record npugraph-capture-WORKS-on-950pr.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [],
+  "body": null,
+  "lineage": null
+}

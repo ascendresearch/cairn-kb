@@ -1,0 +1,43 @@
+{
+  "id": "fact-unique-sortkey-device-speedup",
+  "tier": "fact",
+  "key": {
+    "subject": "unique-sortkey-device-speedup",
+    "attribute": "capability verdict"
+  },
+  "statement": "unique-sortkey-device-speedup: SPEEDUP: stock=14722.2ms ported=12961.0ms delta=-1761.2ms (-12.0%). UniqueWithCountsExt2: 10calls/11019ms -> 8calls/9239ms verdict. Measured by: project_profile stock vs ported in isolation; oracle PASS (bit-identical output).",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on 2026-07-13, by orchestrate/project_ops.py profile. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "capability",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe orchestrate/project_ops.py profile on 2026-07-13, carried from the predecessor project's knowledge base record unique-sortkey-device-speedup.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [],
+  "body": null,
+  "lineage": null
+}

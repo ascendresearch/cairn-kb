@@ -1,0 +1,52 @@
+{
+  "id": "fact-op-unique-dim0-counts",
+  "tier": "fact",
+  "key": {
+    "subject": "unique(dim=0, return_counts=True)",
+    "attribute": "op-behavior ms"
+  },
+  "statement": "unique(dim=0, return_counts=True): 1800 ms. Measured by: UniLat3D 512^3 decode, 2 calls on ~8M rows of vertex-id pairs (UniqueWithCountsExt2). AI_CPU, 32.5% of device time. Dense-grid coalesce does NOT apply (unbounded ids -> V ~ 5e11, and no counts). FIX: pack row -> int64 key -> sort (AI core on 950) -> boundaries (T2 unique-dim0-counts-sortkey).",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on 2026-07-12, by specimens/unilat3d/ul3d_ops.py profile. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "mechanism",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe specimens/unilat3d/ul3d_ops.py profile on 2026-07-12, carried from the predecessor project's knowledge base record op-unique-dim0-counts.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [
+    {
+      "label": "ms",
+      "kind": {
+        "kind": "quantity",
+        "tolerance_ppm": 50000
+      },
+      "expected": "1800"
+    }
+  ],
+  "body": null,
+  "lineage": null
+}

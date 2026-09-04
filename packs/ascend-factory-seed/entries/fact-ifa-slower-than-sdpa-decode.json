@@ -1,0 +1,43 @@
+{
+  "id": "fact-ifa-slower-than-sdpa-decode",
+  "tier": "fact",
+  "key": {
+    "subject": "npu_fused_infer_attention_score (IFA) vs torch SDPA",
+    "attribute": "op-behavior x (IFA/SDPA speed ratio)"
+  },
+  "statement": "npu_fused_infer_attention_score (IFA) vs torch SDPA: 0.26 x (IFA/SDPA speed ratio). Measured by: Head-to-head microbenchmark: 200 iterations of SDPA vs IFA on the same input tensors. SDPA=0.022 ms/call, IFA=0.085 ms/call. IFA is 3.8x SLOWER at this (small-decode) shape.. IFA is marketed as a launch-bound fix — fuses 7 aten ops into 1. But that comparison is against EAGER attention. Stock smollm (and most modern HF Llama models) use SDPA by default, which is ALREADY fused. Replacing SDPA with IFA replaces one fused op with a SLOWER fused op. The KB fact 'ifa-decode-attention-fusion' is not wrong but is dangerously incomplete: it does not state that its baseline (eager) is not what the stock model runs. Any recipe that applies IFA on top of SDPA is a guaranteed regression at this shape.",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on 2026-07-13, by probes/agent/sdpa-vs-ifa-decode-v2.py. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "mechanism",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe probes/agent/sdpa-vs-ifa-decode-v2.py on 2026-07-13, carried from the predecessor project's knowledge base record ifa-slower-than-sdpa-decode.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [],
+  "body": null,
+  "lineage": null
+}

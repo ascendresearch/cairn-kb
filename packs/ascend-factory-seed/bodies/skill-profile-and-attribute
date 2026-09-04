@@ -1,0 +1,68 @@
+# Skill · profile and attribute
+
+**Never optimize an op you have not attributed to a source line.** (PRINCIPLES P5.)
+*I once nearly hand-wrote a kernel for an op that lived in a different file than I assumed. The tell
+was in the data: enabling a fix cut the op's TIME 5x while its CALL COUNT stayed at 83 — so the calls
+were coming from somewhere else.*
+
+## Two profilers. Complementary blind spots. Cross-read them.
+
+| tool | sees | CANNOT see |
+|---|---|---|
+| `project_profile` (device) | per-op device time **by core type** — `AI_CPU` is the signature pathology | an op that never reaches the device |
+| `project_hostprof` (host) | host time + count per aten op, D2H syncs attributed to source lines | which core the device used |
+
+**A HOST-CPU fallback is invisible in the device profile.** UniLat3D's `scatter_reduce` burned 3205 ms
+of host time in 2 calls and appears NOWHERE in `op_statistic.csv`. If the device is idle and the wall
+is long, the device profile will tell you nothing at all — that is the moment you need the other tool.
+
+## The three diseases (device idle, wall long) — opposite cures. PRINCIPLES P2/P3.
+
+- **HOST-FALLBACK** — op costs **ms per call** on the host (launch overhead is µs) → give it an NPU
+  path: a signature-compatible drop-in built from ops that DO have kernels; delegate what it can't cover.
+- **SERIALIZED BY SYNCS** — `.item()`, `int(tensor)`, `bool(tensor)`. **Read the trap:** blocked time is
+  NOT wasted (the device is draining queued work). The cost is forbidding run-ahead. **COUNT is
+  irrelevant, PRESENCE is what serializes — removing 3/4 of them buys NOTHING (measured).** Clear the
+  hot path entirely, or attack launch count instead.
+- **LAUNCH-BOUND** — thousands of tiny launches → make there be FEWER OPS. Kernel work is useless here:
+  every individual kernel may already be at the roof and the wall clock will not move.
+  Where the ops go, when you look: a framework emits a normalisation as ~5 ops, a positional embedding
+  as ~6, an attention as a dozen — **per layer, per step**. Two cures, in this order:
+    1. **the platform's own FUSED kernels**, if it has them for those sequences. Find out what your
+       vendor library actually exposes, then **MEASURE it** — existence is discoverable, worth is not
+       (`write-a-probe`). This is the cure with a real ceiling, and it lands as ordinary call-site
+       recipes in the source.
+    2. **graph capture / compile**, which fuses generically but is fragile on a young stack. Cheap to
+       try, hard to trust — measure it, do not assume it.
+  `called_from` in the host profile tells you which source lines are emitting the storm. Start there.
+
+## Read the AI_CPU column first
+On Ascend the classic failure is an op falling off the vector/cube units onto a scalar core. It shows
+in `by_core_pct`. On UniLat3D it started at **73% of device time** and ended at **0.7%** — every one of
+those was a torch-level fix, not a kernel.
+
+
+## Where the VENDOR's tools beat ours (read these before concluding)
+
+Our three profilers answer *which op* and *is it at the roof*. They do **not** answer *why a kernel that
+is not at the roof is not at the roof*. The vendor's do. `vendor_skill` them:
+
+- **`ops-simulator` / `ops-profiling`** — pipe utilisation ratios (MTE2/MTE3/Vector/Cube/Scalar), **UB bank
+  conflicts**, **L2 hit rate**, icache miss, **per-core imbalance**, and **DVFS detection (Current Freq vs
+  Rated Freq)**. That last one is a trap we have never checked: **a downclocked run reads as a slow op.**
+- **`msprof` collects ONE `--aic-metrics` group per run** — seven runs for the whole picture. **`msopprof`
+  does it in one.** Check which exists before you start.
+- **`graph/torch-npugraph-ex-performance-diagnosis`** — statically audits an FX graph for redundant tensor
+  moves (reinplace misses). Our profilers would only ever see those as unexplained kernel time.
+
+And one caveat that makes our own roofline more honest: the vendor claims a **fixed per-DMA head cost**,
+only amortised below 5% at ~20 KB per GM→L1 transfer. If true, **an op can be "AT ROOF" in our model and
+30–50% off it in reality** whenever its tiles are small. That is a 30-minute probe against a tool we
+depend on — worth running before we trust another ROI stop.
+
+## The blind spot our roofline never covered
+
+Our "the hot ops are at the memory roof, so no hand kernel" argument only ever applied to **bandwidth-bound**
+work. The **sort / select / topk / unique / nonzero** family is **scalar- and sync-bound**, not
+bandwidth-bound — the roofline has nothing to say about it, and we have been reading its silence as approval.
+If a workload has a hot op from that family, that is where the first hand-written kernel lives.

@@ -1,0 +1,52 @@
+{
+  "id": "fact-roofline-unilat3d-after-recipes",
+  "tier": "fact",
+  "key": {
+    "subject": "UniLat3D 512^3 decode",
+    "attribute": "compute % of device time at roof"
+  },
+  "statement": "UniLat3D 512^3 decode: 48.2 % of device time at roof. Measured by: kernel_details.csv shapes+dtypes -> traffic model (gather=2*out+idx, scatter=3*src+idx) / duration vs measured HBM roof. ROI STOP for hand kernels on this specimen. Index (gather) 86% of roof, MatMulV3 91% (small-K -> memory-bound, not compute-bound), Add/Mul/Cast/Sub >=100%. Only IndexPutV2 (25ms, 10% of roof) and InplaceIndexAdd (93ms, 49%: atomic conflicts) sit below. Total kernel headroom ~80-100ms of a 663ms wall (~15%), vs ~280ms of host dispatch. ASCEND-C IS NOT WARRANTED HERE -- the host side is the bigger lever, and that was decided by measurement, not taste.",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on 2026-07-12, by specimens/unilat3d/ul3d_ops.py roofline. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "performance",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe specimens/unilat3d/ul3d_ops.py roofline on 2026-07-12, carried from the predecessor project's knowledge base record roofline-unilat3d-after-recipes.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [
+    {
+      "label": "% of device time at roof",
+      "kind": {
+        "kind": "quantity",
+        "tolerance_ppm": 50000
+      },
+      "expected": "48.2"
+    }
+  ],
+  "body": null,
+  "lineage": null
+}

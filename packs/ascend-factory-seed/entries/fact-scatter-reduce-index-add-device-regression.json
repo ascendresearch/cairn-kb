@@ -1,0 +1,43 @@
+{
+  "id": "fact-scatter-reduce-index-add-device-regression",
+  "tier": "fact",
+  "key": {
+    "subject": "scatter-reduce-index-add-device-regression",
+    "attribute": "capability verdict"
+  },
+  "statement": "scatter-reduce-index-add-device-regression: REGRESSION: stock=14722.2ms ported=14803.3ms delta=+81ms. Eliminates host-fallback but device time does not drop. Oracle FAIL. verdict. Measured by: project_profile stock vs ported (isolated); probe scatter-reduce-npu-correctness.py confirms numerical equivalence to 1e-7. Previously promoted on wall-clock evidence inside 2363ms noise band. Numerically correct but device-irrelevant: host time was overlapping.",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on 2026-07-13, by probes/agent/scatter-reduce-npu-correctness.py. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "capability",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe probes/agent/scatter-reduce-npu-correctness.py on 2026-07-13, carried from the predecessor project's knowledge base record scatter-reduce-index-add-device-regression.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [],
+  "body": null,
+  "lineage": null
+}

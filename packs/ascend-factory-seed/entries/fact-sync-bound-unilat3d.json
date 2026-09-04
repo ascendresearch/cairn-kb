@@ -1,0 +1,52 @@
+{
+  "id": "fact-sync-bound-unilat3d",
+  "tier": "fact",
+  "key": {
+    "subject": "UniLat3D 512^3 mesh decode",
+    "attribute": "compute ms"
+  },
+  "statement": "UniLat3D 512^3 mesh decode: 238 ms. Measured by: host-side D2H sync interception attributed to source lines (ul3d_ops.py hostprof). decode 648ms = device 383ms + host; D2H syncs are now 341 calls / 238ms = 34% of wall -> the workload is now SYNC-BOUND. Top: upstream modules/sparse/basic.py:125 __cal_shape (4 calls, 123ms!); OUR OWN coalesce.py:20 (8 calls, 54ms) -- a recipe must not introduce syncs, the bound should come from the caller. Each .item() drains the async pipeline: the cost is the drain, not the transfer.",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on 2026-07-12, by specimens/unilat3d/ul3d_ops.py hostprof. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "performance",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe specimens/unilat3d/ul3d_ops.py hostprof on 2026-07-12, carried from the predecessor project's knowledge base record sync-bound-unilat3d.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [
+    {
+      "label": "ms",
+      "kind": {
+        "kind": "quantity",
+        "tolerance_ppm": 50000
+      },
+      "expected": "238"
+    }
+  ],
+  "body": null,
+  "lineage": null
+}

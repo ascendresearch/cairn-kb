@@ -1,0 +1,52 @@
+{
+  "id": "fact-op-advidx-vs-indexselect",
+  "tier": "fact",
+  "key": {
+    "subject": "gather",
+    "attribute": "op-behavior ratio"
+  },
+  "statement": "gather: 1.03 ratio. Measured by: torch, N=4M C=64. FIXED on 950 (was ~12x on 910B); P1b index_select swap now moot",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on 2026-07-11, by probes/bench_io_model.py. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "mechanism",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe probes/bench_io_model.py on 2026-07-11, carried from the predecessor project's knowledge base record op-advidx-vs-indexselect.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [
+    {
+      "label": "ratio",
+      "kind": {
+        "kind": "quantity",
+        "tolerance_ppm": 50000
+      },
+      "expected": "1.03"
+    }
+  ],
+  "body": null,
+  "lineage": null
+}

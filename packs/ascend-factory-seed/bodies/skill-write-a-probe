@@ -1,0 +1,38 @@
+# Skill · write a probe (measure what the KB does not know)
+
+You will hit questions the KB cannot answer. That is normal — the KB only knows what someone measured.
+**When the fact you need is missing, MEASURE IT. Do not substitute a plausible guess for a number.**
+This is the difference between a factory that grows and one that needs a human every time the
+bottleneck moves.
+
+## When to reach for it
+
+- The profile names an op and you do not know what it *should* cost → probe it against the roofline.
+- You suspect the platform offers a better primitive → **find out what it actually offers, then measure
+  it head-to-head against the code you have.** Vendor libraries commonly ship FUSED kernels for exactly
+  the sequences a framework emits as five or six separate ops (normalisations, positional embeddings,
+  attention). Their existence is discoverable (`dir(torch_npu)`, the installed headers, the vendor
+  samples on the box). **Their VALUE is not discoverable — it is measurable. The docs will lie; the
+  probe will not.**
+- Two candidate implementations and no reason to prefer one → race them.
+
+## How to write one
+
+`probe(name, code)` runs your script on the real box and archives it as `probes/agent/<name>.py`.
+That archived file is the **provenance** of any fact you file from it — `kb_propose_fact` checks that
+it exists, so a number with no probe behind it will be rejected.
+
+Rules that have already cost us:
+- **Warm up, then time.** An under-warmed measurement of a ~1 ms op swung between 92x and 144x.
+- **Iterate and report the spread**, not one number. The box is shared.
+- **`torch.npu.synchronize()` before you start the clock and before you stop it** — launches are async,
+  and timing without a sync measures the queue, not the work.
+- **Check correctness in the same probe.** A faster kernel that computes something else is not faster.
+  Compare against the implementation you are replacing, on the same inputs, and print the max abs diff.
+- Print numbers, not prose. You will read them back through a tool result.
+
+## Then turn it into a fact
+
+`kb_propose_fact` with `method` (how you measured), `provenance.probe` (`probes/agent/<name>.py`), and
+`notes` saying **what it means for routing** — "X is 6x faster than Y and bit-close, so prefer X" is a
+fact the next agent can act on; "X is fast" is not.

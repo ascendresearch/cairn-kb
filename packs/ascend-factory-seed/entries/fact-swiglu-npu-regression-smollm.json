@@ -1,0 +1,43 @@
+{
+  "id": "fact-swiglu-npu-regression-smollm",
+  "tier": "fact",
+  "key": {
+    "subject": "npu_swiglu",
+    "attribute": "capability verdict"
+  },
+  "statement": "npu_swiglu: REGRESSION: 0.79x (221.1→279.7 ms). Recipe is correct (PASS) but 27% slower isolated. The claimed 1.62x was measured in a stack with rotary-emb-npu-v2; isolated measurement refutes it. verdict. Measured by: Isolated patch of swiglu-npu alone on smollm, oracle-verified, measured against stock baseline.",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on an unrecorded date, by harness receipts: project_run/ported (279.7ms), project_run/stock (221.1ms), project_verify (PASS), project_measure (0.79x). Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "capability",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe harness receipts: project_run/ported (279.7ms), project_run/stock (221.1ms), project_verify (PASS), project_measure (0.79x) on an unrecorded date, carried from the predecessor project's knowledge base record swiglu-npu-regression-smollm.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [],
+  "body": null,
+  "lineage": null
+}

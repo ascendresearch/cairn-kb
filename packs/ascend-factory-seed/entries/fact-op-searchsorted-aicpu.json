@@ -1,0 +1,52 @@
+{
+  "id": "fact-op-searchsorted-aicpu",
+  "tier": "fact",
+  "key": {
+    "subject": "torch.searchsorted",
+    "attribute": "op-behavior ms"
+  },
+  "statement": "torch.searchsorted: 449 ms. Measured by: UniLat3D 512^3 decode, 83 calls at cube2mesh.py:130/:185 (exact-match lookup idiom). AI_CPU fallback. REFUTED the 'prime Ascend-C target' claim: the torch-level dense-grid lookup (T2 searchsorted-dense-lookup) closes it entirely (449ms -> 0, AI_CPU now 0.7% of device). On Ascend, 'sorted array + binary search' is the wrong shape; 'dense grid + gather' is right. Take the cheapest rung that closes the gap BEFORE dropping to Ascend-C.",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on 2026-07-12, by specimens/unilat3d/ul3d_ops.py profile. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "mechanism",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe specimens/unilat3d/ul3d_ops.py profile on 2026-07-12, carried from the predecessor project's knowledge base record op-searchsorted-aicpu.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [
+    {
+      "label": "ms",
+      "kind": {
+        "kind": "quantity",
+        "tolerance_ppm": 50000
+      },
+      "expected": "449"
+    }
+  ],
+  "body": null,
+  "lineage": null
+}

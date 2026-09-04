@@ -1,0 +1,33 @@
+# Skill · roofline and the ROI stop
+
+**When to stop optimizing, and when to drop an altitude (hand-written kernel).**
+
+## The stop rule has THREE terms, not one
+
+**headroom (share of wall × distance from roof)  ×  cost of the next rung  ×  verifiability**
+
+A source rewrite costs minutes; a hand kernel costs days. The same headroom gives opposite verdicts.
+`project_roofline` computes the first term against the **measured** HBM roof from the KB (a probe
+number, not a datasheet number) and marks each op AT ROOF / mid / candidate.
+
+**An op at the roof is moving the bytes its algorithm requires as fast as the machine moves bytes.
+No kernel beats that. Stop.**
+
+## Trap 1 — the WRONG ROOF gives a confident wrong answer
+A matmul achieving 6 of 370 TFLOPS looks like a 60x opportunity. Compute its arithmetic intensity:
+with K=8 it is **memory**-bound and already at **91% of the memory roof**. There was never anything
+there. **Compute the intensity; never assume the roof.**
+
+## Trap 2 — a bad metric produces a confident wrong stop
+`blocked_ms / wall = 34%` read like a sync problem and would have sent the next round down a dead
+end. It was not. Validate the measurement before you trust the decision it implies.
+
+## Trap 3 — the bottleneck MOVES
+It flipped four times on one specimen. Re-measure **both** sides every round.
+
+## The honest verdict is often "no kernel"
+On UniLat3D, after five torch-level recipes: **48% of device time was already AT the roof**, total
+kernel headroom was ~80–100 ms of a 663 ms wall (~15%), against ~280 ms of host dispatch.
+**Ascend-C was not warranted — and that was decided by measurement, not by taste.**
+An op the code comments called "the prime Ascend-C target" was closed by a torch-level dense-grid
+lookup: **449 ms → 0**. Take the cheapest rung that closes the gap BEFORE dropping an altitude.

@@ -1,0 +1,52 @@
+{
+  "id": "fact-bw-simt-vadd",
+  "tier": "fact",
+  "key": {
+    "subject": "GM<->UB combined",
+    "attribute": "bandwidth TB/s"
+  },
+  "statement": "GM<->UB combined: 0.381 TB/s. Measured by: cuda2ascend-simt output + grid-stride, 64M, grid=2048. SIMT ~3.8x SLOWER than hand-SIMD 1.45 TB/s same op -> SIMT=easy path not peak",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on 2026-07-11, by simt_vadd (cannbot cuda2ascend-simt sample). Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "performance",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe simt_vadd (cannbot cuda2ascend-simt sample) on 2026-07-11, carried from the predecessor project's knowledge base record bw-simt-vadd.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [
+    {
+      "label": "TB/s",
+      "kind": {
+        "kind": "quantity",
+        "tolerance_ppm": 50000
+      },
+      "expected": "0.381"
+    }
+  ],
+  "body": null,
+  "lineage": null
+}

@@ -1,0 +1,52 @@
+{
+  "id": "fact-qwen-token-exactness-is-a-valid-gate",
+  "tier": "fact",
+  "key": {
+    "subject": "Qwen2.5-0.5B greedy decode",
+    "attribute": "op-behavior logits rel_l2 (benign)"
+  },
+  "statement": "Qwen2.5-0.5B greedy decode: 0.01877 logits rel_l2 (benign). Measured by: compared two implementations the framework itself treats as interchangeable (eager vs sdpa attention: same maths, different kernels/accumulation) — the BENIGN PERTURBATION that calibrates the oracle's floor. Also compared a plain repeat (stock vs stock2).. repeat -> 0.0 everywhere (the model is DETERMINISTIC, so a repeat gives a USELESS zero floor, P9). Benign perturbation -> logits rel_l2 = 1.88e-2, max_abs = 0.69, and token_mismatch = 0.0. SO: this task tolerates ~2% logit drift WITHOUT flipping a single token => TOKEN-EXACTNESS IS A VALID GATE, and the earlier fused-kernel port that flipped 31% of tokens was WRONG, not merely noisy. Gate limits earned from this: logits_rel_l2 <= 2.8e-2; token_mismatch_frac ~ 0.",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on 2026-07-12, by orchestrate/project_ops.py verify. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "mechanism",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe orchestrate/project_ops.py verify on 2026-07-12, carried from the predecessor project's knowledge base record qwen-token-exactness-is-a-valid-gate.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [
+    {
+      "label": "logits rel_l2 (benign)",
+      "kind": {
+        "kind": "quantity",
+        "tolerance_ppm": 50000
+      },
+      "expected": "0.01877"
+    }
+  ],
+  "body": null,
+  "lineage": null
+}

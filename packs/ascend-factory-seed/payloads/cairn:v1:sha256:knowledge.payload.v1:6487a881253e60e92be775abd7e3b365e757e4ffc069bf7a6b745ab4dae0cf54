@@ -1,0 +1,49 @@
+# verify-a-shim
+
+# Skill · verify-a-shim
+
+When a project's reference depends on hand-written bring-up code (not the original library),
+verify it BEFORE trusting any recipe verified against it. The oracle cannot see shim bugs:
+both sides run the same shim, and a no-regression gate is blind to errors shared by both.
+
+## Procedure
+
+1. **Read the shim.** Every claim it makes in docstrings and comments is a target for verification.
+   Extract the CLAIMS, not the implementation details: "weight layout matches X", "implements
+   submanifold conv", "output coords == input coords."
+
+2. **IF THE ORIGINAL LIBRARY IS AVAILABLE, IT IS THE AUTHORITY.** Not the mathematical definition.
+   A pretrained checkpoint encodes the training library's forward-pass convention. If spconv computes
+   `feats @ weight.reshape(Cin, Cout)` for a 1x1 conv, then that IS the correct computation for
+   that checkpoint — even though the mathematical definition (dense conv3d) computes
+   `feats @ weight.reshape(Cout, Cin).t()`. The shim must match the library, not the math.
+   
+   **Only when the original library is unavailable** do you fall back to an independent mathematical
+   oracle — and in that case you MUST record that the verification is against math, not the training
+   code, and the risk that the training code had a different convention.
+
+3. **For each mathematics claim, build an INDEPENDENT oracle as a CROSS-CHECK, not the primary
+   authority.** The oracle catches bugs in both the shim and the original library:
+   - Submanifold conv → dense conv3d masked to active sites (native torch)
+   - Attention → pad-mask-sdpa per batch element (native torch)
+   - A weight layout → test the forward pass against the mathematical definition, AND inspect
+     the actual checkpoint weights with safetensors/whatever loader exists.
+
+4. **When two references disagree, the original library wins on convention questions.** If real
+   spconv and the dense oracle disagree, the shim must match real spconv. The dense oracle tells
+   you there IS a nonstandard convention; it does not tell you the shim is wrong.
+
+5. **Test edge cases.** k=1 (degenerate kernel), empty input, multi-batch, with/without bias.
+   Bugs hide in special cases; the main path is usually correct.
+
+6. **Check the checkpoint.** Do the actual weights have the layout the shim expects? Load them
+   and verify. A claim about "matching spconv 2.x" must be checked against the actual checkpoint
+   that the model loads.
+
+7. **File EVERY finding.** A confirmation and a refutation are both first-class facts (T1).
+   Record the case (T3). If the shim is wrong, say so loudly, with the evidence — a wrong shim
+   invalidates every recipe verified against the baseline that uses it.
+
+## Boundary — where this does NOT apply
+
+This procedure verifies correctness of a shim against the TRAINING LIBRARY (primary) and mathematical definition (cross-check). It does NOT verify performance claims, API compatibility beyond what is exercised, or correctness of the original library itself. When the original library IS available but produces results that differ from the mathematical definition, the shim must match the library — the checkpoint was trained with that library's conventions. This procedure does NOT apply when you are intentionally re-implementing an operation to be mathematically correct (rather than bug-compatible with the training library).

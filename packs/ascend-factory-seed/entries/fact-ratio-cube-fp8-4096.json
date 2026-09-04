@@ -1,0 +1,52 @@
+{
+  "id": "fact-ratio-cube-fp8-4096",
+  "tier": "fact",
+  "key": {
+    "subject": "gemm",
+    "attribute": "compute mac_ratio"
+  },
+  "statement": "gemm: 0.849 mac_ratio. Measured by: msprof PipeUtilization. MTE2(GM->L1) 0.88, MTE1(L1->L0) 0.29, FIXPIPE(L0C->UB) 0.23",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on 2026-07-11, by mm_fusion. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "performance",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe mm_fusion on 2026-07-11, carried from the predecessor project's knowledge base record ratio-cube-fp8-4096.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [
+    {
+      "label": "mac_ratio",
+      "kind": {
+        "kind": "quantity",
+        "tolerance_ppm": 50000
+      },
+      "expected": "0.849"
+    }
+  ],
+  "body": null,
+  "lineage": null
+}

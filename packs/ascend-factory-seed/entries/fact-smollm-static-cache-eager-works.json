@@ -1,0 +1,43 @@
+{
+  "id": "fact-smollm-static-cache-eager-works",
+  "tier": "fact",
+  "key": {
+    "subject": "static KV cache",
+    "attribute": "capability verdict"
+  },
+  "statement": "static KV cache: PASS: static KV cache with in-place scatter produces correct next-token predictions in eager mode verdict. Measured by: Built StaticCacheWrapper matching DynamicCache interface with pre-allocated (512 token) KV tensors, in-place scatter_update at cache_position. Prefill with DynamicCache, copy to static, then decode. Compared next-token predictions: matched.. Static pre-allocated KV cache with in-place scatter_update works correctly in eager mode. Can be used as building block when npugraph_ex capture constraints are resolved. The StaticCacheWrapper+StaticLayer approach matches DynamicCache interface (update, get_mask_sizes, get_seq_length, __getitem__).",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on 2026-07-12, by probes/agent/smollm-graph-static-cache.py. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "capability",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe probes/agent/smollm-graph-static-cache.py on 2026-07-12, carried from the predecessor project's knowledge base record smollm-static-cache-eager-works.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [],
+  "body": null,
+  "lineage": null
+}

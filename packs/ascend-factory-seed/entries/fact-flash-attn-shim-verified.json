@@ -1,0 +1,43 @@
+{
+  "id": "fact-flash-attn-shim-verified",
+  "tier": "fact",
+  "key": {
+    "subject": "flash_attn_shim",
+    "attribute": "capability verdict"
+  },
+  "statement": "flash_attn_shim: PASS: all entry points (packed, kvpacked, varlen_qkvpacked, varlen_kvpacked with different q/kv lengths) match pad-mask-sdpa oracle exactly (max_err = 0.0). verdict. Measured by: For each entry point: compared against per-batch-element pad-to-max_len, construct key-padding mask, F.scaled_dot_product_attention, gather back. All match bit-exactly.. The flash_attn_shim is correct. The varlen path's pad-mask-sdpa approach is mathematically equivalent to flash-attn's varlen implementation.",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on 2026-07-14, by probes/agent/verify-spconv-shim.py. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "capability",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe probes/agent/verify-spconv-shim.py on 2026-07-14, carried from the predecessor project's knowledge base record flash-attn-shim-verified.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [],
+  "body": null,
+  "lineage": null
+}

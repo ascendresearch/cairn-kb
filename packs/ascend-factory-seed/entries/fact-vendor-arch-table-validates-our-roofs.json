@@ -1,0 +1,52 @@
+{
+  "id": "fact-vendor-arch-table-validates-our-roofs",
+  "tier": "fact",
+  "key": {
+    "subject": "vendor-arch-table-validates-our-roofs",
+    "attribute": "compute TFLOPS fp16 (vendor-implied)"
+  },
+  "statement": "vendor-arch-table-validates-our-roofs: 378 TFLOPS fp16 (vendor-implied). Measured by: cross-checked the vendor arch table against our own measured roofs: their implied cube peak 28 cores x 4096 MAC x 2 x 1.65 GHz = 378 TFLOPS (we measured 370 = 98%); their HBM 1.4 TB/s (we measured 1.45).. Two consequences. (a) The vendor's ARCH CONSTANTS are trustworthy (unlike its perf claims) -- 950PR PCIE = 28 Cube / 56 Vector @1.65GHz, 112MB L2. We are the PCIE SKU. (b) It independently VALIDATES our roofline tool: our measured roofs land within 2-4% of the hardware's theoretical ones, so 'AT ROOF' means what we think it means. Also from that table: DAV_3510 DROPPED 4:2 structured sparsity (A2 had it) -- any plan counting on sparse-weight speedup on this chip is dead.",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on 2026-07-12, by probes/bench_io_model.py. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "performance",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe probes/bench_io_model.py on 2026-07-12, carried from the predecessor project's knowledge base record vendor-arch-table-validates-our-roofs.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [
+    {
+      "label": "TFLOPS fp16 (vendor-implied)",
+      "kind": {
+        "kind": "quantity",
+        "tolerance_ppm": 50000
+      },
+      "expected": "378"
+    }
+  ],
+  "body": null,
+  "lineage": null
+}

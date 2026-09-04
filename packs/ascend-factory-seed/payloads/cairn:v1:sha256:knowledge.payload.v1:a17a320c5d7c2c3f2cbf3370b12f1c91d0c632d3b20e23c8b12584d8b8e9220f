@@ -1,0 +1,50 @@
+# Skill · author a recipe (write to the KB)
+
+A fix you don't write back will be re-derived by the next agent at full cost. But the KB's entire
+value is **verified-ness**, so the gate (`kb/propose.py`) is mechanical and it WILL reject you.
+
+## Before writing a recipe: is it actually new?
+Read `kb/t2/PRINCIPLES.md`. **Most "new" recipes are a known principle meeting a new spelling.**
+If yours is the 4th instance of the SHAPE LAW, say so — add the instance to the principle rather than
+pretending you discovered something.
+
+## It is TWO steps, and the first one is cheap
+
+1. **`kb_propose_recipe` with NO evidence** → registered as a **CANDIDATE**. It is immediately usable by
+   `project_patch` — that is the whole point: a recipe cannot be verified until it has been applied.
+   It is marked UNVERIFIED everywhere it appears and no other project will trust it.
+2. Apply it → `project_run` the ported variant → `project_verify` → `project_measure`.
+3. **`kb_promote_recipe` with the evidence** (oracle PASS + before/after) → it becomes knowledge.
+
+A candidate that never passes stays a hypothesis forever. **That is the correct fate of a hypothesis
+that was wrong**, and it costs nothing to have proposed it.
+
+*(The one-step version deadlocked — it demanded an oracle PASS before you could apply the recipe. An
+agent hit that, went around the gate by writing the YAML with `bash`, and left a malformed file that
+took the whole factory down for 31 turns. Do not hand-write recipe files. If a gate seems impossible to
+satisfy, say so — it is probably a bug in the gate, and routing around it corrupts the KB for everyone.)*
+
+## What the promotion gate requires (and why — each is a failure we actually hit)
+
+- **`boundary`** (≥60 chars, concrete): where this rule is **WRONG**. dtypes, ranges, call forms it must
+  NOT touch. *A rule without a boundary is a landmine. And the one time a recipe correctly REFUSED a
+  call site, that site turned out to be the #2 hot spot — so a boundary is not an apology, it is a finding.*
+- **`evidence.oracle: PASS`** — an unverified rewrite is worth nothing however fast it is.
+- **`evidence.before_ms` / `after_ms`** — a "fix" that was never measured may have changed nothing.
+  *(That happens: see T1 `sync-removal-negative-result` — 252 syncs removed, zero milliseconds saved.)*
+- **`rules[].pattern` must compile**, and `near_miss` must too.
+
+## Choosing the granularity — this is where recipes go wrong
+Match at the granularity where the **semantics are complete**. `torch.searchsorted` returns *insertion
+points*; only the surrounding three lines make it an exact-match lookup. Rewriting the single call
+would be a **silent semantic narrowing** that breaks anyone who wanted real insertion points.
+**A recipe may match an IDIOM (several statements), not only a call.**
+
+## Rewrite by NAME when arguments are hairy
+Calls that span lines with nested parens cannot be parsed by a regex safely. Substitute the function
+name and provide a **signature-compatible drop-in** that **delegates the cases it does not cover back
+to the framework**. Correct-but-slow beats silently-wrong.
+
+## Provisional means provisional
+A recipe proven on ONE project is marked `provisional`. It may be overfitted to that project's
+spelling. Say so when you use it, and confirm it on a second project before trusting it.

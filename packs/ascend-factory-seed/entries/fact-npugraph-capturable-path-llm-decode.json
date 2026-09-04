@@ -1,0 +1,43 @@
+{
+  "id": "fact-npugraph-capturable-path-llm-decode",
+  "tier": "fact",
+  "key": {
+    "subject": "npugraph-capturable-path-llm-decode",
+    "attribute": "capability verdict"
+  },
+  "statement": "npugraph-capturable-path-llm-decode: CAPTURABLE via the supported path (eager attention + static KV cache) verdict. Measured by: attribution probe chain on the real box: (1) manual matmul-attention CAPTURES; torch SDPA FAILS 107025 (STREAM_UNJOINED); npu_fusion_attention FAILS (internal captures_underway assert) -- so the blocker is the FUSED/SDPA attention op forking an unjoined side stream, exactly as model-infer-multi-stream says. (2) A full Llama-style DECODE BLOCK (QKV + EAGER matmul attention + pre-allocated static KV cache written in-place with index_copy_ + SwiGLU MLP, pos/mask passed as inputs, no .item()) CAPTURES and replays bit-identical (max|diff|=0).. ★ REVERSES the retracted 'graph capture is a dead end'. The capturable recipe for an LLM decode is: force EAGER attention (never SDPA/npu_fusion_attention inside capture), pre-allocate the KV cache and update it in-place (index_copy_/scatter_update_, never torch.cat), pass pos/kv_len/mask as inputs, no .item() in forward, compile DECODE ONLY (prefill stays eager). Next: apply this to smollm end-to-end and measure the launch collapse -> a proven recipe. Companion probe capture-attention-isolation.py isolates the attention op as the 107025 cause.",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on 2026-07-12, by probes/agent/capture-decode-block.py. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "capability",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe probes/agent/capture-decode-block.py on 2026-07-12, carried from the predecessor project's knowledge base record npugraph-capturable-path-llm-decode.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [],
+  "body": null,
+  "lineage": null
+}

@@ -1,0 +1,43 @@
+{
+  "id": "platform-mmad-dtypes",
+  "tier": "platform",
+  "key": {
+    "subject": "ascend-950pr mmad",
+    "attribute": "supported dtypes"
+  },
+  "statement": "Cube mmad accepts these dtypes: s8, f162f32, s4, bf162f32, f322f32, h322f32, s32s8s8, f16f16f16, f32f16f16, s32u8u2, f16f16u2, s32s4s4, e4m3e4m3, e4m3e5m2, e5m2e4m3, e5m2e5m2.",
+  "boundary": "Read from the vendor platform file shipped with CANN 9.1.0-beta.3. Carried across from the predecessor project's records and not re-scraped on this deployment's toolchain, so it states what that file declared rather than what this build image contains.",
+  "claim": {
+    "kind": "capability",
+    "reference": "authority"
+  },
+  "provenance": "Machine-scraped from /usr/local/Ascend/latest/x86_64-linux/data/platform_config/Ascend950PR_9579.ini on CANN 9.1.0-beta.3 at 2026-07-12T11:51:00, by the predecessor project's scraper. Regenerable; never hand-edited.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [],
+  "body": null,
+  "lineage": null
+}

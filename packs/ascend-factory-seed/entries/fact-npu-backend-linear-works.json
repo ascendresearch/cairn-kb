@@ -1,0 +1,52 @@
+{
+  "id": "fact-npu-backend-linear-works",
+  "tier": "fact",
+  "key": {
+    "subject": "torch.compile(backend=npu)",
+    "attribute": "op-behavior ms"
+  },
+  "statement": "torch.compile(backend=npu): 0.42 ms. Measured by: torch.compile with backend=\"npu\", dynamic=False, warmup then second call timed. torchair/GE backend CAN compile simple ops. But fails on full Llama model with shape inference error (confuses layer count 32 with matmul dim). Missing deps needed for GE: protobuf, decorator, attrs, psutil, scipy, absl-py.",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on an unrecorded date, by probes/agent/npu-backend-static.py. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "mechanism",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe probes/agent/npu-backend-static.py on an unrecorded date, carried from the predecessor project's knowledge base record npu-backend-linear-works.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [
+    {
+      "label": "ms",
+      "kind": {
+        "kind": "quantity",
+        "tolerance_ppm": 50000
+      },
+      "expected": "0.42"
+    }
+  ],
+  "body": null,
+  "lineage": null
+}

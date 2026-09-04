@@ -1,0 +1,43 @@
+{
+  "id": "fact-spconv-native-k3-discrepancy-vs-dense-oracle",
+  "tier": "fact",
+  "key": {
+    "subject": "SubMConv3d",
+    "attribute": "capability verdict"
+  },
+  "statement": "SubMConv3d: spconv 2.3.8 k=3 submanifold conv disagrees with the mathematical definition (dense conv3d f64 oracle) on ~0.5% of rows. On upsample.0.out_layers.0 (96->48): max_err=4.87, 11/2000 rows affected. On upsample.0.out_layers.3 (48->48): max_err=2.09, 7/2000 rows. The shim's k=3 path AGREES with the dense oracle (max_err≈1e-5, within float32 noise). spconv != shim on those same rows. This explains the earlier report of '79/11670 rows different' between spconv and shim. verdict. Measured by: Compared real spconv 2.3.8 SubMConv3d(k=3) forward against f64 dense conv3d oracle, and against shim SubMConv3d(k=3) forward, on real checkpoint weights (upsample.0.out_layers.0 and .3). Used 2000 random active voxels in a 64^3 grid. f64 oracle eliminates float32 accumulation-order noise.. IMPACT: the model was trained with spconv's k=3 implementation which has these algorithmic discrepancies. The shim's k=3 is MATHEMATICALLY CORRECT but may produce slightly different results than spconv on ~0.5% of rows — this is a CORRECTNESS improvement, not a bug, but it means the ported model's output differs from what the training code would have produced. For a no-regression oracle that compares against the stock (shim) baseline, this is invisible. For a CUDA reference run with real spconv, ~0.5% of rows would differ on k=3 convs.",
+  "boundary": "One measurement on ascend950pr with CANN 9.1.0 on 2026-07-14, by probes/agent/settle-spconv-contradiction-v3.py. Carried across from the predecessor project's records and not re-run on this deployment, so the number states what that probe saw and not what this build image would produce.",
+  "claim": {
+    "kind": "capability",
+    "reference": "self-measured"
+  },
+  "provenance": "Probe probes/agent/settle-spconv-contradiction-v3.py on 2026-07-14, carried from the predecessor project's knowledge base record spconv-native-k3-discrepancy-vs-dense-oracle.",
+  "applies_to": [
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    },
+    {
+      "dimension": "cann",
+      "comparator": {
+        "kind": "version-range",
+        "since": "9.1.0-beta.1",
+        "before": null
+      }
+    },
+    {
+      "dimension": "soc",
+      "comparator": {
+        "kind": "is",
+        "value": "ascend-950pr"
+      }
+    }
+  ],
+  "symptoms": [],
+  "anchors": [],
+  "body": null,
+  "lineage": null
+}
