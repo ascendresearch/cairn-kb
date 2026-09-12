@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "pack": "ascend-factory-seed",
-  "version": "2026-09-04",
+  "version": "2026-09-12",
   "provenance": {
     "author": "carried from the predecessor project ascend-factory",
     "upstream": "ascend-factory kb/t0, kb/t1 and skills, as of 2026-07"
