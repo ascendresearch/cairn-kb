@@ -37,6 +37,8 @@
     }
   ],
   "symptoms": [],
+  "topics": [],
+  "stages": [],
   "anchors": [
     {
       "label": "logits rel_l2 (benign)",

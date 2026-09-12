@@ -37,6 +37,8 @@
     }
   ],
   "symptoms": [],
+  "topics": [],
+  "stages": [],
   "anchors": [
     {
       "label": "token_mismatch_frac (e2e)",

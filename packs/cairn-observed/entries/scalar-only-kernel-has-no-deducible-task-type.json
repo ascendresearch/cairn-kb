@@ -1,15 +1,31 @@
 {
   "id": "scalar-only-kernel-has-no-deducible-task-type",
   "tier": "fact",
-  "key": {"subject": "ascend-c-kernel", "attribute": "task-type-deduction"},
+  "key": {
+    "subject": "ascend-c-kernel",
+    "attribute": "task-type-deduction"
+  },
   "statement": "A kernel that only reads and writes GlobalTensor elements as scalars calls no vector and no cube API, so the compiler has nothing to deduce the kernel's task type from and the link fails asking for an explicit function type attribute. A correctness-first baseline written as plain scalar loads and stores runs into this by construction.",
   "boundary": "Established from one failing link on this deployment. The failure and its cause are what was observed; the remedy is not: no build has yet been seen to succeed after declaring the task type explicitly, so treat the fix as untested and confirm it before relying on it.",
-  "claim": {"kind": "capability", "reference": "authority"},
+  "claim": {
+    "kind": "capability",
+    "reference": "authority"
+  },
   "provenance": "Observed on this deployment: a candidate whose kernel used only scalar GlobalTensor access failed to link, and the repair episode replaced a correct __aicore__ marker with a spelling that does not exist.",
   "applies_to": [
-    {"dimension": "architecture", "comparator": {"kind": "is", "value": "dav-3510"}}
+    {
+      "dimension": "architecture",
+      "comparator": {
+        "kind": "is",
+        "value": "dav-3510"
+      }
+    }
   ],
   "symptoms": [],
+  "topics": [
+    "build.toolchain"
+  ],
+  "stages": [],
   "anchors": [],
   "body": null,
   "lineage": null

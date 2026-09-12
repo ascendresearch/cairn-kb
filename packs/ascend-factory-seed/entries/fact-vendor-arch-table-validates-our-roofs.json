@@ -37,6 +37,8 @@
     }
   ],
   "symptoms": [],
+  "topics": [],
+  "stages": [],
   "anchors": [
     {
       "label": "TFLOPS fp16 (vendor-implied)",

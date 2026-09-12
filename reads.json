@@ -12,7 +12,7 @@
   {
    "name": "the withdrawn evaluation-side seed entry is not in supply",
    "request": {
-    "kind": "map"
+    "kind": "supply"
    },
    "must_not_surface": [
     "fact-vadd-ascendc-verified"
@@ -32,18 +32,99 @@
   {
    "name": "an explorer writing a copy into a TBuf is shown how to order it",
    "request": {
-    "kind": "map"
+    "kind": "stage",
+    "stages": [
+     "authoring"
+    ]
    },
    "must_surface": [
     "sync-copy-into-a-tbuf-needs-mte2-v-before-the-vector-read",
     "sync-a-reused-tbuf-also-needs-v-mte2-and-mte3-v",
-    "skill-cross-pipe-synchronisation-recipe"
+    "skill-cross-pipe-synchronisation-recipe",
+    "corrects-pipebarrier-mte2-as-copy-to-vector-order"
+   ]
+  },
+  {
+   "name": "an explorer is shown the copy alignment and tail rules every copy meets",
+   "request": {
+    "kind": "stage",
+    "stages": [
+     "authoring"
+    ]
+   },
+   "must_surface": [
+    "datacopy-count-rounds-down-silently",
+    "datacopypad-ub2gm-exact-bytes",
+    "tail-by-modulo-is-zero-on-exact-multiple-drops-last-chunk"
+   ]
+  },
+  {
+   "name": "a refused build is shown the checks to run before the next one",
+   "request": {
+    "kind": "stage",
+    "stages": [
+     "build-refused"
+    ]
+   },
+   "must_surface": [
+    "cbs-skill-deterministic-checks-before-build",
+    "vas-api-lookup-gate-before-new-api",
+    "cbs-kernel-host-helpers-and-std-rejected"
+   ]
+  },
+  {
+   "name": "a run that did not complete is shown what hangs and faults a kernel",
+   "request": {
+    "kind": "stage",
+    "stages": [
+     "run-did-not-complete"
+    ]
+   },
+   "must_surface": [
+    "sync-setflag-waitflag-pairing-hang",
+    "tque-alloc-without-free-spins",
+    "advapi-507035-mte-ddr-address-out-of-range-means-gm-overrun"
+   ]
+  },
+  {
+   "name": "a run wrong on every element is shown the missing-order recipe",
+   "request": {
+    "kind": "stage",
+    "stages": [
+     "disagreement-every-element",
+     "run-disagreed"
+    ]
+   },
+   "must_surface": [
+    "skill-cross-pipe-synchronisation-recipe",
+    "sync-copy-into-a-tbuf-needs-mte2-v-before-the-vector-read",
+    "nondeterministic-output-means-sync",
+    "cbs-skill-read-error-shape-before-editing"
+   ]
+  },
+  {
+   "name": "a run wrong only in its trailing elements is shown tail hazards and not the sync recipe",
+   "request": {
+    "kind": "stage",
+    "stages": [
+     "disagreement-only-trailing-elements",
+     "run-disagreed"
+    ]
+   },
+   "must_surface": [
+    "datacopy-count-rounds-down-silently",
+    "tail-by-modulo-is-zero-on-exact-multiple-drops-last-chunk",
+    "cbs-skill-read-error-shape-before-editing"
+   ],
+   "must_not_surface": [
+    "skill-cross-pipe-synchronisation-recipe",
+    "sync-copy-into-a-tbuf-needs-mte2-v-before-the-vector-read"
    ]
   },
   {
    "name": "a barrier on the copy pipe is answered with its correction",
    "request": {
-    "kind": "subject",
+    "kind": "query",
     "text": "PipeBarrier"
    },
    "must_surface": [
@@ -55,7 +136,7 @@
   {
    "name": "error 107025 is looked up by its number",
    "request": {
-    "kind": "subject",
+    "kind": "query",
     "text": "107025"
    },
    "must_surface": [
@@ -65,11 +146,23 @@
   {
    "name": "a fp32 to fp16 cast finds the measured round modes",
    "request": {
-    "kind": "subject",
+    "kind": "query",
     "text": "Cast fp32 to fp16"
    },
    "must_surface": [
     "cast-fp32-to-fp16-round-modes-on-dav-3510"
+   ]
+  },
+  {
+   "name": "a question about TBuf within its topic finds that a TBuf orders nothing",
+   "request": {
+    "kind": "query",
+    "topic": "sync.intra-core",
+    "text": "TBuf"
+   },
+   "must_surface": [
+    "sync-tbuf-has-no-sync",
+    "sync-copy-into-a-tbuf-needs-mte2-v-before-the-vector-read"
    ]
   },
   {
@@ -2429,7 +2522,7 @@
   {
    "name": "no candidate that asserts a refuted or stale claim is in supply",
    "request": {
-    "kind": "map"
+    "kind": "supply"
    },
    "must_not_surface": [
     "cbs-sync-audit-accepts-any-barrier-between-copy-and-compute",

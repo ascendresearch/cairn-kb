@@ -45,11 +45,34 @@ and `cann`; an entry scoped by anything else could never reach an episode).
 cairn-cli pack reads packs reads.json   # what the packs make episodes read, through Cairn's projection
 ```
 
-`reads.json` names requests an episode actually makes (the map, a subject lookup, a toolchain
-symptom), the entries that must reach each one and the entries that must not. It runs the
-projection a deployment runs, over the whole tree, without a store. Run it before deploying a pack
-revision: a projection or pack change that stops surfacing a correction, or that brings back an
-entry that was withdrawn, fails here by name.
+`reads.json` names requests an episode actually makes (a stage view, a query by topic or words, a
+toolchain symptom) or asks whether an entry is in supply at all, with the entries that must reach
+each one and the entries that must not. It runs the projection a deployment runs, over the whole
+tree, without a store. Run it before deploying a pack revision: a projection or pack change that
+stops surfacing a correction, or that brings back an entry that was withdrawn, fails here by name.
+
+- "Must not surface" for a withdrawn or refuted entry is asked as `{"kind": "supply"}`, of the
+  whole library. Asked of a bounded list it would also hold for every entry the bound dropped.
+- A stage view that is truncated fails whatever it names: a pack that pushes more at one moment
+  than an episode is shown has stopped choosing. A case naming a stage the product never requests
+  is refused.
+- The run prints the index first: every topic and how many entries it holds for the target.
+
+## Retrieval keys
+
+Besides `key` (what an entry asserts about, which is what contradiction is decided on), an entry
+carries two keys it is found by:
+
+- `topics`: the situations it belongs to, in the pack's own vocabulary, at most four. The index an
+  episode sees is counted by them and a query can be confined to one.
+- `stages`: the moments of work at which it is shown without being asked for. The names belong to
+  Cairn (`authoring`, `build-refused`, `run-did-not-complete`, `run-disagreed`, and the
+  disagreement shapes `disagreement-every-element`, `disagreement-only-trailing-elements`,
+  `disagreement-some-elements`, `disagreement-output-length-differs`); `pack verify` refuses any
+  other. Pushing is the exception: most entries name no stage and are reached by query.
+
+Which entries a pack pushes, and why, is the pack author's choice, written beside the choice. For
+`ascend-c-ecosystem` it is `ascend-distill/landing/stages.json`, applied by the landing assembler.
 
 ## What may not go in a pack
 
@@ -86,4 +109,4 @@ stops startup rather than being imported.
 | --- | --- | --- |
 | `cairn-observed` | Toolchain facts about building Ascend C on `dav-3510` under CANN `9.1.0-beta.1` | This deployment's own recorded build receipts |
 | `ascend-factory-seed` | The predecessor project's platform constants, measurements and skills (99 entries since 2026-09-12, when an entry describing evaluation-side material was withdrawn) | ascend-factory `kb/` and `skills/`, as of 2026-07 |
-| `ascend-c-ecosystem` | Hazards, facts, cases and skills distilled from 36 Ascend C repositories and their issue, merge-request and comment histories, plus corrections of vendor claims that probes refuted. **Sealed, verified and read-tested; not deployed**: Cairn's map projection returns at most 64 entries in identifier order, which is not a reader for a pack this size, and `reads.json` shows it | The ascend-distill snapshot named in its `pack.json`; probes on the 950PR |
+| `ascend-c-ecosystem` | Hazards, facts, cases and skills distilled from 36 Ascend C repositories and their issue, merge-request and comment histories, plus corrections of vendor claims that probes refuted. 1,038 entries under 18 topics; 31 pushed while a candidate is written, the rest pushed after a refusal of the matching kind or reached by query | The ascend-distill snapshot named in its `pack.json`; probes on the 950PR |
