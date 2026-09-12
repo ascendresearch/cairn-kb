@@ -1,0 +1,24 @@
+Pattern:
+
+```cpp
+ref = reference_fp32(*[t.float().cpu() for t in inputs])
+out = op(*inputs).float().cpu()
+err = (out - ref).abs()
+print(err.max(), err.mean(), err.flatten().kthvalue(int(0.99 * err.numel())).values)
+torch.testing.assert_close(out, ref, rtol=RTOL[dtype], atol=ATOL[dtype])
+# plus: shapes not multiple of 32 B or of the core count, size 0,
+# strided views over a sentinel-filled backing store (detect out-of-view writes)
+```
+
+Why: A single happy-path shape hides tail, alignment, core-count and aliasing bugs.
+
+Evidence:
+- vllm-project/vllm-ascend PR #14278 (2026-08-25; https://github.com/vllm-project/vllm-ascend/pull/14278)
+- vllm-project/vllm-ascend PR #11626 (2026-07-09; https://github.com/vllm-project/vllm-ascend/pull/11626)
+- sgl-project/sgl-kernel-npu d5630df (2026-07-05; https://github.com/sgl-project/sgl-kernel-npu/commit/d5630df)
+- vllm-project/vllm-ascend PR #9264 (2026-05-30; https://github.com/vllm-project/vllm-ascend/pull/9264)
+- vllm-project/vllm-ascend PR #9601 (2026-05-27; https://github.com/vllm-project/vllm-ascend/pull/9601)
+- vllm-project/vllm-ascend PR #12830 (2026-08-03; https://github.com/vllm-project/vllm-ascend/pull/12830)
+- sgl-project/sgl-kernel-npu 78ec892 (2026-08-18; https://github.com/sgl-project/sgl-kernel-npu/commit/78ec892)
+
+Distilled from: model-adaptation:single-op-test-fp32-golden-with-dtype-specific-tolerance-and-sweeps

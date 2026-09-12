@@ -1,0 +1,32 @@
+Pattern:
+
+```cpp
+__simd_vf__ inline void MulAddVf(__ubuf__ float* x, __ubuf__ float* w, __ubuf__ float* b, uint32_t len) {
+  RegTensor<float> vx, vw, vb; uint32_t vl = AscendC::GetVecLen() / sizeof(float);
+  for (uint16_t j = 0; j < (len + vl - 1) / vl; ++j) {
+    MaskReg m = UpdateMask<float>(len);
+    LoadAlign(vx, x + j*vl); LoadAlign(vw, w + j*vl); LoadAlign(vb, b + j*vl);
+    MulDstAdd(vx, vw, vb, m);                 // vx = vx*vw + vb
+    StoreAlign(x + j*vl, vx, m);
+  }
+}
+```
+
+Evidence:
+- gitcode.com/cann/cann-samples Samples/1_Features/hardware_features/vector_function/README.md@84d1dfa3ab (2026-04-27; https://gitcode.com/cann/cann-samples/blob/master/Samples/1_Features/hardware_features/vector_function/README.md)
+- gitcode.com/cann/asc-devkit 55215c137e9f90a24a1883b910e073b9f8119743 (2026-09-04; https://gitcode.com/cann/asc-devkit/commit/55215c137e9f90a24a1883b910e073b9f8119743)
+- gitcode.com/cann/asc-devkit examples/01_simd_cpp_api/05_best_practices/02_reg_compute/softmax_high_performance/README.md (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/examples/01_simd_cpp_api/05_best_practices/02_reg_compute/softmax_high_performance/README.md)
+- gitcode.com/cann/asc-devkit tags v9.1.0, v9.1.1 (git ls-tree) (2026-09-11; https://gitcode.com/cann/asc-devkit/tags/v9.1.0)
+- gitcode.com/cann/ops-nn 0e2eac83d24a7ec29a0647698ed0defe1ff1f8f0 (2026-08-15; https://gitcode.com/cann/ops-nn/commit/0e2eac83d24a7ec29a0647698ed0defe1ff1f8f0)
+- gitcode.com/cann/ops-nn 0e85d6881badd1ffaaa63ef8ec70234779646381 (2026-08-26; https://gitcode.com/cann/ops-nn/commit/0e85d6881badd1ffaaa63ef8ec70234779646381)
+- gitcode.com/cann/ops-transformer 6aff86a27d (2026-03-24; https://gitcode.com/cann/ops-transformer/commit/6aff86a27dd197e3663ac8b426379312101e0f84)
+- gitcode.com/cann/ops-transformer 7ba8b27a4c (2026-03-12; https://gitcode.com/cann/ops-transformer/commit/7ba8b27a4cd840a4b07451bb9eebe411263253e9)
+- gitcode.com/cann/ops-transformer attention/recurrent_gated_delta_rule/op_kernel/arch35/vf_vec_mul_mat.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/attention/recurrent_gated_delta_rule/op_kernel/arch35/vf_vec_mul_mat.h)
+- gitcode.com/cann/ops-transformer docs/zh/develop/cross_platform_migration_guide.md (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/docs/zh/develop/cross_platform_migration_guide.md)
+- gitcode.com/cann/ops-transformer 2c8e2c45ef (2026-08-29; https://gitcode.com/cann/ops-transformer/commit/2c8e2c45ef012e837127205ed959a019c372bbaa)
+- cann/ops-math e913d83a87b221cc7f2245a66018806b5c5024d9 (2026-09-02; https://gitcode.com/cann/ops-math/commit/e913d83a87b221cc7f2245a66018806b5c5024d9)
+- cann/ops-math 26c4777f3942a2a1a5e65416ac063a6508615180 (2026-08-27; https://gitcode.com/cann/ops-math/commit/26c4777f3942a2a1a5e65416ac063a6508615180)
+- gitcode.com/cann/ops-blas 995d07e (2026-06-30; https://gitcode.com/cann/ops-blas/commit/995d07e7a6736193d6b5c378f39f57be16ca1fdd)
+- gitcode.com/cann/ops-blas blas/axpy_ex/arch35/axpy_ex_kernel.cpp (2026-06-30; https://gitcode.com/cann/ops-blas/blob/master/blas/axpy_ex/arch35/axpy_ex_kernel.cpp)
+
+Distilled from: api-and-templates:advapi-950-softmax-membase-to-regbase-cycles, more-operator-libraries:blas-axpyex-in-register-cast-and-simt-tail-balance, ops-math-cv:tanh-remove-dag-cast-nodes-perf, ops-nn:nn-perf-single-vf-fusion, ops-transformer:ot-case-950-reusing-a2-membase-code-is-slow, ops-transformer:ot-perf-merge-vector-chain-into-one-vf, samples-and-community:cannsamples-regbase-vf-speedup-gelu

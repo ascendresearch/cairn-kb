@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+void Process() {
+    if (blockIdx < usedCoreNum) {   // was: if (blockIdx >= usedCoreNum) return;
+        ... main work ...
+    }
+    SyncAll();                      // every launched core must arrive
+    InitZeroOutTruncBuffer();
+    ZeroOutTrunc();                 // step = coreNumAll, not usedCoreNum
+}
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn 8636fb4ddf0287fc282dabe4ffd059f926d9369a (2026-08-13; https://gitcode.com/cann/ops-nn/commit/8636fb4ddf0287fc282dabe4ffd059f926d9369a)
+- gitcode.com/cann/ops-transformer 0f67041876362200a9ac8fca236d75a80400f555 (2026-09-10; https://gitcode.com/cann/ops-transformer/commit/0f67041876362200a9ac8fca236d75a80400f555)
+
+Distilled from: ops-nn:nn-sync-early-return-before-syncall-deadlock, ops-transformer:ot-moe-optional-phase-gating-and-barrier-symmetry

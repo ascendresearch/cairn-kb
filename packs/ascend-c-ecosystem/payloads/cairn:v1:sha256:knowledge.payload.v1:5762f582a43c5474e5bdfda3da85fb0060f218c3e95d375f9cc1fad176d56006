@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+constexpr int64_t FP32_BUF_COUNT = 14 + 2;   // explicit buffers + API scratch margin
+int64_t ubFactor = FloorAlign(ubSize / (FP32_BUF_COUNT * sizeof(float)), 256 / sizeof(float));
+pipe.InitBuffer(inQue, 2, ubFactor * sizeof(T));   // do not consume all UB
+AscendC::Log(dst, src, n);                         // scratch from unclaimed UB
+```
+
+Evidence:
+- cann/ops-math math/acosh/op_kernel/arch35/acosh.h (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/math/acosh/op_kernel/arch35/acosh.h)
+- cann/ops-math 0db1376a7394ce4daeeb00ecce5dd1fc94912d7d (2026-07-08; https://gitcode.com/cann/ops-math/commit/0db1376a7394ce4daeeb00ecce5dd1fc94912d7d)
+- cann/ops-math 02094c53bd9e999b4f7ea668e5c72918de1d22ec (2026-07-06; https://gitcode.com/cann/ops-math/commit/02094c53bd9e999b4f7ea668e5c72918de1d22ec)
+
+Distilled from: ops-math-cv:cdist-grad-power-without-tmpbuffer-in-dag, ops-math-cv:implicit-tmp-buffer-from-remaining-ub

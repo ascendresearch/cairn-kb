@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+Muls(u, x, invAlpha); Exp(e, u);
+naive = e - 1;
+kahan = u * (e - 1) / Ln(e);               // accurate for small |u|
+kahan = Select(Ln(e) == 0, u, kahan);      // e rounded to 1
+em1   = Select(|u| < 0.5f, kahan, naive);  // tails: naive is exact
+neg   = Muls(em1, alpha);
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn a6d87d2057 (2026-05-23; https://gitcode.com/cann/ops-nn/commit/a6d87d2057)
+- gitcode.com/cann/ops-nn 2fde10ebe8 (2026-07-07; https://gitcode.com/cann/ops-nn/commit/2fde10ebe8)
+
+Distilled from: cannbot:cannbot-expm1-cancellation-regime-guards

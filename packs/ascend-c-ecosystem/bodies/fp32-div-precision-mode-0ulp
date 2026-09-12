@@ -1,0 +1,22 @@
+Pattern:
+
+```cpp
+static constexpr AscendC::DivConfig config = {AscendC::DivAlgo::PRECISION_0ULP_FTZ_FALSE};
+AscendC::Div<float, config>(yLocal, onesLocal, xLocal, count);
+// register form, inside __VEC_SCOPE__
+static constexpr Reg::DivSpecificMode mode = {Reg::MaskMergeMode::ZEROING, true};
+Reg::Div<float, &mode>(vOut, vOnes, vX, mask);
+```
+
+Why: The default division is a faster approximation; the exact mode is opt-in.
+
+Evidence:
+- cann/ops-math 9b55999cf8767985fa6824f39b09b31fe8776e0e (2026-08-28; https://gitcode.com/cann/ops-math/commit/9b55999cf8767985fa6824f39b09b31fe8776e0e)
+- cann/ops-math math/rsqrt/op_kernel/arch35/rsqrt.h (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/math/rsqrt/op_kernel/arch35/rsqrt.h)
+- cann/ops-math math/div/op_kernel/arch35/div_dag.h (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/math/div/op_kernel/arch35/div_dag.h)
+- gitcode.com/cann/ops-math c4b721de76 (2026-06-01; https://gitcode.com/cann/ops-math/commit/c4b721de76)
+- gitcode.com/cann/ops-math 9b55999cf8 (2026-08-28; https://gitcode.com/cann/ops-math/commit/9b55999cf8)
+- gitcode.com/cann/ops-nn 2c3978da37 (2026-06-27; https://gitcode.com/cann/ops-nn/commit/2c3978da37)
+- gitcode.com/cann/ops-nn 0352d48064 (2026-07-29; https://gitcode.com/cann/ops-nn/commit/0352d48064)
+
+Distilled from: ops-math-cv:fp32-div-precision-mode-0ulp, cannbot:cannbot-default-div-mode-is-not-ieee

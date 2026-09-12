@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+for (int i = 0; i < rows; i += BATCH) {   // several contiguous rows per DMA
+    DataCopy(ub, gm[i * rowLen], BATCH * rowLen);
+    for (int j = 0; j < BATCH; ++j) Compute(ub[j * rowLen], rowLen);
+}
+if (CeilDiv(rowsPerCore, ubFactor) < 3) ubFactor = CeilDiv(rowsPerCore, 3);
+```
+
+Why: Each DMA carries a fixed launch cost that buffering cannot hide.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ops-simulator/references/performance-issues-aiv.md@e3a2ee6d (2026-08-14; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ops-simulator/references/performance-issues-aiv.md)
+- gitcode.com/cann/cannbot-skills ops/ops-simulator/references/pipeline-bubble-analysis.md@e3a2ee6d (2026-08-14; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ops-simulator/references/pipeline-bubble-analysis.md)
+
+Distilled from: cannbot-skills:cbs-perf-mte2-bound-setup-versus-granularity

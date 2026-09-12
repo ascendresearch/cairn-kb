@@ -1,0 +1,12 @@
+Pattern:
+
+```cpp
+asys collect -r=stacktrace --remote=$PID --all --quiet
+grep -rn 'stream_id=3' atrace/*/schedule_tracer_*.txt   # head task of the stuck stream
+grep -rn 'event_id=1' atrace/*/schedule_tracer_*.txt    # who should have recorded it
+```
+
+Evidence:
+- gitcode.com/cann/docs docs/zh/troubleshooting/process_stuck_analysis.md:11-223 @0eadb61 (2026-08-13; https://gitcode.com/cann/docs/blob/master/docs/zh/troubleshooting/process_stuck_analysis.md#L11)
+
+Distilled from: tools-and-tests:tt-docs-hang-triage-stack-then-stream-trace

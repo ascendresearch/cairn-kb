@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+event_t e = static_cast<event_t>(GetTPipePtr()->FetchEventID(HardEvent::MTE3_S));
+SetFlag<HardEvent::MTE3_S>(e);
+WaitFlag<HardEvent::MTE3_S>(e);
+// then launch the Cube matmul that reads the workspace
+```
+
+Evidence:
+- gitcode.com/cann/ops-math 21cec43aa (2026-08-25; https://gitcode.com/cann/ops-math/merge_requests/5071)
+- gitcode.com/cann/ops-math issue 2868 (2026-08-25; https://gitcode.com/cann/ops-math/issues/2868)
+- gitcode.com/cann/ops-math issue 2778 (2026-08-20; https://gitcode.com/cann/ops-math/issues/2778)
+- gitcode.com/cann/ops-math math/stft/op_kernel (2026-08-25; https://gitcode.com/cann/ops-math/tree/master/math/stft/op_kernel)
+
+Distilled from: discussions-math-catlass:math-disc-mte3-to-cube-race-on-workspace

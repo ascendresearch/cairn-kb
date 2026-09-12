@@ -1,0 +1,25 @@
+Pattern:
+
+```cpp
+uint32_t rowStride = CeilAlign(n * sizeof(T), 32);       // bytes a copied row really occupies
+pipe.InitBuffer(q, 1, rows * rowStride);                 // not rows * n * sizeof(T)
+LocalTensor<T> t = q.AllocTensor<T>();
+for (uint32_t r = 0; r < rows; ++r)
+    DataCopyPad(t[r * rowStride / sizeof(T)], gm[r * n],
+                {1, (uint32_t)(n * sizeof(T)), 0, 0, 0}, {false, 0, 0, 0});
+// carving one region into segments: align every offset
+uint64_t o1 = Align32(o0 + bytes0);
+uint64_t o2 = Align32(o1 + bytes1);
+```
+
+Why: A sum of sizes stays 32-byte aligned only if every addend is, and the DMA writes padded rows whatever the allocation assumed.
+
+Evidence:
+- gitee.com/ascend/ascendc-api-adv 2e5b3e3c05bf89d90341e9ce07d755dc1deaa600 (2024-10-12; https://gitee.com/ascend/ascendc-api-adv/commit/2e5b3e3c05bf89d90341e9ce07d755dc1deaa600)
+- gitcode.com/cann/ops-transformer 83d25ddaa197c7471c032b8fc6267bde4a1d991c (2026-08-24; https://gitcode.com/cann/ops-transformer/commit/83d25ddaa197c7471c032b8fc6267bde4a1d991c)
+- gitcode.com/cann/ops-transformer mhc/mhc_sinkhorn_backward/op_kernel/arch35/mhc_sinkhorn_backward_simd.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/mhc/mhc_sinkhorn_backward/op_kernel/arch35/mhc_sinkhorn_backward_simd.h)
+- gitcode.com/cann/ops-tensor 9a19239 (2026-09-08; https://gitcode.com/cann/ops-tensor/commit/9a19239d69a949d978742ba019dd1fc1dc8439b5)
+- gitcode.com/cann/ops-tensor 2ae919c (2026-09-03; https://gitcode.com/cann/ops-tensor/commit/2ae919c405ce359b2569116cc58ccac27b12b20c)
+- gitcode.com/cann/ops-tensor include/blaze/epilogue/block/block_epilogue_gelu_tanh_mx_quant.h (2026-09-09; https://gitcode.com/cann/ops-tensor/blob/master/include/blaze/epilogue/block/block_epilogue_gelu_tanh_mx_quant.h)
+
+Distilled from: api-and-templates:devkit-commits-per-slice-32b-alignment, ops-transformer:ot-misc-ub-buffer-sized-flat-but-written-padded, more-operator-libraries:tensor-epilogue-ub-carve-align32-and-aic-destructor

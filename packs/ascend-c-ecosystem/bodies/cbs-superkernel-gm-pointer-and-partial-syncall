@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+auto scale = scaleGlobal.GetValue(0);        // not *(__gm__ float*)scaleGm
+AscendC::SyncAll<false>();                   // every launched core arrives
+if (AscendC::GetBlockIdx() < usedCoreNum) {  // guard only the work
+    DataCopy(dst, src[AscendC::GetBlockIdx() * perCore], perCore);
+}
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-code-review/references/ascendc-red-line.md@460d8c76 (2026-08-04; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-code-review/references/ascendc-red-line.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-code-review/references/ascendc-topk.md@344628ba (2026-08-11; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-code-review/references/ascendc-topk.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-nn.jsonl@1f6b39bf (2026-09-03; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-nn.jsonl)
+
+Distilled from: cannbot-skills:cbs-superkernel-gm-pointer-and-partial-syncall

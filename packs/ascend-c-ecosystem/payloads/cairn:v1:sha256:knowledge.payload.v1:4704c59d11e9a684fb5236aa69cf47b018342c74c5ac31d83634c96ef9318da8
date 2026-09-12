@@ -1,0 +1,32 @@
+Pattern:
+
+```cpp
+Cast(tmp, src, RoundMode::CAST_NONE, n);
+PipeBarrier<PIPE_V>();          // RAW on tmp inside the V pipe (dav-c220)
+Sub(tmp, tmp, rowMax, n);
+PipeBarrier<PIPE_V>();
+Exp(tmp, tmp, n);
+```
+
+Evidence:
+- gitee.com/ascend/ascendc-api-adv impl/activation/softmax/membase/common/simple_softmax_common_impl.h (2025-10-15; https://gitee.com/ascend/ascendc-api-adv/blob/master/impl/activation/softmax/membase/common/simple_softmax_common_impl.h)
+- gitee.com/ascend/ascendc-api-adv impl/activation/softmax/membase/common/softmax_impl/softmax_generic_nd_impl.h:26-110 (2025-03-11; https://gitee.com/ascend/ascendc-api-adv/blob/master/impl/activation/softmax/membase/common/softmax_impl/softmax_generic_nd_impl.h)
+- gitee.com/ascend/ascendc-api-adv impl/normalization/layernorm/layernorm_common_impl.h:203-255 (2025-10-16; https://gitee.com/ascend/ascendc-api-adv/blob/master/impl/normalization/layernorm/layernorm_common_impl.h)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/key_features.md:29-33,147-157 (2026-08-21; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/key_features.md)
+- gitcode.com/cann/asc-devkit impl/basic_api/kernel_reg.h:58-78 (2026-08-26; https://gitcode.com/cann/asc-devkit/blob/master/impl/basic_api/kernel_reg.h)
+- gitee.com/ascend/cann-ops 206ba76ff3cf78f9b79d00e6a67f2dbc9f30d75f (2025-06-30; https://gitee.com/ascend/cann-ops/commit/206ba76ff3cf78f9b79d00e6a67f2dbc9f30d75f)
+- gitee.com/ascend/cann-ops 17265dea2967ae9f1decb97142eb2ed71377c205 (2025-06-30; https://gitee.com/ascend/cann-ops/commit/17265dea2967ae9f1decb97142eb2ed71377c205)
+- gitee.com/ascend/cann-ops d7b14c6295af8de16b88ffcd6140157ba4e8722b (2025-03-25; https://gitee.com/ascend/cann-ops/commit/d7b14c6295af8de16b88ffcd6140157ba4e8722b)
+- gitee.com/ascend/cann-ops e1fa2b4923d9f07c69d32f9292f0acf6efe01973 (2025-03-25; https://gitee.com/ascend/cann-ops/commit/e1fa2b4923d9f07c69d32f9292f0acf6efe01973)
+- gitee.com/ascend/cann-ops 7e470e78b8e66e3e942f617d5bee972e5517d3d8 (2025-03-25; https://gitee.com/ascend/cann-ops/commit/7e470e78b8e66e3e942f617d5bee972e5517d3d8)
+- gitee.com/ascend/cann-ops ddaa841035281a3e3a982787296c25cdfe3996ad (2025-03-25; https://gitee.com/ascend/cann-ops/commit/ddaa841035281a3e3a982787296c25cdfe3996ad)
+- gitcode.com/cann/asc-devkit d2f29e8cba4db680a82f693d07122f2cbd8d3826 (2026-07-06; https://gitcode.com/cann/asc-devkit/commit/d2f29e8cba4db680a82f693d07122f2cbd8d3826)
+- gitcode.com/cann/ops-transformer 599f5d4599a946a226cabe966cfcd19ea7e96af5 (2026-07-06; https://gitcode.com/cann/ops-transformer/commit/599f5d4599a946a226cabe966cfcd19ea7e96af5)
+- gitcode.com/cann/ops-transformer mhc/mhc_pre_sinkhorn_backward/op_host/CMakeLists.txt (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/mhc/mhc_pre_sinkhorn_backward/op_host/CMakeLists.txt)
+- gitcode.com/cann/catlass 38790a5fa23bf31a5a86eb2a2e3441cfe68d1016 (2026-04-15; https://gitcode.com/cann/catlass/commit/38790a5fa23bf31a5a86eb2a2e3441cfe68d1016)
+- gitcode.com/cann/catlass 0079f32ead31104622524cd98e9aa3ab83ac2e74 (2025-05-16; https://gitcode.com/cann/catlass/commit/0079f32ead31104622524cd98e9aa3ab83ac2e74)
+- gitee.com/ascend/catlass PR !93 (2025-05-16; https://gitee.com/ascend/catlass/pulls/93)
+- gitcode.com/cann/cannbot-skills ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-nn.jsonl@1f6b39bf (2026-09-03; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-nn.jsonl)
+- gitcode.com/cann/cannbot-skills ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-transformer.jsonl@1f6b39bf (2026-09-03; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-transformer.jsonl)
+
+Distilled from: api-and-templates:advapi-pipebarrier-v-between-dependent-vector-ops, samples-and-community:cannops-pipebarrier-v-after-duplicate-accumulator-init, samples-and-community:cannops-removing-pipe-v-barriers-was-reverted, api-and-templates:devkit-commits-dependent-vector-ops-need-pipe-v-on-c220, ops-transformer:ot-misc-pipebarrier-v-between-dependent-vector-ops, api-and-templates:catlass-case-vector-raw-needs-pipe-v-barrier, cannbot-skills:cbs-pipe-v-need-decided-by-auto-sync-flag

@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+int64_t len = (int64_t)cu[b + 1] - (int64_t)cu[b];   // signed
+if (len <= 0) { FlushPipelineOnly(); continue; }     // no write-back task
+int64_t s1End = Min(s1Start + blk, len) - 1;
+// bound every output write: offset + rows <= capacity
+```
+
+Why: Silent writes past the end show up in whichever operator reads the victim buffer next, so the fault appears far from the writer.
+
+Evidence:
+- gitcode.com/cann/ops-transformer issue #4026 (2026-07-30; https://gitcode.com/cann/ops-transformer/issues/4026)
+- gitcode.com/cann/ops-transformer !9448 (2026-07-31; https://gitcode.com/cann/ops-transformer/merge_requests/9448)
+- gitcode.com/cann/ops-transformer attention/sparse_flash_mla/op_kernel/arch22/sparse_flash_mla_swa_kernel.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/attention/sparse_flash_mla/op_kernel/arch22/sparse_flash_mla_swa_kernel.h)
+- gitcode.com/cann/ops-transformer 98f55b599f89 (2026-07-24; https://gitcode.com/cann/ops-transformer/commit/98f55b599f89985250a7643b856658915b9fbec6)
+
+Distilled from: discussions-ops-transformer:dot-unsigned-len-minus-one-overwrites-neighbour

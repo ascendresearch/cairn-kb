@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+event_t e1 = pipe.FetchEventID(HardEvent::FIX_MTE2);   // Fixpipe done with the L1 params
+SetFlag<HardEvent::FIX_MTE2>(e1); WaitFlag<HardEvent::FIX_MTE2>(e1);
+LoadScaleToL1(...);                                    // MTE2 GM->L1
+event_t e2 = pipe.FetchEventID(HardEvent::MTE2_FIX);
+SetFlag<HardEvent::MTE2_FIX>(e2); WaitFlag<HardEvent::MTE2_FIX>(e2);
+Fixpipe(...);                                          // consumes the params
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn issue #2656 (2026-05-12; https://gitcode.com/cann/ops-nn/issues/2656)
+- gitcode.com/cann/ops-nn 1e8c67b81de2 (2026-05-13; https://gitcode.com/cann/ops-nn/commit/1e8c67b81de2437e75c1634b3a4e284cbd6a9bc8)
+- gitcode.com/cann/ops-nn issue #2730 (2026-05-18; https://gitcode.com/cann/ops-nn/issues/2730)
+- gitcode.com/cann/ops-nn d59a054e9ddb (2026-05-18; https://gitcode.com/cann/ops-nn/commit/d59a054e9ddb60065bec332ed3e8342bce437c20)
+
+Distilled from: discussions-ops-nn:nnd-fixpipe-param-l1-needs-mte2-fix-sync

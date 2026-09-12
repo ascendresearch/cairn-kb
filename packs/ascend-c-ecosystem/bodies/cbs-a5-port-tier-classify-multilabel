@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+labels = {'L1'}
+if op_class in {rmsnorm,rope,softmax,attention,layernorm,groupnorm,welford} or re.search(r'Cast<\s*(fp8_|hifloat8)', src) or re.search(r'DT_FLOAT8|DT_HIFLOAT8|DT_FLOAT4', opdef):
+    labels.add('L2')   # __VEC_SCOPE__/__simd_vf__ + RegTensor + MaskReg rewrite
+if re.search(r'Gather|Scatter|IndexPut|AtomicAdd', src) and index_logic_simple and n_elems >> 2048:
+    labels.add('L3')   # extra __simt_vf__ kernel, LAUNCH_BOUND(2048)
+if tiling_needs_IsRegbaseSocVersion or ub_cannot_reserve_simt_dcache:
+    labels.add('L4')   # escalate
+# record labels + the trigger that fired in analysis.md before any kernel edit
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/okf/runbooks/operator-optimization/ol-143-migration-tier-decision-tree.md@662d5364 (2026-08-05; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/okf/runbooks/operator-optimization/ol-143-migration-tier-decision-tree.md)
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/okf/runbooks/operator-optimization/ol-153-l2-l3-hybrid-first-class-tier.md@662d5364 (2026-08-05; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/okf/runbooks/operator-optimization/ol-153-l2-l3-hybrid-first-class-tier.md)
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/skills/aog-self-critic/SKILL.md@e31ba54a (2026-07-30; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/skills/aog-self-critic/SKILL.md)
+
+Distilled from: cannbot-skills:cbs-a5-port-tier-classify-multilabel

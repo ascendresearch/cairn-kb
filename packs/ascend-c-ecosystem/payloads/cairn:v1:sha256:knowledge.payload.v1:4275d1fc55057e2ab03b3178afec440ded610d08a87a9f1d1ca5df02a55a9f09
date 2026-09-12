@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+W maxVal = -INF;
+for (...) { if (idx != paddingIdx) { maxVal = max(maxVal, w); ++eachBagSize; } }
+if (eachBagSize == 0) { maxVal = static_cast<W>(0); }
+```
+
+Why: Reduction initial values are sentinels, not results; empty sets need the reference's defined value.
+
+Evidence:
+- gitcode.com/cann/ops-nn 830d7499f8ac10589e17c2a41958cb39b9b0e6a0 (2026-07-20; https://gitcode.com/cann/ops-nn/commit/830d7499f8ac10589e17c2a41958cb39b9b0e6a0)
+
+Distilled from: ops-nn:nn-prec-empty-reduction-identity-leak

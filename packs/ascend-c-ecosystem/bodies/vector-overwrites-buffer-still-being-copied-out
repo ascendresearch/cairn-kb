@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+DataCopyPad(yGm[off], workBuf, ext);                  // MTE3 reads workBuf (tile i)
+event_t e = GetTPipePtr()->FetchEventID(HardEvent::MTE3_V);
+SetFlag<HardEvent::MTE3_V>(e); WaitFlag<HardEvent::MTE3_V>(e);
+Cast(workBuf, nextIn, RoundMode::CAST_ROUND, n);      // V overwrites it (tile i+1)
+```
+
+Evidence:
+- cann/ops-math 663a94cb693c8f7cbf6131c42d0ad9d90f60c237 (2026-06-16; https://gitcode.com/cann/ops-math/commit/663a94cb693c8f7cbf6131c42d0ad9d90f60c237)
+- cann/ops-math 36298becd51afdee3e9dcc3cf0f829706e264bd8 (2026-05-14; https://gitcode.com/cann/ops-math/commit/36298becd51afdee3e9dcc3cf0f829706e264bd8)
+- gitcode.com/cann/cannbot-skills ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-math.jsonl@1f6b39bf (2026-09-03; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-math.jsonl)
+- gitcode.com/cann/cannbot-skills ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-transformer.jsonl@1f6b39bf (2026-09-03; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-transformer.jsonl)
+- gitcode.com/cann/ops-transformer 101b7fd081 (2026-07-20; https://gitcode.com/cann/ops-transformer/commit/101b7fd0817e5083f11ee66b17d73d948ab1146b)
+
+Distilled from: ops-math-cv:vector-overwrites-buffer-still-being-copied-out, cannbot-skills:cbs-copyout-from-work-buffer-races-next-iteration, ops-transformer:ot-attn-case-initoutput-reuses-ub-needs-mte3-v

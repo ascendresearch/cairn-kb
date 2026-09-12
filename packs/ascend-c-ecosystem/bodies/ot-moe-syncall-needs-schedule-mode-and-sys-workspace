@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+context_->SetScheduleMode(1);                       // inter-core sync -> all cores
+size_t *ws = context->GetWorkspaceSizes(1);
+ws[0] = ascendcPlatform.GetLibApiWorkSpaceSize() + userWorkspace;
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer bc5e43c1770c9b1a9c3cfa6b1f66e3645416e8e4 (2026-01-27; https://gitcode.com/cann/ops-transformer/commit/bc5e43c1770c9b1a9c3cfa6b1f66e3645416e8e4)
+- gitcode.com/cann/ops-transformer 7cbe70e653d012a1557ffc74f94fe7539516a15f (2026-09-11; https://gitcode.com/cann/ops-transformer/commit/7cbe70e653d012a1557ffc74f94fe7539516a15f)
+
+Distilled from: ops-transformer:ot-moe-syncall-needs-schedule-mode-and-sys-workspace

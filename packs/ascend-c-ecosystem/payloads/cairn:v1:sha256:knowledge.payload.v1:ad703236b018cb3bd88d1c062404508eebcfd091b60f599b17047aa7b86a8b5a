@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+constexpr uint32_t DCACHE_SIZE = 128 * 1024;
+OP_CHECK_IF(ubSize <= DCACHE_SIZE + STATIC_UB_ESTIMATE, OP_LOGE(...), return GRAPH_FAILED);
+context->SetLocalMemorySize(ubSize - DCACHE_SIZE - STATIC_UB_ESTIMATE);
+template <typename T> __simt_vf__ __aicore__ LAUNCH_BOUND(1024) inline void Kernel(__gm__ T* x, ...);
+```
+
+Why: SIMT loads and stores to GM go through a data cache that lives in UB.
+
+Evidence:
+- gitcode.com/cann/ops-nn activation/threshold/op_host/arch35/threshold_tiling_arch35.cpp (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/activation/threshold/op_host/arch35/threshold_tiling_arch35.cpp)
+- gitcode.com/cann/ops-nn control/npu_clear_float_status/op_host/arch35/npu_clear_float_status_tiling_arch35.cpp (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/control/npu_clear_float_status/op_host/arch35/npu_clear_float_status_tiling_arch35.cpp)
+- gitcode.com/cann/ops-nn pooling/max_pool_grad/op_host/arch35/max_pool_grad_tiling_simt.cpp (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/pooling/max_pool_grad/op_host/arch35/max_pool_grad_tiling_simt.cpp)
+- gitcode.com/cann/ops-nn activation/erfinv/op_host/arch35/erfinv_tiling_arch35.cpp (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/activation/erfinv/op_host/arch35/erfinv_tiling_arch35.cpp)
+
+Distilled from: ops-nn:nn-a35-simt-dcache-and-thread-count-conventions

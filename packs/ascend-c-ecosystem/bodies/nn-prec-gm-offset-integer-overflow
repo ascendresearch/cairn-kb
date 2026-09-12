@@ -1,0 +1,39 @@
+Pattern:
+
+```cpp
+int64_t strideA = static_cast<int64_t>(shape.m()) * shape.k();          // not m()*k()
+uint64_t blkRowOffset = static_cast<int64_t>(GetBlockIdx()) * tiling->rowPerHeadCore;
+kOffset = static_cast<uint64_t>(blockTableId) * blockSize * strideKV;
+int64_t off = static_cast<int64_t>(row) * static_cast<int64_t>(ld) * static_cast<int64_t>(c0);
+DataCopy(dst, srcGm[off], params);   // not srcGm[row * ld * c0] with int32 operands
+DataCopyExtParams p{1, static_cast<uint32_t>(bytes), 0, 0, 0};   // narrow fields explicitly
+```
+
+Why: GM tensors can exceed 4G elements while UB offsets never do; shapes used in unit tests almost never reach 2^32 elements, so these bugs surface only at production sizes.
+
+Evidence:
+- gitcode.com/cann/ops-nn 31be9914fb72c593e98f5938d891e9b03a203943 (2026-06-10; https://gitcode.com/cann/ops-nn/commit/31be9914fb72c593e98f5938d891e9b03a203943)
+- gitcode.com/cann/ops-nn 981f8f96e20ee71e52cd8be06d77b04ef4acfa39 (2026-06-02; https://gitcode.com/cann/ops-nn/commit/981f8f96e20ee71e52cd8be06d77b04ef4acfa39)
+- gitcode.com/cann/ops-nn 0bbf3b01725576bd2128c47eb0a943ca0a40d686 (2026-04-10; https://gitcode.com/cann/ops-nn/commit/0bbf3b01725576bd2128c47eb0a943ca0a40d686)
+- gitcode.com/cann/ops-nn 8595d59bbb63bfda795bd370a74bfe18354dbf33 (2025-10-30; https://gitcode.com/cann/ops-nn/commit/8595d59bbb63bfda795bd370a74bfe18354dbf33)
+- gitcode.com/cann/catlass 06914f8ea8831a358c12fd477272e5be64f8a601 (2026-06-04; https://gitcode.com/cann/catlass/commit/06914f8ea8831a358c12fd477272e5be64f8a601)
+- gitcode.com/cann/catlass 8c913ea93c0bc26077751952237e498675abe804 (2026-07-07; https://gitcode.com/cann/catlass/commit/8c913ea93c0bc26077751952237e498675abe804)
+- gitcode.com/cann/asc-devkit 365e165d4963395f25ef12f1cb8b37f92efdc8ef (2026-09-03; https://gitcode.com/cann/asc-devkit/commit/365e165d4963395f25ef12f1cb8b37f92efdc8ef)
+- gitcode.com/cann/asc-devkit 18e4b70016fc26d4334cf829d4a711b26bec43c9 (2026-07-07; https://gitcode.com/cann/asc-devkit/commit/18e4b70016fc26d4334cf829d4a711b26bec43c9)
+- gitcode.com/cann/ops-transformer 6f768e461b (2026-07-02; https://gitcode.com/cann/ops-transformer/commit/6f768e461bcca4d9c2b5bce15332e1101a5c936a)
+- gitcode.com/cann/ops-transformer 4e60af2352 (2026-09-01; https://gitcode.com/cann/ops-transformer/commit/4e60af2352eef0964bdd8709a5449ef611d52f61)
+- gitcode.com/cann/ops-transformer 2cac6b3d8d (2026-07-10; https://gitcode.com/cann/ops-transformer/commit/2cac6b3d8d36ae4effec68d77d1f417b45e67568)
+- gitcode.com/cann/ops-transformer 9bb74b9aa1 (2026-07-10; https://gitcode.com/cann/ops-transformer/commit/9bb74b9aa1a33d083a04fe121b265a7f34a43f28)
+- gitcode.com/cann/ops-transformer ee6f77a53ea815a2998ce91354604e778e51fe28 (2026-06-29; https://gitcode.com/cann/ops-transformer/commit/ee6f77a53ea815a2998ce91354604e778e51fe28)
+- gitcode.com/cann/ops-transformer posembedding/kv_rms_norm_rope_cache/op_kernel/arch35/kv_rms_norm_rope_cache_regbase_recompute.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/posembedding/kv_rms_norm_rope_cache/op_kernel/arch35/kv_rms_norm_rope_cache_regbase_recompute.h)
+- sgl-project/sgl-kernel-npu 0bd6cfa (2026-08-20; https://github.com/sgl-project/sgl-kernel-npu/commit/0bd6cfa)
+- sgl-project/sgl-kernel-npu aa95bb9 (2026-08-28; https://github.com/sgl-project/sgl-kernel-npu/commit/aa95bb9)
+- gitcode.com/cann/ops-transformer 9686a01b705d (2026-07-16; https://gitcode.com/cann/ops-transformer/commit/9686a01b705d6bbb837f3914bc2b088bbb6680eb)
+- gitcode.com/cann/ops-transformer 4275e100bf66 (2026-06-01; https://gitcode.com/cann/ops-transformer/commit/4275e100bf6687483090cb4aa16b005a1c108550)
+- gitcode.com/cann/ops-transformer e0260f7d24c5 (2026-05-28; https://gitcode.com/cann/ops-transformer/commit/e0260f7d24c5c31a58dbbc9e74af791d4feb35f1)
+- cann/ops-math 3686ec81de2937eac01f9e204f6c0ffe804eba84 (2026-06-24; https://gitcode.com/cann/ops-math/commit/3686ec81de2937eac01f9e204f6c0ffe804eba84)
+- cann/ops-math c94daaf805a2586895583d0fd032b9286702e05e (2026-09-02; https://gitcode.com/cann/ops-math/commit/c94daaf805a2586895583d0fd032b9286702e05e)
+- cann/ops-math ec00f4d7084b5f5bde2e7e8b23ee86f58b38e196 (2026-08-17; https://gitcode.com/cann/ops-math/commit/ec00f4d7084b5f5bde2e7e8b23ee86f58b38e196)
+- cann/ops-cv ea00fb85db5cfcfc61008cd42449547fb08cdc78 (2026-06-03; https://gitcode.com/cann/ops-cv/commit/ea00fb85db5cfcfc61008cd42449547fb08cdc78)
+
+Distilled from: api-and-templates:catlass-case-int32-offset-overflow, api-and-templates:devkit-commits-offset-arithmetic-int64, model-adaptation:window-offsets-over-4gb-need-uint64-timeout-not-crash, ops-math-cv:int32-index-overflow-in-kernels, ops-nn:nn-prec-gm-offset-integer-overflow, ops-transformer:ot-attn-case-int32-offset-overflow, ops-transformer:ot-mc2-int32-product-overflow-in-offsets, ops-transformer:ot-misc-gm-offset-uint32-wraps-at-2pow32

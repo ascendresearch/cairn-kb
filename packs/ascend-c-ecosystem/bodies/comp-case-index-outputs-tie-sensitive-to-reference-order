@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+# compare index outputs through their values
+ok = (idx == ref_idx) | isclose(dist(x, pts[idx]), dist(x, pts[ref_idx]), rtol, atol)
+```
+
+Why: An element-by-element oracle on index outputs rejects correct results whenever competing candidates are within rounding of each other.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions c7edac7 (2026-09-11; https://gitcode.com/cann/cann-ops-competitions/commit/c7edac7)
+
+Distilled from: competitions:comp-case-index-outputs-tie-sensitive-to-reference-order

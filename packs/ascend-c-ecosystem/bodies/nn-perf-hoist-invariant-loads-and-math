@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+if (xTotalLoop == 1) {                       // N fully resident
+  gammaCached_ = gammaBuf.Get<T>(); CopyInGamma(gammaCached_); gammaCached = true;
+}
+for (m = 0; m < totalMRounds; m++) {
+  auto g = gammaCached ? gammaCached_ : LoadGamma(m);   // skip the GM reload
+}
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn 41e8681c6423fa462c6caba6fcdba9d35c6ff578 (2026-08-24; https://gitcode.com/cann/ops-nn/commit/41e8681c6423fa462c6caba6fcdba9d35c6ff578)
+- gitcode.com/cann/ops-nn b2e37a2d9c86c7099a977b4ef7e1b7e308fd94dd (2026-08-28; https://gitcode.com/cann/ops-nn/commit/b2e37a2d9c86c7099a977b4ef7e1b7e308fd94dd)
+- gitcode.com/cann/ops-nn norm/rms_norm/op_kernel/arch35/rms_norm_regbase.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/norm/rms_norm/op_kernel/arch35/rms_norm_regbase.h)
+
+Distilled from: ops-nn:nn-gamma-loaded-once-per-core, ops-nn:nn-perf-hoist-invariant-loads-and-math

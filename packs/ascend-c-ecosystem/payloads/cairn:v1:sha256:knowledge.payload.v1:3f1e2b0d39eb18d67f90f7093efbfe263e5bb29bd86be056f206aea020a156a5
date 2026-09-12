@@ -1,0 +1,26 @@
+Pattern:
+
+```cpp
+#if ASC_DEVKIT_MAJOR >= 9
+#include "kernel_basic_intf.h"
+#else
+#include "kernel_operator.h"
+#endif
+#if defined(ASC_DEVKIT_VERSION_NUM) && (ASC_DEVKIT_VERSION_NUM >= 90000000)
+    LoadDataWithStride(l0a, l1a, p);
+#else
+    LoadData(l0a, l1a, p);
+#endif
+#include "platform/soc_spec.h"   // NpuArch::DAV_3510 enum values
+```
+
+Why: Headers and intrinsic names moved between CANN 8.5 and 9.x; the installed toolkit decides what exists.
+
+Evidence:
+- gitcode.com/cann/ops-nn 6f8ad87c64999e429b83b420699605e7155cf79b (2026-02-11; https://gitcode.com/cann/ops-nn/commit/6f8ad87c64999e429b83b420699605e7155cf79b)
+- gitcode.com/cann/ops-nn e1ff8c3ffd60bc60270a83977fb7d5759ed2e809 (2026-06-12; https://gitcode.com/cann/ops-nn/commit/e1ff8c3ffd60bc60270a83977fb7d5759ed2e809)
+- gitcode.com/cann/ops-nn c09619490cbbda91f7926c31ad1942a5e9f9a3a6 (2026-06-16; https://gitcode.com/cann/ops-nn/commit/c09619490cbbda91f7926c31ad1942a5e9f9a3a6)
+- gitcode.com/cann/ops-nn 947e93764a719255640c590de4df4a9ad6114e43 (2026-09-03; https://gitcode.com/cann/ops-nn/commit/947e93764a719255640c590de4df4a9ad6114e43)
+- gitcode.com/cann/ops-nn 7d9d438e61cf4bc869b7bb19efe81c4c3c405b4a (2026-03-31; https://gitcode.com/cann/ops-nn/commit/7d9d438e61cf4bc869b7bb19efe81c4c3c405b4a)
+
+Distilled from: ops-nn:nn-a35-cann-version-header-guards

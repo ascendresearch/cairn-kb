@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+__aicore__ void ParseTilingData(const TilingData* t) {
+    batch_ = t->batch; dim_ = t->dim; stateLen_ = t->stateLen;
+    padSlotId_ = t->padSlotId;   // was missing -> garbage
+}
+```
+
+Why: A skip driven by an uninitialised member depends on whatever the register held, so its rate looks like a statistic of the input.
+
+Evidence:
+- sgl-project/sgl-kernel-npu 4dfbd4c (2026-04-09; https://github.com/sgl-project/sgl-kernel-npu/commit/4dfbd4c)
+
+Distilled from: model-adaptation:tiling-field-not-parsed-in-kernel-is-garbage-that-scales-with-batch

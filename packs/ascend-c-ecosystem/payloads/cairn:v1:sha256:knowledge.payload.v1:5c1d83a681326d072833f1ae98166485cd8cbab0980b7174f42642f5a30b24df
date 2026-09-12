@@ -1,0 +1,13 @@
+Why: What the environment cannot show a generator (the reference's edge semantics, rounding) is where its kernels fail.
+
+Evidence:
+- gitcode.com/cann/ops-nn 52d86f03c4 (2026-07-14; https://gitcode.com/cann/ops-nn/commit/52d86f03c4)
+- gitcode.com/cann/ops-math 1f32dee141 (2026-08-13; https://gitcode.com/cann/ops-math/commit/1f32dee141)
+- gitcode.com/cann/ops-nn bc34c69b31 (2026-06-26; https://gitcode.com/cann/ops-nn/commit/bc34c69b31)
+- gitcode.com/cann/ops-nn 3c622e48ca (2026-09-09; https://gitcode.com/cann/ops-nn/commit/3c622e48ca)
+- gitcode.com/cann/ops-nn 260136131a (2026-08-12; https://gitcode.com/cann/ops-nn/commit/260136131a)
+- gitcode.com/cann/ops-math ba6eeab666 (2026-07-09; https://gitcode.com/cann/ops-math/commit/ba6eeab666)
+- gitcode.com/cann/ops-nn bc34c69b31 (2026-06-26; https://gitcode.com/cann/ops-nn/commit/bc34c69b31)
+- gitcode.com/cann/ops-nn 5db915191 (2026-07-06; https://gitcode.com/cann/ops-nn/commit/5db915191)
+
+Distilled from: cannbot:cannbot-defect-taxonomy-950, cannbot:cannbot-vs-unmarked-fix-rates

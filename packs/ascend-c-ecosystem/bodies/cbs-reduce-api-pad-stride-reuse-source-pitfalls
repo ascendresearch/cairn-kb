@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+DataCopyPadExtParams<float> pp{true, 0, (uint8_t)(rAlign - R), 0.0f};   // sum: 0, max: -inf
+DataCopyPad(xLocal, xGm[off], {(uint16_t)rows, R * sizeof(float), 0, 0, 0}, pp);
+uint32_t shape[] = {rows, rAlign};
+ReduceSum<float, Pattern::Reduce::AR, true>(dst, xLocal, tmp, shape, true);
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/tilelang2ascendc-ops-generator/skills/tilelang2ascend-translator/references/ascendc_reduce_patterns.md@b4794d0d (2026-08-20; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/tilelang2ascendc-ops-generator/skills/tilelang2ascend-translator/references/ascendc_reduce_patterns.md)
+
+Distilled from: cannbot-skills:cbs-reduce-api-pad-stride-reuse-source-pitfalls

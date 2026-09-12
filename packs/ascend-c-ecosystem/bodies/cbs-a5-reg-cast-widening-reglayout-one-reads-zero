@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+static constexpr Reg::CastTrait kZero = {Reg::RegLayout::ZERO, Reg::SatMode::UNKNOWN,
+                                        Reg::MaskMergeMode::ZEROING, RoundMode::UNKNOWN};
+Reg::LoadAlign<T, Reg::LoadDist::DIST_UNPACK_B16>(src, addr + off);  // b16 -> even slots
+Reg::Cast<float, T, kZero>(dst, src, mask);
+// never rely on RegLayout::ONE for the four widening pairs above
+```
+
+Why: A widened half that silently reads zero looks like a tail or mask bug; the known-bad pairs are exactly the fp16/bf16->fp32 upcasts every precision-conscious kernel does. The vendor Reg samples already use DIST_UNPACK_B16 + ZERO (nn-regbase-fp16-unpack-cast-fp32, cannsamples-vf-cast-lane-dataflow-rules); this entry says why ONE must not be used.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/ops-easyasc-dsl/agent/references/constraints/a5.md@2c9e9a42 (2026-08-13; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ops-easyasc-dsl/agent/references/constraints/a5.md)
+
+Distilled from: cannbot-skills:cbs-a5-reg-cast-widening-reglayout-one-reads-zero

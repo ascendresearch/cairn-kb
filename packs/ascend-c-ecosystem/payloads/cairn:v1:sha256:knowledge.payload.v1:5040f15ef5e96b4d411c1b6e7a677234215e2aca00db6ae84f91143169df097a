@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+// fp16 in, fp32 accumulate, 2 stages
+L1  = (m1*k1*2 + k1*n1*2) * 2   <= 512*1024
+L0A = m0*k0*2*2                 <= 64*1024
+L0B = k0*n0*2*2                 <= 64*1024
+L0C = m0*n0*4                   <= 128*1024 (A2) | 256*1024 (950)
+m0 == m1, n0 == n1, k0 <= k1, each extent 32-byte aligned
+```
+
+Why: Double buffering keeps two tiles of A and B resident so the loads overlap Mmad; Mmad accumulates at fp32 in L0C and Fixpipe casts on the way out.
+
+Evidence:
+- gitcode.com/cann/catlass docs/zh/1_Practice/11_matmul_optimization.md (2026-09-10; https://gitcode.com/cann/catlass/blob/master/docs/zh/1_Practice/11_matmul_optimization.md)
+- gitcode.com/cann/catlass 0d592a71100948db066ade867b9967cc5df59cd4 (2026-01-04; https://gitcode.com/cann/catlass/commit/0d592a71100948db066ade867b9967cc5df59cd4)
+- gitcode.com/cann/catlass include/catlass/gemm/block/block_mmad_pingpong.hpp:90-110 (2026-07-16; https://gitcode.com/cann/catlass/blob/master/include/catlass/gemm/block/block_mmad_pingpong.hpp)
+
+Distilled from: api-and-templates:catlass-tileshape-legality-budget

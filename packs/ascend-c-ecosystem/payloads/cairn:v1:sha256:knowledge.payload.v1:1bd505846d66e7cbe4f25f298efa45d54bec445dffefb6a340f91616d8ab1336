@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+constexpr int64_t MIN_ELEMS_PER_CORE = 256, MIN_CORES = 8;   // 950 calibration
+int64_t want = CeilDiv(MIN_ELEMS_PER_CORE, elemsPerUnit);
+want = std::min({want, CeilDiv(units, MIN_CORES), units});
+if (want > blockFactor) { blockFactor = want; blockNum = CeilDiv(units, blockFactor); }
+context->SetBlockDim(blockNum);
+```
+
+Why: Below a per-core work threshold, each added core adds fixed overhead faster than it adds throughput.
+
+Evidence:
+- gitcode.com/cann/ops-nn 162dd73b99443c6468dfdc4c856b49c5a681e467 (2026-07-28; https://gitcode.com/cann/ops-nn/commit/162dd73b99443c6468dfdc4c856b49c5a681e467)
+- gitcode.com/cann/ops-nn 0de7ca38b842893f4052191873fa14ec1fc5844a (2026-06-18; https://gitcode.com/cann/ops-nn/commit/0de7ca38b842893f4052191873fa14ec1fc5844a)
+- gitcode.com/cann/cannbot-skills ops/ascendc-performance-best-practices/references/common/core_shrink_design.md@2123ce20 (2026-08-25; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-performance-best-practices/references/common/core_shrink_design.md)
+- gitcode.com/cann/cannbot-skills ops/ops-profiling/references/optimization_quickref.md@fec02a91 (2026-04-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ops-profiling/references/optimization_quickref.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-perf-optimize/references/tiling/elewise/fallback/tiling-flow.md@6e627c2a (2026-07-13; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-perf-optimize/references/tiling/elewise/fallback/tiling-flow.md)
+
+Distilled from: ops-nn:nn-perf-small-shape-core-count-floor, cannbot-skills:cbs-perf-core-count-shrink-and-head-overhead

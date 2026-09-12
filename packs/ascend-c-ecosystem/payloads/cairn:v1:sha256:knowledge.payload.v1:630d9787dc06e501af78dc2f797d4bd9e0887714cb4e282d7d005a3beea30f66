@@ -1,0 +1,29 @@
+Pattern:
+
+```cpp
+TOL = {'float16': (2**-9, 2**-9, 1e-1), 'bfloat16': (2**-6, 2**-6, 1.0),
+       'float32': (2**-10, 2**-16, 1e-2)}      # rtol, atol, fixed max-abs limit
+ULP1 = {'float16': 2**-10, 'bfloat16': 2**-7, 'float32': 2**-23}
+rtol, atol, lim = TOL[dt]
+err = np.abs(out.astype(np.float64) - gold.astype(np.float64))
+ok = err <= atol + rtol * np.abs(gold)
+passed = ok.mean() >= 0.99 and err.max() <= max(lim, 32 * ULP1[dt])
+```
+
+Why: The mixed atol + rtol form avoids the near-zero blow-up of a pure relative metric and scales with the dtype's mantissa width.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ops-precision-standard/references/float_compute.md@31a772c8 (2026-07-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ops-precision-standard/references/float_compute.md)
+- gitcode.com/cann/cannbot-skills ops/ops-precision-standard/scripts/mixed_tolerance_check.py@31a772c8 (2026-07-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ops-precision-standard/scripts/mixed_tolerance_check.py)
+- gitcode.com/cann/cannbot-skills ops/ops-precision-standard/references/test_case_generation.md@31a772c8 (2026-07-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ops-precision-standard/references/test_case_generation.md)
+- gitcode.com/cann/cannbot-skills ops/ops-precision-standard/references/integer_compute.md@31a772c8 (2026-07-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ops-precision-standard/references/integer_compute.md)
+- gitcode.com/cann/cannbot-skills 2aabbce0 (2026-07-13; https://gitcode.com/cann/cannbot-skills/commit/2aabbce0)
+- gitcode.com/cann/ops-test-kit ttk/core_modules/comparison/resolve.py:L30-41 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/core_modules/comparison/resolve.py)
+- gitcode.com/cann/ops-test-kit ttk/core_modules/comparison/mix_tolerance.py:L25-64 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/core_modules/comparison/mix_tolerance.py)
+- gitcode.com/cann/ops-test-kit 367509326971c56f08cf313a3a5f1ccc4508960c (2026-09-07; https://gitcode.com/cann/ops-test-kit/commit/367509326971c56f08cf313a3a5f1ccc4508960c)
+- gitcode.com/cann/ops-test-kit docs/Precision_Comparison.md:L20-66 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/docs/Precision_Comparison.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/docs/202608/aclblasCsyrk_Atlas950PR_task_doc.md (2026-09-02; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/docs/202608/aclblasCsyrk_Atlas950PR_task_doc.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-29-aclblasCherk-A2A3/m0_56676577/docs/design.md (2026-09-01; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-29-aclblasCherk-A2A3/m0_56676577/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-36-aclblasCgerc/wsnidie1/docs/design.md (2026-09-11; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-36-aclblasCgerc/wsnidie1/docs/design.md)
+
+Distilled from: cannbot-skills:cbs-precision-standard-mixed-tolerance-2026-07, tools-and-tests:tt-ttk-mix-tolerance-default-standard, competitions:comp-blas950-complex64-precision-rule

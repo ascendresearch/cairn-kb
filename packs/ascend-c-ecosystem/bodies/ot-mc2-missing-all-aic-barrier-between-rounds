@@ -1,0 +1,26 @@
+Pattern:
+
+```cpp
+if ASCEND_IS_AIV {
+  if (GetBlockIdx() == 0) commOp.Wait(g);
+  SyncAll<true>();
+  CrossCoreSetFlag<SYNC_MODE_AIV_TO_AIC, PIPE_V>(COMM_DONE + AIV1_OFF * GetSubBlockIdx());
+}
+if ASCEND_IS_AIC {
+  CrossCoreWaitFlag<SYNC_MODE_AIV_TO_AIC, PIPE_MTE2>(COMM_DONE);
+#if __NPU_ARCH__ == 3510
+  CrossCoreWaitFlag<SYNC_MODE_AIV_TO_AIC, PIPE_MTE2>(COMM_DONE + AIV1_OFF);
+#endif
+  computeOp.Process(g, n);
+  CrossCoreSetFlag<0, PIPE_FIX>(AIC_BARRIER); CrossCoreWaitFlag<0, PIPE_S>(AIC_BARRIER);
+}
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer d895723b07f6 (2026-08-04; https://gitcode.com/cann/ops-transformer/commit/d895723b07f66b7a3b907ca4dc1b277ee8a6a52c)
+- gitcode.com/cann/ops-transformer 3ddd4fec18db (2026-08-17; https://gitcode.com/cann/ops-transformer/commit/3ddd4fec18db14d4795bf5d96f6939a98f68dd16)
+- gitcode.com/cann/ops-transformer 3f3b0d146d62 (2026-08-13; https://gitcode.com/cann/ops-transformer/commit/3f3b0d146d62bb657ea00d3ab5d8a2cf038a5e1c)
+- gitcode.com/cann/ops-transformer mc2/allto_allv_quant_grouped_mat_mul/op_kernel/mc2_templates/scheduler/a2av_gmm_scheduler.h (2026-09-08; https://gitcode.com/cann/ops-transformer/blob/master/mc2/allto_allv_quant_grouped_mat_mul/op_kernel/mc2_templates/scheduler/a2av_gmm_scheduler.h)
+- gitcode.com/cann/ops-transformer mc2/allto_allv_quant_grouped_mat_mul/op_kernel/mc2_templates/common/a2av_common_tiling.h (2026-09-02; https://gitcode.com/cann/ops-transformer/blob/master/mc2/allto_allv_quant_grouped_mat_mul/op_kernel/mc2_templates/common/a2av_common_tiling.h)
+
+Distilled from: ops-transformer:ot-mc2-missing-all-aic-barrier-between-rounds, ops-transformer:ot-mc2-arch-a2avgmm-comm-compute-handoff

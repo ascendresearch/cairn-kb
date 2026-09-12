@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+struct Tiling { uint32_t totalN, perCoreN, remainder; };
+uint32_t b = GetBlockIdx();
+uint32_t off = b * t.perCoreN + (b < t.remainder ? b : t.remainder);
+uint32_t cnt = t.perCoreN + (b < t.remainder ? 1 : 0);
+```
+
+Why: The formula is O(1) in size and cannot disagree with the launched block count.
+
+Evidence:
+- gitcode.com/cann/ops-blas agent/skills/repo-coding-rules/references/R4-TilingData禁止数组.md (2026-07-27; https://gitcode.com/cann/ops-blas/blob/master/agent/skills/repo-coding-rules/references/R4-TilingData禁止数组.md)
+- gitcode.com/cann/ops-blas blas/asum/arch35/sasum_tiling_data.h:16-25 (2026-06-17; https://gitcode.com/cann/ops-blas/blob/master/blas/asum/arch35/sasum_tiling_data.h)
+- gitcode.com/cann/ops-blas blas/nrm2/arch35/snrm2_kernel.cpp:86-96 (2026-06-25; https://gitcode.com/cann/ops-blas/blob/master/blas/nrm2/arch35/snrm2_kernel.cpp)
+
+Distilled from: more-operator-libraries:blas-tiling-per-core-arrays-cap-cores

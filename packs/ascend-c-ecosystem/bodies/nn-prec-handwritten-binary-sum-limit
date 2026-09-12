@@ -1,0 +1,11 @@
+Pattern:
+
+```cpp
+uint32_t srcShape[2] = {uint32_t(rows), uint32_t(rLenAligned)};
+AscendC::ReduceSum<float, AscendC::Pattern::Reduce::AR, true>(dstSum, src, srcShape, false);
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn ec486e93b6ecf8a66eb37d23b6e35185e241fbe5 (2026-06-03; https://gitcode.com/cann/ops-nn/commit/ec486e93b6ecf8a66eb37d23b6e35185e241fbe5)
+
+Distilled from: ops-nn:nn-prec-handwritten-binary-sum-limit

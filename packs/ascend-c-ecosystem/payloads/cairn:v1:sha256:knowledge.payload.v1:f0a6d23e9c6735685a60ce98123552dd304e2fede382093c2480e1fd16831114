@@ -1,0 +1,27 @@
+Pattern:
+
+```cpp
+using OpAbs    = Bind<Vec::Abs<float>, OpCastIn>;
+using OpAdds   = Bind<Vec::Adds<float>, OpAbs, ConstOne>;
+using OpNarrow = Bind<Vec::Cast<U, float, 1>, OpAdds>;     // round to fp16/bf16 like TF
+using OpWiden  = Bind<Vec::Cast<float, U, 0>, OpNarrow>;
+using OpDiv    = Bind<Vec::Div<float>, OpSaveX, OpWiden>;
+// kernel entry
+if (tilingData.baseTiling.blockNum == 0) { return; }
+```
+
+Why: An elementwise comparison with a tight tolerance judges the rounding sequence, not only the formula.
+
+Evidence:
+- gitcode.com/cann/ops-nn 76a48cd610a533cf7732af3e029e450f4e0ff30d (2026-08-12; https://gitcode.com/cann/ops-nn/commit/76a48cd610a533cf7732af3e029e450f4e0ff30d)
+- gitcode.com/cann/ops-nn c512b98325 (2026-06-27; https://gitcode.com/cann/ops-nn/commit/c512b98325)
+- gitcode.com/cann/ops-nn 76a48cd610 (2026-08-12; https://gitcode.com/cann/ops-nn/commit/76a48cd610)
+- gitcode.com/cann/cann-ops-competitions dbbe4f8 (2026-06-11; https://gitcode.com/cann/cann-ops-competitions/commit/dbbe4f8)
+- gitcode.com/cann/cann-ops-competitions 4d566fb (2026-06-11; https://gitcode.com/cann/cann-ops-competitions/commit/4d566fb)
+- gitcode.com/cann/cann-ops-competitions 03_university/fdu/CANN-ops-fdu-challenge-2026/submissions/_liangsiqi/readme.md (2026-06-11; https://gitcode.com/cann/cann-ops-competitions/blob/master/03_university/fdu/CANN-ops-fdu-challenge-2026/submissions/_liangsiqi/readme.md)
+- gitcode.com/cann/ops-math issue 2245 (2026-07-15; https://gitcode.com/cann/ops-math/issues/2245)
+- gitcode.com/cann/ops-math issue 2535 (2026-08-05; https://gitcode.com/cann/ops-math/issues/2535)
+- gitcode.com/cann/ops-math issue 2793 (2026-08-21; https://gitcode.com/cann/ops-math/issues/2793)
+- gitcode.com/cann/ops-math d07c1e148 (2026-08-24; https://gitcode.com/cann/ops-math/merge_requests/4999)
+
+Distilled from: cannbot:cannbot-fp32-promotion-vs-reference-rounding, competitions:comp-case-match-reference-intermediate-precision, discussions-math-catlass:math-disc-bf16-intermediate-rounding-must-match-the-reference, ops-nn:nn-prec-match-reference-intermediate-rounding

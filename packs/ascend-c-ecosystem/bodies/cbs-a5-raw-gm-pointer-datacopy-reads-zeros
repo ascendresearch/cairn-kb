@@ -1,0 +1,12 @@
+Pattern:
+
+```cpp
+GlobalTensor<float> xGm;
+xGm.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(x));
+DataCopy(xLocal, xGm[offset], n);   // not DataCopy(xLocal, (__gm__ float*)x, n)
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/target/ascendc/ERROR_CORRECTIONS.md@662d5364 (2026-08-05; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/target/ascendc/ERROR_CORRECTIONS.md)
+
+Distilled from: cannbot-skills:cbs-a5-raw-gm-pointer-datacopy-reads-zeros

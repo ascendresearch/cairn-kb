@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+for (int k = 0; k < WS_CORE_STRIDE; k++) stage.SetValue(k, 0.0f); // 8 fp32 = 32B
+stage.SetValue(0, partial);
+// S -> MTE3 sync here
+DataCopyExtParams ws{1, (uint32_t)(WS_CORE_STRIDE * sizeof(float)), 0, 0, 0};
+DataCopyPad(wsGm[blockIdx * WS_CORE_STRIDE], stage, ws);
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn 64b082dafaf6dc107088323378de708cbb1c15f0 (2026-09-02; https://gitcode.com/cann/ops-nn/commit/64b082dafaf6dc107088323378de708cbb1c15f0)
+
+Distilled from: ops-nn:nn-sync-cross-core-gm-partials-write-whole-32b-blocks

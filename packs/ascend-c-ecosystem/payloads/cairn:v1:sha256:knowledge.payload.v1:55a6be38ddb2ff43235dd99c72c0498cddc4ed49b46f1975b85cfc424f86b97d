@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+// producer (AIV epilogue of shared GMM1)
+SetWaitFlag<HardEvent::MTE3_S>(); NotifyGmm2InputReady(group = tokenIdx / 256);
+// consumer (AIC shared GMM2)
+WaitForGmm2InputReady(group);  // spin on per-group counter in GM
+Load activation/scale -> L1
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer d96d2a0f3843e465eb18f9da07fbafd8914febc3 (2026-09-08; https://gitcode.com/cann/ops-transformer/commit/d96d2a0f3843e465eb18f9da07fbafd8914febc3)
+
+Distilled from: ops-transformer:ot-moe-mega-moe-missing-producer-edge

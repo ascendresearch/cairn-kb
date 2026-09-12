@@ -1,0 +1,24 @@
+Pattern:
+
+```cpp
+float sum = 0.0f, corr = 0.0f;
+for (uint32_t i = 0; i < n; ++i) {
+  float v = input_i[off];
+  float next = sum + v;
+  float vIn = next - sum;
+  corr += (sum - (next - vIn)) + (v - vIn);   // TwoSum rounding error
+  sum = next;
+}
+out[idx] = sum + corr;   // fp16 path instead: accumulate as float, __float2half_rn once
+```
+
+Why: Each fp16 addition rounds to 11 bits; a compensated fp32 sum recovers the low bits each addition drops.
+
+Evidence:
+- cann/ops-math 91d9aa82ac36b237b8a167a6577471c6757bd48d (2026-09-03; https://gitcode.com/cann/ops-math/commit/91d9aa82ac36b237b8a167a6577471c6757bd48d)
+- cann/ops-math math/accumulate_nv2/op_kernel/arch35/accumulate_nv2.h (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/math/accumulate_nv2/op_kernel/arch35/accumulate_nv2.h)
+- gitcode.com/cann/ops-sparse sparse/spmm_op/arch35/spmm_op_kernel.cpp:370-395 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/spmm_op/arch35/spmm_op_kernel.cpp)
+- gitcode.com/cann/ops-sparse sparse/spmm_op/arch35/spmm_op_kernel.cpp:490-510 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/spmm_op/arch35/spmm_op_kernel.cpp)
+- gitcode.com/cann/ops-sparse ea9418b (2026-08-27; https://gitcode.com/cann/ops-sparse/commit/ea9418b)
+
+Distilled from: ops-math-cv:fp16-sum-in-fp32-and-twosum-for-fp32, more-operator-libraries:sparse-vector-kahan-as-a-selectable-algorithm

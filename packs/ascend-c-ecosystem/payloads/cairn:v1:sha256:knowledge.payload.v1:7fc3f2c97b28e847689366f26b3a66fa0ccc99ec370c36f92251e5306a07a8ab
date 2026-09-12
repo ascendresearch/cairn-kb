@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+uint32_t tail  = min(mL0Size, mRemain);
+uint32_t rows0 = CeilDiv(tail, 2u);
+uint32_t myRows = (GetSubBlockIdx() == 0) ? rows0 : tail - rows0;   // may be 0
+uint32_t myOff  = (GetSubBlockIdx() == 0) ? 0 : rows0;
+if (myRows > 0) CopyRows(mStart + myOff, myRows);
+```
+
+Why: Halving is exact only for even full tiles, and nothing traps an overrun into the next UB buffer or into readable GM.
+
+Evidence:
+- gitcode.com/cann/ops-nn issue #2414 (2026-04-28; https://gitcode.com/cann/ops-nn/issues/2414)
+- gitcode.com/cann/ops-nn 7dde01c5cdd4 (2026-04-29; https://gitcode.com/cann/ops-nn/commit/7dde01c5cdd4f9e0e8b753c38aa107c36619f1ac)
+- gitcode.com/cann/catlass c8e179de99f76191f153376539f5f4d7609c7d0a (2025-11-07; https://gitcode.com/cann/catlass/commit/c8e179de99f76191f153376539f5f4d7609c7d0a)
+
+Distilled from: discussions-ops-nn:nnd-dual-aiv-odd-tail-split, api-and-templates:catlass-case-ub-overflow-subblock-rows

@@ -1,0 +1,10 @@
+Why: Fusion removes VF launches and redundant loads and stores only while everything fits in registers.
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/advanced_programming/hardware_implementation/architecture_spec/npu_arch_3510.md (2026-09-02; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/advanced_programming/hardware_implementation/architecture_spec/npu_arch_3510.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/programming_model/ai_core_simd_programming/c_pointer_programming/reg_vector_computation.md (2026-08-27; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/programming_model/ai_core_simd_programming/c_pointer_programming/reg_vector_computation.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/operator_practice/simd_operator_optimization/vector_compute/vf_optimization/dual_issue_optimization.md (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/operator_practice/simd_operator_optimization/vector_compute/vf_optimization/dual_issue_optimization.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/operator_practice/simd_operator_optimization/vector_compute/vf_optimization/vf_fusion_optimization.md (2026-08-18; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/operator_practice/simd_operator_optimization/vector_compute/vf_optimization/vf_fusion_optimization.md)
+- gitcode.com/cann/asc-devkit examples/01_simd_cpp_api/05_best_practices/02_reg_compute/softmax_high_performance/README.md:244,278,314 (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/examples/01_simd_cpp_api/05_best_practices/02_reg_compute/softmax_high_performance/README.md)
+
+Distilled from: api-and-templates:apitpl-arch35-vf-register-budget-and-spills

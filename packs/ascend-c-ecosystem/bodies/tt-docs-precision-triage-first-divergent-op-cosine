@@ -1,0 +1,8 @@
+Why: A wrong value propagates forward; the first stage whose output diverges from the reference is the only one whose inputs are still right.
+
+Evidence:
+- gitcode.com/cann/docs docs/zh/app-dev/operator_precision_issues_positioning_process.md:8-73 @0eadb61 (2026-08-13; https://gitcode.com/cann/docs/blob/master/docs/zh/app-dev/operator_precision_issues_positioning_process.md#L8)
+- gitcode.com/cann/docs docs/zh/app-dev/operator_precision_issues_cases.md:19 @3eee588 (2026-08-28; https://gitcode.com/cann/docs/blob/master/docs/zh/app-dev/operator_precision_issues_cases.md#L19)
+- vllm-project/vllm-ascend docs/source/developer_guide/performance_and_debug/msprobe_guide.md (2026-09-12; https://github.com/vllm-project/vllm-ascend/blob/main/docs/source/developer_guide/performance_and_debug/msprobe_guide.md)
+
+Distilled from: tools-and-tests:tt-docs-precision-triage-first-divergent-op-cosine, model-adaptation:msprobe-dump-and-compare-problem-side-against-benchmark-side

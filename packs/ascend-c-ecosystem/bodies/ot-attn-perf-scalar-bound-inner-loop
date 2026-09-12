@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+static_assert(DB > 0 && (DB & (DB - 1)) == 0, "DB must be a power of two");
+int64_t stage = loop & (DB - 1);            // was loop % DB
+if (isSingleTensor) {
+  if (groupIdx == 0) { m = ...; k = ...; n = ...; }   // read once, not per group
+}
+```
+
+Why: Integer division, branches and scalar GM reads stall the single scalar pipe that feeds the cube and vector pipes.
+
+Evidence:
+- gitcode.com/cann/ops-transformer 3f65d0985b (2026-05-29; https://gitcode.com/cann/ops-transformer/commit/3f65d0985b9caa5ed6ed244cbff9887182cb300b)
+- gitcode.com/cann/ops-transformer 75c3401acd (2026-05-26; https://gitcode.com/cann/ops-transformer/commit/75c3401acdc0553a47bbba465b57ea09fd8d46d2)
+- gitcode.com/cann/ops-transformer 354f0fac6159e5b3ae69e84ecad1c59c223241dc (2026-04-08; https://gitcode.com/cann/ops-transformer/commit/354f0fac6159e5b3ae69e84ecad1c59c223241dc)
+
+Distilled from: ops-transformer:ot-attn-perf-scalar-bound-inner-loop, ops-transformer:ot-moe-gmm-scalar-mkn-per-group

@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+template <typename T> struct BiasType;            // no silent default
+template <> struct BiasType<float>      { using type = float; };
+template <> struct BiasType<half>       { using type = half; };
+template <> struct BiasType<bfloat16_t> { using type = bfloat16_t; };  // the missing case
+```
+
+Why: A permissive default is invisible until a dtype that should have had its own case arrives.
+
+Evidence:
+- gitcode.com/cann/ops-transformer abe060f33922 (2026-05-05; https://gitcode.com/cann/ops-transformer/commit/abe060f3392205f9127ab5b8065bdf7c5c8b0cd9)
+
+Distilled from: ops-transformer:ot-mc2-bias-type-trait-fallback

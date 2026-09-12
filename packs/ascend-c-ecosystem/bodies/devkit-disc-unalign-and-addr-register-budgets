@@ -1,0 +1,7 @@
+Evidence:
+- gitcode.com/cann/asc-devkit issue 1087 (2026-07-03; https://gitcode.com/cann/asc-devkit/issues/1087)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API (2026-07-03; https://gitcode.com/cann/asc-devkit/tree/master/docs/zh/api/SIMD-API)
+- gitcode.com/cann/cann-samples Samples/1_Features/hardware_features/simd_vf_constraints/README.md@55f9724bd5 (2026-06-17; https://gitcode.com/cann/cann-samples/blob/master/Samples/1_Features/hardware_features/simd_vf_constraints/README.md)
+- gitcode.com/cann/cann-samples Samples/2_Performance/gelu_eltwise_regbase_story/README.md@a67b7899ac (2026-07-28; https://gitcode.com/cann/cann-samples/blob/master/Samples/2_Performance/gelu_eltwise_regbase_story/README.md)
+
+Distilled from: discussions-math-catlass:devkit-disc-unalign-and-addr-register-budgets, samples-and-community:cannsamples-vf-register-limits

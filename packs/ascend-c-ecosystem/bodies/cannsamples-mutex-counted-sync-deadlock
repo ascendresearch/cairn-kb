@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+// Migrate only edges with exactly one Lock and one Unlock per side per round.
+// Keep SetFlag/WaitFlag where a producer sets twice (or a consumer waits twice) per round.
+```
+
+Why: Mutex encodes ownership (locked or unlocked); an event flag is a counter, so a protocol that relies on two sets before a wait has no mutex equivalent.
+
+Evidence:
+- gitcode.com/cann/cann-samples 813e5ba7cc (2026-09-03; https://gitcode.com/cann/cann-samples/commit/813e5ba7ccb95c033603be1ec90f492c03ce023d)
+
+Distilled from: samples-and-community:cannsamples-mutex-counted-sync-deadlock

@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+if (GetBlockIdx() >= GetBlockNum()) return;           // launch guard
+if (GetBlockIdx() >= tiling.usedCoreNum) return;       // not '>'
+int64_t yEnd = yOffsetBase + curCoreElements - 1;      // inclusive end
+```
+
+Why: usedCoreNum is a count; valid block indices run from 0 to usedCoreNum - 1.
+
+Evidence:
+- gitcode.com/cann/ops-nn 84893b2f70bb43620b563f7280b4b776012e4f0a (2026-06-10; https://gitcode.com/cann/ops-nn/commit/84893b2f70bb43620b563f7280b4b776012e4f0a)
+- gitcode.com/cann/ops-nn 648dd5a5bece6ebc370d8d9541c4e99b9297dde0 (2026-05-14; https://gitcode.com/cann/ops-nn/commit/648dd5a5bece6ebc370d8d9541c4e99b9297dde0)
+- cann/ops-cv 5a9f8d936ff8bcebaed2058a40d6966cdb9bcd78 (2026-08-13; https://gitcode.com/cann/ops-cv/commit/5a9f8d936ff8bcebaed2058a40d6966cdb9bcd78)
+- gitee.com/ascend/samples d170b6fd19 (2025-09-15; https://gitee.com/ascend/samples/commit/d170b6fd195454f89da52074a060a7eb2a7aae14)
+- gitee.com/ascend/samples 8bdb3362bb (2025-02-17; https://gitee.com/ascend/samples/commit/8bdb3362bbce27a2214cf71cedc729fa30e8fb13)
+
+Distilled from: ops-nn:nn-mem-idle-core-guard-off-by-one, ops-math-cv:off-by-one-idle-core-guard, samples-and-community:samples-matmul-idle-cores-must-return

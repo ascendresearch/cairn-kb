@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+if constexpr (sizeof(Value) < 4)       return NarrowCas(addr, empty, desired);   // 16-bit emulated
+else if constexpr (sizeof(Value) <= 8) return PackCas(addr, empty, desired);     // 1 CAS on packed (k,v)
+else {                                                                          // >8B
+  auto old = AtomicCasWrap(&addr->first, emptyKey, desired.first);
+  if (old == emptyKey) { addr->second = desired.second; return SUCCESS; }       // dependent plain store
+  return old == desired.first ? DUPLICATE : FAILED;
+}
+// reader of a >8B slot: spin until payload != sentinel (volatile GM load)
+```
+
+Why: Every open-addressing insert needs at least one atomic arbitration per key; packing reaches that minimum and the dependent store keeps it at one for wide slots.
+
+Evidence:
+- gitcode.com/cann/ops-collections docs/DynamicMap_design.md:250-262 (2026-07-07; https://gitcode.com/cann/ops-collections/blob/master/docs/DynamicMap_design.md)
+- gitcode.com/cann/ops-collections include/detail/open_addressing/open_addressing_ref_impl.h (2026-08-26; https://gitcode.com/cann/ops-collections/blob/master/include/detail/open_addressing/open_addressing_ref_impl.h)
+- gitcode.com/cann/ops-collections 22bcb3b (2026-07-01; https://gitcode.com/cann/ops-collections/commit/22bcb3bb279749597fdef57f85879219a4eaecd4)
+
+Distilled from: more-operator-libraries:coll-cas-slot-claim-by-slot-width

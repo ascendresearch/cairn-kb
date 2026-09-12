@@ -1,0 +1,24 @@
+Pattern:
+
+```cpp
+// host
+auto* t = context->GetTilingData<MyTilingData>();
+t->totalLength = n; t->tileNum = TILE_NUM;
+context->SetTilingKey(GET_TPL_TILING_KEY(schMode, dType));
+context->SetBlockDim(usedCores);
+// kernel
+template <uint64_t schMode, uint64_t dType>
+__global__ __aicore__ void my_op(GM_ADDR x, GM_ADDR y, GM_ADDR ws, GM_ADDR tiling) {
+  REGISTER_TILING_DEFAULT(MyTilingData);
+  GET_TILING_DATA_WITH_STRUCT(MyTilingData, td, tiling);
+  if constexpr (dType == TPL_FP32) { ... } }
+```
+
+Why: Template-parameter keys let the compiler build one specialised binary per branch instead of branching at run time.
+
+Evidence:
+- gitcode.com/cann/ops-nn docs/zh/develop/aicore_develop_guide.md (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/docs/zh/develop/aicore_develop_guide.md)
+- gitcode.com/cann/ops-nn activation/gelu/op_host/arch35/gelu_tiling_arch35.cpp (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/activation/gelu/op_host/arch35/gelu_tiling_arch35.cpp)
+- gitcode.com/cann/ops-nn activation/softmax_v2/op_host/arch35/softmax_v2_ar_full_load_tiling.cpp (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/activation/softmax_v2/op_host/arch35/softmax_v2_ar_full_load_tiling.cpp)
+
+Distilled from: ops-nn:nn-tiling-data-reaches-kernel

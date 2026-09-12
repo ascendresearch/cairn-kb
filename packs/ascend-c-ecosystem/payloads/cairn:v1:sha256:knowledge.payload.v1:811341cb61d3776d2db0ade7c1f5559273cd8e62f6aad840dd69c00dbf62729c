@@ -1,0 +1,12 @@
+Pattern:
+
+```cpp
+if (gradShape == selfShape) mode = ONEDIM;                 // collapse all axes
+else mode = PickBroadcastMode(brcAxisFlags, tileElems);   // NONE / NDDMA / DATACOPYPAD / UB
+// kernel: TQue<VECIN, 2> instead of TBuf + manual SetFlag/WaitFlag
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn !7600 (2026-07-16; https://gitcode.com/cann/ops-nn/merge_requests/7600)
+
+Distilled from: discussions-ops-nn:nnd-mr-broadcast-mode-and-onedim-fastpath

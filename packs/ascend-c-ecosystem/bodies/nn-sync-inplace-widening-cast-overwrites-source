@@ -1,0 +1,22 @@
+Pattern:
+
+```cpp
+uint32_t castSrc = tileLength * sizeof(float) / sizeof(T);   // upper half
+DataCopyPad(buf[castSrc], xGm[off], copyParams, padParams);  // T data
+que.EnQue<T>(buf); buf = que.DeQue<T>();
+LocalTensor<float> f = buf.template ReinterpretCast<float>();
+Cast(f, buf[castSrc], RoundMode::CAST_NONE, n);   // dst starts at 0
+// simplest: widen into a separate TBuf, never a partially overlapping view
+```
+
+Why: Vector Cast processes the data in repeats; once the destination region overlaps unread source bytes, later repeats read already-converted data.
+
+Evidence:
+- gitcode.com/cann/ops-nn 8636fb4ddf0287fc282dabe4ffd059f926d9369a (2026-08-13; https://gitcode.com/cann/ops-nn/commit/8636fb4ddf0287fc282dabe4ffd059f926d9369a)
+- gitcode.com/cann/ops-nn 7df93a44a1c411693166e551d0a73fc0d398b339 (2026-08-21; https://gitcode.com/cann/ops-nn/commit/7df93a44a1c411693166e551d0a73fc0d398b339)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/03-5-Atan2/StarLight/code/op_kernel/atan2.h (2026-05-07; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/03-5-Atan2/StarLight/code/op_kernel/atan2.h)
+- gitcode.com/cann/cann-ops-competitions 45fbece (2026-05-07; https://gitcode.com/cann/cann-ops-competitions/commit/45fbece)
+- gitcode.com/cann/ops-nn ae5c7ae521 (2026-08-01; https://gitcode.com/cann/ops-nn/commit/ae5c7ae521)
+- gitcode.com/cann/ops-nn 7df93a44a1 (2026-08-21; https://gitcode.com/cann/ops-nn/commit/7df93a44a1)
+
+Distilled from: cannbot:cannbot-inplace-widening-cast-unmatched-waitflag, competitions:comp-case-literal-tbe-port-of-atan2-and-in-place-widening-cast, ops-nn:nn-sync-inplace-widening-cast-overwrites-source

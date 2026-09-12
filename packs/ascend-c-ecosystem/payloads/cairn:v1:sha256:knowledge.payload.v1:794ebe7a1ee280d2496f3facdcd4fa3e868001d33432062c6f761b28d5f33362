@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+// anti-pattern
+for (i..n) { v = ub.GetValue(i); if (v <= p) continue;
+  s.SetValue(0, v); SToMTE3Sync(); DataCopyPad(gm[idx.GetValue(i)], s, {1,4,0,0,0}); MTE3ToSSync(); }
+// instead: vector Compare/Select into a keep-mask over the row, one contiguous DataCopyPad
+```
+
+Evidence:
+- vllm-project/vllm-ascend issue #10821 (2026-06-23; https://github.com/vllm-project/vllm-ascend/issues/10821)
+- vllm-project/vllm-ascend 96309e2b7 (2026-01-26; https://github.com/vllm-project/vllm-ascend/commit/96309e2b7)
+- vllm-project/vllm-ascend 4f4049497 (2026-07-23; https://github.com/vllm-project/vllm-ascend/commit/4f4049497)
+- vllm-project/vllm-ascend PR #12232 (2026-07-23; https://github.com/vllm-project/vllm-ascend/pull/12232)
+
+Distilled from: model-adaptation:per-element-scalar-scatter-with-sync-is-1000x-slower

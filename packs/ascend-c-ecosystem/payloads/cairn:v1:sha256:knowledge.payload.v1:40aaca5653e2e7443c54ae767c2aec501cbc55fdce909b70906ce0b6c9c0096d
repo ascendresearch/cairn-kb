@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+__simt_callee__ __aicore__ inline void AtomicMaxU64(__gm__ uint64_t* p, uint64_t v) {
+  uint64_t old = *p;
+  while (old < v) {
+    uint64_t seen = Simt::AtomicCas(p, old, v);
+    if (seen == old) break;
+    old = seen;
+  }
+}
+// launch with LAUNCH_BOUND(512)
+```
+
+Why: CUDA code uses 64-bit atomicMax and large blocks freely; both compile on dav-3510 and misbehave only on the device.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/ops-easyasc-dsl/agent/references/constraints/a5.md@2c9e9a42 (2026-08-13; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ops-easyasc-dsl/agent/references/constraints/a5.md)
+
+Distilled from: cannbot-skills:cbs-simt-2048-threads-runtime-limit-and-64bit-atomicmax

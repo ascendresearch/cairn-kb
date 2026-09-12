@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+TQue<QuePosition::VECOUT, 2> outQ;        // kernel: results go through a VECOUT queue
+y = torch.full_like(ref, float('nan'))    # host: sentinel, not zeros
+kernel(x, y); unwritten = int(torch.isnan(y).sum())
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-precision-debug/SKILL.md@fec02a91 (2026-04-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-precision-debug/SKILL.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-precision-debug/references/ascendc-dumptensor-refs/error-patterns.md@7b589152 (2026-06-05; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-precision-debug/references/ascendc-dumptensor-refs/error-patterns.md)
+- gitcode.com/cann/cannbot-skills plugins-community/catlass-dsl-generator/knowledge/debug/runtime-and-correctness.md@c9104b0e (2026-08-21; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/catlass-dsl-generator/knowledge/debug/runtime-and-correctness.md)
+
+Distilled from: cannbot-skills:cbs-output-equals-input-or-never-written

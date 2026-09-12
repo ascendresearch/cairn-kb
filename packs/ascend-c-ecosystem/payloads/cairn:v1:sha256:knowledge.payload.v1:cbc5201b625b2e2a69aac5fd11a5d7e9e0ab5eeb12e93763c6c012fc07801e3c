@@ -1,0 +1,12 @@
+Pattern:
+
+```cpp
+roof = hbm_bytes_per_s(device)           # from the platform, not a guess
+bw   = bytes_moved / kernel_time           # read + write, device-side time (msprof)
+assert bw <= 1.05 * roof, 'L2 residency or timer gap: rotate buffers > 2x L2, time on device'
+```
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/02-16-ReluGradV2/HKUST复仇者/docs/self_validation_report.md (2026-06-29; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/02-16-ReluGradV2/HKUST%E5%A4%8D%E4%BB%87%E8%80%85/docs/self_validation_report.md)
+
+Distilled from: competitions:comp-case-bandwidth-above-hbm-roof-is-a-measurement-defect

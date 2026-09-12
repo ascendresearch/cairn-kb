@@ -1,0 +1,6 @@
+Why: Mapping current pc minus start pc to a source line finds the faulting copy or vector instruction; section 5 exposes the tiling the kernel actually received, which separates host-tiling bugs from kernel bugs.
+
+Evidence:
+- gitcode.com/cann/docs docs/zh/troubleshooting/single_operator_run_error.md:17-80 @3eee588 (2026-08-28; https://gitcode.com/cann/docs/blob/master/docs/zh/troubleshooting/single_operator_run_error.md#L17)
+
+Distilled from: tools-and-tests:tt-docs-msaicerr-info-txt-pc-to-source-line

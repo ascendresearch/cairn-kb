@@ -1,0 +1,23 @@
+Pattern:
+
+```cpp
+# op_host/CMakeLists.txt
+- set(SUPPORT_TILING_DIR "arch22" "arch22" "arch35" "arch22" "arch22")
++ set(SUPPORT_TILING_DIR "arch22" "arch22" "arch22" "arch22" "arch22")
+# op_kernel/CMakeLists.txt: drop KERNEL_SRC arch35/foreach_copy.cpp, add ascend950 to the common kernel
+// removed per-element SIMT body:
+for (e = coreStart + tid; e < coreEnd; e += 2048) {
+    for (i = 0; i < tensorNum; ++i) { if (e < prefix + numels[i]) { t = i; break; } prefix += numels[i]; }
+    SimtGetTensorAddr<T>(yList, t)[e - prefix] = SimtGetTensorAddr<T>(xList, t)[e - prefix];
+}
+```
+
+Why: Contiguous copies are DMA work; per-element SIMT GM access with a per-element index search wastes bandwidth and issue slots, and a data-movement operator depends only on element width.
+
+Evidence:
+- gitcode.com/cann/ops-nn 282cb583d6 (2026-06-03; https://gitcode.com/cann/ops-nn/commit/282cb583d6)
+- gitcode.com/cann/ops-nn 647f71fa7e (2026-07-08; https://gitcode.com/cann/ops-nn/commit/647f71fa7e)
+- gitcode.com/cann/ops-math 1d0545b9cb (2026-06-25; https://gitcode.com/cann/ops-math/commit/1d0545b9cb)
+- gitcode.com/cann/ops-math 09f5167234 (2026-07-24; https://gitcode.com/cann/ops-math/commit/09f5167234)
+
+Distilled from: cannbot:cannbot-simt-for-contiguous-copy, cannbot:cannbot-narrow-dtype-set-new-kernel

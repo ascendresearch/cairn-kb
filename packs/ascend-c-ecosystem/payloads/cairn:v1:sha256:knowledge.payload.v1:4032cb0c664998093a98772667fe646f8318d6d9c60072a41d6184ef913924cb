@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+// before: for (int i = 0; i < n; ++i) y[i] = (x[i] - mean) * invStd * w + b;
+AscendC::Adds<float>(y, x, -mean, n);
+AscendC::Muls<float>(y, y, invStd, n);
+AscendC::Muls<float>(y, y, w, n);
+AscendC::Adds<float>(y, y, b, n);
+// before: for (i) sum += x[i];
+AscendC::ReduceSum<float, true>(out, x, work, n);   // then a V_S event and one GetValue(0)
+```
+
+Why: A scalar loop issues one element per scalar instruction where one vector instruction covers 64 fp32 lanes.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/ops-perf-evolution/skills/evolution-knowledge/references/a3/optimization_patterns/scalar_to_vector.md@453efc9f (2026-07-21; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ops-perf-evolution/skills/evolution-knowledge/references/a3/optimization_patterns/scalar_to_vector.md)
+- gitcode.com/cann/cannbot-skills plugins-community/ops-perf-evolution/skills/evolution-knowledge/references/a3/proven_solutions/INDEX.md@453efc9f (2026-07-21; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ops-perf-evolution/skills/evolution-knowledge/references/a3/proven_solutions/INDEX.md)
+
+Distilled from: cannbot-skills:cbs-perf-scalar-loop-to-vector-measured-910b2c

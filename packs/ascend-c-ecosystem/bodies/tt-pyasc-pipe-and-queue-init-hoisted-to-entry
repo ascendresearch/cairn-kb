@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+TPipe pipe; TQue<QuePosition::VECIN, 2> inQ; TBuf<QuePosition::VECCALC> tmp;
+pipe.InitBuffer(inQ, 2, tileBytes); pipe.InitBuffer(tmp, tileBytes);   // once, at entry
+auto t = tmp.Get<float>();                                              // once
+for (int i = 0; i < tiles; ++i) { auto x = inQ.AllocTensor<float>(); /* ... */ inQ.FreeTensor(x); }
+```
+
+Evidence:
+- gitcode.com/cann/pyasc include/ascir/Dialect/Asc/Transforms/Passes.td#87-115 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/include/ascir/Dialect/Asc/Transforms/Passes.td#L87)
+- gitcode.com/cann/pyasc include/ascir/Dialect/Asc/Transforms/Passes.td#272-282 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/include/ascir/Dialect/Asc/Transforms/Passes.td#L272)
+- gitcode.com/cann/pyasc lib/Dialect/Asc/Transforms/HoistQueBind.cpp @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/lib/Dialect/Asc/Transforms/HoistQueBind.cpp)
+- gitcode.com/cann/pyasc examples/07_swiglu/README.md#78 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/examples/07_swiglu/README.md#L78)
+- gitcode.com/cann/ops-multimodal-fusion agent/skills/repo-coding-rules/references/R3-TPipe禁止成员变量.md (2026-07-21; https://gitcode.com/cann/ops-multimodal-fusion/blob/master/agent/skills/repo-coding-rules/references/R3-TPipe禁止成员变量.md)
+- gitcode.com/cann/ops-multimodal-fusion applications/llm/sinc/arch35/sinc.asc:270-285 (2026-06-29; https://gitcode.com/cann/ops-multimodal-fusion/blob/master/applications/llm/sinc/arch35/sinc.asc)
+
+Distilled from: tools-and-tests:tt-pyasc-pipe-and-queue-init-hoisted-to-entry, more-operator-libraries:mmf-repo-rule-tpipe-member-is-convention

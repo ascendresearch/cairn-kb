@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+export ASCEND_LOG_PRINT_TO_STDOUT=1    # current name
+export ASCEND_SLOG_PRINT_TO_STDOUT=1   # deprecated name
+```
+
+Evidence:
+- gitcode.com/cann/docs bdf3e11 (2026-08-19; https://gitcode.com/cann/docs/commit/bdf3e11)
+- gitcode.com/cann/docs docs/zh/env-vars/README.md:44-45 @6e23e29 (2026-09-04; https://gitcode.com/cann/docs/blob/master/docs/zh/env-vars/README.md#L44)
+- gitcode.com/cann/docs docs/zh/ops-lib/appendix/faq_get_aclnn_call_logs.md:5-33 @bdf3e11 (2026-08-19; https://gitcode.com/cann/docs/blob/master/docs/zh/ops-lib/appendix/faq_get_aclnn_call_logs.md#L5)
+- gitcode.com/cann-agent/skills skills/cann-log-analysis/collect-skill/references/plog-collection.md (2026-03-26; https://gitcode.com/cann-agent/skills/blob/cf0b40e2d10d55933c37bdc6b5f01298bc9e0134/skills/cann-log-analysis/collect-skill/references/plog-collection.md)
+- gitcode.com/cann-agent/skills skills/cann-log-analysis/eval-skill/references/cases.md (2026-08-02; https://gitcode.com/cann-agent/skills/blob/cf0b40e2d10d55933c37bdc6b5f01298bc9e0134/skills/cann-log-analysis/eval-skill/references/cases.md)
+
+Distilled from: tools-and-tests:tt-docs-log-stdout-env-renamed, vendor-agent-skills:vas-plog-location-level-rotation

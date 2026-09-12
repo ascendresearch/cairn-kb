@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+constexpr int TILE = 32, PAD = 2;
+__ubuf__ float tile[2][TILE][TILE + PAD];  // +2 columns: a column read hits different subbanks; x2 = double buffer
+// read GM row-contiguous into tile[buf][ty][tx]; write GM row-contiguous from tile[buf][tx][ty]
+```
+
+Why: Non-contiguous GM writes waste bandwidth, and a column read of a 32-float-wide UB tile maps every element to the same subbank.
+
+Evidence:
+- gitcode.com/cann/asc-devkit examples/03_simt_api/03_best_practices/00_memory_optimizations/matrix_transpose_practice/README.md (2026-09-11; https://gitcode.com/cann/asc-devkit/blob/master/examples/03_simt_api/03_best_practices/00_memory_optimizations/matrix_transpose_practice/README.md)
+- gitcode.com/cann/asc-devkit feac17bb42f1b77581331ec326d7a0069081808b (2026-05-14; https://gitcode.com/cann/asc-devkit/commit/feac17bb42f1b77581331ec326d7a0069081808b)
+
+Distilled from: api-and-templates:devkit-commits-simt-transpose-numbers

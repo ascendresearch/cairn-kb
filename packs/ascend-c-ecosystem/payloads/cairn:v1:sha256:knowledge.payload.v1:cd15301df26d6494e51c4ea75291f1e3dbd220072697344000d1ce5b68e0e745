@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+#if defined(__NPU_ARCH__) && __NPU_ARCH__ == 3510
+static constexpr uint8_t  SYNC_MODE_AIV_TO_AIC  = 4U;
+static constexpr uint16_t SYNC_FLAG_AIV1_OFFSET = 16U;
+#else
+static constexpr uint8_t  SYNC_MODE_AIV_TO_AIC  = 2U;
+static constexpr uint16_t SYNC_FLAG_AIV1_OFFSET = 0U;
+#endif
+static constexpr uint8_t SYNC_MODE_AIC_TO_AIV = 2U;   // same on both
+static constexpr uint8_t SYNC_MODE_AIC_BARRIER = 0U;  // AIC-to-AIC barrier
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer 1ae37e683394b998a6ec7dae1c24c0affda56f13 (2026-07-20; https://gitcode.com/cann/ops-transformer/commit/1ae37e683394b998a6ec7dae1c24c0affda56f13)
+- gitcode.com/cann/ops-transformer mc2/allto_allv_quant_grouped_mat_mul/op_kernel/mc2_templates/common/a2av_common_tiling.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/mc2/allto_allv_quant_grouped_mat_mul/op_kernel/mc2_templates/common/a2av_common_tiling.h)
+- gitcode.com/cann/ops-transformer mhc/mhc_pre_sinkhorn/op_kernel/arch35/mhc_pre_sinkhorn_cube_compute_arch35.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/mhc/mhc_pre_sinkhorn/op_kernel/arch35/mhc_pre_sinkhorn_cube_compute_arch35.h)
+
+Distilled from: ops-transformer:ot-a35-crosscore-mode-and-flag-offset-differ-by-arch

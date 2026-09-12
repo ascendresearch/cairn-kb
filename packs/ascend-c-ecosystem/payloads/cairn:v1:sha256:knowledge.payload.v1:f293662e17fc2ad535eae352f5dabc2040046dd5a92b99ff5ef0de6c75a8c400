@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+do {
+  CopyGm2Ub(buf, gmDst[offset], 1, UB_ALIGN);
+  SetFlag<HardEvent::MTE2_S>(E0); WaitFlag<HardEvent::MTE2_S>(E0);  // was PIPE_ALL
+} while (buf(0) != 0xffffffff);
+CopyUb2Gm(gmDst[offset], zeroBuf, 1, UB_ALIGN);   // consume-and-clear the flag
+ctr.ReinterpretCast<int64_t>().SetValue(0, (int64_t)(uint32_t)state);   // 64-bit flag word
+```
+
+Why: Nothing resets GM between launches; a flag that is never cleared is already set for the next call.
+
+Evidence:
+- gitcode.com/cann/ops-transformer 31e0dca050eb (2026-06-16; https://gitcode.com/cann/ops-transformer/commit/31e0dca050eb8b4bff1bb504ac26eff1abadc3dc)
+- gitcode.com/cann/ops-transformer 39a1df4a3f67 (2026-08-29; https://gitcode.com/cann/ops-transformer/commit/39a1df4a3f67e7c17b216f28ffd8cf08cd583dd7)
+
+Distilled from: ops-transformer:ot-mc2-stale-flags-on-communicator-reuse

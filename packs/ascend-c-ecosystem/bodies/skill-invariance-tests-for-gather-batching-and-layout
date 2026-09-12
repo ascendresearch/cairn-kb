@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+ref = run(q, kv, idx, alloc=contiguous)
+for alloc in (fragmented, reversed_pairs): assert sha256(run(q, kv, idx, alloc)) == sha256(ref)
+assert eq(run_single(req), run_batch([req, other], take=0))
+```
+
+Why: Gather order, tiling choice and layout bugs change rounding or addresses without changing results on the default test configuration.
+
+Evidence:
+- github.com/vllm-project/vllm-ascend issue #14013 (2026-08-11; https://github.com/vllm-project/vllm-ascend/issues/14013)
+- github.com/vllm-project/vllm-ascend issue #9496 (2026-05-24; https://github.com/vllm-project/vllm-ascend/issues/9496)
+- github.com/sgl-project/sgl-kernel-npu issue #640 (2026-07-30; https://github.com/sgl-project/sgl-kernel-npu/issues/640)
+- github.com/sgl-project/sgl-kernel-npu issue #709 (2026-08-16; https://github.com/sgl-project/sgl-kernel-npu/issues/709)
+
+Distilled from: discussions-model-and-community:skill-invariance-tests-for-gather-batching-and-layout

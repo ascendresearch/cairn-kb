@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+uint32_t tiles = CeilDiv(m, baseM);
+uint32_t bal   = CeilAlign(CeilDiv(m, tiles), 16u);
+if (bal >= CUBE_BLOCK && bal < baseM) baseM = bal;   // same tile count, no thin tail
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer 14672ac89a0d (2026-09-10; https://gitcode.com/cann/ops-transformer/commit/14672ac89a0d0b7da447bcd81b1a066fd780a4c6)
+- gitcode.com/cann/ops-transformer !10245 (2026-08-18; https://gitcode.com/cann/ops-transformer/merge_requests/10245)
+- gitcode.com/cann/ops-transformer !9725 (2026-08-06; https://gitcode.com/cann/ops-transformer/merge_requests/9725)
+
+Distilled from: discussions-ops-transformer:dot-balance-baseM-to-avoid-thin-tail-tiles

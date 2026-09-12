@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+template <typename IdxType>
+__aicore__ inline IdxType FloorT(float x) { return static_cast<IdxType>(static_cast<int32_t>(x)); }
+// tiling: idxUseInt32 = xShape.GetShapeSize() <= INT32_MAX && yShape.GetShapeSize() <= INT32_MAX;
+if constexpr (idxInt32) { Kernel<T, int32_t> op; op.Process(); }
+else                    { Kernel<T, int64_t> op; op.Process(); }
+```
+
+Why: The scalar unit issues the addresses for every DMA burst; slow scalar code starves the MTE pipes.
+
+Evidence:
+- cann/ops-cv ddfb1c6aa27f87aa8c899783183ca9fc25902231 (2026-08-25; https://gitcode.com/cann/ops-cv/commit/ddfb1c6aa27f87aa8c899783183ca9fc25902231)
+
+Distilled from: ops-math-cv:int64-float-conversion-is-software-emulated

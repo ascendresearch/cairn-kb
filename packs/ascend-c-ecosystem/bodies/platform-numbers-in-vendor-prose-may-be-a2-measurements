@@ -1,0 +1,7 @@
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/triton-latency-optimizer/ (the claim: "48 cores" unqualified; the Ascend C skills are per-arch at HEAD)
+- gitcode.com/cann/cannbot-skills radix_sort.md:324 (the claim: RadixTopK 1.79x; line 5 of the file declares A2-only validation, so it is qualified at file level, not at the number)
+- vendor-doc cannbot-skills ops/npu-arch/references/npu-hardware-params.md (per-arch, whitepaper-backed) (UB 248 KB usable on 950)
+- vendor-code catlass include/catlass/arch/arch.hpp (per-arch budgets)
+
+Distilled from: central:refuted-claims:vendor-a2-numbers-presented-without-arch

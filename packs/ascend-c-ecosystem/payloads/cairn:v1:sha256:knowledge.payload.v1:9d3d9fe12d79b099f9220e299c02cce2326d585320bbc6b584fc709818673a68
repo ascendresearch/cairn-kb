@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+uint32_t bytes = n * sizeof(T);
+if (bytes % 32 == 0) {
+  AscendC::DataCopy(xLocal, xGm, n);
+} else {
+  AscendC::DataCopyExtParams p{1, bytes, 0, 0, 0};
+  AscendC::DataCopyPad(xLocal, xGm, p, AscendC::DataCopyPadExtParams<T>{true, 0, 0, static_cast<T>(0)});
+}
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit impl/basic_api/kernel_operator_data_copy_intf_impl.h:826-840 (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/impl/basic_api/kernel_operator_data_copy_intf_impl.h)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/memory_vector_compute/data_move/DataCopy_GMAndUB_continuous.md (2026-08-31; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/memory_vector_compute/data_move/DataCopy_GMAndUB_continuous.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/operator_practice/simd_operator_impl/vector_programming/unaligned_scenario.md (2026-08-18; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/operator_practice/simd_operator_impl/vector_programming/unaligned_scenario.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-math.jsonl@1f6b39bf (2026-09-03; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-math.jsonl)
+- gitcode.com/cann/cannbot-skills ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/clean/ops-math.jsonl@1f6b39bf (2026-09-03; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/clean/ops-math.jsonl)
+
+Distilled from: api-and-templates:datacopy-count-rounds-down-silently, cannbot-skills:cbs-datacopy-unaligned-count-direction-conflict

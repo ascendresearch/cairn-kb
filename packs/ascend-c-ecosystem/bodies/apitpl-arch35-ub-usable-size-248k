@@ -1,0 +1,26 @@
+Pattern:
+
+```cpp
+uint64_t ub; ascendcPlatform.GetCoreMemSize(platform_ascendc::CoreMemType::UB, ub);   // upper bound
+uint32_t aiv = ascendcPlatform.GetCoreNumAiv();
+int64_t budget = (int64_t)ub - reserved;   // margin for static and debug use
+```
+
+Why: Reserved regions share the physical UB with user buffers; a tiling sized for the nominal figure overflows into them.
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/advanced_programming/hardware_implementation/architecture_spec/npu_arch_3510.md (2026-09-02; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/advanced_programming/hardware_implementation/architecture_spec/npu_arch_3510.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/cross_gen_migration_guide/instructions_for_new_features/3510_new_features.md (2026-09-02; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/cross_gen_migration_guide/instructions_for_new_features/3510_new_features.md)
+- gitcode.com/cann/asc-devkit 21b401cc454cd9a3dd8cc4cc684ef503eb871abf (2026-07-09; https://gitcode.com/cann/asc-devkit/commit/21b401cc454cd9a3dd8cc4cc684ef503eb871abf)
+- gitcode.com/cann/asc-devkit docs/zh/guide/cross_gen_migration_guide/overview.md (2026-08-18; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/cross_gen_migration_guide/overview.md)
+- gitcode.com/cann/asc-devkit examples/05_simd_simt_hybrid/01_trouble_shooting/simd_simt_ub_usage_limit/README.md (2026-09-11; https://gitcode.com/cann/asc-devkit/blob/master/examples/05_simd_simt_hybrid/01_trouble_shooting/simd_simt_ub_usage_limit/README.md)
+- gitcode.com/cann/asc-devkit 22cbb4a4950f1c4d9053e4b9b77acbcb6b07287f (2026-08-25; https://gitcode.com/cann/asc-devkit/commit/22cbb4a4950f1c4d9053e4b9b77acbcb6b07287f)
+- gitcode.com/cann/asc-devkit 92ae231200c9cebbfac518d14a09edf9d8c2d309 (2026-07-14; https://gitcode.com/cann/asc-devkit/commit/92ae231200c9cebbfac518d14a09edf9d8c2d309)
+- gitcode.com/cann/asc-devkit 208a393ab63835b0d922ca3ac531bcb052bf2009 (2026-02-26; https://gitcode.com/cann/asc-devkit/commit/208a393ab63835b0d922ca3ac531bcb052bf2009)
+- gitcode.com/cann/asc-devkit 365e165d4963395f25ef12f1cb8b37f92efdc8ef (2026-09-03; https://gitcode.com/cann/asc-devkit/commit/365e165d4963395f25ef12f1cb8b37f92efdc8ef)
+- gitcode.com/cann/cannbot-skills ops/npu-arch/references/npu-arch-guide.md@5c843b8a (2026-05-14; https://gitcode.com/cann/cannbot-skills/blob/master/ops/npu-arch/references/npu-arch-guide.md)
+- gitcode.com/cann/ops-nn docs/zh/develop/aicore_develop_guide.md (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/docs/zh/develop/aicore_develop_guide.md)
+- gitcode.com/cann/ops-nn activation/gelu/op_host/arch35/gelu_tiling_arch35.cpp (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/activation/gelu/op_host/arch35/gelu_tiling_arch35.cpp)
+- gitcode.com/cann/ops-nn activation/softmax_v2/op_host/arch35/softmax_v2_ar_full_load_tiling.cpp (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/activation/softmax_v2/op_host/arch35/softmax_v2_ar_full_load_tiling.cpp)
+
+Distilled from: api-and-templates:apitpl-arch35-ub-usable-size-248k, cannbot-skills:cbs-a5-ub-512kb-whitepaper-is-per-core-group, ops-nn:nn-tiling-platform-query-ub-core

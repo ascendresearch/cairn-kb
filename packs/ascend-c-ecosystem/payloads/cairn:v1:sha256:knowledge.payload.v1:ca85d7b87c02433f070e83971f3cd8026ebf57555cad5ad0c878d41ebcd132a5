@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+if ASCEND_IS_AIV { return; }
+...
+if (GetBlockIdx() >= tiling.usedCoreNum) {
+    for (uint32_t i = 0; i < tileCnt; i++) {
+        CrossCoreSetFlag<0x0, PIPE_FIX>(0x8);   // keep barrier count balanced
+        CrossCoreWaitFlag(0x8);
+    }
+    return;
+}
+...
+CrossCoreSetFlag<0x0, PIPE_FIX>(0x8); CrossCoreWaitFlag(0x8);   // replaces SyncAll()
+```
+
+Evidence:
+- gitee.com/ascend/samples 98ce40fb7d (2025-01-06; https://gitee.com/ascend/samples/commit/98ce40fb7d32108fe4b82293fb04904fe1341201)
+
+Distilled from: samples-and-community:samples-mc2-aic-only-sync-crosscore-not-syncall

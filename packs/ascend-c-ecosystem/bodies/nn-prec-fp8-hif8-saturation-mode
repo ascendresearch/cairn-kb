@@ -1,0 +1,28 @@
+Pattern:
+
+```cpp
+#define FLOAT_OVERFLOW_MODE_CTRL 60
+constexpr AscendC::MicroAPI::CastTrait kF32ToF8 = {AscendC::MicroAPI::RegLayout::ZERO,
+    AscendC::MicroAPI::SatMode::SAT, AscendC::MicroAPI::MaskMergeMode::ZEROING, AscendC::RoundMode::CAST_RINT};
+#if (__NPU_ARCH__ == 3510)
+int64_t ori = AscendC::GetCtrlSpr<FLOAT_OVERFLOW_MODE_CTRL, FLOAT_OVERFLOW_MODE_CTRL>();
+AscendC::SetCtrlSpr<FLOAT_OVERFLOW_MODE_CTRL, FLOAT_OVERFLOW_MODE_CTRL>(0);  // enable SatMode control
+#endif
+// ... kernel body ...
+#if (__NPU_ARCH__ == 3510)
+AscendC::SetCtrlSpr<FLOAT_OVERFLOW_MODE_CTRL, FLOAT_OVERFLOW_MODE_CTRL>(ori);
+#endif
+```
+
+Why: The global overflow-mode bit overrides per-instruction saturation, so SatMode::SAT alone is not enough for FP8/HIF8.
+
+Evidence:
+- gitcode.com/cann/ops-nn 54622fe5286860097127adf11bcb1215393e5a72 (2026-04-24; https://gitcode.com/cann/ops-nn/commit/54622fe5286860097127adf11bcb1215393e5a72)
+- gitcode.com/cann/ops-nn 7d116e1e9f921400f0f87e23bc3e35a8a7b75ab5 (2026-05-07; https://gitcode.com/cann/ops-nn/commit/7d116e1e9f921400f0f87e23bc3e35a8a7b75ab5)
+- gitcode.com/cann/ops-nn 3c60192e868ca21c7a21d34c61f35b5bba65758c (2026-05-07; https://gitcode.com/cann/ops-nn/commit/3c60192e868ca21c7a21d34c61f35b5bba65758c)
+- gitcode.com/cann/ops-nn 4061b672441419c3cfee7d38f6c8eeca5b70b733 (2026-04-17; https://gitcode.com/cann/ops-nn/commit/4061b672441419c3cfee7d38f6c8eeca5b70b733)
+- gitcode.com/cann/ops-transformer 95f1ea9b141e0bbd5ce973ab62f6c7594412e456 (2026-05-13; https://gitcode.com/cann/ops-transformer/commit/95f1ea9b141e0bbd5ce973ab62f6c7594412e456)
+- gitcode.com/cann/ops-transformer d0a870ea2350d6e3bfeec778ca75109ff2ee7620 (2026-01-29; https://gitcode.com/cann/ops-transformer/commit/d0a870ea2350d6e3bfeec778ca75109ff2ee7620)
+- gitcode.com/cann/ops-transformer moe/moe_init_routing_v3/op_kernel/moe_init_routing_v3_apt.cpp (2026-09-11; https://gitcode.com/cann/ops-transformer/blob/master/moe/moe_init_routing_v3/op_kernel/moe_init_routing_v3_apt.cpp)
+
+Distilled from: ops-nn:nn-prec-fp8-hif8-saturation-mode, ops-transformer:ot-moe-saturating-cast

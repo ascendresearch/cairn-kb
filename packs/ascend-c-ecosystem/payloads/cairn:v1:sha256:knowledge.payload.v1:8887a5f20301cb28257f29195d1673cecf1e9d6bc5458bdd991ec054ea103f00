@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+bool IsCapable() {
+  int64_t rivalCores = EstimateCores_RA(aDim, coreNum);   // the rival's own formula
+  return rivalCores < coreNum || r1Dim > LONG_R_FACTOR * coreNum;
+}
+```
+
+Why: A template that splits only along one axis cannot use more cores than there are slices of that axis.
+
+Evidence:
+- gitcode.com/cann/ops-nn cfa80545e52294161b3cec8504613b33d9bb812b (2026-07-27; https://gitcode.com/cann/ops-nn/commit/cfa80545e52294161b3cec8504613b33d9bb812b)
+
+Distilled from: ops-nn:nn-perf-route-template-by-core-utilisation

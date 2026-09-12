@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+workspaceExt = CeilAlign(size_t(coreNum * sizeof(int64_t)), size_t(64));   // host
+initLen = CeilAlign(realCoreNum, int32_t(32 / sizeof(int64_t)));            // kernel
+Duplicate<int64_t>(initBuf, INIT_VALUE, initLen);
+DataCopy(workspaceGm, initBuf, initLen);
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn 6f2c99daa49497580c42e4acf2111e2d76ce2f4d (2026-04-10; https://gitcode.com/cann/ops-nn/commit/6f2c99daa49497580c42e4acf2111e2d76ce2f4d)
+- gitcode.com/cann/ops-nn 64b082dafaf6dc107088323378de708cbb1c15f0 (2026-09-02; https://gitcode.com/cann/ops-nn/commit/64b082dafaf6dc107088323378de708cbb1c15f0)
+
+Distilled from: ops-nn:nn-prec-never-hardcode-core-count

@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+uint16_t loops = count / VL, tail = count % VL, hasTail = !!tail;   // locals
+for (uint16_t i = 0; i < loops; ++i) { /* full VL body */ }
+for (uint16_t i = 0; i < hasTail; ++i) { /* tail with UpdateMask */ }   // not: if (tail)
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/guide/operator_practice/simd_operator_optimization/vector_compute/vf_optimization/vf_loop_optimization.md (2026-08-17; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/operator_practice/simd_operator_optimization/vector_compute/vf_optimization/vf_loop_optimization.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/programming_model/ai_core_simd_programming/c_pointer_programming/reg_vector_computation.md (2026-08-27; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/programming_model/ai_core_simd_programming/c_pointer_programming/reg_vector_computation.md)
+- gitcode.com/cann/asc-devkit examples/01_simd_cpp_api/00_introduction/04_reg_compute/gelu/gelu.asc:17-30 (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/examples/01_simd_cpp_api/00_introduction/04_reg_compute/gelu/gelu.asc)
+- gitcode.com/cann/cann-samples Samples/1_Features/hardware_features/simd_vf_constraints/README.md@55f9724bd5 (2026-06-17; https://gitcode.com/cann/cann-samples/blob/master/Samples/1_Features/hardware_features/simd_vf_constraints/README.md)
+
+Distilled from: api-and-templates:apitpl-arch35-vf-hardware-loop-rules, samples-and-community:cannsamples-vf-hardware-loop-rules

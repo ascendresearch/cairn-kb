@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+// hoist per-token scales out of the M x N loop
+DataCopyPad(scaleUb, pertokenGm[mStart], {1, (uint32_t)(singleCoreM * sizeof(float)), 0, 0, 0}, pad);  // once
+for (m...) for (n...) {
+  Dequant(out, acc, scaleUb[mOff], ...);   // UB slice, no GM traffic
+}
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn issue #4596 (2026-08-05; https://gitcode.com/cann/ops-nn/issues/4596)
+- gitcode.com/cann/ops-nn matmul/quant_batch_matmul_v3/op_kernel/quant_batch_matmul_v3_pertoken.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/matmul/quant_batch_matmul_v3/op_kernel/quant_batch_matmul_v3_pertoken.h)
+- gitcode.com/cann/ops-nn issue #3739 (2026-07-01; https://gitcode.com/cann/ops-nn/issues/3739)
+- gitcode.com/cann/ops-nn 7a246c304bb6 (2026-07-02; https://gitcode.com/cann/ops-nn/commit/7a246c304bb6171a5d16d8b0d92321506e9afc0f)
+- gitcode.com/cann/ops-nn issue #2682 (2026-05-14; https://gitcode.com/cann/ops-nn/issues/2682)
+- gitcode.com/cann/ops-nn ae1d22aab69e (2026-05-14; https://gitcode.com/cann/ops-nn/commit/ae1d22aab69e0e647dec47bebc352b53e677e0a2)
+
+Distilled from: discussions-ops-nn:nnd-perf-inner-loop-small-unaligned-copyin

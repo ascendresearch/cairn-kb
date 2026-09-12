@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+// (M, N) with N tiny: transpose so reductions are full-width vector ops
+NdDmaCopyTranspose(xT /*(N, M_tile)*/, xGm /*(M_tile, N)*/);
+ReduceSum<Pattern::Reduce::RA>(sumN, xT);        // reduce along M, vectorised over N
+ComputeDx(xT, ...);
+TransDataTo5HD(yLocal, yT, ...);                 // back to (M, N) for copy-out
+```
+
+Why: A row of 13-61 fp32 values fills a fraction of a 256 B register and forces an unaligned copy per row; after the transpose each instruction covers 64 lanes.
+
+Evidence:
+- gitcode.com/cann/ops-nn !8228 (2026-08-04; https://gitcode.com/cann/ops-nn/merge_requests/8228)
+- gitcode.com/cann/ops-nn 1ba672e2c204 (2026-09-07; https://gitcode.com/cann/ops-nn/commit/1ba672e2c2041a8b2ded3e66601df52a87828c3e)
+- gitcode.com/cann/ops-nn !9234 (2026-08-26; https://gitcode.com/cann/ops-nn/merge_requests/9234)
+
+Distilled from: discussions-ops-nn:nnd-mr-small-axis-transpose-template

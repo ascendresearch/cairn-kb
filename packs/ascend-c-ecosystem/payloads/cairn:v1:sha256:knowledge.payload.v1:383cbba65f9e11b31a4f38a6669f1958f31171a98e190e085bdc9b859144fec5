@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+__gm__ uint32_t* w = (__gm__ uint32_t*)((uintptr_t)addr & ~3ull);
+int sh = (int)(((uintptr_t)addr & 2ull) * 8);
+while (true) {
+  uint32_t cur = *w; T now = (T)(cur >> sh);
+  if (now != expected) return now;                        // lost the slot
+  uint32_t m = 0xFFFFu << sh;
+  uint32_t des = (cur & ~m) | ((uint32_t)desired << sh);
+  if (Simt::AtomicCas(w, cur, des) == cur) return expected;   // won
+}                                                         // neighbour half changed: retry
+```
+
+Evidence:
+- gitcode.com/cann/ops-collections include/utility/atomic_cas_wrap.h (2026-06-09; https://gitcode.com/cann/ops-collections/blob/master/include/utility/atomic_cas_wrap.h)
+- gitcode.com/cann/ops-collections 70ded40 (2026-06-08; https://gitcode.com/cann/ops-collections/commit/70ded40689fc312f89b4d0483414e9377a0835f9)
+- gitcode.com/cann/ops-collections docs/DynamicMap_design.md:268 (2026-07-07; https://gitcode.com/cann/ops-collections/blob/master/docs/DynamicMap_design.md)
+
+Distilled from: more-operator-libraries:coll-16bit-cas-emulated-on-32bit-word

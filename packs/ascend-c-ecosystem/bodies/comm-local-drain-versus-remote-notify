@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+hcomm.ReadNbi(ch, localDst, remoteSrc, len);
+hcomm.Drain(ch);                                   // localDst now valid
+hcomm.WriteWithNotifyNbi(ch, remoteDst, src, len, remoteNotify, epoch);   // sender
+while (ReadGmByPassDCache(notifyAddr) != epoch) {}                         // receiver
+```
+
+Evidence:
+- gitcode.com/cann/asc-comm docs/zh/programming_model/execution_model.md (2026-09-11; https://gitcode.com/cann/asc-comm/blob/master/docs/zh/programming_model/execution_model.md)
+- gitcode.com/cann/asc-comm docs/zh/api/aicore/hcomm/WriteWithNotifyNbi.md (2026-09-11; https://gitcode.com/cann/asc-comm/blob/master/docs/zh/api/aicore/hcomm/WriteWithNotifyNbi.md)
+
+Distilled from: more-operator-libraries:comm-local-drain-versus-remote-notify

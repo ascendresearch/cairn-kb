@@ -1,0 +1,10 @@
+Evidence:
+- gitcode.com/cann/cann-samples Samples/1_Features/instruction_optimization/n_buffer/README.md@439286de6d (2026-07-03; https://gitcode.com/cann/cann-samples/blob/master/Samples/1_Features/instruction_optimization/n_buffer/README.md)
+- gitcode.com/cann/cann-samples Samples/1_Features/instruction_optimization/mte2_preload/README.md@439286de6d (2026-07-03; https://gitcode.com/cann/cann-samples/blob/master/Samples/1_Features/instruction_optimization/mte2_preload/README.md)
+- gitcode.com/cann/cann-samples Samples/1_Features/memory_optimization/l1_bank_conflict/README.md@439286de6d (2026-07-03; https://gitcode.com/cann/cann-samples/blob/master/Samples/1_Features/memory_optimization/l1_bank_conflict/README.md)
+- gitcode.com/cann/cann-samples Samples/1_Features/instruction_optimization/unit_flag/README.md@439286de6d (2026-07-03; https://gitcode.com/cann/cann-samples/blob/master/Samples/1_Features/instruction_optimization/unit_flag/README.md)
+- gitcode.com/cann/cann-samples Samples/1_Features/system_optimization/tail_rebalance/README.md@439286de6d (2026-07-03; https://gitcode.com/cann/cann-samples/blob/master/Samples/1_Features/system_optimization/tail_rebalance/README.md)
+- gitcode.com/cann/cann-samples Samples/1_Features/system_optimization/streamk/README.md@989629cfbb (2026-07-06; https://gitcode.com/cann/cann-samples/blob/master/Samples/1_Features/system_optimization/streamk/README.md)
+- gitcode.com/cann/cann-samples a2753c4893 (2026-04-17; https://gitcode.com/cann/cann-samples/commit/a2753c48933d79420aa9a4bcd3fd92ce37f43258)
+
+Distilled from: samples-and-community:cannsamples-matmul-pipeline-features-950

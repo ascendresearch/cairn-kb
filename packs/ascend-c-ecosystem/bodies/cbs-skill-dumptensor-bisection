@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+uint32_t d = GetBlockIdx() * 1000;
+auto x = inQ.DeQue<float>();                 // not straight after DataCopy
+DumpTensor(x, d + 100, 32);                  // input
+Compute(y, x);  DumpTensor(y, d + 200, 32);  // intermediate
+DumpTensor(wsGm[off], d + 300, 32);          // GM or workspace slice
+// ./run > dump.log 2>&1; grep -A2 'desc=200' dump.log
+```
+
+Why: The first diverging stage separates synchronisation and addressing faults from formula faults, and a dump taken before the copy has landed misleads.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-precision-debug/references/ascendc-dumptensor.md@7b589152 (2026-06-05; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-precision-debug/references/ascendc-dumptensor.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-precision-debug/references/ascendc-dumptensor-refs/api-reference.md@7b589152 (2026-06-05; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-precision-debug/references/ascendc-dumptensor-refs/api-reference.md)
+- gitcode.com/cann/cannbot-skills plugins-community/tilelang2ascendc-ops-generator/skills/tilelang2ascend-precision-tuning/SKILL.md@c32fbc26 (2026-07-07; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/tilelang2ascendc-ops-generator/skills/tilelang2ascend-precision-tuning/SKILL.md)
+- gitcode.com/cann/cannbot-skills plugins-community/tilelang2ascendc-ops-generator/skills/tilelang2ascend-precision-tuning/references/debug-workflow-complex.md@c32fbc26 (2026-07-07; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/tilelang2ascendc-ops-generator/skills/tilelang2ascend-precision-tuning/references/debug-workflow-complex.md)
+
+Distilled from: cannbot-skills:cbs-skill-dumptensor-bisection

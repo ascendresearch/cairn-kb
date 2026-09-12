@@ -1,0 +1,7 @@
+Why: It separates a bad or undersized buffer passed by the harness from a kernel running off the end of a good buffer; the two need different fixes and different owners.
+
+Evidence:
+- gitcode.com/cann/docs docs/zh/troubleshooting/dump_data_failed.md:5-40 @96217e9 (2026-08-06; https://gitcode.com/cann/docs/blob/master/docs/zh/troubleshooting/dump_data_failed.md#L5)
+- gitcode.com/cann/docs docs/zh/troubleshooting/operator_io_address_abnormal.md:5-37 @96217e9 (2026-08-06; https://gitcode.com/cann/docs/blob/master/docs/zh/troubleshooting/operator_io_address_abnormal.md#L5)
+
+Distilled from: tools-and-tests:tt-docs-dump-failed-means-invalid-io-address

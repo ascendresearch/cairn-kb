@@ -1,0 +1,9 @@
+Evidence:
+- gitcode.com/cann/cannbot-skills model/model-infer-runtime-debug/SKILL.md@8df85133 (2026-06-22; https://gitcode.com/cann/cannbot-skills/blob/master/model/model-infer-runtime-debug/SKILL.md)
+- gitcode.com/cann/cannbot-skills plugins-community/collaborative-agent-kernel-evolution/skills/ascendc-op-debug/protocols/run_tools.md@3f9bcb4f (2026-07-21; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/collaborative-agent-kernel-evolution/skills/ascendc-op-debug/protocols/run_tools.md)
+- gitcode.com/cann/cannbot-skills plugins-community/collaborative-agent-kernel-evolution/skills/ascendc-op-debug/hypotheses/H17_tque_depth1_deadlock.md@3f9bcb4f (2026-07-21; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/collaborative-agent-kernel-evolution/skills/ascendc-op-debug/hypotheses/H17_tque_depth1_deadlock.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-mc2-best-practice/references/foundations/apace/fundamentals/architecture.md@aa55f948 (2026-08-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-mc2-best-practice/references/foundations/apace/fundamentals/architecture.md)
+- gitcode.com/cann/cannbot-skills ops/catlass-op-develop/references/architecture/02-device-calling.md@b32fa502 (2026-07-08; https://gitcode.com/cann/cannbot-skills/blob/master/ops/catlass-op-develop/references/architecture/02-device-calling.md)
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/target/ascendc/OPERATIONAL_KNOWLEDGE.md@de7e2941 (2026-09-04; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/target/ascendc/OPERATIONAL_KNOWLEDGE.md)
+
+Distilled from: cannbot-skills:cbs-5070xx-hang-vs-fault-signatures

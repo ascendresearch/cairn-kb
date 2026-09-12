@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+// product of a signed tile
+Abs(t, x); Ln(t, t); ReduceSum(acc, t);
+// count negatives in the same pass
+CompareScalar(mask, x, (T)0, CMPMode::LT); ReduceSum(negCount, mask);
+T mag = Exp(acc);
+out = (negCount & 1) ? -mag : mag;
+```
+
+Evidence:
+- gitcode.com/cann/ops-math issue 2604 (2026-08-13; https://gitcode.com/cann/ops-math/issues/2604)
+- gitcode.com/cann/ops-math 79422c0a1 (2026-08-24; https://gitcode.com/cann/ops-math/merge_requests/4957)
+
+Distilled from: discussions-math-catlass:math-disc-product-via-log-breaks-on-negatives

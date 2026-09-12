@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+// one id per producer->consumer edge; derive it from the buffer it protects
+constexpr int FLAG_MM_CKVKR_DONE = 0x4;   // not shared with any other hand-off
+uint32_t syncId = bufId;                  // bias output: sync id == buffer id
+// in fused/super kernels, allocate ids from a per-kernel counter reset at entry
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer 0dc6d64cd0e4 (2026-09-02; https://gitcode.com/cann/ops-transformer/commit/0dc6d64cd0e45cd39da0241e18e64e490d7810b1)
+- gitcode.com/cann/ops-transformer issue #4882 (2026-09-02; https://gitcode.com/cann/ops-transformer/issues/4882)
+- gitcode.com/cann/ops-transformer f3e12f1bc100 (2026-06-10; https://gitcode.com/cann/ops-transformer/commit/f3e12f1bc100d1a2d58353eeafae37c7f54ac4ba)
+- gitcode.com/cann/ops-transformer issue #2982 (2026-06-08; https://gitcode.com/cann/ops-transformer/issues/2982)
+- gitcode.com/cann/ops-transformer b348ac41ebc0 (2026-06-30; https://gitcode.com/cann/ops-transformer/commit/b348ac41ebc0224e6d48215f14ddad75fc5e962d)
+- gitcode.com/cann/ops-transformer issue #3411 (2026-06-30; https://gitcode.com/cann/ops-transformer/issues/3411)
+- gitcode.com/cann/ops-transformer 5644a7bf0ba8 (2025-10-29; https://gitcode.com/cann/ops-transformer/commit/5644a7bf0ba80af68dc0df6809e5c3de7858adae)
+- gitcode.com/cann/ops-transformer issue #39 (2025-10-24; https://gitcode.com/cann/ops-transformer/issues/39)
+- gitcode.com/cann/ops-transformer 4ddd1c5b80 (2026-05-14; https://gitcode.com/cann/ops-transformer/commit/4ddd1c5b800fe1ddd77fd2da5742215de01f0111)
+
+Distilled from: discussions-ops-transformer:dot-flag-id-shared-by-two-handoffs, ops-transformer:ot-attn-case-shared-event-and-tmp-buffer-lse

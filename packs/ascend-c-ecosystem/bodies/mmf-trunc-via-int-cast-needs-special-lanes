@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+Cast<int32_t, float, TRUNC>(i, x, m); Cast<float, int32_t, NONE>(t, i, m);
+Muls(negZero, x, 0.0f, m);                            // -0.0 keeps x's sign
+Compare<float, NE>(nanM, x, x, m);           Select(t, x, t, nanM);
+Compares<float, GE>(bigM, absx, 8388608.0f, m); Select(t, x, t, bigM);
+Compares<float, EQ>(zeroM, x, 0.0f, m);      Select(t, x, t, zeroM);
+Select(t, negZero, t, smallNegM);                     // -1 < x < 0 -> -0.0
+```
+
+Why: The cast chain is only defined where the float is an in-range, finite, unsigned-zero value.
+
+Evidence:
+- gitcode.com/cann/ops-multimodal-fusion applications/llm/foreach_trunc/arch35/foreach_trunc.asc:10-30 (2026-09-01; https://gitcode.com/cann/ops-multimodal-fusion/blob/master/applications/llm/foreach_trunc/arch35/foreach_trunc.asc)
+- gitcode.com/cann/ops-multimodal-fusion applications/llm/foreach_trunc/arch35/foreach_trunc.asc:165-235 (2026-09-01; https://gitcode.com/cann/ops-multimodal-fusion/blob/master/applications/llm/foreach_trunc/arch35/foreach_trunc.asc)
+- gitcode.com/cann/ops-multimodal-fusion a6f9e56 (2026-09-01; https://gitcode.com/cann/ops-multimodal-fusion/commit/a6f9e561cc5ca97dbdc8dc6d5661f9c825206735)
+
+Distilled from: more-operator-libraries:mmf-trunc-via-int-cast-needs-special-lanes

@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+pipe.InitBuffer(inQ, 1, 6 * len);                // six inputs in one VECIN buffer
+auto all = inQ.AllocTensor<T>();
+AscendC::LocalTensor<T> in0 = all;
+AscendC::LocalTensor<T> in1 = all[len / sizeof(T)];   // offsets stay 32 B aligned
+```
+
+Why: Event IDs come from a fixed per-pipe pool and the queue framework has no fallback when it is empty.
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/appendix/faq/alloc_free_tensor_failure.md:1-80 (2026-08-18; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/appendix/faq/alloc_free_tensor_failure.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/resource_management/TQue/TQue_intro.md:70-150 (2026-08-17; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/resource_management/TQue/TQue_intro.md)
+- gitcode.com/cann/asc-devkit impl/basic_api/kernel_macros.h:99-106 (2026-09-10; https://gitcode.com/cann/asc-devkit/blob/master/impl/basic_api/kernel_macros.h)
+- gitcode.com/cann/asc-devkit impl/basic_api/kernel_tpipe_impl.h:502-515 (2026-08-26; https://gitcode.com/cann/asc-devkit/blob/master/impl/basic_api/kernel_tpipe_impl.h)
+
+Distilled from: api-and-templates:tque-buffer-count-limit-hang

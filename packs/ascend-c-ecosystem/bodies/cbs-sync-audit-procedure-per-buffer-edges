@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+| from \ to | V      | MTE3   | S      | MTE2 (refill) |
+| MTE2      | MTE2_V | -      | MTE2_S | PipeBarrier<PIPE_MTE2> if destinations overlap |
+| V         | (hw on 3510) | V_MTE3 | V_S | V_MTE2   |
+| S         | S_V    | S_MTE3 | -      | S_MTE2        |
+| MTE3      | MTE3_V | -      | MTE3_S | MTE3_MTE2     |
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-sync-audit/references/sync-mechanisms.md@9ccbab70 (2026-08-27; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-sync-audit/references/sync-mechanisms.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-sync-audit/references/sync-checklist.md@9ccbab70 (2026-08-27; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-sync-audit/references/sync-checklist.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-sync-audit/workflows/deadlock-triage.md@9ccbab70 (2026-08-27; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-sync-audit/workflows/deadlock-triage.md)
+- gitcode.com/cann/cannbot a693401a7c5d:plugins/ops-direct-invoke/workflows/references/review-checklist.md (2026-09-03; https://gitcode.com/cann/cannbot/blob/a693401a7c5d37717015b1ef9bd85f2c5e0d2026/plugins/ops-direct-invoke/workflows/references/review-checklist.md)
+- gitcode.com/cann/cannbot plugins/ops-direct-invoke/skills/repo-coding-rules/references/red-lines.md:118-135 (2026-09-03; https://gitcode.com/cann/cannbot/blob/master/plugins/ops-direct-invoke/skills/repo-coding-rules/references/red-lines.md)
+
+Distilled from: cannbot-skills:cbs-sync-audit-procedure-per-buffer-edges, tools-and-tests:tt-cannbot-per-barrier-dependency-audit

@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+# gm_debug.cfg
+op_debug_config=ccec_O0,ccec_g,oom
+# ATC:         --op_debug_config=$HOME/module/gm_debug.cfg
+# op_compiler: --op_debug_config=<cfg>
+# do NOT also export NPU_COLLECT_PATH
+```
+
+Why: A GM write overrun usually corrupts neighbouring memory silently; the argument block is one place it becomes visible.
+
+Evidence:
+- gitcode.com/cann/docs docs/zh/troubleshooting/operator_input_args_inconsistent.md:5-68 @96217e9 (2026-08-06; https://gitcode.com/cann/docs/blob/master/docs/zh/troubleshooting/operator_input_args_inconsistent.md#L5)
+- gitcode.com/cann/docs docs/zh/env-vars/NPU_COLLECT_PATH.md:43-52 @0eadb61 (2026-08-13; https://gitcode.com/cann/docs/blob/master/docs/zh/env-vars/NPU_COLLECT_PATH.md#L43)
+- gitcode.com/cann-agent/skills skills/cann-log-analysis/eval-skill/references/ai-core-error.md (2026-08-11; https://gitcode.com/cann-agent/skills/blob/cf0b40e2d10d55933c37bdc6b5f01298bc9e0134/skills/cann-log-analysis/eval-skill/references/ai-core-error.md)
+
+Distilled from: tools-and-tests:tt-docs-args-changed-after-execute-means-kernel-overwrote-args, vendor-agent-skills:vas-args-changed-after-execute-means-oob-write

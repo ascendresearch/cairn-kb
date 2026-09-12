@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+// before: runtime variable -> scalar address arithmetic every iteration
+// uint32_t VectorLenB32 = GetVRegSize() / sizeof(float);
+static constexpr uint32_t VectorLenB32 = GetVRegSize() / sizeof(float);
+```
+
+Why: The VF compiler folds affine offsets i*C into an address register only when C is constant.
+
+Evidence:
+- gitcode.com/cann/ops-nn 20f1d11a30c2ca017c4631ee665b855e3f13b232 (2026-03-13; https://gitcode.com/cann/ops-nn/commit/20f1d11a30c2ca017c4631ee665b855e3f13b232)
+- gitcode.com/cann/ops-nn 0620190b4f262c3745676af1a34b65f6e5083737 (2026-08-19; https://gitcode.com/cann/ops-nn/commit/0620190b4f262c3745676af1a34b65f6e5083737)
+
+Distilled from: ops-nn:nn-a35-vl-must-be-constexpr-for-address-register

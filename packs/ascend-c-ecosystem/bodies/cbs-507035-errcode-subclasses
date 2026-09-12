@@ -1,0 +1,22 @@
+Pattern:
+
+```cpp
+grep -hE 'errcode:\(|errorStr|subErrType|error code = ' ~/ascend/log/debug/plog/plog-<PID>_*.log | head
+# 95        -> GM extent: SetGlobalBuffer length, tail offsets, InitOutput size
+# 259       -> SoC of the binary (every case, PC 0x80) or an unsupported TPosition path
+# 271 / 263 -> sum of InitBuffer sizes x buffer count against UB
+# 340       -> UB operand offset not 32 B aligned
+# 169 cube  -> Fixpipe params of the wrong arch (use FixpipeParamsC310 on 3510)
+```
+
+Why: A model that sees only '507035' otherwise guesses among unrelated causes; the errcode narrows it to one class.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/target/ascendc/ERROR_CORRECTIONS.md@662d5364 (2026-08-05; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/target/ascendc/ERROR_CORRECTIONS.md)
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/target/ascendc/PLATFORM_BUGS.md@de7e2941 (2026-09-04; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/target/ascendc/PLATFORM_BUGS.md)
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/target/ascendc/OPERATIONAL_KNOWLEDGE.md@de7e2941 (2026-09-04; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/target/ascendc/OPERATIONAL_KNOWLEDGE.md)
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/okf/runbooks/hardware/probe-2026-04-21-q-mte2-parallel.md@662d5364 (2026-08-05; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/okf/runbooks/hardware/probe-2026-04-21-q-mte2-parallel.md)
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/okf/runbooks/hardware/probe-2026-04-21-q-l1-scratch-op11-kind2.md@662d5364 (2026-08-05; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/okf/runbooks/hardware/probe-2026-04-21-q-l1-scratch-op11-kind2.md)
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/target/ascendc/patterns/domains/fa_class/templates/op_kernel/matmul_tile.h@662d5364 (2026-08-05; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/target/ascendc/patterns/domains/fa_class/templates/op_kernel/matmul_tile.h)
+
+Distilled from: cannbot-skills:cbs-507035-errcode-subclasses

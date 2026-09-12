@@ -1,0 +1,29 @@
+Pattern:
+
+```cpp
+uint32_t count = n;
+for (uint16_t i = 0; i < loops; ++i) {
+    mask = AscendC::Reg::UpdateMask<float>(count);   // count -= 64 inside
+    ...                                               // never: count -= 64;
+}
+count = n;                                            // restore before the next chain
+mask = AscendC::Reg::UpdateMask<float>(count);
+```
+
+Evidence:
+- cann/ops-math 1f32dee141c7ffd68758867f7b13b85684084bc2 (2026-08-13; https://gitcode.com/cann/ops-math/commit/1f32dee141c7ffd68758867f7b13b85684084bc2)
+- gitcode.com/cann/ops-math b5ceb61339 (2026-07-31; https://gitcode.com/cann/ops-math/commit/b5ceb61339)
+- gitcode.com/cann/ops-math 1f32dee141 (2026-08-13; https://gitcode.com/cann/ops-math/commit/1f32dee141)
+- gitcode.com/cann/cann-samples a9a1a43878 (2026-07-29; https://gitcode.com/cann/cann-samples/commit/a9a1a43878398a8076f1a0b0222d2f6ce7977207)
+- gitcode.com/cann/cann-samples merge_requests 362 (2026-07-28; https://gitcode.com/cann/cann-samples/merge_requests/362)
+- gitcode.com/cann/cann-samples Samples/2_Performance/rms_norm_quant_story (2026-07-28; https://gitcode.com/cann/cann-samples/tree/master/Samples/2_Performance/rms_norm_quant_story)
+- gitcode.com/cann/ops-nn issue #3662 (2026-06-29; https://gitcode.com/cann/ops-nn/issues/3662)
+- gitcode.com/cann/ops-nn c2063c534466 (2026-06-30; https://gitcode.com/cann/ops-nn/commit/c2063c5344667156324e1044fe63bd41a8fd887b)
+- gitcode.com/cann/ops-nn index/scatter_nd_add/op_kernel/arch35/scatter_nd_add_determinstic.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/index/scatter_nd_add/op_kernel/arch35/scatter_nd_add_determinstic.h)
+- gitcode.com/cann/ops-nn issue #1947 (2026-04-07; https://gitcode.com/cann/ops-nn/issues/1947)
+- gitcode.com/cann/ops-nn ebb10f203a7f (2026-04-22; https://gitcode.com/cann/ops-nn/commit/ebb10f203a7f3bc1495487f047d1f973cb51cbdd)
+- gitcode.com/cann/ops-transformer 10a09f7ca017757b6e4810182313cbe0645492fd (2026-07-01; https://gitcode.com/cann/ops-transformer/commit/10a09f7ca017757b6e4810182313cbe0645492fd)
+- gitcode.com/cann/ops-transformer moe/moe_init_routing_v3/op_kernel/arch35/moe_v3_gather_fp8_group_quant.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/moe/moe_init_routing_v3/op_kernel/arch35/moe_v3_gather_fp8_group_quant.h)
+- gitcode.com/cann/asc-devkit impl/basic_api/reg_compute/dav_3510/kernel_reg_compute_maskreg_impl.h (2026-09-12; https://gitcode.com/cann/asc-devkit/blob/master/impl/basic_api/reg_compute/dav_3510/kernel_reg_compute_maskreg_impl.h)
+
+Distilled from: ops-math-cv:updatemask-decrements-by-reference, cannbot:cannbot-reg-updatemask-double-decrement, samples-and-community:cannsamples-updatemask-clobbers-count, discussions-math-catlass:devkit-disc-updatemask-clobbers-the-count-scalar, discussions-ops-nn:nnd-updatemask-consumes-count, ops-transformer:ot-a35-updatemask-decrements-its-argument

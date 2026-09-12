@@ -1,0 +1,26 @@
+Pattern:
+
+```cpp
+#include "simt_api/asc_simt.h"
+__simt_callee__ __aicore__ inline float Floor(float x) { return __floorf(x); }
+template <typename T>
+__simt_vf__ __aicore__ LAUNCH_BOUND(512) inline void K(GM_ADDR x, uint32_t n, __ubuf__ T* tmp) {
+  for (uint32_t i = threadIdx.x; i < n; i += blockDim.x) { tmp[i] = ...; }
+  asc_syncthreads();
+}
+// launch from the SIMD side:
+asc_vf_call<K<T>>(dim3(threadNum), x, n, (__ubuf__ T*)buf.GetPhyAddr());
+```
+
+Why: SIMT VF bodies are compiled for a separate target, so the compiler must know which callees to compile for it, and headers seen by both sides are compiled twice.
+
+Evidence:
+- gitcode.com/cann/ops-nn 1a340aa404a116b3b7f294e5023fa217834f333f (2026-03-24; https://gitcode.com/cann/ops-nn/commit/1a340aa404a116b3b7f294e5023fa217834f333f)
+- gitcode.com/cann/ops-nn 138a648e3f5501b44a9f7cb9a0fdb9350731533c (2026-05-14; https://gitcode.com/cann/ops-nn/commit/138a648e3f5501b44a9f7cb9a0fdb9350731533c)
+- gitcode.com/cann/ops-nn 6fe781fb1c7782498985ee04690c06f7cafd4f4c (2026-03-31; https://gitcode.com/cann/ops-nn/commit/6fe781fb1c7782498985ee04690c06f7cafd4f4c)
+- gitcode.com/cann/ops-collections 8ab4b7c (2026-05-21; https://gitcode.com/cann/ops-collections/commit/8ab4b7ce45d6877f3a53a9a6d9f2383c83b571a6)
+- gitcode.com/cann/ops-collections 150f997 (2026-08-19; https://gitcode.com/cann/ops-collections/commit/150f997fd0efc190e594b0618d5a16c97d050209)
+- gitcode.com/cann/ops-collections e3ded63 (2026-08-14; https://gitcode.com/cann/ops-collections/commit/e3ded6335bb00e6c56ec869747b18e9542929a3d)
+- gitcode.com/cann/ops-collections include/macros.h (2026-08-19; https://gitcode.com/cann/ops-collections/blob/master/include/macros.h)
+
+Distilled from: ops-nn:nn-a35-simt-api-c-style-and-callee, more-operator-libraries:coll-simt-build-attributes-and-host-only-code

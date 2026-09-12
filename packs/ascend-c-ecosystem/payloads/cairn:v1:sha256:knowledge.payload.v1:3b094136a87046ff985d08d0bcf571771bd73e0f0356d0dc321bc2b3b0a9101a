@@ -1,0 +1,9 @@
+Why: A higher-level front end need not cost runtime on these shapes and buys back template instantiation time.
+
+Evidence:
+- gitcode.com/cann/catlass merge_requests 988 (2026-07-30; https://gitcode.com/cann/catlass/merge_requests/988)
+- gitcode.com/cann/catlass merge_requests 1065 (2026-08-07; https://gitcode.com/cann/catlass/merge_requests/1065)
+- gitcode.com/cann/catlass merge_requests 1068 (2026-08-07; https://gitcode.com/cann/catlass/merge_requests/1068)
+- gitcode.com/cann/catlass python/tla_dsl (2026-08-07; https://gitcode.com/cann/catlass/tree/master/python/tla_dsl)
+
+Distilled from: discussions-math-catlass:catlass-disc-dsl-matches-cpp-runtime-compiles-5x-faster

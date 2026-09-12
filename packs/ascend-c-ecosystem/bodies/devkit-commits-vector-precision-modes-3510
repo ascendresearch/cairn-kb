@@ -1,0 +1,8 @@
+Why: Default fast paths trade subnormal handling for speed; the exact modes are opt-in and newer.
+
+Evidence:
+- gitcode.com/cann/asc-devkit 4a4a04af4976196ab0dc26a766370882af16c892 (2026-05-12; https://gitcode.com/cann/asc-devkit/commit/4a4a04af4976196ab0dc26a766370882af16c892)
+- gitcode.com/cann/asc-devkit cdb4d800e937499d8fae2073099ccf61d1a44fc0 (2026-09-08; https://gitcode.com/cann/asc-devkit/commit/cdb4d800e937499d8fae2073099ccf61d1a44fc0)
+- gitcode.com/cann/asc-devkit include/basic_api/reg_compute/kernel_reg_compute_utils.h (2026-07-16; https://gitcode.com/cann/asc-devkit/blob/master/include/basic_api/reg_compute/kernel_reg_compute_utils.h)
+
+Distilled from: api-and-templates:devkit-commits-vector-precision-modes-3510

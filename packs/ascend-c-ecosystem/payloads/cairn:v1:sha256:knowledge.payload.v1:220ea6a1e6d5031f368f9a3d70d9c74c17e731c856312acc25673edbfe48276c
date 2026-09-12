@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+-pipe_barrier(PIPE_V);
++PipeBarrier<PIPE_V>();
+-vcadd((__ubuf__ float*)dst.GetPhyAddr(), (__ubuf__ float*)tmp.GetPhyAddr(), repeat, 1, 1, 8);
++WholeReduceSum<float, false>(dst, tmp, MASK_PLACEHOLDER, repeat, 1, 1, 64);
+```
+
+Evidence:
+- gitee.com/ascend/cann-ops 753c2dc7a3e4d030272e976b838096d563182d6b (2025-06-05; https://gitee.com/ascend/cann-ops/commit/753c2dc7a3e4d030272e976b838096d563182d6b)
+- gitee.com/ascend/cann-ops d1cb298c91bf8a03897ad99f187dd0d04a052123 (2025-06-10; https://gitee.com/ascend/cann-ops/commit/d1cb298c91bf8a03897ad99f187dd0d04a052123)
+- gitee.com/ascend/cann-ops 213201976f68b9c807b4d5f840ba80ae092730e9 (2025-05-28; https://gitee.com/ascend/cann-ops/commit/213201976f68b9c807b4d5f840ba80ae092730e9)
+- gitee.com/ascend/cann-ops 06ecbd65aaff12cf725c7e7ce2277a12bb8c5527 (2025-05-27; https://gitee.com/ascend/cann-ops/commit/06ecbd65aaff12cf725c7e7ce2277a12bb8c5527)
+- gitee.com/ascend/cann-ops-adv 7c699b9a6e (2025-05-28; https://gitee.com/ascend/cann-ops-adv/commit/7c699b9a6e4b143c99c2a64becdcf18869dfb2d1)
+
+Distilled from: samples-and-community:cannops-raw-intrinsic-cleanup-campaign, samples-and-community:samples-api-bare-instructions-replaced

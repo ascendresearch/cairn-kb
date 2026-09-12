@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+// UpdateMask(count) decrements count by one VL per call: call it once per iteration
+for (uint16_t i = 0; i < loops; ++i) {
+    Reg::MaskReg m = Reg::UpdateMask<float>(remaining);   // remaining -= 64 here
+    Reg::LoadAlign(v, src + i * 64);
+    // ... compute ...
+    Reg::StoreAlign(dst + i * 64, v, m);                  // no second UpdateMask, no manual remaining -= 64
+}
+// and move at least one 32-byte block (8 floats) per aligned transfer
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit issue 760 (2026-05-28; https://gitcode.com/cann/asc-devkit/issues/760)
+
+Distilled from: discussions-math-catlass:devkit-disc-simt-simd-shared-ub-misdiagnosed

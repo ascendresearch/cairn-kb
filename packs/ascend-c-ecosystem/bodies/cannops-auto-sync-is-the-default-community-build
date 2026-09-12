@@ -1,0 +1,9 @@
+Evidence:
+- gitee.com/ascend/cann-ops 03cae1638d7b42bd643e6282b089568799daf66f (2025-04-23; https://gitee.com/ascend/cann-ops/commit/03cae1638d7b42bd643e6282b089568799daf66f)
+- gitee.com/ascend/cann-ops 213201976f68b9c807b4d5f840ba80ae092730e9 (2025-05-28; https://gitee.com/ascend/cann-ops/commit/213201976f68b9c807b4d5f840ba80ae092730e9)
+- gitee.com/ascend/cann-ops f2b52a5bd7a4f6c6728a1f37d82f39132666bca5 (2025-03-28; https://gitee.com/ascend/cann-ops/commit/f2b52a5bd7a4f6c6728a1f37d82f39132666bca5)
+- gitee.com/ascend/cann-ops src/norm/add_layer_norm/CMakeLists.txt (2025-06-03; https://gitee.com/ascend/cann-ops/blob/master/src/norm/add_layer_norm/CMakeLists.txt)
+- gitcode.com/cann/asc-devkit tools/build/asc_op_compile_base/adapter/compile_op.py@639b2b5c1031 (2026-09-12; https://gitcode.com/cann/asc-devkit/blob/639b2b5c1031188107d23d785d52b935f1b4f13b/tools/build/asc_op_compile_base/adapter/compile_op.py)
+- gitcode.com/cann/asc-devkit tools/build/asc_op_compile_base/common/ccec.py@639b2b5c1031 (2026-09-12; https://gitcode.com/cann/asc-devkit/blob/639b2b5c1031188107d23d785d52b935f1b4f13b/tools/build/asc_op_compile_base/common/ccec.py)
+
+Distilled from: samples-and-community:cannops-auto-sync-is-the-default-community-build

@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+cmake -DCMAKE_BUILD_TYPE=Release ..   # and check CMakeLists does not FORCE it back
+# msprof: aic_scalar_ratio >> aic_mac_ratio  => -O0 or failed inlining
+```
+
+Why: Without the build flags beside the number, tuning chases a build artefact.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions a02c4da (2026-08-28; https://gitcode.com/cann/cann-ops-competitions/commit/a02c4da)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-10-矩阵乘系列算子开发/Euler_teng/docs/design.md (2026-08-28; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-10-矩阵乘系列算子开发/Euler_teng/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 21409b7 (2026-09-02; https://gitcode.com/cann/cann-ops-competitions/commit/21409b7)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-12-aclsparseSpMM-A2A3/2501_91839129/docs/design.md (2026-09-02; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-12-aclsparseSpMM-A2A3/2501_91839129/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 738448f (2026-09-11; https://gitcode.com/cann/cann-ops-competitions/commit/738448f)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-35-aclblasCgemv-950/Louislu68888/docs/design.md (2026-08-31; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-35-aclblasCgemv-950/Louislu68888/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-42-aclblasCsymv/m0_61746211/docs/design.md (2026-09-02; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-42-aclblasCsymv/m0_61746211/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-aclblasSrotmg-A2A3/qq2983161847/docs/aclblasSrotmg算子设计文档.md (2026-09-02; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-aclblasSrotmg-A2A3/qq2983161847/docs/aclblasSrotmg算子设计文档.md)
+
+Distilled from: competitions:comp-case-default-debug-build-compiles-kernels-at-O0

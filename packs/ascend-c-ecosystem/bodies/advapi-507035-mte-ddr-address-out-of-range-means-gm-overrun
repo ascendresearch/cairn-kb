@@ -1,0 +1,32 @@
+Pattern:
+
+```cpp
+// clamp every tail against the tensor length before the copy
+uint64_t start = blockIdx * perCore + t * tile;
+uint32_t len   = min<uint64_t>(tile, total - start);
+DataCopyPad(xLocal, xGm[start], {1, len * sizeof(T), 0, 0, 0}, {false, 0, 0, 0});
+// validate metadata-derived extents before any DMA
+int32_t qs = qslGm.GetValue(b), qe = qslGm.GetValue(b + 1);
+if (qe < qs || qe > qRows) { return; }      // or trap in a debug build
+// locate the bad element: (faultAddr - tensorBase) / sizeof(T)
+```
+
+Why: The MTE checks the physical GM range per instruction. An overrun that stays inside the allocation or its padding passes, which is why these faults depend on shape and data.
+
+Evidence:
+- gitee.com/ascend/ascendc-api-adv issue IAQMYR (2024-09-11; https://gitee.com/ascend/ascendc-api-adv/issues/IAQMYR)
+- gitcode.com/cann/ops-transformer 96321c075111 (2026-06-30; https://gitcode.com/cann/ops-transformer/commit/96321c0751117b4eb21bdf96837d047165ea62b6)
+- gitcode.com/cann/ops-transformer issue #3433 (2026-06-30; https://gitcode.com/cann/ops-transformer/issues/3433)
+- gitcode.com/cann/ops-transformer 974e55604c21 (2026-02-12; https://gitcode.com/cann/ops-transformer/commit/974e55604c219afb002323d743f358c276d2be76)
+- gitcode.com/cann/ops-transformer issue #857 (2026-02-12; https://gitcode.com/cann/ops-transformer/issues/857)
+- gitcode.com/cann/ops-transformer issue #4307 (2026-08-13; https://gitcode.com/cann/ops-transformer/issues/4307)
+- vllm-project/vllm-ascend issue #16275 (2026-09-10; https://github.com/vllm-project/vllm-ascend/issues/16275)
+- github.com/vllm-project/vllm-ascend issue #14122 (2026-08-12; https://github.com/vllm-project/vllm-ascend/issues/14122)
+- github.com/vllm-project/vllm-ascend c83bf9bd1f (2026-07-16; https://github.com/vllm-project/vllm-ascend/commit/c83bf9bd1f2693b74eb6305e105d1aa04f245689)
+- github.com/vllm-project/vllm-ascend issue #14320 (2026-08-15; https://github.com/vllm-project/vllm-ascend/issues/14320)
+- github.com/vllm-project/vllm-ascend ea628e8519 (2026-08-20; https://github.com/vllm-project/vllm-ascend/commit/ea628e8519f83e351fc0b28db388e47cf75846cb)
+- github.com/vllm-project/vllm-ascend a70665f6dd (2026-08-19; https://github.com/vllm-project/vllm-ascend/commit/a70665f6ddd1ac0fa4eaadbd2f466c8ea1f4bea0)
+- github.com/vllm-project/vllm-ascend 0aa1b486c0 (2026-08-12; https://github.com/vllm-project/vllm-ascend/commit/0aa1b486c0e6d3fb457822da2b9b49ede2578562)
+- github.com/vllm-project/vllm-ascend 059df1f419 (2026-08-11; https://github.com/vllm-project/vllm-ascend/commit/059df1f41933888e1f0f65ba1fd2f0e728a544f5)
+
+Distilled from: api-and-templates:advapi-507035-mte-ddr-address-out-of-range-means-gm-overrun, discussions-ops-transformer:dot-sym-mte-gm-address-out-of-range, model-adaptation:select-style-branches-still-perform-both-loads-oob-507035, discussions-model-and-community:kernel-trusts-prefix-sum-metadata-stale-h2d-gives-mte-oob, discussions-model-and-community:block-id-or-negative-length-from-host-becomes-invalid-gm-address

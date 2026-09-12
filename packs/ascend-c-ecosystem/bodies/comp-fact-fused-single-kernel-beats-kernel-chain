@@ -1,0 +1,13 @@
+Why: Fusion removes a fixed launch cost and a bandwidth cost; the first dominates small shapes, the second large ones.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 77f0da4 (2026-06-08; https://gitcode.com/cann/cann-ops-competitions/commit/77f0da4)
+- gitcode.com/cann/ops-nn 3bee9153f25aeb9150270deff9dc6568304a7272 (2026-07-06; https://gitcode.com/cann/ops-nn/commit/3bee9153f25aeb9150270deff9dc6568304a7272)
+- gitcode.com/cann/ops-nn c681fdf8f1319c00274500d57dfff6ddf8e97df6 (2026-07-31; https://gitcode.com/cann/ops-nn/commit/c681fdf8f1319c00274500d57dfff6ddf8e97df6)
+- gitcode.com/cann/ops-nn d9aff0a732f6983f5711d9c3999512ee1db5b3b4 (2026-08-03; https://gitcode.com/cann/ops-nn/commit/d9aff0a732f6983f5711d9c3999512ee1db5b3b4)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/07-14-aclnnBernoulli/shashasha123/docs/design.md (2026-08-19; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/07-14-aclnnBernoulli/shashasha123/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/07-14-aclnnBernoulli/三寸人间/docs/design.md (2026-08-19; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/07-14-aclnnBernoulli/%E4%B8%89%E5%AF%B8%E4%BA%BA%E9%97%B4/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/04-5-Polar/看不见我/docs/design.md (2026-05-21; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/04-5-Polar/%E7%9C%8B%E4%B8%8D%E8%A7%81%E6%88%91/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 67d2835 (2026-06-01; https://gitcode.com/cann/cann-ops-competitions/commit/67d2835)
+
+Distilled from: competitions:comp-fact-fused-single-kernel-beats-kernel-chain, competitions:comp-fact-replacing-small-kernel-chains-removes-workspace-and-time, ops-nn:nn-perf-fusion-gains-small-shapes

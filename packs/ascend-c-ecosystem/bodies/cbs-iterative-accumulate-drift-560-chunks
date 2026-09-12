@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+// wrong: start += tile * step on every iteration
+float base = start + (float)(blockOffset + i * tile) * step;   // direct, per tile
+ArithProgression(yLocal, base, step, cnt);                      // or CreateVecIndex + Muls + Adds
+```
+
+Why: The CUDA original computed each value from its global index; the running sum introduces drift the original never had.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/references/common-failure-modes.md@103867eb (2026-06-04; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/references/common-failure-modes.md)
+
+Distilled from: cannbot-skills:cbs-iterative-accumulate-drift-560-chunks

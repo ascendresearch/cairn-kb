@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+CopyIn(x -> ub)            // every core, full range it needs
+SyncAll();                  // all reads of x done
+Compute(own rows); CopyOut(x[r0:r1])   // disjoint windows, no atomics
+```
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-aclblasCtbmv-A2A3/mqm001/docs/design.md (2026-08-31; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-aclblasCtbmv-A2A3/mqm001/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-aclblasCtbmv-A2A3/dyuan311/docs/design.md (2026-09-07; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-aclblasCtbmv-A2A3/dyuan311/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-aclblasCtpmv-A2A3/fenfenzhong/docs/design.md (2026-09-04; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-aclblasCtpmv-A2A3/fenfenzhong/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-32-aclblasCtrmv-950/Murasame_214/docs/design.md (2026-08-31; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-32-aclblasCtrmv-950/Murasame_214/docs/design.md)
+- gitcode.com/cann/ops-blas blas/tbmv/arch35/stbmv_simd_fastpath_kernel.cpp:45-65 (2026-06-17; https://gitcode.com/cann/ops-blas/blob/master/blas/tbmv/arch35/stbmv_simd_fastpath_kernel.cpp)
+- gitcode.com/cann/ops-blas blas/tbmv/arch35/stbmv_simd_fastpath_kernel.cpp:115-125 (2026-06-17; https://gitcode.com/cann/ops-blas/blob/master/blas/tbmv/arch35/stbmv_simd_fastpath_kernel.cpp)
+- gitcode.com/cann/ops-blas blas/tbmv/arch35/stbmv_simd_fastpath_kernel.cpp:185-199 (2026-06-17; https://gitcode.com/cann/ops-blas/blob/master/blas/tbmv/arch35/stbmv_simd_fastpath_kernel.cpp)
+
+Distilled from: competitions:comp-in-place-level2-snapshot-then-syncall, more-operator-libraries:blas-inplace-matvec-via-atomic-column-updates

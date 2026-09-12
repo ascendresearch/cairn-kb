@@ -1,0 +1,25 @@
+Pattern:
+
+```cpp
+maxBaseK = min(l0aMaxNum / m0, l0bMaxNum / n0);
+baseK = CeilAlign(baseK, lenHkWkC0);
+if (baseK > maxBaseK) baseK = FloorAlign(baseK, lenHkWkC0);
+baseM = max(m0, FloorAlign(min(baseM, l0aMaxNum / baseK), m0));
+baseN = max(n0, FloorAlign(min(baseN, l0bMaxNum / baseK), n0));
+```
+
+Why: Most tilers apply alignment and clamping after the capacity check, so the check has to be repeated on the final values.
+
+Evidence:
+- gitcode.com/cann/ops-nn issue #5818 (2026-09-11; https://gitcode.com/cann/ops-nn/issues/5818)
+- gitcode.com/cann/ops-nn b7bcd3161b29 (2026-09-11; https://gitcode.com/cann/ops-nn/commit/b7bcd3161b2989b85e16b48afb4606591c5e834b)
+- gitcode.com/cann/ops-nn issue #4874 (2026-08-18; https://gitcode.com/cann/ops-nn/issues/4874)
+- gitcode.com/cann/ops-nn 2c83736de909 (2026-08-19; https://gitcode.com/cann/ops-nn/commit/2c83736de909781fc7d982088f943bea4486222c)
+- gitcode.com/cann/ops-nn issue #4611 (2026-08-06; https://gitcode.com/cann/ops-nn/issues/4611)
+- gitcode.com/cann/ops-nn 829f3411f9f2 (2026-08-07; https://gitcode.com/cann/ops-nn/commit/829f3411f9f272958ea8269a51bc787cbab102d9)
+- gitcode.com/cann/ops-nn issue #4924 (2026-08-19; https://gitcode.com/cann/ops-nn/issues/4924)
+- gitcode.com/cann/ops-nn 7941353d28c6 (2026-08-25; https://gitcode.com/cann/ops-nn/commit/7941353d28c647ef65a2613c06381b6fbf80f066)
+- gitcode.com/cann/ops-nn issue #4695 (2026-08-11; https://gitcode.com/cann/ops-nn/issues/4695)
+- gitcode.com/cann/ops-nn 8f05f4cf7efa (2026-08-11; https://gitcode.com/cann/ops-nn/commit/8f05f4cf7efaa591aebbce0a025e8164bd520776)
+
+Distilled from: discussions-ops-nn:nnd-cube-tile-align-up-overflows-l0

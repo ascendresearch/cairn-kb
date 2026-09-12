@@ -1,0 +1,10 @@
+Why: The absolute error of a sum or an unnormalised transform grows with its length and magnitude, and a relative error explodes near zero outputs.
+
+Evidence:
+- gitcode.com/cann/ops-blas 8e4c09d (2026-06-25; https://gitcode.com/cann/ops-blas/commit/8e4c09d99ba6166acb66adf6cfbd9ff866e216a0)
+- gitcode.com/cann/ops-blas 2a0ca68 (2026-07-16; https://gitcode.com/cann/ops-blas/commit/2a0ca68d13e0beb7c1c7ba5c9625574686c51f4c)
+- gitcode.com/cann/ops-fft src/fft1_d/tests/fft1_d_data/compare_data.py:19-46 (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/src/fft1_d/tests/fft1_d_data/compare_data.py)
+- gitcode.com/cann/ops-fft src/irfft1_d/tests/irfft1_d_data/compare_data.py:19-24 (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/src/irfft1_d/tests/irfft1_d_data/compare_data.py)
+- gitcode.com/cann/ops-fft src/fft1_d/tests/fft1_d_data/gen_data.py:61 (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/src/fft1_d/tests/fft1_d_data/gen_data.py)
+
+Distilled from: more-operator-libraries:blas-accumulation-order-vs-test-tolerance, more-operator-libraries:fft-oracle-tolerance-scales-with-n

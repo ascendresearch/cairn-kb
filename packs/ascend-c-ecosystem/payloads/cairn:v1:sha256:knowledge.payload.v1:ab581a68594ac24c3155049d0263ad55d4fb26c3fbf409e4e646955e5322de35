@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+// count(x != y) without GetValue (check exact signatures in the installed headers)
+//   Compare(mask, x, y, NE, n) -> Select(ones, mask, 1.0, 0.0) -> ReduceSum(cnt, ones, work, n)
+// per-element dtype conversion: one Cast over the tile, not a SetValue loop
+Cast(outHalf, outF32, RoundMode::CAST_RINT, n);
+// accumulate partial sums across chunks in UB
+Add(acc, acc, partial, 1);   // per chunk; no GetValue
+// after the loop: one copy-out of acc
+```
+
+Why: Each GetValue/SetValue forces a vector-to-scalar or scalar-to-vector hand-off; a vector call over the tile does the same work in one instruction stream.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-math.jsonl@1f6b39bf (2026-09-03; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-math.jsonl)
+- gitcode.com/cann/cannbot-skills ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-nn.jsonl@1f6b39bf (2026-09-03; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-nn.jsonl)
+- gitcode.com/cann/cannbot-skills ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/clean/ops-math.jsonl@1f6b39bf (2026-09-03; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/clean/ops-math.jsonl)
+
+Distilled from: cannbot-skills:cbs-scalar-loop-rejected-vector-replacements

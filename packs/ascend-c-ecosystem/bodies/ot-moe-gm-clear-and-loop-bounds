@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+expertCountElements = (mode == KEY_VALUE) ? Min((actualExpertNum + 1) * 2, expertNum * 2) : actualExpertNum;
+countGm.SetGlobalBuffer(ptr, expertCountElements);   // no full-size InitGlobalMemory
+int64_t loop = groupListLen - curGroupIdx - 1;       // was without -1
+```
+
+Why: An out-of-bounds GM write faults nowhere; it corrupts whatever tensor lies next in the pool.
+
+Evidence:
+- gitcode.com/cann/ops-transformer 0be01bdbe1d2fd3859b2ea7ae8e578e979b3413b (2026-06-25; https://gitcode.com/cann/ops-transformer/commit/0be01bdbe1d2fd3859b2ea7ae8e578e979b3413b)
+- gitcode.com/cann/ops-transformer a3dfcdebc142a2a59d4b2083274f59fd041ec0b8 (2026-08-17; https://gitcode.com/cann/ops-transformer/commit/a3dfcdebc142a2a59d4b2083274f59fd041ec0b8)
+
+Distilled from: ops-transformer:ot-moe-gm-clear-and-loop-bounds

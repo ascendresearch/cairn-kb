@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+// before consuming PING(k), issue the MTE2 load of PONG(k+1); then consume PING(k) and swap
+// L1 check: (aL1 + bL1) * L1_BUFFER_NUM * 2 <= L1 size
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-performance-best-practices/references/matmul/mte2_preload_design.md@cd0d092b (2026-07-27; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-performance-best-practices/references/matmul/mte2_preload_design.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-performance-best-practices/references/matmul/fullload_design.md@cd0d092b (2026-07-27; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-performance-best-practices/references/matmul/fullload_design.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-performance-best-practices/references/matmul/pingpong_design.md@cd0d092b (2026-07-27; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-performance-best-practices/references/matmul/pingpong_design.md)
+
+Distilled from: cannbot-skills:cbs-perf-matmul-pipeline-increments-950

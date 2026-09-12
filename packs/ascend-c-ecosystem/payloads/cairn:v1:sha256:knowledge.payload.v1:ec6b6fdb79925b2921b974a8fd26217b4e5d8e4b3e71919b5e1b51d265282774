@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+Cast<hifloat8_t, float, CAST_ROUND>  // hif8: only CAST_ROUND
+// fp8_e4m3fn: CAST_RINT
+```
+
+Why: The rounding mode accepted depends on the destination type, and the natural review heuristic ("use RINT") is wrong for hif8.
+
+Evidence:
+- gitcode.com/cann/ops-transformer issue #3360 (2026-06-27; https://gitcode.com/cann/ops-transformer/issues/3360)
+- gitcode.com/cann/ops-transformer attention/common/op_kernel/arch35/vf/vf_basic_block_fullquant_unaligned256_update.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/attention/common/op_kernel/arch35/vf/vf_basic_block_fullquant_unaligned256_update.h)
+
+Distilled from: discussions-ops-transformer:dot-a35-hifloat8-cast-requires-cast-round

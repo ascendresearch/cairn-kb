@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+ProcessVec2(...) {
+    ... rescale / accumulate ...
+    // WRONG: CrossCoreSetFlag<4, PIPE_V>(CROSSCORE_BMM2); here
+    if constexpr (IS_BATCH_CONSISTENCY) { ReduceIntraBlockAndStage(...); }
+    CrossCoreSetFlag<4, PIPE_V>(CROSSCORE_BMM2);   // after the LAST read
+    SetFlag<HardEvent::MTE3_V>(INNERCORE_STAGE2);
+}
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer 16f16842e7 (2026-08-30; https://gitcode.com/cann/ops-transformer/commit/16f16842e7aaf88dc7fb5e9f94ce4afc5930c22d)
+- gitcode.com/cann/ops-transformer 14b5770fc1 (2026-08-30; https://gitcode.com/cann/ops-transformer/commit/14b5770fc1ae555777d12603634a8a350d14252b)
+
+Distilled from: ops-transformer:ot-attn-case-crosscore-set-before-consumer-finished

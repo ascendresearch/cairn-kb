@@ -1,0 +1,7 @@
+Why: An illustration of AGENTS.md's 'an assertion that also holds when the mechanism is absent': a tail-tile bug passes the fraction rule. Cairn's element-by-element compare with a per-element tolerance is stricter, and Admission's mutant battery should include a 'one wrong tail tile' mutant to prove its Oracle refuses it (oracle-calibration-mutant-battery).
+
+Evidence:
+- gitcode.com/cann/cannbot-dsl test/grouped_matmul/test_group_matmul.py:290-310 (2026-09-10; https://gitcode.com/cann/cannbot-dsl/blob/master/test/grouped_matmul/test_group_matmul.py)
+- gitcode.com/cann/cannbot-dsl test/matmul/matmul/test_matmul.py:145-215 (2026-09-10; https://gitcode.com/cann/cannbot-dsl/blob/master/test/matmul/matmul/test_matmul.py)
+
+Distilled from: tools-and-tests:tt-case-fraction-tolerance-hides-local-defects

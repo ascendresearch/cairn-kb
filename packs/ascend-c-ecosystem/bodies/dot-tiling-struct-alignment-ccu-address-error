@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+struct alignas(8) MyTilingData {
+  uint32_t totalLen;
+  uint32_t tileNum;
+  uint64_t gmOffset;   // 8-byte fields stay 8-byte aligned
+};
+// host and kernel include the same definition
+```
+
+Why: The kernel reads the tiling block by address; a layout that is unaligned for its 8-byte fields, or that differs between host and device, makes the scalar unit load from a misaligned address.
+
+Evidence:
+- gitcode.com/cann/ops-transformer issue #231 (2025-11-28; https://gitcode.com/cann/ops-transformer/issues/231)
+- gitcode.com/cann/ops-transformer attention/recurrent_gated_delta_rule/op_kernel/recurrent_gated_delta_rule_tiling_data.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/attention/recurrent_gated_delta_rule/op_kernel/recurrent_gated_delta_rule_tiling_data.h)
+- gitcode.com/cann/ops-transformer attention/chunk_gated_delta_rule/op_kernel/chunk_gated_delta_rule_tiling_data.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/attention/chunk_gated_delta_rule/op_kernel/chunk_gated_delta_rule_tiling_data.h)
+
+Distilled from: discussions-ops-transformer:dot-tiling-struct-alignment-ccu-address-error

@@ -1,0 +1,25 @@
+Pattern:
+
+```cpp
+colAligned = (cols * sizeof(T) + 31) / 32 * 32;                    // bytes
+AscendC::DataCopyExtParams cp = {(uint16_t)rows, (uint32_t)(cols * sizeof(T)), 0, 0, 0};
+uint8_t rpad = (colAligned - cols * sizeof(T)) / sizeof(T);
+AscendC::DataCopyPadExtParams<T> pad = {false, 0, rpad, 0};
+AscendC::DataCopyPad<T>(xLocal, xGm, cp, pad);
+int32_t srcRepStride = colAligned / 32;                             // unit: 32-byte blocks
+AscendC::WholeReduceSum<T, true>(yLocal, xLocal, cols, rows, 1, 1, srcRepStride);
+AscendC::DataCopyExtParams out = {1, (uint32_t)(rows * sizeof(T)), 0, 0, 0};
+AscendC::DataCopyPad<T>(yGm, yLocal, out);
+```
+
+Why: Writing the stride as (n / 64) * 8 assumes whole 64-element repeats; the integer division silently truncates for every other row length.
+
+Evidence:
+- gitee.com/ascend/samples operator/ascendc/0_introduction/19_unaligned_wholereduces_kernellaunch/WholeReduceSumKernelInvocation/whole_reduce_sum_custom.cpp@a4104b52e4 (2025-01-18; https://gitee.com/ascend/samples/blob/master/operator/ascendc/0_introduction/19_unaligned_wholereduces_kernellaunch/WholeReduceSumKernelInvocation/whole_reduce_sum_custom.cpp)
+- gitee.com/ascend/samples operator/ascendc/0_introduction/19_unaligned_wholereduces_kernellaunch/README.md@6d6a7c64a6 (2025-02-12; https://gitee.com/ascend/samples/blob/master/operator/ascendc/0_introduction/19_unaligned_wholereduces_kernellaunch/README.md)
+- gitcode.com/cann/ops-nn issue #5063 (2026-08-24; https://gitcode.com/cann/ops-nn/issues/5063)
+- gitcode.com/cann/ops-nn 9176e2d85bba (2026-08-24; https://gitcode.com/cann/ops-nn/commit/9176e2d85bba3346fc5457eac4790b026869d831)
+- gitcode.com/cann/ops-nn issue #5083 (2026-08-24; https://gitcode.com/cann/ops-nn/issues/5083)
+- gitcode.com/cann/ops-nn 9155fd15799a (2026-08-24; https://gitcode.com/cann/ops-nn/commit/9155fd15799a40eb3ecf7a7d687eda147cccd2bf)
+
+Distilled from: samples-and-community:samples-datacopypad-rowwise-reduce-unaligned, discussions-ops-nn:nnd-wholereduce-repstride-in-blocks

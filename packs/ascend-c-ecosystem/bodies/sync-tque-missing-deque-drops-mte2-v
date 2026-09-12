@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+DataCopy(xLocal, xGm[off], n);
+inQ.EnQue(xLocal);
+xLocal = inQ.DeQue<float>();   // required: this call is the WaitFlag<MTE2_V>
+Exp(yLocal, xLocal, n);        // computing on the pre-EnQue handle skips the wait
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/key_features.md:51-58 (2026-08-21; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/key_features.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/key_features.md:93-127 (2026-08-21; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/key_features.md)
+
+Distilled from: api-and-templates:sync-tque-missing-deque-drops-mte2-v

@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+mm.loadK  = AlignUp(dSize, 16);   // 80: LoadData fractal groups == Nd2Nz groups written
+mm.k      = dSize;                // 72: Mmad accumulates exactly 72
+fix.nSize = dSize; fix.dstStride = 128;   // UB row stride unchanged
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer 1c670825a247 (2026-09-07; https://gitcode.com/cann/ops-transformer/commit/1c670825a247d971887d3703d98c697c137b28b9)
+- gitcode.com/cann/ops-transformer issue #5021 (2026-09-07; https://gitcode.com/cann/ops-transformer/issues/5021)
+
+Distilled from: discussions-ops-transformer:dot-a35-d72-load-width-vs-mmad-width

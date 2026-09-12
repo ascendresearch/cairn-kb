@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+AscendC::GatherMask(tailLocal, outLocal, bufPattern, true, mask, {1, 1, 8, 8}, rsvdCnt);
+uint32_t copyLenMain = TILE_LENGTH * sizeof(half) / 32 * 32 / sizeof(half);
+AscendC::DataCopy(dstGlobal[offsetMain], outLocal, copyLenMain);
+AscendC::PipeBarrier<PIPE_MTE3>();                  // the two MTE3 writes overlap
+uint32_t tailLen = 32 / sizeof(half);
+AscendC::DataCopy(dstGlobal[offsetMain + TILE_LENGTH - tailLen], tailLocal, tailLen);
+```
+
+Evidence:
+- gitee.com/ascend/samples operator/ascendc/0_introduction/16_unaligned_abs_kernellaunch/AbsGatherMaskKernelInvocation/abs_gather_mask.cpp@a4104b52e4 (2025-01-18; https://gitee.com/ascend/samples/blob/master/operator/ascendc/0_introduction/16_unaligned_abs_kernellaunch/AbsGatherMaskKernelInvocation/abs_gather_mask.cpp)
+
+Distilled from: samples-and-community:samples-unaligned-tail-gathermask-backshift

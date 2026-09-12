@@ -1,0 +1,6 @@
+Why: Load balance depends on the most-loaded core; a different core count changes which core receives the heaviest batches.
+
+Evidence:
+- gitcode.com/cann/ops-nn a810b9c0a7f3418dd32b91221c8f457283c228c1 (2026-03-05; https://gitcode.com/cann/ops-nn/commit/a810b9c0a7f3418dd32b91221c8f457283c228c1)
+
+Distilled from: ops-nn:nn-a35-more-cores-can-be-slower-than-a2

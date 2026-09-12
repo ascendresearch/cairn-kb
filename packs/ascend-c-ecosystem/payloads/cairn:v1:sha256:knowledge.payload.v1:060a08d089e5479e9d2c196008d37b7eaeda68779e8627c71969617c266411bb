@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+for i in range(idx.numel()): assert 0 <= idx[i] < x.shape[dim]   # harness precheck
+// in-kernel only if the reference defines out-of-range behaviour:
+if (j < 0 || j >= dimSize) { /* write fill value, skip DataCopy */ }
+```
+
+Why: A CUDA gather or scatter usually trusts its indices too; the vendor keeps the fast path unchecked and validates indices outside the kernel.
+
+Evidence:
+- gitcode.com/cann/docs docs/zh/troubleshooting/operator_index_out_of_bounds.md:5-25 @96217e9 (2026-08-06; https://gitcode.com/cann/docs/blob/master/docs/zh/troubleshooting/operator_index_out_of_bounds.md#L5)
+- gitcode.com/cann/docs docs/zh/troubleshooting/ai_core_error_analysis.md:36-38 @96217e9 (2026-08-06; https://gitcode.com/cann/docs/blob/master/docs/zh/troubleshooting/ai_core_error_analysis.md#L36)
+- gitcode.com/cann-agent/skills skills/cann-log-analysis/eval-skill/references/ai-core-error.md (2026-08-11; https://gitcode.com/cann-agent/skills/blob/cf0b40e2d10d55933c37bdc6b5f01298bc9e0134/skills/cann-log-analysis/eval-skill/references/ai-core-error.md)
+- gitcode.com/cann-agent/skills skills/cann-log-analysis/eval-skill/references/fault-handling.md (2026-04-29; https://gitcode.com/cann-agent/skills/blob/cf0b40e2d10d55933c37bdc6b5f01298bc9e0134/skills/cann-log-analysis/eval-skill/references/fault-handling.md)
+
+Distilled from: tools-and-tests:tt-docs-index-kernels-skip-bounds-check-0x800000, vendor-agent-skills:vas-aicore-0x800000-index-or-address

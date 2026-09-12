@@ -1,0 +1,8 @@
+Why: The choice decides whether a fused kernel pays for communication in vector-core time.
+
+Evidence:
+- gitcode.com/cann/asc-comm docs/zh/programming_model/communication_pattern_selection.md (2026-09-11; https://gitcode.com/cann/asc-comm/blob/master/docs/zh/programming_model/communication_pattern_selection.md)
+- gitcode.com/cann/asc-comm docs/zh/programming_model/execution_model.md (2026-09-11; https://gitcode.com/cann/asc-comm/blob/master/docs/zh/programming_model/execution_model.md)
+- gitcode.com/cann/asc-comm docs/zh/programming_model/abstract_hardware_architecture.md (2026-09-11; https://gitcode.com/cann/asc-comm/blob/master/docs/zh/programming_model/abstract_hardware_architecture.md)
+
+Distilled from: more-operator-libraries:comm-engine-tradeoffs-aiv-ccu-aicpu

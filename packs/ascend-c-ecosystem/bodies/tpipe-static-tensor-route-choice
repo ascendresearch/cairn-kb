@@ -1,0 +1,7 @@
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/programming_model/ai_core_simd_programming/cpp_tensor_programming/static_tensor_programming.md:3-5 (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/programming_model/ai_core_simd_programming/cpp_tensor_programming/static_tensor_programming.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/programming_model/ai_core_simd_programming/cpp_tensor_programming/static_tensor_programming.md:49-63 (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/programming_model/ai_core_simd_programming/cpp_tensor_programming/static_tensor_programming.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/programming_model/ai_core_simd_programming/cpp_tensor_programming/static_tensor_programming.md:180-181 (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/programming_model/ai_core_simd_programming/cpp_tensor_programming/static_tensor_programming.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/key_features.md:97-109 (2026-08-21; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/key_features.md)
+
+Distilled from: api-and-templates:tpipe-static-tensor-route-choice

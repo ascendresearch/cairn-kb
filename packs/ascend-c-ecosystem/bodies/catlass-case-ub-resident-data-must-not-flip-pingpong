@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+bool resident = (qs == 1 && qHeads <= 16);   // O stays in UB this stage
+if (!resident) { pingpong ^= 1; }          // flip only when data was actually moved
+// flash-decoding: after splitting S per batch, recompute coresUsed[batch] before reduction
+```
+
+Why: An index that no longer matches where the data lives reads the other buffer's stale contents.
+
+Evidence:
+- gitee.com/ascend/catlass PR !81 (2025-04-27; https://gitee.com/ascend/catlass/pulls/81)
+
+Distilled from: api-and-templates:catlass-case-ub-resident-data-must-not-flip-pingpong

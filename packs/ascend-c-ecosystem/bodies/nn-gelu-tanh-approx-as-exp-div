@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+Mul(sq, x, x, m); Mul(cu, sq, x, m);
+Axpy(cu, x, 1.0f / 0.044715f, m);          // cu = x^3 + x/0.044715
+Muls(cu, cu, -1.595769121f * 0.044715f, m);
+Exp(cu, cu, m); Adds(cu, cu, 1.0f, m);
+Div(y, x, cu, m);
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn activation/gelu/op_kernel/arch35/gelu_dag.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/activation/gelu/op_kernel/arch35/gelu_dag.h)
+
+Distilled from: ops-nn:nn-gelu-tanh-approx-as-exp-div

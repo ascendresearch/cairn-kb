@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+sha256sum build/op_kernel/*.o          # before and after the edit
+rm -rf build/ $HOME/atc_data/kernel_cache/
+find $ASCEND_OPP_PATH/vendors $ASCEND_HOME_PATH/vendors -name '*.so' -path '*<vendor>*'
+```
+
+Why: An unchanged result after a change tells you about the build, not the kernel; the vendor puts it at step 0 of its precision decision tree.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-precision-debug/SKILL.md@fec02a91 (2026-04-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-precision-debug/SKILL.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-runtime-debug/references/kernel_binary_debug.md@fec02a91 (2026-04-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-runtime-debug/references/kernel_binary_debug.md)
+- gitcode.com/cann/catlass .agents/skills/catlass-ascend950-migration/scripts/mig.py (2026-08-07; https://gitcode.com/cann/catlass/blob/59754de8679d5562a9645ff779811cd96af33cc7/.agents/skills/catlass-ascend950-migration/scripts/mig.py)
+- gitcode.com/cann/catlass .agents/skills/catlass-ascend950-migration/references/06-prove.md (2026-08-07; https://gitcode.com/cann/catlass/blob/59754de8679d5562a9645ff779811cd96af33cc7/.agents/skills/catlass-ascend950-migration/references/06-prove.md)
+
+Distilled from: cannbot-skills:cbs-output-unchanged-after-edit-stale-binary, vendor-agent-skills:vas-stale-binary-false-pass

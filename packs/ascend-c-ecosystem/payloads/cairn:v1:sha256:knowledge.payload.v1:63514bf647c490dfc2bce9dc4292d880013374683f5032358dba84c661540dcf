@@ -1,0 +1,29 @@
+Pattern:
+
+```cpp
+template <bool NEG>
+__simt_vf__ __aicore__ LAUNCH_BOUND(2048) inline void GatherSimt(
+    uint32_t base, uint32_t n, uint32_t m0, uint32_t s0, uint32_t inner,
+    uint32_t dim, __gm__ T* x, __gm__ int32_t* idx, __gm__ volatile T* y) {
+  for (uint32_t i = threadIdx.x; i < n; i += blockDim.x) {
+    uint32_t yi = base + i; uint32_t row = Simt::UintDiv(yi, m0, s0);
+    int32_t k = idx[row]; if (NEG && k < 0) k += dim;
+    bool oob = k < 0 || (uint32_t)k >= dim;
+    y[yi] = oob ? T(0) : x[(uint32_t)k * inner + (yi - row * inner)];
+  } }
+// scalar side
+GetUintDivMagicAndShift(m0, s0, inner);
+asc_vf_call<GatherSimt<false>>(dim3(threadNum), base, n, m0, s0, inner, dim, xp, ip, yp);
+```
+
+Why: Irregular per-element addressing makes SIMD waste lanes on masks and address assembly; integer division per thread is expensive, so it is strength-reduced to multiply-shift.
+
+Evidence:
+- gitcode.com/cann/ops-nn index/gather_v2/op_kernel/arch35/gather_v2_simt.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/index/gather_v2/op_kernel/arch35/gather_v2_simt.h)
+- gitcode.com/cann/ops-nn docs/zh/develop/cross_platform_migration_guide.md (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/docs/zh/develop/cross_platform_migration_guide.md)
+- gitcode.com/cann/ops-transformer attention/scatter_pa_kv_cache_with_k_scale/op_kernel/arch35/scatter_pa_kv_cache_with_k_scale_simt.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/attention/scatter_pa_kv_cache_with_k_scale/op_kernel/arch35/scatter_pa_kv_cache_with_k_scale_simt.h)
+- gitcode.com/cann/ops-transformer mhc/mhc_pre_sinkhorn_backward/op_kernel/arch35/mhc_pre_sinkhorn_backward_simt_vf.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/mhc/mhc_pre_sinkhorn_backward/op_kernel/arch35/mhc_pre_sinkhorn_backward_simt_vf.h)
+- gitcode.com/cann/ops-transformer moe/moe_token_permute_with_routing_map/op_kernel/arch35/gather_v2_simt_two_dim.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/moe/moe_token_permute_with_routing_map/op_kernel/arch35/gather_v2_simt_two_dim.h)
+- gitcode.com/cann/ops-transformer docs/zh/develop/cross_platform_migration_guide.md (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/docs/zh/develop/cross_platform_migration_guide.md)
+
+Distilled from: ops-nn:nn-simt-gather-template, ops-transformer:ot-a35-simt-for-irregular-index-access

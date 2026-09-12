@@ -1,0 +1,5 @@
+Evidence:
+- ascend-factory docs/IO_PERF_MODEL_950PR.md#4.6 (2026-07-11; file:///data/projects/ascend-factory/docs/IO_PERF_MODEL_950PR.md)
+- ascend-factory docs/IO_PERF_MODEL_950PR.md#4.8 (2026-07-11; file:///data/projects/ascend-factory/docs/IO_PERF_MODEL_950PR.md)
+
+Distilled from: ascend-factory:msprof-bandwidth-columns-misscaled

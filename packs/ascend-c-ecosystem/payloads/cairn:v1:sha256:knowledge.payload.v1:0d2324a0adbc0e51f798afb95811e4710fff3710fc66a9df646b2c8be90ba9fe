@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+- extern "C" __global__ __aicore__ void sqrt(GM_ADDR x, GM_ADDR y, GM_ADDR ws, GM_ADDR t);
++ __global__ __aicore__ void sqrt(GM_ADDR x, GM_ADDR y, GM_ADDR ws, GM_ADDR t);
+```
+
+Why: C linkage forbids overloading, so a kernel with a libm name clashes with the library declaration.
+
+Evidence:
+- gitcode.com/cann/ops-math issue 186 (2025-11-26; https://gitcode.com/cann/ops-math/issues/186)
+
+Distilled from: discussions-math-catlass:math-disc-kernel-name-collides-with-libm

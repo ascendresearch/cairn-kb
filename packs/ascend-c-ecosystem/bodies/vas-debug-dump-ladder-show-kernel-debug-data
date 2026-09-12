@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit .agent/skills/asc-ar-dev/references/04_debug_dump.md (2026-08-17; https://gitcode.com/cann/asc-devkit/blob/639b2b5c1031188107d23d785d52b935f1b4f13b/.agent/skills/asc-ar-dev/references/04_debug_dump.md)
+- gitcode.com/cann/asc-devkit .agent/skills/asc-ar-dev/references/02_local_environment.md (2026-07-13; https://gitcode.com/cann/asc-devkit/blob/639b2b5c1031188107d23d785d52b935f1b4f13b/.agent/skills/asc-ar-dev/references/02_local_environment.md)
+
+Distilled from: vendor-agent-skills:vas-debug-dump-ladder-show-kernel-debug-data

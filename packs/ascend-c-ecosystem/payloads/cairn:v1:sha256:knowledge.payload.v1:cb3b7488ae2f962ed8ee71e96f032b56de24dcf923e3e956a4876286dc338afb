@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+int64_t per = (totalNnz + numBlocks - 1) / numBlocks, run = 0; uint32_t b = 1;
+binEdge[0] = 0;
+for (int32_t i = 0; i < m; ++i) { run += len[i]; if (b < numBlocks && run >= per * b) binEdge[b++] = i + 1; }
+while (b <= numBlocks) binEdge[b++] = m;
+```
+
+Why: Moving the preprocess onto the stream keeps the public API asynchronous.
+
+Evidence:
+- gitcode.com/cann/ops-sparse sparse/spmv_op/arch35/spmv_op_kernel.cpp:410-540 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/spmv_op/arch35/spmv_op_kernel.cpp)
+- gitcode.com/cann/ops-sparse sparse/spmv_op/arch35/spmv_op_host.cpp:520-570 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/spmv_op/arch35/spmv_op_host.cpp)
+- gitcode.com/cann/ops-sparse d0c746d (2026-07-23; https://gitcode.com/cann/ops-sparse/commit/d0c746d)
+
+Distilled from: more-operator-libraries:sparse-spmv-alg2-device-preprocess-sort-and-contiguous-cut

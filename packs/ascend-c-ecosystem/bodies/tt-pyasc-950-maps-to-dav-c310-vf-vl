@@ -1,0 +1,10 @@
+Evidence:
+- gitcode.com/cann/pyasc python/asc/runtime/config.py#41-53 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/python/asc/runtime/config.py#L41)
+- gitcode.com/cann/pyasc python/asc/runtime/config.py#127-135 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/python/asc/runtime/config.py#L127)
+- gitcode.com/cann/pyasc python/asc/runtime/compiler.py#56-86 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/python/asc/runtime/compiler.py#L56)
+- gitcode.com/cann/pyasc python/asc/runtime/compiler.py#342-343 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/python/asc/runtime/compiler.py#L342)
+- gitcode.com/cann/pyasc include/ascir/Dialect/Asc/IR/Basic/OpBlockSync.td#106-114 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/include/ascir/Dialect/Asc/IR/Basic/OpBlockSync.td#L106)
+- gitcode.com/cann/pyasc lib/Target/AscendC/Basic/Reg.cpp @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/lib/Target/AscendC/Basic/Reg.cpp)
+- gitcode.com/cann/pyasc 1677997 (2026-08-29; https://gitcode.com/cann/pyasc/commit/1677997)
+
+Distilled from: tools-and-tests:tt-pyasc-950-maps-to-dav-c310-vf-vl

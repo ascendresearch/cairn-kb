@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+// events: [A0..A(n-1)][B0..B(n-1)][Scale...]  -> base depends on n
+constexpr auto A_EVT = 0; auto B_EVT = A_EVT + nStage; auto S_EVT = B_EVT + nStage;
+// L1: put buffer 1 in the other L1 half
+l1Off[0] = 0; l1Off[2] = sizeA + sizeB; l1Off[1] = TOTAL_L1_SIZE / 2;
+```
+
+Why: Event ids are shared across buffer classes on one pipe, and consecutive accesses to one L1 bank serialise.
+
+Evidence:
+- gitcode.com/cann/ops-tensor 757a453 (2026-07-14; https://gitcode.com/cann/ops-tensor/commit/757a453a9825462ef4ceffa04ecfb7f7ccf80e6f)
+- gitcode.com/cann/ops-tensor babdd0d (2026-07-31; https://gitcode.com/cann/ops-tensor/commit/babdd0df60bba1e8699b8e6506bb5f56d92982a5)
+
+Distilled from: more-operator-libraries:tensor-l1-bank-split-and-3buffer-event-ids

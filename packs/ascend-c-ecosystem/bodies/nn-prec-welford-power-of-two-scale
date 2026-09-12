@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+uint64_t p2 = 1; while (p2 < cols) p2 <<= 1;
+float reduceScale = 1.0f / float(p2);           // exact
+float correction  = float(p2) / float(cols);     // applied once
+// ... tree reduction with Muls(x, x, reduceScale) per level ...
+Muls(mean, mean, correction, pregMerge);
+Muls(var,  var,  correction, pregMerge);
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn 141ccb09b3353cfb1449af4348937be55a1c046c (2026-09-09; https://gitcode.com/cann/ops-nn/commit/141ccb09b3353cfb1449af4348937be55a1c046c)
+
+Distilled from: ops-nn:nn-prec-welford-power-of-two-scale

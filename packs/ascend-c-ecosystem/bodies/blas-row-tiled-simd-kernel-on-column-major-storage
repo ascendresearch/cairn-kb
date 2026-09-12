@@ -1,0 +1,7 @@
+Why: Tiling along the wrong axis of column-major storage silently computes the transpose.
+
+Evidence:
+- gitcode.com/cann/ops-blas 0a24b5c (2026-06-03; https://gitcode.com/cann/ops-blas/commit/0a24b5c76db07391b4a9662a5320d8fb4fc2726d)
+- gitcode.com/cann/ops-blas blas/syr/arch35 (2026-07-13; https://gitcode.com/cann/ops-blas/blob/master/blas/syr/arch35)
+
+Distilled from: more-operator-libraries:blas-row-tiled-simd-kernel-on-column-major-storage

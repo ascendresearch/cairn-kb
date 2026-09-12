@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+if (totalNum == 0) { context->SetBlockDim(1); tiling->ubFactor = 1; }   // not SetBlockDim(0)
+// kernel Init
+if (blockLength_ <= 0) return;   // before SetGlobalBuffer/InitBuffer/division
+```
+
+Why: The runtime requires block_dim >= 1; an empty launch is one idle core that exits before touching buffers.
+
+Evidence:
+- gitcode.com/cann/ops-math 7340976e18 (2026-05-29; https://gitcode.com/cann/ops-math/commit/7340976e18)
+- gitcode.com/cann/ops-math 6e0161f0a7 (2026-09-02; https://gitcode.com/cann/ops-math/commit/6e0161f0a7)
+- gitcode.com/cann/ops-math 2ce6cd28e2 (2026-06-09; https://gitcode.com/cann/ops-math/commit/2ce6cd28e2)
+- gitcode.com/cann/ops-math bd8e84c313 (2026-09-10; https://gitcode.com/cann/ops-math/commit/bd8e84c313)
+- sgl-project/sgl-kernel-npu 8fe7469 (2026-03-02; https://github.com/sgl-project/sgl-kernel-npu/commit/8fe7469)
+- vllm-project/vllm-ascend 38ebf452d (2026-08-04; https://github.com/vllm-project/vllm-ascend/commit/38ebf452d)
+- vllm-project/vllm-ascend PR #13416 (2026-08-04; https://github.com/vllm-project/vllm-ascend/pull/13416)
+
+Distilled from: cannbot:cannbot-empty-tensor-launch-and-init-guard, model-adaptation:zero-size-inputs-need-an-explicit-kernel-path

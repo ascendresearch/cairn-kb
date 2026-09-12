@@ -1,0 +1,22 @@
+Pattern:
+
+```cpp
+gold64 = reference(*[t.double() for t in inputs])      # fp64 truth
+path   = reference_with_kernel_casts(inputs)              # same casts and accumulation order as the kernel
+e_k, e_p = mere(out.double(), gold64), mere(path.double(), gold64)
+# e_k ~= e_p  -> implementation right; the gap is a design-precision choice
+# e_k >> e_p  -> implementation bug; bisect the kernel
+# score |gold| < floor elements with atol, not relative error
+```
+
+Why: Cairn compares candidates element by element with an admitted reference; if the reference runs in the candidate's dtype, its rounding enters the verdict. This complements oracle-calibration-mutant-battery (calibrating the gate) with the golden-precision side and a test that tells design error from a bug.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/cannbot-dsl/core-skills/cannbotdsl-probe-debug/SKILL.md@2efc7166 (2026-08-06; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/cannbot-dsl/core-skills/cannbotdsl-probe-debug/SKILL.md)
+- gitcode.com/cann/cannbot-skills plugins-community/cannbot-dsl/core-skills/cannbotdsl-probe-debug/references/silent-failure-catalog.md@2efc7166 (2026-08-06; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/cannbot-dsl/core-skills/cannbotdsl-probe-debug/references/silent-failure-catalog.md)
+- gitcode.com/cann/ops-test-kit ttk/utilities/dtypes.py:L35-52 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/utilities/dtypes.py)
+- gitcode.com/cann/ops-test-kit ttk/core_modules/framework_api/golden_generation.py:L52-66 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/core_modules/framework_api/golden_generation.py)
+- gitcode.com/cann/ops-test-kit f4197099dafda3d5f9abd63532d0dca87e9c725f (2026-08-17; https://gitcode.com/cann/ops-test-kit/commit/f4197099dafda3d5f9abd63532d0dca87e9c725f)
+- gitcode.com/cann/ops-test-kit docs/Task_Execution.md:L104 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/docs/Task_Execution.md)
+
+Distilled from: cannbot-skills:cbs-golden-same-dtype-misjudges-kernel, tools-and-tests:tt-ttk-golden-dtype-not-promoted-by-default

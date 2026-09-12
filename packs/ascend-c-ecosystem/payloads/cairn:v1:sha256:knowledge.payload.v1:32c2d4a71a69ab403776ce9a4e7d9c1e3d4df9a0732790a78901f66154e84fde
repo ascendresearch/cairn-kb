@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+clones = [clone(x) for _ in range(runs - 1)]      # outside the timed window
+for i in range(runs):
+    args[idx] = clones[i] if i < runs - 1 else original   # reference swap, no device copy
+    reset_outputs(poison)                          # outputs and workspace
+    launch(); sync()
+compare(read_output_of_last_run, golden_single_application)
+```
+
+Why: Each launch mutates the state the next launch reads, so the output depends on the launch count.
+
+Evidence:
+- gitcode.com/cann/ops-test-kit 2999d1eff9002dfe4a1137c17306cabd49b51d46 (2026-09-11; https://gitcode.com/cann/ops-test-kit/commit/2999d1eff9002dfe4a1137c17306cabd49b51d46)
+- gitcode.com/cann/ops-test-kit 0a8bc93049c11104a1ecc4180e571998e69c61c9 (2026-08-04; https://gitcode.com/cann/ops-test-kit/commit/0a8bc93049c11104a1ecc4180e571998e69c61c9)
+- gitcode.com/cann/ops-test-kit d6877be33fc5dbe543746c18b7f40e8a2c6ffdbe (2026-08-11; https://gitcode.com/cann/ops-test-kit/commit/d6877be33fc5dbe543746c18b7f40e8a2c6ffdbe)
+- gitcode.com/cann/ops-test-kit docs/Operator_Test_Guides/Kernel_Test_Guide.md:L147 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/docs/Operator_Test_Guides/Kernel_Test_Guide.md)
+
+Distilled from: tools-and-tests:tt-ttk-repeated-launch-corrupts-in-place-outputs

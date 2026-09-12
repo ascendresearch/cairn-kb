@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+// float -> int32 on dav-c220
+Cast(i32Buf, f32Buf, RoundMode::CAST_TRUNC, n);   // not CAST_NONE
+// and build the first bring-up with the assertions live:
+//   -DASCENDC_DEBUG=1
+```
+
+Why: This is the mechanism behind a whole class of 'the maths is right but the output is garbage' failures: the API accepted the call, the compiler accepted the call, and the hardware was never asked to do anything. It also gives the switch that makes the silent path loud, which is the single most useful debug flag in this corpus. The reporter's own recommendation - unsupported combinations should error by default, or at least have a published support matrix - is the product lesson.
+
+Evidence:
+- gitcode.com/cann/asc-devkit issue 1470 (2026-08-13; https://gitcode.com/cann/asc-devkit/issues/1470)
+- gitcode.com/cann/asc-devkit issue 1471 (2026-08-13; https://gitcode.com/cann/asc-devkit/issues/1471)
+- gitcode.com/cann/asc-devkit impl/basic_api/dav_c220/kernel_operator_vec_vconv_impl.h (2026-08-13; https://gitcode.com/cann/asc-devkit/blob/master/impl/basic_api/dav_c220/kernel_operator_vec_vconv_impl.h)
+- gitcode.com/cann/asc-devkit impl/basic_api/dav_3510/kernel_operator_vec_vconv_impl.h (2026-08-13; https://gitcode.com/cann/asc-devkit/blob/master/impl/basic_api/dav_3510/kernel_operator_vec_vconv_impl.h)
+
+Distilled from: discussions-math-catlass:devkit-disc-unsupported-cast-is-a-silent-noop

@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+// before: reg1 = x0*x1 ; reg0 = x0*sum ; reg1 = reg1 - reg0
+Mul(reg0, reg0, reg2, mask);
+Sub(reg1, reg1, reg0, mask);
+// after: one fused multiply-add
+Neg(reg0, reg0, mask);
+MulAddDst(reg1, reg0, reg2, mask);   // reg1 += reg0 * reg2
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn 162dd73b99443c6468dfdc4c856b49c5a681e467 (2026-07-28; https://gitcode.com/cann/ops-nn/commit/162dd73b99443c6468dfdc4c856b49c5a681e467)
+- gitcode.com/cann/ops-nn 25992b950837b892624aed027496810870c3818d (2026-06-30; https://gitcode.com/cann/ops-nn/commit/25992b950837b892624aed027496810870c3818d)
+
+Distilled from: ops-nn:nn-perf-fma-fusion-keep-operand-order

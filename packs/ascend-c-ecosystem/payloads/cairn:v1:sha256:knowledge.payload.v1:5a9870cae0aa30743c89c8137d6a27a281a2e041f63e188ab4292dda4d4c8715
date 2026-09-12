@@ -1,0 +1,4 @@
+Evidence:
+- vllm-project/vllm-ascend issue #9816 (2026-06-01; https://github.com/vllm-project/vllm-ascend/issues/9816)
+
+Distilled from: model-adaptation:graph-replay-dummy-batch-reuses-stale-indices-507011

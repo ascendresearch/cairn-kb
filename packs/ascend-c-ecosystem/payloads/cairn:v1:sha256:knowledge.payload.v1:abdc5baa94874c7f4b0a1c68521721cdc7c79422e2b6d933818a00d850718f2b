@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+uint32_t aiv = platform_ascendc::PlatformAscendCManager::GetInstance()->GetCoreNumAiv();
+uint32_t blocks = min<uint64_t>(workUnits, aiv);
+// kernel
+KERNEL_TASK_TYPE_DEFAULT(KERNEL_TYPE_MIX_AIV_1_0);
+for (uint64_t u = GetBlockIdx(); u < workUnits; u += GetBlockNum()) Process(u);
+```
+
+Why: In a MIX_AIC_1_2 launch each block has two AIVs; a split indexed by GetBlockIdx() alone hands both the same units. An AIV-only launch sized by the AIC count uses only one of each pair.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/tilelang2ascendc-ops-generator/skills/tilelang2ascend-translator/references/pooling-patterns/references/grad-v2-lessons.md@359f3e52 (2026-08-26; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/tilelang2ascendc-ops-generator/skills/tilelang2ascend-translator/references/pooling-patterns/references/grad-v2-lessons.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-12-aclsparseSpMM-A2A3/2501_91839129/docs/design.md (2026-09-02; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-12-aclsparseSpMM-A2A3/2501_91839129/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 21409b7 (2026-09-02; https://gitcode.com/cann/cann-ops-competitions/commit/21409b7)
+
+Distilled from: cannbot-skills:cbs-pure-vector-op-getcorenum-aic-miscount, competitions:comp-case-vector-only-kernel-launch-by-vector-core-count

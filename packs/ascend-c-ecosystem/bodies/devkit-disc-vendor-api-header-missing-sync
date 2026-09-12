@@ -1,0 +1,11 @@
+Pattern:
+
+```cpp
+mssanitizer --tool=racecheck ./app      # reports WAR/RAW hazards on UB by kernel name
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit issue 1131 (2026-07-02; https://gitcode.com/cann/asc-devkit/issues/1131)
+- gitcode.com/cann/asc-devkit impl/adv_api/detail/math/atan/atan_common_impl.h (2026-07-02; https://gitcode.com/cann/asc-devkit/blob/master/impl/adv_api/detail/math/atan/atan_common_impl.h)
+
+Distilled from: discussions-math-catlass:devkit-disc-vendor-api-header-missing-sync

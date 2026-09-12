@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+# gating, from the host router
+rule.twoStageMaxN > 0 and N <= rule.twoStageMaxN and N <= 512 \
+  and LookupMinSegs(rule.twoStageTiers, N) <= ceil(B / maxCoreNum) \
+  and EstimateTwoStageBatching() succeeds
+```
+
+Why: Element width sets how many rows fit in UB, so thresholds are dtype-dependent; a single radix pass per digit with look-back avoids merge-sort passes.
+
+Evidence:
+- gitcode.com/cann/ops-math issue 1612 (2026-05-20; https://gitcode.com/cann/ops-math/issues/1612)
+- gitcode.com/cann/ops-math math/sort/op_kernel/arch35 (2026-05-20; https://gitcode.com/cann/ops-math/tree/master/math/sort/op_kernel/arch35)
+- gitcode.com/cann/ops-nn index/sort_lib/op_kernel/arch35/sort_lib/sort_lib_vf.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/index/sort_lib/op_kernel/arch35/sort_lib/sort_lib_vf.h)
+- gitcode.com/cann/ops-nn index/sort_lib/op_kernel/arch35/sort_lib/sort_lib_core.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/index/sort_lib/op_kernel/arch35/sort_lib/sort_lib_core.h)
+
+Distilled from: discussions-math-catlass:math-disc-sort-small-axis-route-table, ops-nn:nn-sortlib-radix-onesweep

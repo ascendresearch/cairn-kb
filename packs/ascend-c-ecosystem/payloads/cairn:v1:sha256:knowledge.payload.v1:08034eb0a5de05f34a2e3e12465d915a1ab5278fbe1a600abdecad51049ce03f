@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+#if defined(__NPU_ARCH__) && (__NPU_ARCH__ == 2201)
+  Abs(tmpoutFp32, tmpFp32, calCnt);            // float-only Abs on A2/A3
+#else
+  Abs(dstExpIdTensor_, subExpIdTensor_, calCnt); // int32 Abs on newer arch
+#endif
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer c7f17d296c22d432c4c302a84dc5e230c4ee020e (2026-07-06; https://gitcode.com/cann/ops-transformer/commit/c7f17d296c22d432c4c302a84dc5e230c4ee020e)
+- gitcode.com/cann/ops-transformer mc2/moe_distribute_dispatch_v2/op_kernel/moe_distribute_dispatch_v2.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/mc2/moe_distribute_dispatch_v2/op_kernel/moe_distribute_dispatch_v2.h)
+
+Distilled from: ops-transformer:ot-a35-abs-supports-int32-on-newer-archs

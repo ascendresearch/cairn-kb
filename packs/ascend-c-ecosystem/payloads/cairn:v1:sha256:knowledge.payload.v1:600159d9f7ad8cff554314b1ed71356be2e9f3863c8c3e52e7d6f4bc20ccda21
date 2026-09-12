@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+// 1. build with --cce-auto-sync=on --cce-auto-sync-log=<file>; read inserted events
+// 2. insert the same events by hand, e.g. around a scalar histogram loop:
+SetFlag<HardEvent::MTE2_S>(id); WaitFlag<HardEvent::MTE2_S>(id);
+for (i...) { idx = inLocal.GetValue(i); ... }
+SetFlag<HardEvent::S_MTE3>(id); WaitFlag<HardEvent::S_MTE3>(id);
+DataCopyPad(outGm, outLocal, cp);
+// 3. switch to --cce-auto-sync=off and rerun the accuracy suite
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer 1d9e5a54846774aec97d1467b0705a66116d253a (2026-08-07; https://gitcode.com/cann/ops-transformer/commit/1d9e5a54846774aec97d1467b0705a66116d253a)
+
+Distilled from: ops-transformer:ot-moe-auto-sync-log-migration

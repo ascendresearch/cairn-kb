@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+#include "utils/debug/asc_printf.h"
+__simt_vf__ __launch_bounds__(128) inline void Vf(int blk, float v) {
+  if (threadIdx.x == 0) printf("blk %d v %f\n", blk, v);   // one thread only
+}
+// larger buffer: acl.json field "simt_printf_fifo_size" (1 MB .. 64 MB)
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-simt-best-practices/references/debug-api.md@737e53a2 (2026-06-02; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-simt-best-practices/references/debug-api.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-precision-debug/references/simt-precision-debug.md@737e53a2 (2026-06-02; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-precision-debug/references/simt-precision-debug.md)
+
+Distilled from: cannbot-skills:cbs-simt-printf-assert-and-buffer-limits

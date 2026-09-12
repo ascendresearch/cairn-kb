@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-comm docs/zh/programming_model/execution_model.md (2026-09-11; https://gitcode.com/cann/asc-comm/blob/master/docs/zh/programming_model/execution_model.md)
+- gitcode.com/cann/asc-comm docs/zh/api/aicore/ain/Put.md (2026-09-10; https://gitcode.com/cann/asc-comm/blob/master/docs/zh/api/aicore/ain/Put.md)
+
+Distilled from: more-operator-libraries:comm-completion-order-is-not-submission-order

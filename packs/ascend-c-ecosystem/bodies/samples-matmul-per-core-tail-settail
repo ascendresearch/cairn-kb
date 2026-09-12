@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+matmulObj.SetOrgShape(tiling.M, tiling.N, tiling.Ka, tiling.Kb);   // Init
+if (GetBlockIdx() >= tiling.usedCoreNum) return;
+auto mUse = min(tiling.singleCoreM, tiling.M - mIdx * tiling.singleCoreM);
+auto nUse = min(tiling.singleCoreN, tiling.N - nIdx * tiling.singleCoreN);
+matmulObj.SetTail(mUse, nUse, -1);
+matmulObj.IterateAll(cGlobal);
+```
+
+Why: The API otherwise assumes a full singleCoreM x singleCoreN block and reads and writes past the matrix edge on the last cores.
+
+Evidence:
+- gitee.com/ascend/samples 8bdb3362bb (2025-02-17; https://gitee.com/ascend/samples/commit/8bdb3362bbce27a2214cf71cedc729fa30e8fb13)
+- gitee.com/ascend/samples 54a13c1ff9 (2025-02-19; https://gitee.com/ascend/samples/commit/54a13c1ff918c9ca75b67e6b6b03cda76538ffc6)
+
+Distilled from: samples-and-community:samples-matmul-per-core-tail-settail

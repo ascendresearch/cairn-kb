@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+small = n / g; bigCnt = n % g; big = small + (bigCnt > 0);
+if (idx < bigCnt) { start = idx * big; count = big; }
+else { start = bigCnt * big + (idx - bigCnt) * small; count = small; }
+// tiling guarantees g <= n, so count >= 1 and every workspace row is written
+```
+
+Evidence:
+- gitcode.com/cann/ops-math b5ceb61339 (2026-07-31; https://gitcode.com/cann/ops-math/commit/b5ceb61339)
+- gitcode.com/cann/ops-math e3eff6f6a4 (2026-08-27; https://gitcode.com/cann/ops-math/commit/e3eff6f6a4)
+- gitcode.com/cann/ops-nn 2fc4ed4692 (2026-07-27; https://gitcode.com/cann/ops-nn/commit/2fc4ed4692)
+- gitcode.com/cann/ops-nn 581a87c4ba (2026-08-27; https://gitcode.com/cann/ops-nn/commit/581a87c4ba)
+
+Distilled from: cannbot:cannbot-ceildiv-group-split-leaves-empty-cores

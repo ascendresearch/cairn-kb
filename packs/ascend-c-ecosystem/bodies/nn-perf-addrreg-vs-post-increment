@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+for (uint16_t a = 0; a < pairLoops; a++) {
+  for (uint16_t r = 0; r < loopCount; r++) {
+    // one stride per enclosing loop, outer -> inner, unit = elements (not bytes)
+    AddrReg xAddr = CreateAddrReg<float>(a, numColAlignTwo, r, VL_B32);
+    LoadAlign(x1, xSubMeanUb, xAddr);
+  }
+}
+// many sequential loads through one pointer: keep post-increment
+Reg::LoadAlign<float, PostLiteral::POST_MODE_UPDATE>(a0, meanPtr, stride);
+```
+
+Why: The address-generation unit derives offsets from the hardware loop counters, while a post-increment folds the advance into the load itself.
+
+Evidence:
+- gitcode.com/cann/ops-nn 162dd73b99443c6468dfdc4c856b49c5a681e467 (2026-07-28; https://gitcode.com/cann/ops-nn/commit/162dd73b99443c6468dfdc4c856b49c5a681e467)
+- gitcode.com/cann/ops-nn efefb340835e4fa6b25ae5893ea01d8df1ead04c (2026-08-08; https://gitcode.com/cann/ops-nn/commit/efefb340835e4fa6b25ae5893ea01d8df1ead04c)
+
+Distilled from: ops-nn:nn-perf-addrreg-vs-post-increment

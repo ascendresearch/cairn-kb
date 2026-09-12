@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+// step 1: stop materialising derivable operands in UB
+if constexpr (ASSIST == AssistSrc::ARANGE) Reg::Arange(assistReg, kStart + i * lane);
+else if constexpr (ASSIST == AssistSrc::SCALAR) Reg::Duplicate(assistReg, kStart);
+// step 2: spend the freed UB on a second buffer
+constexpr uint32_t BUFFER_NUM = 2;   // was 1
+pipe_->InitBuffer(idxQue_, BUFFER_NUM, tiling->idxBufBytes);
+pipe_->InitBuffer(updQue_, BUFFER_NUM, tiling->updBufBytes);
+```
+
+Why: Double buffering doubles queue UB; freeing UB is what makes it affordable, and it pays only when there are tiles to overlap.
+
+Evidence:
+- gitcode.com/cann/ops-nn cc3f32e474ef2b6d2a25d8dfa9d15c8c2c8c1da2 (2026-09-01; https://gitcode.com/cann/ops-nn/commit/cc3f32e474ef2b6d2a25d8dfa9d15c8c2c8c1da2)
+
+Distilled from: ops-nn:nn-perf-double-buffer-needs-ub-headroom

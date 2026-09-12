@@ -1,0 +1,31 @@
+Pattern:
+
+```cpp
+export ASCEND_SLOG_PRINT_TO_STDOUT=1
+printf("%s", aclGetRecentErrMsg());                       // host, after a failing aclnn call
+AscendC::PRINTF("blk %d blockLength %llu\n", AscendC::GetBlockIdx(), blockLength_);
+auto z = outQ.DeQue<T>(); DumpTensor(z, __LINE__, 128);   // UB contents at this stage
+bash build.sh --pkg --soc=ascend950 --ops=<op> --op_debug_config "ccec_O0,ccec_g" --tiling_key=<key>
+msdebug ./test_aclnn_<op>
+bash build.sh --pkg --soc=ascend950 --ops=<op> --op_debug_config sanitizer
+mssanitizer --tool=memcheck --tool=racecheck --kernel-name=<Kernel> -- ./test_aclnn_<op>
+msprof op ./test_aclnn_<op>
+npusim record ./test_aclnn_<op> -s Ascend950 --gen-report
+```
+
+Why: Each rung answers a narrower question: host logs separate parameter errors from kernel faults, prints separate tiling bugs from compute bugs, and the sanitizer and single-step find what prints cannot.
+
+Evidence:
+- gitcode.com/cann/ops-transformer docs/zh/debug/op_debug_prof.md (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/docs/zh/debug/op_debug_prof.md)
+- gitcode.com/cann/ops-transformer a587ae8f2e5dcf31677c92f27dcd6f9fc3c0a86d (2026-08-04; https://gitcode.com/cann/ops-transformer/commit/a587ae8f2e5dcf31677c92f27dcd6f9fc3c0a86d)
+- gitcode.com/cann/ops-transformer 8851b5e28830e1d3a0d5f5b9a1306fbcccaa1e18 (2026-07-31; https://gitcode.com/cann/ops-transformer/commit/8851b5e28830e1d3a0d5f5b9a1306fbcccaa1e18)
+- gitcode.com/cann/ops-transformer 83d25ddaa197c7471c032b8fc6267bde4a1d991c (2026-08-24; https://gitcode.com/cann/ops-transformer/commit/83d25ddaa197c7471c032b8fc6267bde4a1d991c)
+- gitcode.com/cann/ops-transformer a2ee2d92804d6d04fcc64e748628000539ab1464 (2026-08-18; https://gitcode.com/cann/ops-transformer/commit/a2ee2d92804d6d04fcc64e748628000539ab1464)
+- cann/ops-math docs/zh/debug/op_debug_prof.md (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/docs/zh/debug/op_debug_prof.md)
+- gitcode.com/cann/ops-nn docs/zh/debug/op_debug_prof.md (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/docs/zh/debug/op_debug_prof.md)
+- gitcode.com/cann/ops-nn docs/QUICKSTART.md (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/docs/QUICKSTART.md)
+- gitee.com/ascend/samples operator/ascendc/1_utilities/0_printf/KernelLaunch/MatmulInvocationNeo/matmul_custom.cpp@df07fe08c6 (2025-02-14; https://gitee.com/ascend/samples/blob/master/operator/ascendc/1_utilities/0_printf/KernelLaunch/MatmulInvocationNeo/matmul_custom.cpp)
+- gitee.com/ascend/samples operator/ascendc/1_utilities/7_dumptensor/KernelLaunch/DumpTensorKernelInvocationCube/mmad_custom_cube_only.h@df07fe08c6 (2025-02-14; https://gitee.com/ascend/samples/blob/master/operator/ascendc/1_utilities/7_dumptensor/KernelLaunch/DumpTensorKernelInvocationCube/mmad_custom_cube_only.h)
+- gitee.com/ascend/samples operator/ascendc/1_utilities/3_assert/README.md@70de21e1e4 (2025-03-03; https://gitee.com/ascend/samples/blob/master/operator/ascendc/1_utilities/3_assert/README.md)
+
+Distilled from: ops-transformer:ot-misc-skill-kernel-debug-ladder, ops-math-cv:kernel-debug-printf-dumptensor-msdebug, ops-nn:nn-skill-debug-print-dump-msdebug, samples-and-community:samples-kernel-printf-assert-dumptensor

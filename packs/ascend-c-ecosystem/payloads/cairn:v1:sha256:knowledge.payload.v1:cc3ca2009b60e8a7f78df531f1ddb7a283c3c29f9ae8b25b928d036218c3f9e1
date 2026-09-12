@@ -1,0 +1,27 @@
+Pattern:
+
+```cpp
+if (len <= 0) {                // signed length
+  SkipWithoutSignals();         // or issue the matching Set/Wait on this path too
+  continue;                     // before touching slot counters
+}
+slotIdx++;                      // count executed units, not visited ones
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer 414bf4246fc2 (2026-03-31; https://gitcode.com/cann/ops-transformer/commit/414bf4246fc2154deed45dddc00e5ca69c327e6e)
+- gitcode.com/cann/ops-transformer issue #1617 (2026-03-31; https://gitcode.com/cann/ops-transformer/issues/1617)
+- gitcode.com/cann/ops-transformer b0182bb32d33 (2026-02-24; https://gitcode.com/cann/ops-transformer/commit/b0182bb32d33d552a3a5a643229f0afb050168b3)
+- gitcode.com/cann/ops-transformer issue #863 (2026-02-12; https://gitcode.com/cann/ops-transformer/issues/863)
+- gitcode.com/cann/ops-transformer 960f58bc0c4b (2026-07-14; https://gitcode.com/cann/ops-transformer/commit/960f58bc0c4b0454077d725f2f29b0d134e2d4f6)
+- gitcode.com/cann/ops-transformer issue #3745 (2026-07-13; https://gitcode.com/cann/ops-transformer/issues/3745)
+- gitcode.com/cann/ops-transformer 08ba63cd3087 (2026-04-29; https://gitcode.com/cann/ops-transformer/commit/08ba63cd308749283c0a3b31e01c6c3fa66debad)
+- gitcode.com/cann/ops-transformer issue #2193 (2026-04-29; https://gitcode.com/cann/ops-transformer/issues/2193)
+- gitcode.com/cann/ops-transformer 23423eb9740e (2026-04-24; https://gitcode.com/cann/ops-transformer/commit/23423eb9740e13bff3c3a60e1434a7ea807f8fa6)
+- gitcode.com/cann/ops-transformer issue #2052 (2026-04-24; https://gitcode.com/cann/ops-transformer/issues/2052)
+- gitcode.com/cann/ops-transformer c0cc4cd5d2c6 (2026-08-12; https://gitcode.com/cann/ops-transformer/commit/c0cc4cd5d2c6ec6dcaf1f6efe2ddff4771f4b30b)
+- gitcode.com/cann/ops-transformer issue #4041 (2026-07-31; https://gitcode.com/cann/ops-transformer/issues/4041)
+- gitcode.com/cann/ops-transformer issue #4026 (2026-07-30; https://gitcode.com/cann/ops-transformer/issues/4026)
+- gitcode.com/cann/ops-transformer 418f4bba76 (2026-07-07; https://gitcode.com/cann/ops-transformer/commit/418f4bba7605bbd3e737aa59dcc7f463974c05a6)
+
+Distilled from: discussions-ops-transformer:dot-zero-length-segments-hang-or-corrupt, ops-transformer:ot-attn-case-skipped-block-advances-slot-index

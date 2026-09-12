@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+if (index.numel() >= 4096) { counts = bincount(index.cpu()); if (max(counts)*2 > numel) hot = argmax(counts); }  // once, cached by (id, _version)
+// kernel: accumulate rows with idx==hot in UB; at the end:
+SetFlag<HardEvent::V_MTE3>(e); WaitFlag<HardEvent::V_MTE3>(e);
+SetAtomicAdd<float>(); DataCopy(outGm[hot*row], acc, row); DisableDmaAtomic();
+```
+
+Why: Atomics to one GM address serialise across cores; privatising the hot bin turns N atomics into one per core.
+
+Evidence:
+- gitcode.com/cann/ops-gnn python/ops_gnn/scatter.py:180-217 (2026-09-11; https://gitcode.com/cann/ops-gnn/blob/master/python/ops_gnn/scatter.py)
+- gitcode.com/cann/ops-gnn csrc/npu/scatter/op_kernel/arch35/scatter_kernel_atomic.h:25-70 (2026-09-11; https://gitcode.com/cann/ops-gnn/blob/master/csrc/npu/scatter/op_kernel/arch35/scatter_kernel_atomic.h)
+- gitcode.com/cann/ops-gnn csrc/npu/scatter/op_kernel/arch35/scatter_kernel_hot.h (2026-09-11; https://gitcode.com/cann/ops-gnn/blob/master/csrc/npu/scatter/op_kernel/arch35/scatter_kernel_hot.h)
+- gitcode.com/cann/ops-gnn 4fbfabd (2026-08-22; https://gitcode.com/cann/ops-gnn/commit/4fbfabd)
+
+Distilled from: more-operator-libraries:gnn-scatter-hot-target-majority-ub-accumulator

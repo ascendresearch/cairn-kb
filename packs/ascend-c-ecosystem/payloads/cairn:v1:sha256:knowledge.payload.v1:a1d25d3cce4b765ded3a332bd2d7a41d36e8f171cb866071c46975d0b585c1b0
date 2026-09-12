@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+template <typename IDX_T>
+static constexpr uint32_t THREAD_NUM = (sizeof(IDX_T) == 4) ? 1024 : 512;
+template <typename T, typename IDX_T>
+__simt_vf__ __aicore__ LAUNCH_BOUND(THREAD_NUM<IDX_T>) inline void Kern(IDX_T n, __gm__ T* x, __gm__ T* y);
+// host side picks the instantiation
+if (total <= INT32_MAX) Simt::VF_CALL<Kern<T, int32_t>>(Simt::Dim3(THREAD_NUM<int32_t>), (int32_t)total, x, y);
+else                    Simt::VF_CALL<Kern<T, int64_t>>(Simt::Dim3(THREAD_NUM<int64_t>), total, x, y);
+```
+
+Why: The SIMT core is a 32-bit machine: 64-bit multiply and compare are multi-instruction sequences that double register use, so fewer threads keep the register budget.
+
+Evidence:
+- cann/ops-cv image/grid_sampler2_d/op_kernel/arch35/grid_sampler2_d_simt.h (2026-09-11; https://gitcode.com/cann/ops-cv/blob/master/image/grid_sampler2_d/op_kernel/arch35/grid_sampler2_d_simt.h)
+- cann/ops-math math/tan/op_kernel/arch35/tan_simt.h (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/math/tan/op_kernel/arch35/tan_simt.h)
+- cann/ops-cv image/resize_bilinear_v2/op_host/arch35/resize_bilinear_v2_tiling_arch35.cpp (2026-09-11; https://gitcode.com/cann/ops-cv/blob/master/image/resize_bilinear_v2/op_host/arch35/resize_bilinear_v2_tiling_arch35.cpp)
+- cann/ops-cv image/lut3_d/op_kernel/arch35/lut3_d_simt.h (2026-09-11; https://gitcode.com/cann/ops-cv/blob/master/image/lut3_d/op_kernel/arch35/lut3_d_simt.h)
+
+Distilled from: ops-math-cv:simt-index-width-template-and-launch-bound, ops-math-cv:simt-uint32-index-2x-throughput

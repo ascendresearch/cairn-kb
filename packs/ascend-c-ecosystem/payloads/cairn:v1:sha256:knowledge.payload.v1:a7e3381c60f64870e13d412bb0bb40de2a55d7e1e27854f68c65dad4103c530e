@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+Cast(halfOut, fp32Buf, RoundMode::CAST_RINT, n);          // producer is PIPE_V
+// wrong: S_MTE3 (scalar producer) or MTE2_MTE3 (reversed)
+event_t e = (event_t)GetTPipePtr()->FetchEventID(HardEvent::V_MTE3);
+SetFlag<HardEvent::V_MTE3>(e); WaitFlag<HardEvent::V_MTE3>(e);
+DataCopyPad(gmOut[off], halfOut, cp);                     // consumer is MTE3
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn 850838e1c5bd046c814ae5d5177682149ba3f951 (2026-05-14; https://gitcode.com/cann/ops-nn/commit/850838e1c5bd046c814ae5d5177682149ba3f951)
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/target/ascendc/ERROR_CORRECTIONS.md@662d5364 (2026-08-05; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/target/ascendc/ERROR_CORRECTIONS.md)
+- gitcode.com/cann/ops-transformer 932a7cc1d53cfa92c3ba53715df5d60865d846d9 (2026-06-26; https://gitcode.com/cann/ops-transformer/commit/932a7cc1d53cfa92c3ba53715df5d60865d846d9)
+- gitcode.com/cann/ops-transformer 8e2d0ae1ce50c049fe21cd452540dab1de1a5497 (2026-07-11; https://gitcode.com/cann/ops-transformer/commit/8e2d0ae1ce50c049fe21cd452540dab1de1a5497)
+
+Distilled from: ops-nn:nn-sync-event-type-must-match-consumer-pipe, cannbot-skills:cbs-a5-stomte3-after-vector-op-half-garbage, ops-transformer:ot-moe-wrong-event-direction-and-overwide-copy

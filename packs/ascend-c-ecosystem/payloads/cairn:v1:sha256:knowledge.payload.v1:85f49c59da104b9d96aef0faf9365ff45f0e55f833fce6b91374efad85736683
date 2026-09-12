@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+for _ in range(5): k(*args)          # warm-up
+ts = []
+for w in range(5):
+    t = time_window(lambda: [k(*args) for _ in range(100)]) / 100
+    ts.append(t)
+report(min(ts), shape)                # over a shape sweep, against main
+```
+
+Why: Single-shape, single-baseline numbers have repeatedly hidden crossovers and regressions.
+
+Evidence:
+- github.com/sgl-project/sgl-kernel-npu issue #596 (2026-07-13; https://github.com/sgl-project/sgl-kernel-npu/issues/596)
+- github.com/vllm-project/vllm-ascend issue #802 (2025-05-09; https://github.com/vllm-project/vllm-ascend/issues/802)
+- github.com/vllm-project/vllm-ascend issue #7900 (2026-04-01; https://github.com/vllm-project/vllm-ascend/issues/7900)
+- github.com/vllm-project/vllm-ascend 4335bd2561 (2026-06-03; https://github.com/vllm-project/vllm-ascend/commit/4335bd2561bdd597475da109ba1fb4d2aa929278)
+
+Distilled from: discussions-model-and-community:skill-kernel-benchmark-protocol-sweep-and-incumbent

@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+for (k0 = 0; k0 < K; k0 += KSEG) {
+  Mmad(partial, a[k0], b[k0], ...);   // fresh accumulator per segment
+  Add(total, total, partial, n);      // second-level fp32 add
+}
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn issue #1881 (2026-04-01; https://gitcode.com/cann/ops-nn/issues/1881)
+- gitcode.com/cann/ops-nn f971cb17d577 (2026-04-02; https://gitcode.com/cann/ops-nn/commit/f971cb17d5774b64558098648d02f435d255e896)
+- gitcode.com/cann/ops-nn issue #2712 (2026-05-15; https://gitcode.com/cann/ops-nn/issues/2712)
+- gitcode.com/cann/ops-nn 1579ee14db56 (2026-05-15; https://gitcode.com/cann/ops-nn/commit/1579ee14db56a369a3f17e7c4383fb15901e1bb6)
+- gitcode.com/cann/ops-nn issue #1365 (2026-03-09; https://gitcode.com/cann/ops-nn/issues/1365)
+- gitcode.com/cann/ops-nn 0fe6eed8cf9d (2026-03-13; https://gitcode.com/cann/ops-nn/commit/0fe6eed8cf9d0e5ec8e8bb86589c3df7e249a225)
+- gitcode.com/cann/ops-nn issue #5786 (2026-09-11; https://gitcode.com/cann/ops-nn/issues/5786)
+- gitcode.com/cann/ops-nn 9bfeb8c60941 (2026-09-11; https://gitcode.com/cann/ops-nn/commit/9bfeb8c60941fab2b8618fbeb314b1d0d907c6b9)
+- gitcode.com/cann/ops-nn issue #5693 (2026-09-08; https://gitcode.com/cann/ops-nn/issues/5693)
+
+Distilled from: discussions-ops-nn:nnd-fp32-long-k-accumulation-vs-gpu

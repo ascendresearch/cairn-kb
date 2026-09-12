@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+SetFlag<HardEvent::MTE3_S>(id); WaitFlag<HardEvent::MTE3_S>(id);  // previous copy-out done (WAR)
+LocalTensor<int32_t> t = uBuf.AllocTensor<int32_t>();
+t(0) = v;                                                          // scalar write
+SetFlag<HardEvent::S_MTE3>(id); WaitFlag<HardEvent::S_MTE3>(id);  // after the write (RAW)
+DataCopyPad(gm, t, cp);
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer 9ce9e81a204a (2026-04-28; https://gitcode.com/cann/ops-transformer/commit/9ce9e81a204a0f99f963c15690ae5fb748cf32b0)
+- gitcode.com/cann/ops-transformer d87f91959954 (2026-05-20; https://gitcode.com/cann/ops-transformer/commit/d87f919599545537f0c5e1c4089ef1332df69e0c)
+
+Distilled from: ops-transformer:ot-mc2-setbuffflag-event-placement

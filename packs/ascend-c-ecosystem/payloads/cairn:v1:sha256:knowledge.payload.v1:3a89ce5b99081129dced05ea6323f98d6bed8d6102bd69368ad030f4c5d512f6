@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+for (cal = 0; cal < calCount + MAX_BLOCK_COUNT; ++cal) {
+  ...
+  SetAndWaitAivSync(flagIdx);
+  CrossRankSyncV2(FLAG_ONE_IDX, cal + 1);   // unconditional
+  SetAndWaitAivSync(flagIdx);
+  if (cal < calCount - MAX_BLOCK_COUNT) SetAicSync(flagIdx);
+}
+```
+
+Why: Ranks drift apart; a skipped rendezvous lets one rank's next write land before a peer's read of the previous value.
+
+Evidence:
+- gitcode.com/cann/ops-transformer cb5784d4aa6a (2026-06-09; https://gitcode.com/cann/ops-transformer/commit/cb5784d4aa6a4b229474613ab7934da2afa9fafd)
+
+Distilled from: ops-transformer:ot-mc2-hang-flag-cleared-before-peers-read

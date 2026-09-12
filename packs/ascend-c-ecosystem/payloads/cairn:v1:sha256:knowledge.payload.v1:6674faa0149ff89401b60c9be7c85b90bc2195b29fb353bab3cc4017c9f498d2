@@ -1,0 +1,8 @@
+Why: The Cube unit processes fp32 at a smaller K per fractal and a lower rate than fp16.
+
+Evidence:
+- ascend-factory docs/IO_PERF_MODEL_950PR.md#3 (2026-07-11; file:///data/projects/ascend-factory/docs/IO_PERF_MODEL_950PR.md)
+- ascend-factory probes/bench_io_model.py (2026-07-11; file:///data/projects/ascend-factory/probes/bench_io_model.py)
+- ascend-factory fa11995 (2026-07-11; git:/data/projects/ascend-factory@fa11995)
+
+Distilled from: ascend-factory:fp32-gemm-roof-23-tflops

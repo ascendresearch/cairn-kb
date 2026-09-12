@@ -1,0 +1,25 @@
+Pattern:
+
+```cpp
+__simt_vf__ __launch_bounds__(512) inline void Radix3Stage(__gm__ float* in, __gm__ float* tw,
+    __gm__ float* dftMat, __gm__ float* out, int batch, int N, int len, int prev, int part) {
+  __ubuf__ float dft[2][3][3];                          // block-shared, like __shared__
+  for (int i = threadIdx.x; i < 18; i += blockDim.x)
+    dft[i & 1][(i >> 1) / 3][(i >> 1) % 3] = dftMat[i];
+  asc_syncthreads();                                    // like __syncthreads()
+  int perBatch = (N / len) * prev;
+  for (int i = threadIdx.x; i < batch * perBatch; i += blockDim.x) {
+    // load x[base], x[base+part], x[base+2*part]; twiddle x1, x2 by tw[prev+j], tw[2*prev+j]
+    // 3-point DFT with dft[][][]; store in autosorted order
+  }
+}
+// caller: asc_vf_call<Radix3Stage>(dim3(512), stageIn, twStage, dftStage, stageOut, ...);
+```
+
+Evidence:
+- gitcode.com/cann/ops-fft src/fft1_d/arch35/fft/fft1_d_c2c_kernel.h:69-170 (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/src/fft1_d/arch35/fft/fft1_d_c2c_kernel.h)
+- gitcode.com/cann/ops-fft src/fft1_d/arch35/fft/fft1_d_c2c.cpp:73-118 (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/src/fft1_d/arch35/fft/fft1_d_c2c.cpp)
+- gitcode.com/cann/ops-fft src/fft1_d/arch35/mix/fft1_d_c2c_mix_kernel.h:126-200 (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/src/fft1_d/arch35/mix/fft1_d_c2c_mix_kernel.h)
+- gitcode.com/cann/ops-fft src/fft1_d/arch35/mix/fft1_d_c2c_mix_kernel.h:1058-1110 (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/src/fft1_d/arch35/mix/fft1_d_c2c_mix_kernel.h)
+
+Distilled from: more-operator-libraries:fft-950-simt-stockham-stage-structure

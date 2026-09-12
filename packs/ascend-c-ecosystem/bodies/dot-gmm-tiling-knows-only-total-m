@@ -1,0 +1,7 @@
+Why: Reading sizes on the device avoids a device-to-host synchronisation before launch.
+
+Evidence:
+- gitcode.com/cann/ops-transformer issue #2868 (2026-06-02; https://gitcode.com/cann/ops-transformer/issues/2868)
+- gitcode.com/cann/ops-transformer gmm/grouped_matmul (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/gmm/grouped_matmul)
+
+Distilled from: discussions-ops-transformer:dot-gmm-tiling-knows-only-total-m

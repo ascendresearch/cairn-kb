@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+DataCopyPad(sLocal, scalarGm, {1, sizeof(float), 0, 0, 0}, {false, 0, 0, 0});
+SetFlag<HardEvent::MTE2_S>(e); WaitFlag<HardEvent::MTE2_S>(e);
+float lr = sLocal.GetValue(0);
+// never: for (i...) gm.SetValue(off + i, local.GetValue(i));  -> DataCopyPad
+```
+
+Why: Scalar GM access goes through the data cache, one element per access, and is not ordered with MTE traffic unless the cache is maintained.
+
+Evidence:
+- gitcode.com/cann/ops-nn issue #3692 (2026-06-30; https://gitcode.com/cann/ops-nn/issues/3692)
+- gitcode.com/cann/ops-nn issue #4737 (2026-08-12; https://gitcode.com/cann/ops-nn/issues/4737)
+- gitcode.com/cann/ops-nn 260136131a8e (2026-08-12; https://gitcode.com/cann/ops-nn/commit/260136131a8e7ce8943b622abaf43f5911c58add)
+
+Distilled from: discussions-ops-nn:nnd-gm-scalar-getvalue-rule-and-dispute

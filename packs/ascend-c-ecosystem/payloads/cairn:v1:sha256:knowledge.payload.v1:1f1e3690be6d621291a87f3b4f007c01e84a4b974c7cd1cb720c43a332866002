@@ -1,0 +1,33 @@
+Pattern:
+
+```cpp
+// NaN-propagating running min (torch semantics)
+bool keep = (minVal < curr);          // false if curr or minVal is NaN
+minVal = keep ? minVal : curr;
+minIdx = keep ? minIdx : j;
+// Select routing: GT sends NaN lanes to the computed branch
+Compare(mask, bx, thrTensor, CMPMODE::GT, n);   // 1 = linear lane
+Select(y, mask, x, t, VSEL_TENSOR_TENSOR_MODE); // NaN lane -> t -> NaN
+```
+
+Why: Every ordered comparison with NaN is false, so the comparison direction decides which branch NaN lanes land in. LE and the inverse of GT agree only for ordered values, so swapping the Select operands is not NaN-equivalent; the direction has to match the reference. Clamping the lanes whose result will be discarded to 0 before Exp keeps inf out of the unused branch.
+
+Evidence:
+- gitcode.com/cann/ops-nn f918d26f2c (2026-06-03; https://gitcode.com/cann/ops-nn/commit/f918d26f2c)
+- gitcode.com/cann/ops-nn 45e1b8c375 (2026-06-17; https://gitcode.com/cann/ops-nn/commit/45e1b8c375)
+- gitcode.com/cann/ops-nn d4c96629b9 (2026-06-03; https://gitcode.com/cann/ops-nn/commit/d4c96629b9)
+- gitcode.com/cann/ops-nn 423af2a5af (2026-08-18; https://gitcode.com/cann/ops-nn/commit/423af2a5af)
+- cann/ops-math a585836d1d2060490782bb86586b80711f98b14b (2026-06-22; https://gitcode.com/cann/ops-math/commit/a585836d1d2060490782bb86586b80711f98b14b)
+- cann/ops-math 1ef84ef01c359eabb4faa9a9690804190b81e8e2 (2026-05-14; https://gitcode.com/cann/ops-math/commit/1ef84ef01c359eabb4faa9a9690804190b81e8e2)
+- gitee.com/ascend/cann-ops eca30034ab712e3be92c57b8623dad26c5de311b (2025-06-25; https://gitee.com/ascend/cann-ops/commit/eca30034ab712e3be92c57b8623dad26c5de311b)
+- gitee.com/ascend/cann-ops 7023bef8d37f8e9a092f7467f69544f5654c7f75 (2025-06-25; https://gitee.com/ascend/cann-ops/commit/7023bef8d37f8e9a092f7467f69544f5654c7f75)
+- gitcode.com/cann/ops-nn 3dec8c86e45f9726c41f8ecaa96f09dfce75d71e (2026-08-12; https://gitcode.com/cann/ops-nn/commit/3dec8c86e45f9726c41f8ecaa96f09dfce75d71e)
+- gitcode.com/cann/ops-nn 3e7c55fbcdf2c9cd2f78d5964b015dee270694b6 (2026-09-12; https://gitcode.com/cann/ops-nn/commit/3e7c55fbcdf2c9cd2f78d5964b015dee270694b6)
+- gitcode.com/cann/ops-nn 9144476ed8d4a6bba4cd4626c325f8a4c6d9a341 (2026-04-30; https://gitcode.com/cann/ops-nn/commit/9144476ed8d4a6bba4cd4626c325f8a4c6d9a341)
+- gitcode.com/cann/ops-nn 45e1b8c375e97a49f3969a27bce07fb528721c01 (2026-06-17; https://gitcode.com/cann/ops-nn/commit/45e1b8c375e97a49f3969a27bce07fb528721c01)
+- gitcode.com/cann/ops-nn 10e1ae2dc0 (2026-06-18; https://gitcode.com/cann/ops-nn/commit/10e1ae2dc0)
+- gitcode.com/cann/ops-nn 539ffaf5ed (2026-07-21; https://gitcode.com/cann/ops-nn/commit/539ffaf5ed)
+- gitcode.com/cann/ops-nn ec2a78c2a9 (2026-09-05; https://gitcode.com/cann/ops-nn/commit/ec2a78c2a9)
+- gitcode.com/cann/ops-nn 3e7c55fbcd (2026-09-12; https://gitcode.com/cann/ops-nn/commit/3e7c55fbcd)
+
+Distilled from: cannbot:cannbot-compare-mode-routes-nan-lanes, cannbot:cannbot-template-port-regressed-edge-semantics, ops-math-cv:nan-propagation-in-cumulative-min, ops-nn:nn-prec-nan-through-compare-select, samples-and-community:cannops-hex-int32-bit-constants-and-wrong-nan-self-compare

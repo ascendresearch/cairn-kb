@@ -1,0 +1,11 @@
+Pattern:
+
+```cpp
+DataCopyPad(tile, xGm[base], DataCopyExtParams{1, runBytes, 0, 0, 0}, pad);   // one burst
+Reg::DataCopyGather(v, tileAddr, idxReg, mask);   // row r starts at element r * W
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/ops-easyasc-dsl/agent/references/constraints/a5.md@2c9e9a42 (2026-08-13; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ops-easyasc-dsl/agent/references/constraints/a5.md)
+
+Distilled from: cannbot-skills:cbs-a5-reg-gather-costs-same-as-load

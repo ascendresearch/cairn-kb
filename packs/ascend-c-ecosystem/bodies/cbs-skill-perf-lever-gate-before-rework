@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+on perf_miss:
+  dims = measured_breakdown(compute, mte2, mte3, scalar)
+  if dims.top != design.predicted_bottleneck: reorder levers
+  levers = [l for l in untried if l.targets == dims.top and not l.has_negative_result]
+  if any(l.expected_gain >= gap for l in levers): rework(round += 1)   # max 3
+  else: verdict = 'exhausted; known limitation' -> escalate
+```
+
+Why: Without a stop rule, rounds are spent on levers that cannot close the gap until the budget runs out.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-official/ops-direct-invoke/skills/workflow-cp4/SKILL.md@fc2d21aa (2026-09-01; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-official/ops-direct-invoke/skills/workflow-cp4/SKILL.md)
+- gitcode.com/cann/cannbot-skills plugins-official/ops-direct-invoke/skills/ops-direct-invoke-workflow/references/error-handling.md@fc2d21aa (2026-09-01; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-official/ops-direct-invoke/skills/ops-direct-invoke-workflow/references/error-handling.md)
+- gitcode.com/cann/cannbot-skills plugins-official/ops-direct-invoke/skills/workflow-cp2-2/SKILL.md@81c3761a (2026-09-11; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-official/ops-direct-invoke/skills/workflow-cp2-2/SKILL.md)
+- gitcode.com/cann/cannbot plugins/ops-direct-invoke/skills/workflow-cp4/SKILL.md:40-60 (2026-09-03; https://gitcode.com/cann/cannbot/blob/master/plugins/ops-direct-invoke/skills/workflow-cp4/SKILL.md)
+- gitcode.com/cann/cannbot plugins/ops-direct-invoke/skills/ops-direct-invoke-workflow/references/error-handling.md:40-60 (2026-09-03; https://gitcode.com/cann/cannbot/blob/master/plugins/ops-direct-invoke/skills/ops-direct-invoke-workflow/references/error-handling.md)
+
+Distilled from: cannbot-skills:cbs-skill-perf-lever-gate-before-rework, tools-and-tests:tt-cannbot-lever-evaluation-stop-rule

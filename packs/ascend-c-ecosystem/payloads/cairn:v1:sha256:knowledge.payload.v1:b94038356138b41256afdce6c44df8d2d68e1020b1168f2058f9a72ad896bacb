@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+// split L0C into two fixed halves instead of a size-derived offset
+l0cDBOffset_ = (AscendC::TOTAL_L0C_SIZE / BUFFER_NUM / sizeof(float)) * (l0cEventID_ & 0x1);
+```
+
+Why: The fixpipe reads a region the cube is still writing, and the RAS path reports the corrupted read as an ECC event.
+
+Evidence:
+- gitcode.com/cann/ops-nn issue #3249 (2026-06-10; https://gitcode.com/cann/ops-nn/issues/3249)
+- gitcode.com/cann/ops-nn c9e0b14dd7db (2026-06-10; https://gitcode.com/cann/ops-nn/commit/c9e0b14dd7db54e26780f7f0bc66556a2e3b2ba0)
+- gitcode.com/cann/ops-nn matmul/common/cmct/block/block_mmad_mergebatch.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/matmul/common/cmct/block/block_mmad_mergebatch.h)
+- gitcode.com/cann/ops-nn issue #945 (2026-02-10; https://gitcode.com/cann/ops-nn/issues/945)
+- gitcode.com/cann/ops-nn cdb5ba5fbe97 (2026-02-11; https://gitcode.com/cann/ops-nn/commit/cdb5ba5fbe973affde4e28cc310aa53e66e32ac0)
+
+Distilled from: discussions-ops-nn:nnd-l0c-ecc-error-is-buffer-conflict

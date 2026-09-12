@@ -1,0 +1,8 @@
+Why: It puts a number on the cost of an arbitrary tiling: a kernel can be entirely correct and still be an order of magnitude off, and nothing in the correctness signal says so. It also says the search is safe - the sweep did not change results - so tiling can be explored after correctness is established.
+
+Evidence:
+- gitcode.com/cann/catlass issue 80 (2025-12-25; https://gitcode.com/cann/catlass/issues/80)
+- gitcode.com/cann/catlass issue 83 (2025-12-25; https://gitcode.com/cann/catlass/issues/83)
+- gitcode.com/cann/catlass examples/00_basic_matmul/README.md (2025-12-25; https://gitcode.com/cann/catlass/blob/master/examples/00_basic_matmul/README.md)
+
+Distilled from: discussions-math-catlass:catlass-disc-tileshape-alone-is-10x

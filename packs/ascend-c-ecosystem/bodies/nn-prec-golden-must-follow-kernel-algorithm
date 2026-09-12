@@ -1,0 +1,26 @@
+Pattern:
+
+```cpp
+# golden: same accumulation and op sequence as the kernel
+ref = torch.bmm(a, b, out_dtype=torch.float32)       # or a.float() @ b.float()
+out = ref.to(torch.float16)                            # one rounding on write
+t = v.float() * b2; u = g2.float() * omb2; out = (t + u).to(dtype)   # not addcmul (FMA)
+init_state = state.to(torch.float32).clone()         # never alias the input
+# integer ops: int in, int out, no float transit
+```
+
+Why: An oracle that is more precise, less precise, or rounds in a different sequence than the kernel measures the oracle, not the kernel.
+
+Evidence:
+- gitcode.com/cann/ops-nn c31887848809605c157160a6d9b1a45fd823cc05 (2026-09-08; https://gitcode.com/cann/ops-nn/commit/c31887848809605c157160a6d9b1a45fd823cc05)
+- gitcode.com/cann/ops-nn 964d55acf0dd9442a12ea814acd4746aa04963ef (2026-09-10; https://gitcode.com/cann/ops-nn/commit/964d55acf0dd9442a12ea814acd4746aa04963ef)
+- gitcode.com/cann/ops-nn 64a031f0ed02bd46dc6a4b3f1866c91591ad1c3a (2026-08-31; https://gitcode.com/cann/ops-nn/commit/64a031f0ed02bd46dc6a4b3f1866c91591ad1c3a)
+- gitcode.com/cann/ops-transformer issue #4984 (2026-09-04; https://gitcode.com/cann/ops-transformer/issues/4984)
+- gitcode.com/cann/ops-transformer issue #5089 (2026-09-08; https://gitcode.com/cann/ops-transformer/issues/5089)
+- gitcode.com/cann/ops-transformer c03eea6a8e3a (2026-07-28; https://gitcode.com/cann/ops-transformer/commit/c03eea6a8e3a0a272ad8573fd8115599e7c87926)
+- gitcode.com/cann/ops-transformer issue #3945 (2026-07-27; https://gitcode.com/cann/ops-transformer/issues/3945)
+- gitcode.com/cann/ops-transformer issue #4954 (2026-09-04; https://gitcode.com/cann/ops-transformer/issues/4954)
+- gitcode.com/cann/ops-transformer d967eeb08cee (2026-09-11; https://gitcode.com/cann/ops-transformer/commit/d967eeb08ceef7c394d0d5e27767e5b08b77aa58)
+- gitcode.com/cann/ops-transformer issue #5230 (2026-09-11; https://gitcode.com/cann/ops-transformer/issues/5230)
+
+Distilled from: ops-nn:nn-prec-golden-must-follow-kernel-algorithm, discussions-ops-transformer:dot-golden-pitfalls-in-precision-triage

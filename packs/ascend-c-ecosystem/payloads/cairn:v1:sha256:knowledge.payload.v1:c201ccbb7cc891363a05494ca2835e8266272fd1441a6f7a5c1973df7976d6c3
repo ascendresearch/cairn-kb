@@ -1,0 +1,23 @@
+Pattern:
+
+```cpp
+Duplicate(outReg, (T)0, maskAll);
+for (uint16_t p = 0; p < params.segCount; ++p) {
+  DataCopy<uint32_t, LoadDist::DIST_BRC_B32>((RegTensor<uint32_t>&)rowReg, sortedIdxAddr + outGmIndex + p);
+  Muls(idsReg, rowReg, params.xPerRowNum, maskUpd);    // row base
+  Add(idsReg, laneOffsetReg, idsReg, maskUpd);          // + lane offsets
+  DataCopyGather(gatherOut, updatesUb, idsReg, maskUpd);
+  Add(outReg, outReg, gatherOut, maskUpd);
+}
+DataCopy(resUb, outReg, addrReg, maskUpd);               // one store per unique row chunk
+```
+
+Why: A register running sum removes a UB round trip per duplicate, and gather plus a broadcast index covers a register width of columns per instruction.
+
+Evidence:
+- gitcode.com/cann/ops-nn 2535f28d5f0a9f232d36bd28ace3a3784be6866f (2026-03-24; https://gitcode.com/cann/ops-nn/commit/2535f28d5f0a9f232d36bd28ace3a3784be6866f)
+- gitcode.com/cann/ops-nn 4e22fc5018af48ba592042460d6f3ff9d1a3bfe5 (2026-07-25; https://gitcode.com/cann/ops-nn/commit/4e22fc5018af48ba592042460d6f3ff9d1a3bfe5)
+- gitcode.com/cann/ops-nn a8c1ac37f431eb158f2dc305dd2952a10f5583b5 (2026-05-29; https://gitcode.com/cann/ops-nn/commit/a8c1ac37f431eb158f2dc305dd2952a10f5583b5)
+- gitcode.com/cann/ops-nn 0530fc0302a7558795c9c602314ce3f8248e6cbd (2026-08-12; https://gitcode.com/cann/ops-nn/commit/0530fc0302a7558795c9c602314ce3f8248e6cbd)
+
+Distilled from: ops-nn:nn-perf-regbase-sorted-segment-accumulate

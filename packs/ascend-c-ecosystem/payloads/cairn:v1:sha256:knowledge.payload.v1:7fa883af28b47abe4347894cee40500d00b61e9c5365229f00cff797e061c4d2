@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+__simt_vf__ __aicore__ LAUNCH_BOUND(2048) inline void Kernel(uint32_t m, uint32_t n, uint32_t lda, ...) {
+  for (uint64_t col = blockIdx.x * blockDim.x + threadIdx.x; col < n; col += gridDim.x * blockDim.x)
+    for (uint64_t row = 0; row < m; ++row) a[row + col * lda] += x[row] * alpha * y[col];   // 64-bit products
+}
+```
+
+Evidence:
+- gitcode.com/cann/ops-blas 1351228 (2026-06-10; https://gitcode.com/cann/ops-blas/commit/13512283993944b33a0189939929e5c79d14e906)
+- gitcode.com/cann/ops-blas blas/ger/arch35/sger_kernel.cpp:21-45 (2026-06-17; https://gitcode.com/cann/ops-blas/blob/master/blas/ger/arch35/sger_kernel.cpp)
+
+Distilled from: more-operator-libraries:blas-sger-simt-uint64-params-failed-on-950

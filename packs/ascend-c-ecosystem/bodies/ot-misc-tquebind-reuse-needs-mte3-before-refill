@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+int32_t ev = (int32_t)GetTPipePtr()->FetchEventID(HardEvent::MTE3_V);
+SetFlag<HardEvent::MTE3_V>(ev);
+WaitFlag<HardEvent::MTE3_V>(ev);
+LocalTensor<T> ioBuf = ioQueue_.AllocTensor<T>();   // then DataCopyPad GM->UB
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer d1ddb0a8186fe79a9f744fd4415138b018c91a20 (2026-06-08; https://gitcode.com/cann/ops-transformer/commit/d1ddb0a8186fe79a9f744fd4415138b018c91a20)
+- gitcode.com/cann/ops-transformer attention/masked_causal_conv1d/op_kernel/arch35/masked_causal_conv1d.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/attention/masked_causal_conv1d/op_kernel/arch35/masked_causal_conv1d.h)
+
+Distilled from: ops-transformer:ot-misc-tquebind-reuse-needs-mte3-before-refill

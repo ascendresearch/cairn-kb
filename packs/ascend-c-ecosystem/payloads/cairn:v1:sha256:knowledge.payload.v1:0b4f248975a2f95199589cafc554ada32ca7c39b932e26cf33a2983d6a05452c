@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+// one queue, two segments; offset aligned per the segment's own dtype
+LocalTensor<T> pair = betaGammaQueue.AllocTensor<T>();
+LocalTensor<T> beta  = pair;
+LocalTensor<T> gamma = pair[CeilAlign(aLen, 32 / sizeof(T))];
+// ... EnQue(pair) / DeQue / FreeTensor(pair): one sync pair instead of two
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn 162dd73b99443c6468dfdc4c856b49c5a681e467 (2026-07-28; https://gitcode.com/cann/ops-nn/commit/162dd73b99443c6468dfdc4c856b49c5a681e467)
+- gitcode.com/cann/ops-nn cfa80545e52294161b3cec8504613b33d9bb812b (2026-07-27; https://gitcode.com/cann/ops-nn/commit/cfa80545e52294161b3cec8504613b33d9bb812b)
+
+Distilled from: ops-nn:nn-perf-merge-same-lifetime-queues

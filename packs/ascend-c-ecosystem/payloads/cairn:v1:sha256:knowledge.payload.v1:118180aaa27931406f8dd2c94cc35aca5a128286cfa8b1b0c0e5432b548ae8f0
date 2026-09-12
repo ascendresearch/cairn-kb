@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+constexpr uint32_t perRep = 256 / sizeof(float);   // 64
+uint32_t reps = n / perRep;                           // must be <= 255 per call
+AscendC::BinaryRepeatParams rp;                       // block strides 1, repeat strides 8
+AscendC::Mul(dst, a, b, perRep /*mask*/, reps, rp);
+```
+
+Why: These parameters map onto the vector unit's addressing: one repeat is one 256-byte vector load.
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/memory_vector_compute/SIMD_compute/high_dim_split.md (2026-08-18; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/memory_vector_compute/SIMD_compute/high_dim_split.md)
+
+Distilled from: api-and-templates:vec-level0-repeat-geometry

@@ -1,0 +1,6 @@
+Why: A harness that computes the reference on the host scales its own cost with the shape under test.
+
+Evidence:
+- gitcode.com/cann/catlass issue 533 (2026-09-03; https://gitcode.com/cann/catlass/issues/533)
+
+Distilled from: discussions-math-catlass:catlass-disc-atk-timeout-is-the-cpu-golden

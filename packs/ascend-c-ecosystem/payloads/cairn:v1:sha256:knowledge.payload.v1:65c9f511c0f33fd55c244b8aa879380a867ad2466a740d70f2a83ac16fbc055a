@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+if constexpr (!std::is_same_v<SrcT, DstT>) {
+    Cast(dst, src, RoundMode::CAST_NONE, count);
+}
+```
+
+Evidence:
+- gitcode.com/cann/catlass include/catlass/epilogue/block/block_epilogue_elemwise_no_source.hpp@before b30ff4e4 (the claim: AscendC Cast supports float->float conversions.)
+- vendor-code CPU-simulation assertion (explicit refusal)
+- sample-output catlass issue 78 run (printed r: 24, e: 23.9153 and r: 0, e: -0.000712275)
+
+Distilled from: central:refuted-claims:ascendc-cast-supports-float-to-float

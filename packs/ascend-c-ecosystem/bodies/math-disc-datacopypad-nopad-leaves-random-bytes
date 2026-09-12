@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+Duplicate(ub, (T)0, tileCapacity);                 // zero the tile first
+// V -> MTE2 event here: the copy must not overtake the zero-fill
+DataCopyPad(ub, gm[off], copyParams, DataCopyPadExtParams<T>{false, 0, 0, 0});
+mask = UpdateMask<T>(remaining);                   // then predicate the tail lanes
+```
+
+Evidence:
+- gitcode.com/cann/ops-math issue 2754 (2026-08-20; https://gitcode.com/cann/ops-math/issues/2754)
+- gitcode.com/cann/ops-math math/square_sum_all (2026-08-20; https://gitcode.com/cann/ops-math/tree/master/math/square_sum_all)
+
+Distilled from: discussions-math-catlass:math-disc-datacopypad-nopad-leaves-random-bytes

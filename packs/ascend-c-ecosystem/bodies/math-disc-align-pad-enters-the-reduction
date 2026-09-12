@@ -1,0 +1,22 @@
+Pattern:
+
+```cpp
+// wrong: tiling aligned the length, the kernel kept the aligned tail
+tileLen = tailDataNum;                 // from inputLengthAlign32
+// fix: derive both the tile count and the tail from the clipped element count
+tileLen = (coreDataNum - done < tileCapacity) ? coreDataNum - done : tileCapacity;
+DataCopyPad(ub, gm[offset], {1, (uint32_t)(tileLen * sizeof(T)), 0, 0, 0}, padParams);
+```
+
+Why: A length that is right for the copy engine (32-byte aligned) is wrong for the arithmetic, and a reduction without an identity has no neutral fill.
+
+Evidence:
+- gitcode.com/cann/ops-math issue 2488 (2026-08-03; https://gitcode.com/cann/ops-math/issues/2488)
+- gitcode.com/cann/ops-math issue 2603 (2026-08-13; https://gitcode.com/cann/ops-math/issues/2603)
+- gitcode.com/cann/ops-math issue 2605 (2026-08-13; https://gitcode.com/cann/ops-math/issues/2605)
+- gitcode.com/cann/ops-math issue 3134 (2026-09-10; https://gitcode.com/cann/ops-math/issues/3134)
+- gitcode.com/cann/ops-math issue 3135 (2026-09-10; https://gitcode.com/cann/ops-math/issues/3135)
+- gitcode.com/cann/ops-math 79422c0a1 (2026-08-24; https://gitcode.com/cann/ops-math/merge_requests/4957)
+- gitcode.com/cann/ops-math experimental/math/reduce_prod_v2/op_kernel/reduce_prod_v2.h (2026-08-24; https://gitcode.com/cann/ops-math/blob/master/experimental/math/reduce_prod_v2/op_kernel/reduce_prod_v2.h)
+
+Distilled from: discussions-math-catlass:math-disc-align-pad-enters-the-reduction

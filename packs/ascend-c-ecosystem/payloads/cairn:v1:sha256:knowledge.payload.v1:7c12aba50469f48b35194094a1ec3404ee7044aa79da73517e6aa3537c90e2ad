@@ -1,0 +1,7 @@
+Why: A fused kernel pays only when producer and consumer overlap.
+
+Evidence:
+- gitcode.com/cann/catlass docs/zh/1_Practice/others/fused_kernel_optimization.md (2026-07-31; https://gitcode.com/cann/catlass/blob/master/docs/zh/1_Practice/others/fused_kernel_optimization.md)
+- gitcode.com/cann/catlass docs/zh/1_Practice/others/FA_kernel_optimization.md (2026-07-18; https://gitcode.com/cann/catlass/blob/master/docs/zh/1_Practice/others/FA_kernel_optimization.md)
+
+Distilled from: api-and-templates:catlass-cv-fusion-tuning-model

@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+grep -rn event_id slog/dev-os-*/run/event/event_*.log
+ascend-dmi --dg -i aicore -s        # stress AI Cores (MindCluster ToolBox)
+# then: rerun on another device id; then msaicerr
+```
+
+Why: A broken device produces the same fault signatures as a broken kernel; checking the platform first stops experiments being spent on the wrong subject.
+
+Evidence:
+- gitcode.com/cann/docs docs/zh/troubleshooting/ai_core_error_analysis.md:11-42 @96217e9 (2026-08-06; https://gitcode.com/cann/docs/blob/master/docs/zh/troubleshooting/ai_core_error_analysis.md#L11)
+- gitcode.com/cann/docs docs/zh/troubleshooting/system_env_hardware_issue.md:5-21 @96217e9 (2026-08-06; https://gitcode.com/cann/docs/blob/master/docs/zh/troubleshooting/system_env_hardware_issue.md#L5)
+- gitcode.com/cann/docs docs/zh/troubleshooting/ai_core_timeout_fault.md:11-37 @0eadb61 (2026-08-13; https://gitcode.com/cann/docs/blob/master/docs/zh/troubleshooting/ai_core_timeout_fault.md#L11)
+
+Distilled from: tools-and-tests:tt-docs-rule-out-environment-before-blaming-kernel

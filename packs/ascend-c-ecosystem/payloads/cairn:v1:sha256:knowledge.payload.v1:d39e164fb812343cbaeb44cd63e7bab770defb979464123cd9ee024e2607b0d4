@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+constexpr PowerConfig POW_HP = {PowerAlgo::DOUBLE_FLOAT_TECH};
+// tensors are fp32 even when T is fp16
+Power<float, false, POW_HP>(dst, base, expTensor, n);
+```
+
+Why: pow is internally exp(y*ln(x)); the ln error is scaled by y and then by downstream divisions, and double-float carries the extra bits through the product.
+
+Evidence:
+- gitcode.com/cann/ops-nn 64a031f0ed02bd46dc6a4b3f1866c91591ad1c3a (2026-08-31; https://gitcode.com/cann/ops-nn/commit/64a031f0ed02bd46dc6a4b3f1866c91591ad1c3a)
+- gitcode.com/cann/ops-math issue 2110 (2026-07-01; https://gitcode.com/cann/ops-math/issues/2110)
+- gitcode.com/cann/ops-math 702d03d1f (2026-07-01; https://gitcode.com/cann/ops-math/merge_requests/5248)
+- gitcode.com/cann/ops-nn d58e80fe17 (2026-08-27; https://gitcode.com/cann/ops-nn/commit/d58e80fe17)
+- gitcode.com/cann/ops-nn 64a031f0ed (2026-08-31; https://gitcode.com/cann/ops-nn/commit/64a031f0ed)
+- gitcode.com/cann/ops-nn 28c93e6825 (2026-08-27; https://gitcode.com/cann/ops-nn/commit/28c93e6825)
+- gitcode.com/cann/ops-nn a38d76ad81 (2026-09-09; https://gitcode.com/cann/ops-nn/commit/a38d76ad81)
+
+Distilled from: cannbot:cannbot-default-power-error-amplified, discussions-math-catlass:math-disc-pow-via-exp-log-costs-4x-rmse, ops-nn:nn-prec-power-default-intrinsic-vs-double-float

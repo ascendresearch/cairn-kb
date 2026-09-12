@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+target_link_libraries(my_op_host PRIVATE m)   # host golden or tiling using <cmath>
+// device code
+uint32_t n = (a < b) ? a : b;
+```
+
+Why: Each costs a build-read-guess cycle otherwise; the messages do not say that the toolchain omitted the library.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-1-ELU/三寸人间/docs/design.md (2026-08-19; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-1-ELU/三寸人间/docs/design.md)
+
+Distilled from: competitions:comp-case-asc-host-libm-and-std-min-in-aicore

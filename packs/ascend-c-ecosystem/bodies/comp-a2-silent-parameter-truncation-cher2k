@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+if ((uint64_t)nPad * kPad <= 65535) { p.ndNum = 2; p.srcNdMatrixStride = nPad * kPad; }  // uint16 field
+else { /* one Nd2Nz per plane */ }
+```
+
+Why: A value that fits the field at small sizes wraps at large ones, with no diagnostic.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-27-blasCher2k/dengdeng122/design.md (2026-08-30; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-27-blasCher2k/dengdeng122/design.md)
+
+Distilled from: competitions:comp-a2-silent-parameter-truncation-cher2k

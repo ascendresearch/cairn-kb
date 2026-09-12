@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+// before (single pass)
+w12 += v1*v2; w1 += v1*v1; w2 += v2*v2;  ... out = w12/(max(sqrt(w1),eps)*max(sqrt(w2),eps));
+// after (two passes)
+w1 += v1*v1; w2 += v2*v2;  w1=asc_reduce_add(w1); w2=asc_reduce_add(w2);
+n1 = max(sqrtf(w1),eps); n2 = max(sqrtf(w2),eps);
+w12 += (v1/n1)*(v2/n2);    w12 = asc_reduce_add(w12);  out = w12;
+// host: reject s1<=0 || s2<=0 and s1!=s2 && s1!=1 && s2!=1
+```
+
+Why: Normalising first keeps partial products in [-1, 1] and matches the reference's rounding and overflow behaviour; the raw product sum can overflow or lose precision.
+
+Evidence:
+- gitcode.com/cann/ops-math 6dd763bcea (2026-06-27; https://gitcode.com/cann/ops-math/commit/6dd763bcea)
+- gitcode.com/cann/ops-math 57ddb9d1b6 (2026-07-24; https://gitcode.com/cann/ops-math/commit/57ddb9d1b6)
+
+Distilled from: cannbot:cannbot-normalised-reduction-evaluation-order

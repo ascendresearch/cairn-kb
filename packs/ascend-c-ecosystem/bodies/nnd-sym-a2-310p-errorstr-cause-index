@@ -1,0 +1,24 @@
+Pattern:
+
+```cpp
+// overflow-safe floor(idx * inLen / outLen)
+int64_t q = inLen / outLen, r = inLen - q * outLen;
+int64_t start = idx * q + (idx * r) / outLen;
+```
+
+Why: A symptom index keyed by the literal sentence lets a reader jump from the error to causes already seen; each generation needs its own spelling.
+
+Evidence:
+- gitcode.com/cann/ops-nn issue #4370 (2026-07-27; https://gitcode.com/cann/ops-nn/issues/4370)
+- gitcode.com/cann/ops-nn 3003d61b395a (2026-07-27; https://gitcode.com/cann/ops-nn/commit/3003d61b395a4590f07008a5551993a2160011dc)
+- gitcode.com/cann/ops-nn issue #3041 (2026-06-02; https://gitcode.com/cann/ops-nn/issues/3041)
+- gitcode.com/cann/ops-nn 598ff5d111ad (2026-06-02; https://gitcode.com/cann/ops-nn/commit/598ff5d111ad22351279a67cb3590431352fbcdf)
+- gitcode.com/cann/ops-nn issue #578 (2026-01-28; https://gitcode.com/cann/ops-nn/issues/578)
+- gitcode.com/cann/ops-nn issue #3940 (2026-07-08; https://gitcode.com/cann/ops-nn/issues/3940)
+- gitcode.com/cann/ops-nn e9d22cd24bc0 (2026-07-08; https://gitcode.com/cann/ops-nn/commit/e9d22cd24bc0ca148e7000359b748027e3bd0735)
+- gitcode.com/cann/ops-nn issue #4094 (2026-07-15; https://gitcode.com/cann/ops-nn/issues/4094)
+- gitcode.com/cann/ops-nn dadf21ad40e0 (2026-07-20; https://gitcode.com/cann/ops-nn/commit/dadf21ad40e0124e71d6f0876eb688bf9c34d035)
+- gitcode.com/cann/ops-nn issue #647 (2026-01-30; https://gitcode.com/cann/ops-nn/issues/647)
+- gitcode.com/cann/ops-nn 4bf092c721fc (2026-01-31; https://gitcode.com/cann/ops-nn/commit/4bf092c721fcabb261b2c9e9304774ae807905dc)
+
+Distilled from: discussions-ops-nn:nnd-sym-a2-310p-errorstr-cause-index

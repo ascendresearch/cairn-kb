@@ -1,0 +1,10 @@
+Why: An operator registered and tested only for 910B-class SoCs is evidence about dav-c220, not about dav-3510.
+
+Evidence:
+- gitee.com/ascend/cann-ops c552ccbe57af2d9d1afc21a792a70cd8b063f6c8 (2025-05-13; https://gitee.com/ascend/cann-ops/commit/c552ccbe57af2d9d1afc21a792a70cd8b063f6c8)
+- gitee.com/ascend/cann-ops 0330e309ed79def9b9064835f0eb146786a78e70 (2025-06-05; https://gitee.com/ascend/cann-ops/commit/0330e309ed79def9b9064835f0eb146786a78e70)
+- gitee.com/ascend/cann-ops f991c241a06d022bd0951972f86652b34556eab4 (2025-06-06; https://gitee.com/ascend/cann-ops/commit/f991c241a06d022bd0951972f86652b34556eab4)
+- gitee.com/ascend/cann-ops e4344fcfea0ebe8ae2cb1812f03a0266f05fe02c (2025-06-16; https://gitee.com/ascend/cann-ops/commit/e4344fcfea0ebe8ae2cb1812f03a0266f05fe02c)
+- gitee.com/ascend/cann-ops src/conv/aclnn/convolutionbackward.cpp (2025-04-28; https://gitee.com/ascend/cann-ops/blob/master/src/conv/aclnn/convolutionbackward.cpp)
+
+Distilled from: samples-and-community:cannops-no-arch35-in-community-ops

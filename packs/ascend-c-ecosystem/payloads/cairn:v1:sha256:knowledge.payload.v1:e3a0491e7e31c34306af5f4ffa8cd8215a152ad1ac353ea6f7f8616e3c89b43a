@@ -1,0 +1,22 @@
+Pattern:
+
+```cpp
+// uint8 gather on dav-c220: bridge through half (exact for 0..255)
+Cast(hIn, u8In, RoundMode::CAST_NONE, n);
+Gather(hOut, hIn, byteOffsets, 0, n);          // offsets in bytes of half
+Cast(u8Out, hOut, RoundMode::CAST_NONE, n);   // values are integers, no rounding
+// int8 compare/select: Cast to half (or int16) first; int8 -> fp32 goes via half
+```
+
+Why: Each submission rediscovered these limits by trial; the cast-to-half route matches comp-case-int8-arithmetic-route-via-half, and this entry adds the Gather, Select-width and upsample measurements.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/02-16-ReluGradV2/HKUST复仇者/docs/design.md (2026-06-29; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/02-16-ReluGradV2/HKUST%E5%A4%8D%E4%BB%87%E8%80%85/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/05-20-IndexFillTensor/Aeolion/docs/design.md (2026-06-04; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/05-20-IndexFillTensor/Aeolion/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/05-14-UpsampleNearestExact1d&UpsampleNearestExact2d/HPC+AI/docs/design.md (2026-06-12; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/05-14-UpsampleNearestExact1d&UpsampleNearestExact2d/HPC+AI/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/05-12-UpsampleNearest3d/HyosungSink/docs/design.md (2026-06-04; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/05-12-UpsampleNearest3d/HyosungSink/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/05-12-UpsampleNearest3d/LLLAAAAA/docs/design.md (2026-09-01; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/05-12-UpsampleNearest3d/LLLAAAAA/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/05-15-Arange/蓝的盆/docs/design.md (2026-06-02; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/05-15-Arange/%E8%93%9D%E7%9A%84%E7%9B%86/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-20-Equal-A2A3/CyndiZ/docs/design.md (2026-08-28; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-20-Equal-A2A3/CyndiZ/docs/design.md)
+
+Distilled from: competitions:comp-fact-dav-c220-byte-dtype-vector-gaps

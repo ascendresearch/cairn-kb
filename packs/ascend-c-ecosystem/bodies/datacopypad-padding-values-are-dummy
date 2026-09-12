@@ -1,0 +1,11 @@
+Pattern:
+
+```cpp
+AscendC::DataCopyPadExtParams<float> pad{true, 0, rightPadElems, 0.0f};   // sum: 0
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/memory_vector_compute/data_move/DataCopyPad_GMToUB.md:168-213 (2026-09-09; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/memory_vector_compute/data_move/DataCopyPad_GMToUB.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/memory_vector_compute/data_move/DataCopyPad_GMToUB.md:267-291 (2026-09-09; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/memory_vector_compute/data_move/DataCopyPad_GMToUB.md)
+
+Distilled from: api-and-templates:datacopypad-padding-values-are-dummy

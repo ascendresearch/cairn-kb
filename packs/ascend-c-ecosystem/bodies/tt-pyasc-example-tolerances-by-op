@@ -1,0 +1,13 @@
+Why: Vendor per-operator tolerances show how loose an accepted comparison is for each operator family.
+
+Evidence:
+- gitcode.com/cann/pyasc examples/06_gelu/gelu.py#159 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/examples/06_gelu/gelu.py#L159)
+- gitcode.com/cann/pyasc examples/08_rmsnorm/rmsnorm.py#205 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/examples/08_rmsnorm/rmsnorm.py#L205)
+- gitcode.com/cann/pyasc examples/09_linear/linear.py#479 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/examples/09_linear/linear.py#L479)
+- gitcode.com/cann/pyasc examples/10_fused_infer_attention/fused_infer_attention.py#929 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/examples/10_fused_infer_attention/fused_infer_attention.py#L929)
+- gitcode.com/cann/pyasc examples/03_matmul_mix/matmul_mix.py#118 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/examples/03_matmul_mix/matmul_mix.py#L118)
+- gitcode.com/cann/pyasc python/test/kernels/insert_sync/test_softmax.py#64 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/python/test/kernels/insert_sync/test_softmax.py#L64)
+- gitcode.com/cann/pyasc python/test/kernels/test_bilinear_interpolation.py#144 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/python/test/kernels/test_bilinear_interpolation.py#L144)
+- gitcode.com/cann/pyasc examples/07_swiglu/ascendc/swiglu.asc#179-190 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/examples/07_swiglu/ascendc/swiglu.asc#L179)
+
+Distilled from: tools-and-tests:tt-pyasc-example-tolerances-by-op

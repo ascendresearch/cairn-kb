@@ -1,0 +1,7 @@
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-13-aclsparseSpMM-950/Jessicaruan/docs/design.md (2026-08-26; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-13-aclsparseSpMM-950/Jessicaruan/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions e34a846 (2026-08-26; https://gitcode.com/cann/cann-ops-competitions/commit/e34a846)
+- cann/ops-cv 94cc199b5e9f4c3b65852adbd8cde200584e9b80 (2026-06-09; https://gitcode.com/cann/ops-cv/commit/94cc199b5e9f4c3b65852adbd8cde200584e9b80)
+- cann/ops-cv 376520163dcc18ee0d3e5b7606b5f0970620b5c7 (2026-05-09; https://gitcode.com/cann/ops-cv/commit/376520163dcc18ee0d3e5b7606b5f0970620b5c7)
+
+Distilled from: competitions:comp-case-950-simt-gather-kernel-stays-flat, ops-math-cv:simt-perf-ceiling-switch-to-simd

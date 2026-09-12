@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/ops-nn 260136131a (2026-08-12; https://gitcode.com/cann/ops-nn/commit/260136131a)
+- gitcode.com/cann/ops-nn 7df93a44a1 (2026-08-21; https://gitcode.com/cann/ops-nn/commit/7df93a44a1)
+
+Distilled from: cannbot:cannbot-sync-defects-only-where-queue-discipline-bypassed

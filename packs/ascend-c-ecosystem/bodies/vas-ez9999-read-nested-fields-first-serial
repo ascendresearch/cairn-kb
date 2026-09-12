@@ -1,0 +1,6 @@
+Evidence:
+- gitcode.com/cann-agent/skills skills/cann-log-analysis/eval-skill/references/ai-core-error.md (2026-08-11; https://gitcode.com/cann-agent/skills/blob/cf0b40e2d10d55933c37bdc6b5f01298bc9e0134/skills/cann-log-analysis/eval-skill/references/ai-core-error.md)
+- gitcode.com/cann-agent/skills skills/cann-log-analysis/eval-skill/references/fault-handling.md (2026-04-29; https://gitcode.com/cann-agent/skills/blob/cf0b40e2d10d55933c37bdc6b5f01298bc9e0134/skills/cann-log-analysis/eval-skill/references/fault-handling.md)
+- gitcode.com/cann-agent/skills 4d14807e4d28339719730e2ec755575118dff75b (2026-08-11; https://gitcode.com/cann-agent/skills/commit/4d14807e4d28339719730e2ec755575118dff75b)
+
+Distilled from: vendor-agent-skills:vas-ez9999-read-nested-fields-first-serial

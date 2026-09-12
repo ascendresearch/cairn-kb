@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+uint32_t localFailed = 0;
+for (uint32_t i = g; i < n; i += T) { if (!ref.Erase(keys[i])) ++localFailed; }
+if (localFailed != 0) Simt::AtomicAdd(failedNum, localFailed);   // once per thread
+```
+
+Why: Atomics to one address serialise in the memory system; privatising the count turns one atomic per element into one per thread.
+
+Evidence:
+- gitcode.com/cann/ops-collections docs/DynamicMap_design.md:161 (2026-07-07; https://gitcode.com/cann/ops-collections/blob/master/docs/DynamicMap_design.md)
+- gitcode.com/cann/ops-collections include/detail/open_addressing/kernels.h (2026-07-01; https://gitcode.com/cann/ops-collections/blob/master/include/detail/open_addressing/kernels.h)
+
+Distilled from: more-operator-libraries:coll-register-counters-one-atomic-per-thread

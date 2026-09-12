@@ -1,0 +1,22 @@
+Pattern:
+
+```cpp
+msprof op --output=<dir> ./test_bin            # Task Duration per kernel, explicit output dir
+# rounds A,B,A,B; md5sum the kernel .o each round; report L2-hot and L2-flushed separately
+observed = (base_mean - cand_mean) / base_mean
+required = max(min_fraction, base_std / base_mean, cand_std / cand_mean)
+accept   = accuracy_reproved and observed >= required and same(config, device, inputs)
+```
+
+Evidence:
+- gitcode.com/cann/catlass .agents/skills/catlass-ascend950-migration/references/07-optimize.md (2026-08-07; https://gitcode.com/cann/catlass/blob/59754de8679d5562a9645ff779811cd96af33cc7/.agents/skills/catlass-ascend950-migration/references/07-optimize.md)
+- gitcode.com/cann/catlass .agents/skills/catlass-ascend950-migration/references/08-l0c-to-ub-rewrite.md (2026-08-07; https://gitcode.com/cann/catlass/blob/59754de8679d5562a9645ff779811cd96af33cc7/.agents/skills/catlass-ascend950-migration/references/08-l0c-to-ub-rewrite.md)
+- gitcode.com/cann/catlass .agents/skills/catlass-ascend950-migration/SKILL.md (2026-08-07; https://gitcode.com/cann/catlass/blob/59754de8679d5562a9645ff779811cd96af33cc7/.agents/skills/catlass-ascend950-migration/SKILL.md)
+- gitcode.com/cann/ops-transformer a2ee2d9280 (2026-08-18; https://gitcode.com/cann/ops-transformer/commit/a2ee2d92804d6d04fcc64e748628000539ab1464)
+- gitcode.com/cann/ops-transformer docs/zh/debug/op_debug_prof.md (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/docs/zh/debug/op_debug_prof.md)
+- gitcode.com/cann/ops-transformer docs/zh/debug/npu_sim.md (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/docs/zh/debug/npu_sim.md)
+- gitcode.com/cann/cannbot-skills plugins-community/catlass-dsl-generator/skills/catlass-dsl-knowledge/references/learned-entry-standards.md@c9104b0e (2026-08-21; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/catlass-dsl-generator/skills/catlass-dsl-knowledge/references/learned-entry-standards.md)
+- gitcode.com/cann/cannbot-skills plugins-community/catlass-dsl-generator/knowledge/optimization/evidence-gates.md@c9104b0e (2026-08-21; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/catlass-dsl-generator/knowledge/optimization/evidence-gates.md)
+- gitcode.com/cann/cannbot-skills plugins-community/catlass-dsl-generator/skills/catlass-dsl-knowledge/SKILL.md@c9104b0e (2026-08-21; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/catlass-dsl-generator/skills/catlass-dsl-knowledge/SKILL.md)
+
+Distilled from: vendor-agent-skills:vas-perf-claim-repeat-launches-same-session-baseline, ops-transformer:ot-skill-kernel-perf-ab-measurement, cannbot-skills:cbs-skill-learned-admission-kernel-hash-and-noise-gate

@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+1. floor = |reference - benign_perturbation|   (must be > 0 unless bit-exactness is intended)
+2. gate(benign) must PASS; gate(stub) must FAIL
+3. for m in mutants(reference): gate(m) must FAIL
+4. eps* = min eps such that gate(reference * (1 + eps)) FAILs; report eps*
+```
+
+Why: A gate that is never shown to fail on a known-bad input has not been shown to discriminate.
+
+Evidence:
+- ascend-factory oracle/mutants.py (2026-07-13; file:///data/projects/ascend-factory/oracle/mutants.py)
+- ascend-factory oracle/calibrate.py (2026-07-13; file:///data/projects/ascend-factory/oracle/calibrate.py)
+- ascend-factory specimens/cuda-matmul/project.yaml (2026-07-24; file:///data/projects/ascend-factory/specimens/cuda-matmul/project.yaml)
+- ascend-factory teaching/05-validate-your-own-instruments.md (2026-07-12; file:///data/projects/ascend-factory/teaching/05-validate-your-own-instruments.md)
+
+Distilled from: ascend-factory:oracle-calibration-mutant-battery

@@ -1,0 +1,6 @@
+Why: An API that silently drops a correctness-bearing argument on one architecture is invisible to the compiler and to types.
+
+Evidence:
+- gitcode.com/cann/asc-devkit issue 798 (2026-06-02; https://gitcode.com/cann/asc-devkit/issues/798)
+
+Distilled from: discussions-math-catlass:devkit-disc-compare-level0-ignores-the-mask-on-a2

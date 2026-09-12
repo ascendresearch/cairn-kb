@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+# rebuild for the SoC of the machine you will run on
+bash build.sh --pkg --soc=<the actual soc_version> --ops=<op>
+# CMake: set(ASCEND_COMPUTE_UNIT ascend910b ascend910_93 ascend950)
+# op_def: AddConfig("ascend910_93"); AddConfig("ascend950");
+```
+
+Why: The error decodes as a parameter problem, which sends the reader to their arguments; the real cause is two steps earlier, in the build.
+
+Evidence:
+- gitcode.com/cann/ops-cv issue 693 (2026-08-04; https://gitcode.com/cann/ops-cv/issues/693)
+- gitcode.com/cann/ops-cv issue 696 (2026-08-04; https://gitcode.com/cann/ops-cv/issues/696)
+- gitcode.com/cann/ops-cv issue 697 (2026-08-04; https://gitcode.com/cann/ops-cv/issues/697)
+- gitcode.com/cann/cann-ops-competitions 01_official/operator-challenge/operator-challenge-champ2/submissions/GeluV2/wangcai-jarvis/VALIDATION_REPORT.md (2026-07-29; https://gitcode.com/cann/cann-ops-competitions/blob/master/01_official/operator-challenge/operator-challenge-champ2/submissions/GeluV2/wangcai-jarvis/VALIDATION_REPORT.md)
+- gitcode.com/cann/cann-ops-competitions 01_official/cann-ops-ladder-2026/June/Selu/submissions/sohnkee/CMakeLists.txt (2026-07-15; https://gitcode.com/cann/cann-ops-competitions/blob/master/01_official/cann-ops-ladder-2026/June/Selu/submissions/sohnkee/CMakeLists.txt)
+
+Distilled from: discussions-math-catlass:cv-disc-161001-is-a-soc-mismatch, competitions:comp-case-missing-soc-binary-561003

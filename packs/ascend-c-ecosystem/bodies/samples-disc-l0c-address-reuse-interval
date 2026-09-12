@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+for (kl1 : KL1)
+  for (nsub : {0, 1})          // N split, outside KL0
+    for (kl0 : KL0) Mmad(...);
+```
+
+Evidence:
+- gitcode.com/cann/cann-samples merge_requests 335 (2026-07-16; https://gitcode.com/cann/cann-samples/merge_requests/335)
+- gitcode.com/cann/cann-samples issue 247 (2026-07-16; https://gitcode.com/cann/cann-samples/issues/247)
+- gitcode.com/cann/cann-samples Samples/2_Performance/matmul_story/matmul_recipes/examples/quant_matmul_mxfp8 (2026-07-16; https://gitcode.com/cann/cann-samples/tree/master/Samples/2_Performance/matmul_story/matmul_recipes/examples/quant_matmul_mxfp8)
+
+Distilled from: discussions-math-catlass:samples-disc-l0c-address-reuse-interval

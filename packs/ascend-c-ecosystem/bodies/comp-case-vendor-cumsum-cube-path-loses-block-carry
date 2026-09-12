@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+// block-parallel scan needs a second pass
+localScan(block);                   // per block
+carry[b] = exclusiveScan(blockTotals)[b];
+Adds(block, block, carry[b], len);  // add the carry of all preceding blocks
+```
+
+Why: Each block scans from zero; without the carry pass every block's result is offset by the running total before it.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 03_university/CANN-ops-test-challenge-2026/final/submissions/gdufe_zuodeshadoudui-allrightteam/report/Cumsum.md (2026-05-20; https://gitcode.com/cann/cann-ops-competitions/blob/master/03_university/CANN-ops-test-challenge-2026/final/submissions/gdufe_zuodeshadoudui-allrightteam/report/Cumsum.md)
+- gitcode.com/cann/cann-ops-competitions 03_university/CANN-ops-test-challenge-2026/final/problems/Cumsum.md (2026-05-20; https://gitcode.com/cann/cann-ops-competitions/blob/master/03_university/CANN-ops-test-challenge-2026/final/problems/Cumsum.md)
+
+Distilled from: competitions:comp-case-vendor-cumsum-cube-path-loses-block-carry

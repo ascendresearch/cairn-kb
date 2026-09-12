@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+d = (out.float() - gold.float()).abs().reshape(R, C)
+print('rows', d.amax(1).nonzero().flatten()[:20])
+print('cols', d.amax(0).nonzero().flatten()[:20])
+print('tiles', d.reshape(R // tr, tr, C // tc, tc).amax((1, 3)))
+print('halves', d[:R // 2].mean(), d[R // 2:].mean())
+bad = (d.flatten() > tol).nonzero().flatten()
+print(bad[:8], torch.diff(bad)[:8])        # periodicity
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/cannbot-dsl/core-skills/cannbotdsl-probe-debug/SKILL.md@2efc7166 (2026-08-06; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/cannbot-dsl/core-skills/cannbotdsl-probe-debug/SKILL.md)
+- gitcode.com/cann/cannbot-skills plugins-community/cannbot-dsl/debug-skills/cannbotdsl-precision-debug/SKILL.md@2efc7166 (2026-08-06; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/cannbot-dsl/debug-skills/cannbotdsl-precision-debug/SKILL.md)
+- gitcode.com/cann/cannbot-skills plugins-community/cannbot-dsl/core-skills/cannbotdsl-probe-debug/references/silent-failure-catalog.md@2efc7166 (2026-08-06; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/cannbot-dsl/core-skills/cannbotdsl-probe-debug/references/silent-failure-catalog.md)
+- gitcode.com/cann/cannbot-skills plugins-community/tilelang2ascendc-ops-generator/skills/tilelang2ascend-precision-tuning/references/error-patterns.md@c32fbc26 (2026-07-07; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/tilelang2ascendc-ops-generator/skills/tilelang2ascend-precision-tuning/references/error-patterns.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-precision-debug/references/ascendc-dumptensor-refs/error-patterns.md@7b589152 (2026-06-05; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-precision-debug/references/ascendc-dumptensor-refs/error-patterns.md)
+
+Distilled from: cannbot-skills:cbs-skill-read-error-shape-before-editing

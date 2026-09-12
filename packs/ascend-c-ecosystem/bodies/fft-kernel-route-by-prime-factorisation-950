@@ -1,0 +1,9 @@
+Why: The route table is the library's contract; a length outside it fails with ACLFFT_NOT_IMPLEMENTED rather than falling back.
+
+Evidence:
+- gitcode.com/cann/ops-fft src/common/host/fft_exec_helper.h:23-120 (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/src/common/host/fft_exec_helper.h)
+- gitcode.com/cann/ops-fft src/rfft1_d/arch35/rfft1_d_exec_api.cpp:31-55 (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/src/rfft1_d/arch35/rfft1_d_exec_api.cpp)
+- gitcode.com/cann/ops-fft src/fft1_d/arch35/fft1_d_exec_api.cpp:36-56 (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/src/fft1_d/arch35/fft1_d_exec_api.cpp)
+- gitcode.com/cann/ops-fft docs/zh/API_Reference/FFT_1D.md:266-308 (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/docs/zh/API_Reference/FFT_1D.md)
+
+Distilled from: more-operator-libraries:fft-kernel-route-by-prime-factorisation-950

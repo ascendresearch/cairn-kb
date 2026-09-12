@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+for (refBlk = 0; refBlk < nRef; refBlk += RB) {    // outer: load once
+  CopyIn(refUb, refGm[refBlk], RB);
+  for (q = 0; q < nQueryTile; ++q)                // inner: reuse from UB
+    UpdateMinDist(minUb[q], idxUb[q], queryUb[q], refUb);
+}
+```
+
+Why: The ratio of loads to compute depends only on which operand stays resident in UB; keeping the larger reused set resident turns repeated GM reads into UB reads.
+
+Evidence:
+- gitcode.com/cann/ops-nn issue #5051 (2026-08-24; https://gitcode.com/cann/ops-nn/issues/5051)
+- gitcode.com/cann/ops-nn bc3f7192faf2 (2026-08-24; https://gitcode.com/cann/ops-nn/commit/bc3f7192faf20106ff35a8a74dec5541db2fa579)
+
+Distilled from: discussions-ops-nn:nnd-perf-loop-order-for-reuse

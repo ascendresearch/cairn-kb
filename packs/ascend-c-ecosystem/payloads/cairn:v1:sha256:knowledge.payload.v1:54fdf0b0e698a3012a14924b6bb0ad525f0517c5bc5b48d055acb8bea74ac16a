@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+export ASCEND_DUMP_SCENE=aic_err_detail_dump ASCEND_DUMP_PATH=$PWD/aicerr
+./run
+msdebug --core aicerr/<op>.core build/<op>.o
+(msdebug) ascend info summary
+(msdebug) ascend aiv 34
+(msdebug) bt
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/catlass-dsl-generator/knowledge/debug/aicerror-exception-localization.md@c9104b0e (2026-08-21; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/catlass-dsl-generator/knowledge/debug/aicerror-exception-localization.md)
+- gitcode.com/cann/cannbot-skills plugins-community/collaborative-agent-kernel-evolution/skills/ascendc-op-debug/protocols/run_tools.md@3f9bcb4f (2026-07-21; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/collaborative-agent-kernel-evolution/skills/ascendc-op-debug/protocols/run_tools.md)
+
+Distilled from: cannbot-skills:cbs-skill-aicerror-core-dump-msdebug

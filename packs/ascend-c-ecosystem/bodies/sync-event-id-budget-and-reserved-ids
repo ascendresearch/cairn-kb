@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+TEventID id = GetTPipePtr()->FetchEventID(HardEvent::V_S);   // inside a TPipe-based kernel
+SetFlag<HardEvent::V_S>(id);
+WaitFlag<HardEvent::V_S>(id);
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/SetFlag_WaitFlag_ISASI.md:77-97 (2026-09-08; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/SetFlag_WaitFlag_ISASI.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/programming_model/ai_core_simd_programming/cpp_tensor_programming/static_tensor_programming.md:51 (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/programming_model/ai_core_simd_programming/cpp_tensor_programming/static_tensor_programming.md)
+- gitcode.com/cann/asc-devkit impl/basic_api/kernel_macros.h:99-106 (2026-09-10; https://gitcode.com/cann/asc-devkit/blob/master/impl/basic_api/kernel_macros.h)
+- gitcode.com/cann/asc-devkit impl/basic_api/kernel_tpipe_impl.h:502-515 (2026-08-26; https://gitcode.com/cann/asc-devkit/blob/master/impl/basic_api/kernel_tpipe_impl.h)
+
+Distilled from: api-and-templates:sync-event-id-budget-and-reserved-ids

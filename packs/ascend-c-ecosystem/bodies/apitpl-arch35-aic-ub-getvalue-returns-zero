@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+if ASCEND_IS_AIV {
+    float s = ubTensor.GetValue(0);   // only meaningful on the vector core
+}
+```
+
+Why: The implementation guards UB access by core type instead of faulting, so cube-side logic silently sees zeros.
+
+Evidence:
+- gitcode.com/cann/asc-devkit impl/basic_api/kernel_tensor_impl.h:170-185,311-320 (2026-09-11; https://gitcode.com/cann/asc-devkit/blob/master/impl/basic_api/kernel_tensor_impl.h)
+
+Distilled from: api-and-templates:apitpl-arch35-aic-ub-getvalue-returns-zero

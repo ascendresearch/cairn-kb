@@ -1,0 +1,6 @@
+Why: Narrowing and widening casts change how many logical elements occupy a register, so masks and store patterns tied to the storage dtype address the wrong lanes.
+
+Evidence:
+- gitcode.com/cann/cann-samples Samples/2_Performance/vf_data_transform_story/README.md@60dc4ad220 (2026-09-08; https://gitcode.com/cann/cann-samples/blob/master/Samples/2_Performance/vf_data_transform_story/README.md)
+
+Distilled from: samples-and-community:cannsamples-vf-cast-lane-dataflow-rules

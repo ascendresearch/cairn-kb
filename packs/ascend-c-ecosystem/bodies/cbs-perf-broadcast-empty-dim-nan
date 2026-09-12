@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+if brcInTile and not hasExpandableDim(tile) and rank <= 5:   # split axis broadcast, ubFormer == 1
+    impl = NDDMA            # UB broadcast here is an empty broadcast -> NaN
+elif hasExpandableDim(tile):
+    impl = UB_BROADCAST
+// kernel: if (dShape == sShape) copy instead of Broadcast
+```
+
+Why: A shape-dependent NaN caused by a route choice rather than arithmetic, which a model would misattribute to precision.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-performance-best-practices/references/broadcast/broadcast_design.md@cd0d092b (2026-07-27; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-performance-best-practices/references/broadcast/broadcast_design.md)
+
+Distilled from: cannbot-skills:cbs-perf-broadcast-empty-dim-nan

@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+uint64_t tasks = static_cast<uint64_t>(b) * nv;
+if (tasks < vectorCoreNum) vectorCoreNum = tasks;
+context->SetBlockDim(vectorCoreNum);
+```
+
+Why: Idle launched cores still cost launch and scheduling time, and in mix kernels they can delay synchronisation.
+
+Evidence:
+- gitcode.com/cann/ops-transformer 4f3bbeedbb (2026-06-30; https://gitcode.com/cann/ops-transformer/commit/4f3bbeedbb95c66152bb52020ac232958854c0db)
+
+Distilled from: ops-transformer:ot-perf-clamp-blockdim-to-independent-tasks

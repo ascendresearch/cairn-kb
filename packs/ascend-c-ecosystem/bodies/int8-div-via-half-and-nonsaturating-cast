@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+SetCtrlSpr<60, 60>(0);                          // disable saturation
+constexpr static Reg::CastTrait t = {Reg::RegLayout::ZERO, Reg::SatMode::NO_SAT,
+                                     Reg::MaskMergeMode::ZEROING, RoundMode::CAST_RINT};
+// __VEC_SCOPE__: LoadAlign half -> Reg::Cast<int8_t, half, t> -> StoreAlign DIST_PACK_B16
+SetCtrlSpr<60, 60>(1);                          // restore default saturation
+```
+
+Evidence:
+- cann/ops-math math/div/op_kernel/arch35/div_dag.h (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/math/div/op_kernel/arch35/div_dag.h)
+
+Distilled from: ops-math-cv:int8-div-via-half-and-nonsaturating-cast

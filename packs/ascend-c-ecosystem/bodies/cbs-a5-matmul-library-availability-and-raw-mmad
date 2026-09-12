@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+# route order for a GEMM-bearing kernel on dav-3510
+1. MatmulImpl (library) in a MIX_AIC_1_2 kernel
+2. hand-written Mmad only with a per-shape device test incl. blockM >= 2
+3. vector-only fallback = documented performance debt (30-60x at large K)
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/okf/runbooks/operator-optimization/a5-lib-availability-001.md@de7e2941 (2026-09-04; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/okf/runbooks/operator-optimization/a5-lib-availability-001.md)
+
+Distilled from: cannbot-skills:cbs-a5-matmul-library-availability-and-raw-mmad

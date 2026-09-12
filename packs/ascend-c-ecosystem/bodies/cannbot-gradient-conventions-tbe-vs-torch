@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+// before
+xlen = fminf(bx2,gx2) - fmaxf(bx1,gx1); b_w = fmaxf(bx2-bx1,0)+EPS; ...
+if (xlen >= 0) { if (bx2 < gx2) db_x2 += g; else dg_x2 += g; }
+// after
+has = xlen > 0 && ylen > 0; b_w = bx2 - bx1; union_d = uni + EPS;
+iou = PreciseDiv(inter, union_d);          // q = n/d; q += fma(-q,d,n)/d; pick best of q,q±1ulp
+if (bx2 < gx2) db_x2 += g; else if (gx2 < bx2) dg_x2 += g; else { db_x2 += g*0.5f; dg_x2 += g*0.5f; }
+RoundInputOp<half>(v) after each fp16-domain op
+```
+
+Evidence:
+- gitcode.com/cann/ops-cv debf190b90 (2026-06-27; https://gitcode.com/cann/ops-cv/commit/debf190b90)
+- gitcode.com/cann/ops-cv 8b2320feff (2026-08-10; https://gitcode.com/cann/ops-cv/commit/8b2320feff)
+
+Distilled from: cannbot:cannbot-gradient-conventions-tbe-vs-torch

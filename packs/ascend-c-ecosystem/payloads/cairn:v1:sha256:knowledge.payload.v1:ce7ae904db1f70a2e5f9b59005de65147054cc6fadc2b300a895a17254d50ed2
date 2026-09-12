@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+Duplicate(buf, 0.0f, N);                                     // V
+SetFlag<HardEvent::V_S>(vs); WaitFlag<HardEvent::V_S>(vs);   // clear lands before scalar writes
+for (...) { buf.SetValue(i, v); }                            // S
+SetFlag<HardEvent::S_MTE3>(sm); WaitFlag<HardEvent::S_MTE3>(sm);
+DataCopy(outGm[off], buf, N);
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/catlass-op-develop/references/patterns/fa-kernel-recipes.md@df779a09 (2026-09-07; https://gitcode.com/cann/cannbot-skills/blob/master/ops/catlass-op-develop/references/patterns/fa-kernel-recipes.md)
+
+Distilled from: cannbot-skills:cbs-duplicate-then-scalar-scatter-reads-zeros

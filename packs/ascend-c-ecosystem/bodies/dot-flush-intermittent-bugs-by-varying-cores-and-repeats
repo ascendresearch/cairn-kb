@@ -1,0 +1,27 @@
+Pattern:
+
+```cpp
+set_device_limit(dev, cube_num=c, vector_num=v)   # vary cores
+ref = run(x)
+for i in range(1000):
+    out = run(x); synchronize()
+    assert equal(out, ref), i        # bitwise, not allclose
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer 6b47e90761cb (2026-03-20; https://gitcode.com/cann/ops-transformer/commit/6b47e90761cb7443b8d6b78efa7adead54f6b77c)
+- gitcode.com/cann/ops-transformer issue #1322 (2026-03-20; https://gitcode.com/cann/ops-transformer/issues/1322)
+- gitcode.com/cann/ops-transformer 5d15ada0e670 (2026-05-06; https://gitcode.com/cann/ops-transformer/commit/5d15ada0e670cc48086fc08e113bde2a55c0c907)
+- gitcode.com/cann/ops-transformer issue #2244 (2026-05-06; https://gitcode.com/cann/ops-transformer/issues/2244)
+- gitcode.com/cann/ops-transformer f33d91eab097 (2026-06-27; https://gitcode.com/cann/ops-transformer/commit/f33d91eab0976c6d0bee608f2ec5dd097ce51409)
+- gitcode.com/cann/ops-transformer issue #3363 (2026-06-27; https://gitcode.com/cann/ops-transformer/issues/3363)
+- gitcode.com/cann/ops-transformer 2666eccfd58c (2026-06-03; https://gitcode.com/cann/ops-transformer/commit/2666eccfd58c55632269acec825e79a1f40fab52)
+- gitcode.com/cann/ops-transformer issue #2852 (2026-06-02; https://gitcode.com/cann/ops-transformer/issues/2852)
+- gitcode.com/cann/ops-transformer 50a6fda82097 (2026-07-29; https://gitcode.com/cann/ops-transformer/commit/50a6fda82097f01ac3869b34238be293912aeb4c)
+- gitcode.com/cann/ops-transformer issue #3987 (2026-07-29; https://gitcode.com/cann/ops-transformer/issues/3987)
+- gitcode.com/cann/ops-transformer 6d7a1c2bb165 (2026-06-10; https://gitcode.com/cann/ops-transformer/commit/6d7a1c2bb165161487896db1981bd243faad89ad)
+- gitcode.com/cann/ops-transformer issue #3009 (2026-06-09; https://gitcode.com/cann/ops-transformer/issues/3009)
+- gitcode.com/cann/ops-transformer 063deda468d9 (2026-05-28; https://gitcode.com/cann/ops-transformer/commit/063deda468d92a43bf8269769b5a9ffcc507b33b)
+- gitcode.com/cann/ops-transformer issue #2738 (2026-05-28; https://gitcode.com/cann/ops-transformer/issues/2738)
+
+Distilled from: discussions-ops-transformer:dot-flush-intermittent-bugs-by-varying-cores-and-repeats

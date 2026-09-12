@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+// test vectors every equality/compare kernel must pass against the CPU reference
+x = [+0.0, -0.0, NaN, NaN, +inf, -inf, 16777217 (int32), 16777216 (int32)]
+y = [-0.0, +0.0, NaN, 1.0, +inf, +inf, 16777216 (int32), 16777217 (int32)]
+expect = [T, T, F, F, T, F, F, F]
+```
+
+Why: A migrated kernel that copies the vendor operator's comparison inherits its non-IEEE semantics, and a test oracle built from the vendor operator hides the difference.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/docs/202604/Equal_task_doc.md (2026-06-08; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/docs/202604/Equal_task_doc.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-31-Equal-A2A3/gcw_43p8U2Xh/design.md (2026-08-30; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-31-Equal-A2A3/gcw_43p8U2Xh/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-31-Equal-A2A3/披荆斩棘/design.md (2026-09-02; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-31-Equal-A2A3/%E6%8A%AB%E8%8D%86%E6%96%A9%E6%A3%98/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-31-Equal-A2A3/luoxiaoyan2024/docs/design.md (2026-08-28; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-31-Equal-A2A3/luoxiaoyan2024/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-31-Equal-A2A3/dzzw123/docs/design.md (2026-08-30; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-31-Equal-A2A3/dzzw123/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-31-Equal-A2A3/m0_73067747/docs/design.md (2026-08-28; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-31-Equal-A2A3/m0_73067747/docs/design.md)
+
+Distilled from: competitions:comp-case-float-equality-bitwise-versus-ieee

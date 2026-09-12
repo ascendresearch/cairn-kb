@@ -1,0 +1,8 @@
+Why: GM moves whole 32-byte bursts; a thread that uses one narrow element wastes the rest.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-performance-best-practices/references/conversion/transpose_small_shape.md@cd0d092b (2026-07-27; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-performance-best-practices/references/conversion/transpose_small_shape.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-performance-best-practices/references/conversion/guide.md@cd0d092b (2026-07-27; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-performance-best-practices/references/conversion/guide.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-performance-best-practices/references/simt/optimization-guide.md@cd0d092b (2026-07-27; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-performance-best-practices/references/simt/optimization-guide.md)
+
+Distilled from: cannbot-skills:cbs-perf-simt-per-thread-width-utilisation

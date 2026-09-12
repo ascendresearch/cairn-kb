@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+// x = |in|, large branch (x > 8)
+Ln(t, x, n); Muls(t, t, -0.5f, n);      // -0.5 ln x
+ChebB(p, x, n); Ln(p, p, n);            // ln P
+Add(t, t, p, n); Add(t, t, x, n);       // x - 0.5 ln x + ln P
+Exp(y, t, n);                           // overflows only where I0 does
+Maxs(y, y, 1.0f, n);                    // I0(x) >= 1 fixes the low bias at 0
+```
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/07-06-prims_bessel_i0/kristin/docs/design.md (2026-09-11; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/07-06-prims_bessel_i0/kristin/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/docs/202607/prims_bessel_i0_task_doc.md (2026-07-21; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/docs/202607/prims_bessel_i0_task_doc.md)
+- gitcode.com/cann/cann-ops-competitions 8d92c7f (2026-09-11; https://gitcode.com/cann/cann-ops-competitions/commit/8d92c7f)
+
+Distilled from: competitions:comp-case-950-bessel-i0-merge-exponentials-to-move-overflow

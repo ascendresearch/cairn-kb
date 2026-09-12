@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+for v in [0.0, -0.0, inf, -inf, nan, denorm_min, max, lowest]: record(ref(v))
+for n in [0, 1, 2]: record(ref(shape_with_axis_len=n))
+# then write the kernel to match what the reference does, not the formula
+```
+
+Why: A candidate that computes the mathematically correct value is still refused where the reference has a quirk.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 0bd1136 (2026-07-21; https://gitcode.com/cann/cann-ops-competitions/commit/0bd1136)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/02-16-ReluGradV2/HKUST复仇者/docs/self_validation_report.md (2026-06-29; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/02-16-ReluGradV2/HKUST%E5%A4%8D%E4%BB%87%E8%80%85/docs/self_validation_report.md)
+- gitcode.com/cann/cann-ops-competitions 67d2835 (2026-06-01; https://gitcode.com/cann/cann-ops-competitions/commit/67d2835)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/05-7-SyncBatchNormGatherStats/xiao--hai/docs/design_docs_SyncBatchNormGatherStats.md (2026-08-19; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/05-7-SyncBatchNormGatherStats/xiao--hai/docs/design_docs_SyncBatchNormGatherStats.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/05-17-InplaceRsqrt/tian1/docs/design.md (2026-06-22; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/05-17-InplaceRsqrt/tian1/docs/design.md)
+
+Distilled from: competitions:comp-case-reference-special-value-quirks

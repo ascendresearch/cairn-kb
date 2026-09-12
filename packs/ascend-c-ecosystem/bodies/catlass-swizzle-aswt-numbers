@@ -1,0 +1,8 @@
+Why: Neighbouring blocks share A rows or B columns in L2, and tail rounds dominate when the block count is just above a multiple of the core count.
+
+Evidence:
+- gitcode.com/cann/catlass docs/zh/2_Design/01_kernel_design/02_swizzle.md (2026-07-31; https://gitcode.com/cann/catlass/blob/master/docs/zh/2_Design/01_kernel_design/02_swizzle.md)
+- gitcode.com/cann/catlass docs/zh/1_Practice/11_matmul_optimization.md (2026-09-10; https://gitcode.com/cann/catlass/blob/master/docs/zh/1_Practice/11_matmul_optimization.md)
+- gitcode.com/cann/catlass docs/zh/2_Design/01_kernel_design/05_aswt.md (2026-07-31; https://gitcode.com/cann/catlass/blob/master/docs/zh/2_Design/01_kernel_design/05_aswt.md)
+
+Distilled from: api-and-templates:catlass-swizzle-aswt-numbers

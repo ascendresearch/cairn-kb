@@ -1,0 +1,8 @@
+Evidence:
+- gitcode.com/cann/asc-tools docs/02_npu_check.md:35-90 (2026-07-27; https://gitcode.com/cann/asc-tools/blob/master/docs/02_npu_check.md)
+- gitcode.com/cann/asc-tools npuchk/ascendc_npuchk_report.py:110-130 (2026-07-20; https://gitcode.com/cann/asc-tools/blob/master/npuchk/ascendc_npuchk_report.py)
+- gitcode.com/cann/asc-tools docs/02_npu_check.md (2026-07-27; https://gitcode.com/cann/asc-tools/blob/master/docs/02_npu_check.md)
+- gitcode.com/cann/asc-tools docs/01_cpu_debug.md (2026-06-13; https://gitcode.com/cann/asc-tools/blob/master/docs/01_cpu_debug.md)
+- gitcode.com/cann/asc-tools docs/04_show_kernel_debug_data.md (2026-07-14; https://gitcode.com/cann/asc-tools/blob/master/docs/04_show_kernel_debug_data.md)
+
+Distilled from: tools-and-tests:tt-asctools-npuchk-memory-queue-error-codes, tools-and-tests:tt-skill-debug-ladder-cpu-twin-first

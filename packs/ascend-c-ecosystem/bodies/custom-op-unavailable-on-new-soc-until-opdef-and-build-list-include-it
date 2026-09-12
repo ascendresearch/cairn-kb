@@ -1,0 +1,24 @@
+Pattern:
+
+```cpp
+// op_host/<op>_def.cpp
+this->AICore().AddConfig("ascend910b", cfg);
+this->AICore().AddConfig("ascend950", cfg);   // missing -> op absent on 950
+# cmake: one call, parallel lists, no empty strings
+add_modules_sources(OPTYPE <op>
+    COMPUTE_UNIT "ascend910b" "ascend910_93" "ascend950"
+    TILING_DIR   "default"    "default"      "arch35")
+# and ship op_host/config/ascend950/<op>_binary.json + <op>_simplified_key.ini
+```
+
+Why: Registration is spread over the OpDef, the build lists and per-SoC config files, and nothing checks them against each other; a green build can contain no kernel for the target.
+
+Evidence:
+- vllm-project/vllm-ascend PR #10064 (2026-06-05; https://github.com/vllm-project/vllm-ascend/pull/10064)
+- vllm-project/vllm-ascend b417b95e4 (2026-07-09; https://github.com/vllm-project/vllm-ascend/commit/b417b95e4)
+- vllm-project/vllm-ascend d4b36710f (2026-05-20; https://github.com/vllm-project/vllm-ascend/commit/d4b36710f)
+- vllm-project/vllm-ascend c1be5934e (2026-05-22; https://github.com/vllm-project/vllm-ascend/commit/c1be5934e)
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/target/ascendc/PLATFORM_BUGS.md@662d5364 (2026-08-05; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/target/ascendc/PLATFORM_BUGS.md)
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/skills/aog-self-critic/SKILL.md@e31ba54a (2026-07-30; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/skills/aog-self-critic/SKILL.md)
+
+Distilled from: model-adaptation:custom-op-unavailable-on-new-soc-until-opdef-and-build-list-include-it, cannbot-skills:cbs-a5-port-build-registration-silent-skip

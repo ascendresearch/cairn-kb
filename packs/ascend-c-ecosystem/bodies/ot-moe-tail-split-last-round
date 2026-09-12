@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+if (blockIdx > newEndBlockIdx) tailBlockBase = 0;
+else if (tailCnt > 1) tailBlockBase = endBlockIdx + 1 - tailOriCnt;
+if (roundIdx == round - 1 && tailCnt > 1)
+  newBlockIdx = (tailBlockBase + ((blockIdx - tailBlockBase) / tailCnt) * tailCnt) / tailCnt;
+```
+
+Why: Tail re-splitting introduces a second core-to-tile mapping; every conversion must use the same base.
+
+Evidence:
+- gitcode.com/cann/ops-transformer 04cc8f6415d44632202be2f83618a5963de52b2f (2026-04-23; https://gitcode.com/cann/ops-transformer/commit/04cc8f6415d44632202be2f83618a5963de52b2f)
+- gitcode.com/cann/cann-samples 1bcaad1b89 (2026-04-24; https://gitcode.com/cann/cann-samples/commit/1bcaad1b89c83aaad6ba408585ab22ed9ec143fc)
+- gitcode.com/cann/cann-samples 3538456c58 (2026-06-02; https://gitcode.com/cann/cann-samples/commit/3538456c588e3dfd5b06b713678a88233d78e4cf)
+- gitcode.com/cann/cann-samples 23c981c091 (2026-09-10; https://gitcode.com/cann/cann-samples/commit/23c981c0918e3183958e94e58ef6989d44983230)
+
+Distilled from: ops-transformer:ot-moe-tail-split-last-round, samples-and-community:cannsamples-multicore-tail-split-must-start-core0

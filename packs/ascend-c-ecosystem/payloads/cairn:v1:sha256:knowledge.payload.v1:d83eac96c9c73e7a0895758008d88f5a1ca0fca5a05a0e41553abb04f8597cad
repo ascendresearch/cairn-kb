@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+// one call for a [rows, cols] tile out of a [*, gmCols] tensor
+DataCopyExtParams p{(uint16_t)rows, cols * sizeof(T),
+                    (gmCols - cols) * sizeof(T),            // GM gap, bytes
+                    (pitch - cols) * sizeof(T) / 32, 0};    // UB gap, 32-byte blocks
+DataCopyPad(xLocal, xGm[off], p, {false, 0, 0, (T)0});
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/tilelang2ascendc-ops-generator/skills/tilelang2ascend-translator/SKILL.md@ba9b8532 (2026-08-20; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/tilelang2ascendc-ops-generator/skills/tilelang2ascend-translator/SKILL.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-api-best-practices/references/api-datacopy.md@aa55f948 (2026-08-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-api-best-practices/references/api-datacopy.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-13-aclsparseSpMM-950/Jessicaruan/docs/design.md (2026-08-26; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-13-aclsparseSpMM-950/Jessicaruan/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions e34a846 (2026-08-26; https://gitcode.com/cann/cann-ops-competitions/commit/e34a846)
+
+Distilled from: cannbot-skills:cbs-2d-strided-dma-and-full-tiles-perf, competitions:comp-case-per-row-dma-below-about-2kb-is-inefficient

@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+extern "C" __global__ __aicore__ void batch_matmul_transpose(GM_ADDR a, GM_ADDR b, GM_ADDR c, GM_ADDR ws, GM_ADDR tiling)
+{
+    KERNEL_TASK_TYPE_DEFAULT(KERNEL_TYPE_AIC_ONLY);   // or KERNEL_TYPE_AIV_ONLY / KERNEL_TYPE_MIX_AIC_1_2
+    ...
+}
+```
+
+Evidence:
+- vllm-project/vllm-ascend e0c507395 (2025-12-06; https://github.com/vllm-project/vllm-ascend/commit/e0c507395)
+- vllm-project/vllm-ascend PR #4653 (2025-12-06; https://github.com/vllm-project/vllm-ascend/pull/4653)
+- vllm-project/vllm-ascend csrc/attention/recurrent_gated_delta_rule/op_kernel/recurrent_gated_delta_rule.cpp (2026-09-12; https://github.com/vllm-project/vllm-ascend/blob/main/csrc/attention/recurrent_gated_delta_rule/op_kernel/recurrent_gated_delta_rule.cpp)
+
+Distilled from: model-adaptation:cube-only-kernel-must-declare-aic-only-task-type

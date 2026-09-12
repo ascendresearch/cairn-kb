@@ -1,0 +1,6 @@
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-performance-best-practices/references/conversion/transpose_small_shape.md@cd0d092b (2026-07-27; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-performance-best-practices/references/conversion/transpose_small_shape.md)
+- gitcode.com/cann/cannbot-skills ops/ops-profiling/references/optimization_quickref.md@fec02a91 (2026-04-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ops-profiling/references/optimization_quickref.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-perf-optimize/references/single-core-pipeline/scalar.md@d5e0d44b (2026-09-03; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-perf-optimize/references/single-core-pipeline/scalar.md)
+
+Distilled from: cannbot-skills:cbs-perf-fixed-scalar-costs-tilingdata

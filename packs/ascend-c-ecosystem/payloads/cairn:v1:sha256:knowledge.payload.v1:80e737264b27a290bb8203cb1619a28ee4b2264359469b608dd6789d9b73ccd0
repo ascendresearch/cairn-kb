@@ -1,0 +1,24 @@
+Pattern:
+
+```cpp
+template <typename T> struct Op {
+  using X1 = Bind<Vec::CopyInBrc<T>, Placeholder::In0<T>>;
+  using X2 = Bind<Vec::CopyInBrc<T>, Placeholder::In1<T>>;
+  using R  = Bind<Vec::FmodHighPrecision<T>, X1, X2>;
+  using Out = Bind<Vec::CopyOut<T>, Placeholder::Out0<T>, R>;
+  using OpDag = DAGSch<Elems<Out>, void, MemOptCfg<MemLevel::LEVEL_2>>;
+};
+BroadcastSch<schMode, Op<float>::OpDag> sch(tiling);
+sch.Process(x1, x2, y);
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn activation/gelu/op_kernel/arch35/gelu_dag.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/activation/gelu/op_kernel/arch35/gelu_dag.h)
+- gitcode.com/cann/ops-nn activation/sigmoid/op_kernel/arch35/sigmoid_f32.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/activation/sigmoid/op_kernel/arch35/sigmoid_f32.h)
+- gitcode.com/cann/ops-nn index/gather_v2/op_kernel/arch35/gather_v2_simt.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/index/gather_v2/op_kernel/arch35/gather_v2_simt.h)
+- gitcode.com/cann/ops-nn docs/zh/develop/cross_platform_migration_guide.md (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/docs/zh/develop/cross_platform_migration_guide.md)
+- cann/ops-math math/floor_mod/op_kernel/arch35/floor_mod_dag.h (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/math/floor_mod/op_kernel/arch35/floor_mod_dag.h)
+- cann/ops-math math/floor_mod/op_kernel/floor_mod_apt.cpp (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/math/floor_mod/op_kernel/floor_mod_apt.cpp)
+- cann/ops-math docs/zh/develop/aicore_develop_guide.md (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/docs/zh/develop/aicore_develop_guide.md)
+
+Distilled from: ops-nn:nn-arch35-three-kernel-styles, ops-math-cv:atvoss-dag-elementwise-framework-arch35

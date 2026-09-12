@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+// accumulator across a partial-mask tail: keep old lanes
+Reg::Max<float, Reg::MaskMergeMode::MERGING>(acc, acc, v, mask);
+// reduction tail: default ZEROING makes masked lanes contribute 0
+mask = Reg::UpdateMask<float>(remaining);
+Reg::Mul(sq, v, v, mask);
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer 7e8c30fa24b4ac98f752c53cc2cc0ba0e7208e79 (2026-02-05; https://gitcode.com/cann/ops-transformer/commit/7e8c30fa24b4ac98f752c53cc2cc0ba0e7208e79)
+- gitcode.com/cann/ops-multimodal-fusion applications/llm/c2_lars/arch35/c2_lars.asc:44-48 (2026-07-30; https://gitcode.com/cann/ops-multimodal-fusion/blob/master/applications/llm/c2_lars/arch35/c2_lars.asc)
+- gitcode.com/cann/ops-multimodal-fusion applications/llm/c2_lars/arch35/c2_lars.asc:221-270 (2026-07-30; https://gitcode.com/cann/ops-multimodal-fusion/blob/master/applications/llm/c2_lars/arch35/c2_lars.asc)
+- gitcode.com/cann/ops-multimodal-fusion applications/llm/addmv/arch35/addmv.asc:20-30 (2026-07-25; https://gitcode.com/cann/ops-multimodal-fusion/blob/master/applications/llm/addmv/arch35/addmv.asc)
+
+Distilled from: ops-transformer:ot-moe-regbase-max-merging-mode, more-operator-libraries:mmf-maskreg-zeroing-closes-reduction-tails

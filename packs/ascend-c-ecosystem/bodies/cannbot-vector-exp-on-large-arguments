@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+n  = Mins(Trunc(ax * log2e), 126);
+r  = Fma(n, -ln2_hi, ax); r = Fma(n, +ln2_lo, r);   // Cody-Waite
+p2 = bits((n + 0x4B40007D) << 23);                  // = 2^(n-2), exact
+er = Exp(r) * p2;                                    // e^x / 4
+y  = 2 * er + 0.125 / er;                            // cosh
+y  = (ax >= 90) ? +inf : y;                          // CompareScalar + Select
+// host: FP32_BUF_COUNT 7 -> 16
+```
+
+Why: Keeping the Exp argument small keeps it in the instruction's accurate range; 2^n is exact by construction.
+
+Evidence:
+- gitcode.com/cann/ops-math c4b721de76 (2026-06-01; https://gitcode.com/cann/ops-math/commit/c4b721de76)
+- gitcode.com/cann/ops-math 0db1376a73 (2026-07-08; https://gitcode.com/cann/ops-math/commit/0db1376a73)
+
+Distilled from: cannbot:cannbot-vector-exp-on-large-arguments

@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+// scalar code wrote countLocal
+SetFlag<HardEvent::S_MTE3>(ev); WaitFlag<HardEvent::S_MTE3>(ev);
+DataCopyPad(countGm, countLocal, cp);
+SetFlag<HardEvent::MTE3_S>(ev); WaitFlag<HardEvent::MTE3_S>(ev);
+queue.FreeTensor(countLocal);
+```
+
+Why: Scalar stores to UB and MTE3 reads of UB are different pipes.
+
+Evidence:
+- gitcode.com/cann/ops-transformer 66ce3799f3925dbd15d59af83fd050d2971c7fec (2026-06-15; https://gitcode.com/cann/ops-transformer/commit/66ce3799f3925dbd15d59af83fd050d2971c7fec)
+
+Distilled from: ops-transformer:ot-moe-scalar-write-then-mte3-and-free

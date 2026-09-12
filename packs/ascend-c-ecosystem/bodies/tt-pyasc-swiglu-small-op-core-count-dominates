@@ -1,0 +1,7 @@
+Why: A generic library kernel sized for large inputs leaves most cores idle on small ones.
+
+Evidence:
+- gitcode.com/cann/pyasc examples/07_swiglu/README.md#166-182 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/examples/07_swiglu/README.md#L166)
+- gitcode.com/cann/pyasc examples/07_swiglu/ascendc/swiglu.asc#87-160 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/examples/07_swiglu/ascendc/swiglu.asc#L87)
+
+Distilled from: tools-and-tests:tt-pyasc-swiglu-small-op-core-count-dominates

@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+// signatures abbreviated
+Max<float, false>(tmp, tmp, tmp[8], 1, 1, params);                  // wide intermediate stays in scratch
+BlockReduceMax<float, false>(dst, tmp, 1, MASK_PLACEHOLDER, 1, 1, 8); // dst written once, final value
+// not: Max(dst, tmp, tmp[8], ...); BlockReduceMax(dst, dst, ...);
+```
+
+Why: Output buffers are allocated for the output shape; intermediates are wider.
+
+Evidence:
+- gitee.com/ascend/ascendc-api-adv 69de44e50af942ea961f9c708c9ccb10e886a0dd (2024-12-02; https://gitee.com/ascend/ascendc-api-adv/commit/69de44e50af942ea961f9c708c9ccb10e886a0dd)
+
+Distilled from: api-and-templates:devkit-commits-dst-not-scratch

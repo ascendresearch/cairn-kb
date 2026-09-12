@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+totalAll = h * (w / 2) + ((w & 1) ? h : 0);   // odd tail counted
+perCore = CeilDiv(totalAll, maxCoreNum); needCoreNum = CeilDiv(totalAll, perCore);
+// kernel
+if (totalAll <= 0) return;           // not: if (wPairs <= 0) return;
+```
+
+Evidence:
+- gitcode.com/cann/ops-cv aa1fa4561c (2026-06-24; https://gitcode.com/cann/ops-cv/commit/aa1fa4561c)
+- gitcode.com/cann/ops-cv b1d301548c (2026-09-10; https://gitcode.com/cann/ops-cv/commit/b1d301548c)
+- gitcode.com/cann/ops-cv 153768a611 (2026-06-27; https://gitcode.com/cann/ops-cv/commit/153768a611)
+- gitcode.com/cann/ops-cv 95bd24d244 (2026-06-29; https://gitcode.com/cann/ops-cv/commit/95bd24d244)
+
+Distilled from: cannbot:cannbot-paired-work-count-drops-odd-tail

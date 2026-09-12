@@ -1,0 +1,22 @@
+Pattern:
+
+```cpp
+uint32_t rowBytes = AlignUp(N * sizeof(T), 32);
+uint32_t rowsPerTile = (ubBytes - tmpBytes - outBytes) / (BUFFER_NUM * rowBytes);
+pipe.InitBuffer(inQueue, BUFFER_NUM, rowsPerTile * rowBytes);
+for (uint32_t r = 0; r < M; r += rowsPerTile) { CopyIn(r); Compute(r); CopyOut(r); }
+// host: UbLayout lay = ComputeLayout(tiling); fail tiling if lay.Total() > ubSize
+```
+
+Why: InitBuffer on the NPU carves addresses without a capacity check, and the hardware checks an address only when an instruction uses it.
+
+Evidence:
+- gitee.com/ascend/ascendc-api-adv issue ID98ZT (2025-11-28; https://gitee.com/ascend/ascendc-api-adv/issues/ID98ZT)
+- gitee.com/ascend/ascendc-api-adv examples/reduce/sum/op_kernel/sum_custom_impl.h (2025-06-21; https://gitee.com/ascend/ascendc-api-adv/blob/master/examples/reduce/sum/op_kernel/sum_custom_impl.h)
+- gitee.com/ascend/ascendc-api-adv examples/reduce/sum/op_host/sum_custom_tiling.cpp (2025-06-21; https://gitee.com/ascend/ascendc-api-adv/blob/master/examples/reduce/sum/op_host/sum_custom_tiling.cpp)
+- gitcode.com/cann/ops-nn !8773 (2026-08-17; https://gitcode.com/cann/ops-nn/merge_requests/8773)
+- gitcode.com/cann/ops-nn !8779 (2026-08-17; https://gitcode.com/cann/ops-nn/merge_requests/8779)
+- gitcode.com/cann/ops-nn !9893 (2026-09-04; https://gitcode.com/cann/ops-nn/merge_requests/9893)
+- gitcode.com/cann/ops-nn !7610 (2026-07-17; https://gitcode.com/cann/ops-nn/merge_requests/7610)
+
+Distilled from: api-and-templates:advapi-ub-overflow-surfaces-as-507035-vec-ub-out-of-bounds, discussions-ops-nn:nnd-mr-ub-overrun-single-run-passes-batch-fails

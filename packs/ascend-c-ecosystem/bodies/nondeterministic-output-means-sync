@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+CopyIn(i);   PipeBarrier<PIPE_ALL>();      // diagnostic only
+Compute(i);  PipeBarrier<PIPE_ALL>();
+CopyOut(i);
+// once stable, replace each barrier with the specific edge, e.g. MTE2 -> V:
+event_t e = static_cast<event_t>(GetTPipePtr()->FetchEventID(HardEvent::MTE2_V));
+SetFlag<HardEvent::MTE2_V>(e); WaitFlag<HardEvent::MTE2_V>(e);
+```
+
+Evidence:
+- cann/ops-math 36298becd51afdee3e9dcc3cf0f829706e264bd8 (2026-05-14; https://gitcode.com/cann/ops-math/commit/36298becd51afdee3e9dcc3cf0f829706e264bd8)
+- cann/ops-math ab558bacb131b16baf611d1752ce44d6149bcb32 (2026-09-04; https://gitcode.com/cann/ops-math/commit/ab558bacb131b16baf611d1752ce44d6149bcb32)
+- cann/ops-math 580bcbbaf7fedd101b999ee7e23d24da5301cc3b (2026-08-24; https://gitcode.com/cann/ops-math/commit/580bcbbaf7fedd101b999ee7e23d24da5301cc3b)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/PipeBarrier_ISASI.md:56,64-66 (2026-08-31; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/PipeBarrier_ISASI.md)
+- gitee.com/ascend/ascendc-api-adv 8face26ef28818c94490bd8309473040286e3f5b (2025-06-17; https://gitee.com/ascend/ascendc-api-adv/commit/8face26ef28818c94490bd8309473040286e3f5b)
+- gitcode.com/cann/asc-devkit examples/01_simd_cpp_api/02_features/02_tiling_selector/vector_tiling_strategy/vector_tiling_strategy.asc:190 (2026-08-07; https://gitcode.com/cann/asc-devkit/blob/master/examples/01_simd_cpp_api/02_features/02_tiling_selector/vector_tiling_strategy/vector_tiling_strategy.asc)
+
+Distilled from: ops-math-cv:nondeterministic-output-means-sync, api-and-templates:sync-pipe-all-cost-and-bisection

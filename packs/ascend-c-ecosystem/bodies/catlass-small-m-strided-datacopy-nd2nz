@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+// m < 16 rows of RowMajor A into an NZ L1 tile: one small burst per row
+for (uint32_t r = 0; r < m; ++r) {
+  DataCopyParams p{CeilDiv(k, C0_ELEMS), 1, 0, 16 - 1};
+  DataCopy(l1A[r * C0_ELEMS], gmA[r * lda], p);
+}
+// and: if constexpr (!paddingA && !paddingB) do not launch the AIV part
+```
+
+Why: With fewer than 16 rows the ND2NZ conversion overhead dominates, while a row-wise copy moves only real data; skipping an unneeded AIV launch removes mixed-kernel start-up cost.
+
+Evidence:
+- gitee.com/ascend/catlass PR !124 (2025-05-27; https://gitee.com/ascend/catlass/pulls/124)
+- gitee.com/ascend/catlass PR !128 (2025-05-30; https://gitee.com/ascend/catlass/pulls/128)
+- gitcode.com/cann/catlass 213d35bdbee4bccfd7737d244873594723d7c315 (2025-05-29; https://gitcode.com/cann/catlass/commit/213d35bdbee4bccfd7737d244873594723d7c315)
+
+Distilled from: api-and-templates:catlass-small-m-strided-datacopy-nd2nz

@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+using AType = MatmulType<TPosition::GM, CubeFormat::ND, float, /*isTrans=*/true>;
+mm.SetTensorA(aGm, /*isTransposeA=*/true);   // runtime flag is still required
+mm.SetOrgShape(m, n, k, k, ldc);
+```
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-10-矩阵乘系列算子开发/Euler_teng/docs/design.md (2026-08-28; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-10-矩阵乘系列算子开发/Euler_teng/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions a02c4da (2026-08-28; https://gitcode.com/cann/cann-ops-competitions/commit/a02c4da)
+
+Distilled from: competitions:comp-case-matmul-setorgshape-and-istrans-meaning

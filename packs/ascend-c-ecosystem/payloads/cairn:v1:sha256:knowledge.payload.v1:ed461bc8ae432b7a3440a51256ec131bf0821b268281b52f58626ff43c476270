@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+DataCopyPad(tmp, idxGm[start], cp, pad);                      // MTE2 writes UB
+event_t a = (event_t)GetTPipePtr()->FetchEventID(HardEvent::MTE2_S);
+SetFlag<HardEvent::MTE2_S>(a); WaitFlag<HardEvent::MTE2_S>(a);
+for (i = 0; i < n; ++i) if (!mask.GetValue(i)) tmp.SetValue(i, dummy);   // S
+event_t b = (event_t)GetTPipePtr()->FetchEventID(HardEvent::S_MTE3);
+SetFlag<HardEvent::S_MTE3>(b); WaitFlag<HardEvent::S_MTE3>(b);
+DataCopyPad(idxGm[start], tmp, cpOut);                        // MTE3 reads UB
+```
+
+Evidence:
+- vllm-project/vllm-ascend 68ff52636 (2026-05-08; https://github.com/vllm-project/vllm-ascend/commit/68ff52636)
+- vllm-project/vllm-ascend PR #8789 (2026-05-08; https://github.com/vllm-project/vllm-ascend/pull/8789)
+- sgl-project/sgl-kernel-npu 8d83ca0 (2025-12-31; https://github.com/sgl-project/sgl-kernel-npu/commit/8d83ca0)
+- gitcode.com/cann/ops-transformer 4f27ea475474da73a903e37775f2ed6a234f97a3 (2026-07-10; https://gitcode.com/cann/ops-transformer/commit/4f27ea475474da73a903e37775f2ed6a234f97a3)
+- gitcode.com/cann/ops-transformer d04e9d6d74d588f20ad729110daa0a4076e87db2 (2026-08-03; https://gitcode.com/cann/ops-transformer/commit/d04e9d6d74d588f20ad729110daa0a4076e87db2)
+- gitcode.com/cann/ops-nn 8ba5c519e76d868571a4c27f288f5c81f5cd3f72 (2026-08-22; https://gitcode.com/cann/ops-nn/commit/8ba5c519e76d868571a4c27f288f5c81f5cd3f72)
+
+Distilled from: model-adaptation:scalar-access-around-dma-needs-mte2-s-and-s-mte3-flags, ops-transformer:ot-moe-gm-to-ub-then-scalar-read, ops-nn:nn-sync-deque-enque-only-cover-vector-pipe

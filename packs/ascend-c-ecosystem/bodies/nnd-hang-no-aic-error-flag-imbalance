@@ -1,0 +1,34 @@
+Pattern:
+
+```cpp
+// audit per event id and per code path (first iteration, tail, skipped rounds):
+//   #SetFlag(id) == #WaitFlag(id) on every path, same HardEvent direction (MTE1_MTE2 vs MTE2_MTE1)
+//   AllocEventID / ReleaseEventID paired once per id
+//   cross-core: sets per flag id balanced and at most 15 pending
+```
+
+Why: A hardware wait with no matching set does not fault, so the only symptom is a timeout at stream synchronisation; fault-oriented tools find nothing, and a count audit is the fastest check.
+
+Evidence:
+- gitcode.com/cann/ops-nn issue #5356 (2026-08-31; https://gitcode.com/cann/ops-nn/issues/5356)
+- gitcode.com/cann/ops-nn issue #2149 (2026-04-17; https://gitcode.com/cann/ops-nn/issues/2149)
+- gitcode.com/cann/ops-nn 03750db30a8f (2026-04-23; https://gitcode.com/cann/ops-nn/commit/03750db30a8fd439e307954666e36b88ada31a12)
+- gitcode.com/cann/ops-nn issue #1606 (2026-03-20; https://gitcode.com/cann/ops-nn/issues/1606)
+- gitcode.com/cann/ops-nn issue #1607 (2026-03-20; https://gitcode.com/cann/ops-nn/issues/1607)
+- gitcode.com/cann/ops-nn 6c2f4828e089 (2026-04-03; https://gitcode.com/cann/ops-nn/commit/6c2f4828e089b02d794477b1f64295b7bbc7aadd)
+- gitcode.com/cann/ops-nn issue #3516 (2026-06-24; https://gitcode.com/cann/ops-nn/issues/3516)
+- gitcode.com/cann/ops-nn d2a3e013671e (2026-06-24; https://gitcode.com/cann/ops-nn/commit/d2a3e013671eb52024d5737f865ae13e336b5d28)
+- gitcode.com/cann/ops-nn issue #4735 (2026-08-12; https://gitcode.com/cann/ops-nn/issues/4735)
+- gitcode.com/cann/ops-nn 7a36c396938e (2026-08-12; https://gitcode.com/cann/ops-nn/commit/7a36c396938e97ab574623395bec21b08cf575d5)
+- gitcode.com/cann/ops-transformer 6b47e90761cb (2026-03-20; https://gitcode.com/cann/ops-transformer/commit/6b47e90761cb7443b8d6b78efa7adead54f6b77c)
+- gitcode.com/cann/ops-transformer issue #1322 (2026-03-20; https://gitcode.com/cann/ops-transformer/issues/1322)
+- gitcode.com/cann/ops-transformer a58b3373ce13 (2026-09-10; https://gitcode.com/cann/ops-transformer/commit/a58b3373ce133716160ef568df91e4e3be96cd3b)
+- gitcode.com/cann/ops-transformer issue #5178 (2026-09-10; https://gitcode.com/cann/ops-transformer/issues/5178)
+- gitcode.com/cann/ops-transformer 960f58bc0c4b (2026-07-14; https://gitcode.com/cann/ops-transformer/commit/960f58bc0c4b0454077d725f2f29b0d134e2d4f6)
+- gitcode.com/cann/ops-transformer issue #3745 (2026-07-13; https://gitcode.com/cann/ops-transformer/issues/3745)
+- gitcode.com/cann/ops-transformer 23423eb9740e (2026-04-24; https://gitcode.com/cann/ops-transformer/commit/23423eb9740e13bff3c3a60e1434a7ea807f8fa6)
+- gitcode.com/cann/ops-transformer issue #2052 (2026-04-24; https://gitcode.com/cann/ops-transformer/issues/2052)
+- gitcode.com/cann/ops-transformer 0e1f7c2d0cee (2026-01-27; https://gitcode.com/cann/ops-transformer/commit/0e1f7c2d0cee1b6f3bb1243c8a98e141ec3172d9)
+- gitcode.com/cann/ops-transformer issue #598 (2026-01-27; https://gitcode.com/cann/ops-transformer/issues/598)
+
+Distilled from: discussions-ops-nn:nnd-hang-no-aic-error-flag-imbalance, discussions-ops-transformer:dot-sym-aicore-timeout-trap

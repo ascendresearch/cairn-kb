@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+for (b ...) if (lenKv[b] == 0) continue; else taskTotal += blocks(b);   // tiling
+if (taskTotal == 0) coreNum = 1;
+// kernel: skip empty items when computing the task index, keep data offsets advancing
+while (lenKv(b) == 0) { s1Acc += s1(b); b++; }
+```
+
+Why: In a skewed pipeline a produced slot that is never consumed shifts every later hand-off.
+
+Evidence:
+- gitcode.com/cann/ops-transformer c0cc4cd5d2 (2026-08-12; https://gitcode.com/cann/ops-transformer/commit/c0cc4cd5d2c6ec6dcaf1f6efe2ddff4771f4b30b)
+
+Distilled from: ops-transformer:ot-attn-case-empty-kv-batch-desyncs-preload-ring

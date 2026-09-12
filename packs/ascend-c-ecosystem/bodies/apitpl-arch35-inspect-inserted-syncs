@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+cmake -DCMAKE_ASC_RUN_MODE=sim -DCMAKE_ASC_ARCHITECTURES=dav-3510 .. && make
+./demo && grep -E 'SET_FLAG|WAIT_FLAG' core0.veccore0.instr_log.dump
+bisheng k.asc --npu-arch=dav-3510 --cce-auto-sync --cce-auto-sync-log=sync.log
+```
+
+Why: The simulator log records every flag the hardware sees, whoever inserted it.
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/key_features.md (2026-08-21; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/key_features.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/compilation_and_execution/operator_compilation/ai_core_operator_compilation.md (2026-09-08; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/compilation_and_execution/operator_compilation/ai_core_operator_compilation.md)
+
+Distilled from: api-and-templates:apitpl-arch35-inspect-inserted-syncs

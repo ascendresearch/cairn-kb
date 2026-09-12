@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+pipe.InitBuffer(qL0C, 1, l0cBytes);       // chained Mmad accumulates in place: never 2
+pipe.InitBuffer(qStage, 1, bytes);        // queue between stages separated by SyncAll<false>(): 1
+pipe.InitBuffer(qA, 2, tileABytes);       // inner K loop without barriers: 2
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/ops-perf-evolution/skills/evolution-strategies/references/mix-cv-fusion-guide.md@04085978 (2026-07-31; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ops-perf-evolution/skills/evolution-strategies/references/mix-cv-fusion-guide.md)
+- gitcode.com/cann/cannbot-skills plugins-community/ops-perf-evolution/skills/evolution-strategies/references/cards/P1_double_buffer.md@04085978 (2026-07-31; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ops-perf-evolution/skills/evolution-strategies/references/cards/P1_double_buffer.md)
+
+Distilled from: cannbot-skills:cbs-perf-double-buffer-decision-matrix-mix

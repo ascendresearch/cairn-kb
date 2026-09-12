@@ -1,0 +1,22 @@
+Pattern:
+
+```cpp
+// copy out the real extent; pad only in UB
+DataCopyExtParams p{1, static_cast<uint32_t>(realRows * rowBytes), 0, 0, 0};
+DataCopyPad(yGm[offset], yLocal, p);   // not numCopyRow_ rows, not the aligned length
+```
+
+Why: The bytes past an output's end belong to whatever the framework allocated next, so the corruption is visible only where that neighbour is consumed.
+
+Evidence:
+- gitcode.com/cann/ops-nn issue #700 (2026-01-31; https://gitcode.com/cann/ops-nn/issues/700)
+- gitcode.com/cann/ops-nn b3aeb54fe71b (2026-02-27; https://gitcode.com/cann/ops-nn/commit/b3aeb54fe71b06376c6e09c29b3098ca9c01a029)
+- gitcode.com/cann/ops-nn issue #4520 (2026-08-03; https://gitcode.com/cann/ops-nn/issues/4520)
+- gitcode.com/cann/ops-nn f3f11a9fd25f (2026-08-07; https://gitcode.com/cann/ops-nn/commit/f3f11a9fd25fa55758a0370376988abe3e90d493)
+- gitcode.com/cann/ops-nn issue #1608 (2026-03-20; https://gitcode.com/cann/ops-nn/issues/1608)
+- gitcode.com/cann/ops-nn c8188a9672c5 (2026-04-10; https://gitcode.com/cann/ops-nn/commit/c8188a9672c5df8697232cc5d4c1c61fc355521e)
+- gitcode.com/cann/ops-nn issue #2460 (2026-04-30; https://gitcode.com/cann/ops-nn/issues/2460)
+- gitcode.com/cann/ops-nn da36e413e330 (2026-04-30; https://gitcode.com/cann/ops-nn/commit/da36e413e330d140df5c2c1a8c3e164a71f00000)
+- gitee.com/ascend/samples operator_contrib/GeluSample/FrameworkLaunch/GELU/op_kernel/gelu.cpp@13ed2d0143 (2024-10-30; https://gitee.com/ascend/samples/blob/master/operator_contrib/GeluSample/FrameworkLaunch/GELU/op_kernel/gelu.cpp)
+
+Distilled from: discussions-ops-nn:nnd-copyout-overrun-shows-in-next-op, samples-and-community:samples-contrib-last-core-last-tile-tail

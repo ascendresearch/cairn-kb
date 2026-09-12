@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+pipe.InitBuffer(inQ, 1, tileBytes);   // first correct candidate: depth 1, serial
+// then, without touching EnQue/DeQue/FreeTensor placement:
+pipe.InitBuffer(inQ, 2, tileBytes);   // copy-in of tile i+1 overlaps compute of tile i
+```
+
+Evidence:
+- gitcode.com/cann/pyasc lib/Dialect/Asc/Transforms/MaterializeTensor.cpp#80-86 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/lib/Dialect/Asc/Transforms/MaterializeTensor.cpp#L80)
+- gitcode.com/cann/pyasc include/ascir/Dialect/Asc/Transforms/Passes.td#154 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/include/ascir/Dialect/Asc/Transforms/Passes.td#L154)
+- gitcode.com/cann/pyasc examples/06_gelu/gelu.py @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/examples/06_gelu/gelu.py)
+
+Distilled from: tools-and-tests:tt-pyasc-auto-mode-is-single-buffered

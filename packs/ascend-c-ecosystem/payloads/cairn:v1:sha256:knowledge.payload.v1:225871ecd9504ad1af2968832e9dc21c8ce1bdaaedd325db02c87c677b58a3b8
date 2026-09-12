@@ -1,0 +1,6 @@
+Evidence:
+- ascend-factory kb/t2/PRINCIPLES.md#P4 (2026-07-12; file:///data/projects/ascend-factory/kb/t2/PRINCIPLES.md)
+- ascend-factory kb/t1/ascend950pr.jsonl#roofline-unilat3d-after-recipes (2026-07-12; file:///data/projects/ascend-factory/kb/t1/ascend950pr.jsonl)
+- ascend-factory docs/IO_PERF_MODEL_950PR.md#3 (2026-07-11; file:///data/projects/ascend-factory/docs/IO_PERF_MODEL_950PR.md)
+
+Distilled from: ascend-factory:small-k-matmul-memory-bound-roof-trap

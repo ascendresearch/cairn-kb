@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+- info.inputAddr[i] = static_cast<uint8_t*>(const_cast<void*>(t.storage().data()));
++ info.inputAddr[i] = static_cast<uint8_t*>(t.data_ptr());
+```
+
+Why: Two elementwise-equal tensors can start at different physical addresses, and every host-side comparison is blind to it.
+
+Evidence:
+- gitcode.com/cann/catlass issue 75 (2025-12-24; https://gitcode.com/cann/catlass/issues/75)
+
+Distilled from: discussions-math-catlass:catlass-disc-storage-offset-not-data-ptr

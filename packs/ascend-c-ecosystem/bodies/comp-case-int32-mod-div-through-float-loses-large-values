@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+Cast(fa, a, CAST_NONE, n); Cast(fb, b, CAST_NONE, n);
+Div(fq, fa, fb, n); Cast(q, fq, RoundMode::CAST_TRUNC, n);   // estimate only
+Mul(t, q, b, n); Sub(r, a, t, n);                            // exact in int32
+// repeat once from r; if r != 0 and sign(r) != sign(a): correct by b
+```
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/07-19-TruncateMod/_from_07-13-TruncateMod/design.md (2026-08-19; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/07-19-TruncateMod/_from_07-13-TruncateMod/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/07-19-TruncateMod/windusth/docs/TruncateMod算子设计方案.md (2026-08-19; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/07-19-TruncateMod/windusth/docs/TruncateMod%E7%AE%97%E5%AD%90%E8%AE%BE%E8%AE%A1%E6%96%B9%E6%A1%88.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/07-20-TruncateDiv/_from_07-10-TruncateDiv/design.md (2026-08-19; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/07-20-TruncateDiv/_from_07-10-TruncateDiv/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/docs/202607/TruncateMod_task_doc.md (2026-07-21; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/docs/202607/TruncateMod_task_doc.md)
+
+Distilled from: competitions:comp-case-int32-mod-div-through-float-loses-large-values

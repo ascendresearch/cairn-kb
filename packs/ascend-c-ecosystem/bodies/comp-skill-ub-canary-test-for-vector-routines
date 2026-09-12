@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+pipe.InitBuffer(all, (2 * G + 3 * N) * sizeof(float));   // one TBuf: regions are adjacent
+auto pre = all.Get<float>(); auto src = pre[G]; auto dst = src[N];
+auto tmp = dst[N]; auto post = tmp[N];
+Duplicate(pre, CANARY, G); Duplicate(post, CANARY, G);
+Routine(dst, src, tmp, count);          // count in {100, 4001, 4096}
+// copy pre, src, post back to GM; the host compares them bit for bit
+```
+
+Why: A canary check turns a UB overrun, which otherwise shows up as an unrelated precision error, into a located failure.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/07-06-prims_bessel_i0/kristin/docs/design.md (2026-09-11; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/07-06-prims_bessel_i0/kristin/docs/design.md)
+
+Distilled from: competitions:comp-skill-ub-canary-test-for-vector-routines

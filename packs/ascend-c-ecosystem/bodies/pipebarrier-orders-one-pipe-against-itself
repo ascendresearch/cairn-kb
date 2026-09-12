@@ -1,0 +1,28 @@
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-code-review/references/ascendc-perf.md:190@fec02a91 (the claim: review rule PERF-4; line 190 at HEAD, table line 186 at fec02a91 ("连续 Vector 操作 V→V 不需要（硬件保序）"))
+- gitcode.com/cann/cannbot-skills plugins-official/ops-direct-invoke/skills/repo-coding-rules/references/red-lines.md:126@fc2d21aa (the claim: "跨 pipe 且存在 RAW/WAW 依赖才需 barrier；同 pipe 硬件保序")
+- vendor-code asc-devkit impl/basic_api/kernel_reg.h:58-78 (PipeBarrier is per-pipe; PIPE_V elided only on 3510)
+- vendor-doc asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/PipeBarrier_ISASI.md
+- cairn-probe syncprobe arm D (a cross-pipe dependency guarded by a single-pipe barrier is wrong on hardware)
+- gitcode.com/cann/asc-devkit impl/basic_api/kernel_reg.h:58-78 (the claim: side A: elided for PIPE_V on 3510)
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/target/ascendc/OPERATIONAL_KNOWLEDGE.md:OL-195@662d5364 (the claim: side B: field note, FA online softmax, 2026-05-28)
+- gitcode.com/cann/cannbot-skills ops/ascendc-api-best-practices/references/api-gathermask.md@792b263d (the claim: side B: requires PIPE_V after GatherMask)
+- maintainer-reply asc-devkit issue 1388 (Lock/Unlock are Ascend950-only APIs, and on Ascend950PR/950DT ordering between two PIPE_V operations is already guaranteed by hardware; the doc example was called 'not appropriate')
+- vendor-fix asc-devkit MR 5211 (the constraint example was rewritten around two PIPE_MTE2 operations)
+- vendor-code asc-devkit impl/basic_api/kernel_reg.h:58-78 (PipeBarrier elides PIPE_V on 3510)
+- gitcode.com/cann/asc-devkit Mutex::Lock / Mutex::Unlock documentation (the claim: issue 1388)
+- maintainer-reply asc-devkit issue 1388
+- vendor-fix asc-devkit MR 5211 (rewritten around two PIPE_MTE2 operations)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/intra_core_sync_overview.md:56-72 (2026-09-08; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/intra_core_sync_overview.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/intra_core_sync_overview.md:89-96 (2026-09-08; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/intra_core_sync_overview.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/PipeBarrier_ISASI.md:38,62-68 (2026-08-31; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/PipeBarrier_ISASI.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/data_move_guide/overview/overall_constraints.md:25-36 (2026-08-18; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/data_move_guide/overview/overall_constraints.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/PipeBarrier_ISASI.md (2026-08-31; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/PipeBarrier_ISASI.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/intra_core_sync_overview.md (2026-09-08; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/intra_core_sync_overview.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/key_features.md (2026-08-21; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/key_features.md)
+- gitcode.com/cann/asc-devkit examples/01_simd_cpp_api/00_introduction/04_reg_compute/gelu/gelu.asc:55-70 (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/examples/01_simd_cpp_api/00_introduction/04_reg_compute/gelu/gelu.asc)
+- gitcode.com/cann/asc-devkit examples/01_simd_cpp_api/03_basic_api/02_reg_vector_compute/reduce/reduce.asc:52-72 (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/examples/01_simd_cpp_api/03_basic_api/02_reg_vector_compute/reduce/reduce.asc)
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/advanced_programming/hardware_implementation/architecture_spec/npu_arch_3510.md (2026-09-02; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/advanced_programming/hardware_implementation/architecture_spec/npu_arch_3510.md)
+- gitcode.com/cann/asc-devkit 0555de77da955f902525cfd397460f7fc25f96c8 (2026-04-17; https://gitcode.com/cann/asc-devkit/commit/0555de77da955f902525cfd397460f7fc25f96c8)
+
+Distilled from: api-and-templates:sync-pipebarrier-is-single-pipe-only, central:refuted-claims:mutex-constraint-illustrated-with-two-pipe-v-ops, central:refuted-claims:pipebarrier-v-on-3510-noop-or-needed, central:refuted-claims:vendor-code-review-perf4-pipebarrier-semantics

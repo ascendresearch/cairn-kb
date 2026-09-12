@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/cannbot plugins/ops-direct-invoke/skills/repo-test-develop/references/precision-and-perf.md:100-125 (2026-09-03; https://gitcode.com/cann/cannbot/blob/master/plugins/ops-direct-invoke/skills/repo-test-develop/references/precision-and-perf.md)
+- gitcode.com/cann/cannbot plugins/ops-direct-invoke/skills/workflow-cp4/SKILL.md:12-25 (2026-09-03; https://gitcode.com/cann/cannbot/blob/master/plugins/ops-direct-invoke/skills/workflow-cp4/SKILL.md)
+
+Distilled from: tools-and-tests:tt-cannbot-perf-acceptance-thresholds

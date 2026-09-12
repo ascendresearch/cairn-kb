@@ -1,0 +1,4 @@
+Evidence:
+- gitcode.com/cann/ops-nn issue #829 (2026-02-05; https://gitcode.com/cann/ops-nn/issues/829)
+
+Distilled from: discussions-ops-nn:nnd-310p-setmask-implies-v-barrier

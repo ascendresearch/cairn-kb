@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+for (i = 0; i < tileCnt; ++i) {
+  SyncAll();                       // every core's ReduceSum for tile i done
+  if (notifyFlag) hccl.Commit(allgatherHandle[i]);
+  ...
+}
+// mixed AIC+AIV kernel: barrier must include cube cores
+SyncAll<false>();
+// host tiling
+context->SetScheduleMode(1);      // batch mode: all cores start together
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer e6b3701e2f64 (2026-03-21; https://gitcode.com/cann/ops-transformer/commit/e6b3701e2f64b40f3503e0eb705fd4721855f843)
+- gitcode.com/cann/ops-transformer 5dce387d8708 (2026-01-31; https://gitcode.com/cann/ops-transformer/commit/5dce387d8708ca711b8f821576316d2461a51946)
+- gitcode.com/cann/ops-transformer 6e8b80b9ef75 (2026-03-29; https://gitcode.com/cann/ops-transformer/commit/6e8b80b9ef755b44cda0a378ce309405dbfa34b9)
+
+Distilled from: ops-transformer:ot-mc2-syncall-before-commit-and-mix-variant

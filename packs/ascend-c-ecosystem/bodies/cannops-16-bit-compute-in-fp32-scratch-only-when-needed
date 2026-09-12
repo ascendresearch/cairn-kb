@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+if constexpr (!std::is_same_v<T, float>) {
+    pipe->InitBuffer(xBuf, tile * sizeof(float));
+    pipe->InitBuffer(yBuf, tile * sizeof(float));
+}
+// Compute: x32 = Cast(x, CAST_NONE); ...fp32 math...; y = Cast(y32, CAST_RINT)
+```
+
+Why: Range reduction and polynomial evaluation lose too much in fp16, and unused fp32 scratch shrinks the tile for fp32 inputs.
+
+Evidence:
+- gitee.com/ascend/cann-ops src/math/cos/op_kernel/cos.cpp (2025-06-27; https://gitee.com/ascend/cann-ops/blob/master/src/math/cos/op_kernel/cos.cpp)
+- gitee.com/ascend/cann-ops b9e6a3d8680d87ddcc8eb09cfd3757ef345475e3 (2025-08-05; https://gitee.com/ascend/cann-ops/commit/b9e6a3d8680d87ddcc8eb09cfd3757ef345475e3)
+- gitee.com/ascend/cann-ops cc3732b11fb8614f7f8acf59497563732768d3b7 (2025-08-05; https://gitee.com/ascend/cann-ops/commit/cc3732b11fb8614f7f8acf59497563732768d3b7)
+
+Distilled from: samples-and-community:cannops-16-bit-compute-in-fp32-scratch-only-when-needed

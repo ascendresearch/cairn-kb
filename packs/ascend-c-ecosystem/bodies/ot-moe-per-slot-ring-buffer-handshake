@@ -1,0 +1,23 @@
+Pattern:
+
+```cpp
+for (i = 0; i < N; ++i) {
+  s = i % 6;
+  if (i >= 6) WaitFlag<HardEvent::MTE3_S>(s);
+  triple[s].SetValue(...); SetFlag<HardEvent::S_MTE3>(s);
+  if (i >= 6) WaitFlag<HardEvent::MTE3_MTE2>(s);
+  DataCopy(tmp[s], src, n); SetFlag<HardEvent::MTE2_MTE3>(s);
+  WaitFlag<HardEvent::MTE2_MTE3>(s); WaitFlag<HardEvent::S_MTE3>(s);
+  DataCopyPad(dst, tmp[s]); DataCopy(dstTriple, triple[s]);
+  SetFlag<HardEvent::MTE3_S>(s); SetFlag<HardEvent::MTE3_MTE2>(s);
+}
+// drain: wait the outstanding MTE3_S/MTE3_MTE2 of the last 6 slots
+```
+
+Why: One event pair per slot per edge lets each pipe run ahead by the ring depth.
+
+Evidence:
+- gitcode.com/cann/ops-transformer d648996c7f72562de463ae54595e8018ab6f6d14 (2026-07-13; https://gitcode.com/cann/ops-transformer/commit/d648996c7f72562de463ae54595e8018ab6f6d14)
+- gitcode.com/cann/ops-transformer 7c522c2baae882418a71f981bf65fd531ddb9297 (2026-09-11; https://gitcode.com/cann/ops-transformer/commit/7c522c2baae882418a71f981bf65fd531ddb9297)
+
+Distilled from: ops-transformer:ot-moe-per-slot-ring-buffer-handshake

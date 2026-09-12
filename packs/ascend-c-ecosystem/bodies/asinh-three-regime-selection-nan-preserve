@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+AscendC::CompareScalar(sel, absX, 10.0f, CMPMODE::LT, nAligned);
+AscendC::Select(r, sel, r, 1.0f, SELMODE::VSEL_TENSOR_SCALAR_MODE, nAligned);
+AscendC::Select(b, sel, b, 1.0f, SELMODE::VSEL_TENSOR_SCALAR_MODE, nAligned);
+AscendC::Mul(s, s, r, n); AscendC::Div(s, s, b, n);        // no-op where |x| >= 10
+AscendC::CompareScalar(sel, absX, 268435456.0f, CMPMODE::GE, nAligned);  // 2^28
+AscendC::Select(r, sel, asym, r, SELMODE::VSEL_TENSOR_TENSOR_MODE, nAligned);
+AscendC::Compare(sel, absX, absX, CMPMODE::EQ, nAligned);  // false only for NaN
+AscendC::Select(r, sel, r, saved, SELMODE::VSEL_TENSOR_TENSOR_MODE, nAligned);
+```
+
+Why: x != x is the standard NaN test, and a lane-wise select has no other way to know a lane was NaN.
+
+Evidence:
+- cann/ops-math dce471250b0fda706ce13542851868c5b1e8a7a8 (2026-08-19; https://gitcode.com/cann/ops-math/commit/dce471250b0fda706ce13542851868c5b1e8a7a8)
+- gitcode.com/cann/ops-math issue 2734 (2026-08-19; https://gitcode.com/cann/ops-math/issues/2734)
+- gitcode.com/cann/ops-math dce471250 (2026-08-19; https://gitcode.com/cann/ops-math/pull/4822)
+
+Distilled from: discussions-math-catlass:math-disc-asinh-piecewise-by-magnitude, ops-math-cv:asinh-three-regime-selection-nan-preserve

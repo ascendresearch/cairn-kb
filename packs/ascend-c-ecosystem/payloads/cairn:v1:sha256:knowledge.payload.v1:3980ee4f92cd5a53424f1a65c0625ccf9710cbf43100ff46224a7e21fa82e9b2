@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+int64_t loops = FindNearestPower2(n);
+if (loops == 0) loops = 1;          // n <= 1 still needs one pass
+// never read a LocalTensor that no path has bound to a buffer:
+LocalTensor<float> sum = sumBuf.Get<float>();
+```
+
+Why: A helper that maps 1 to 0 makes the loop body unreachable for the smallest case, and a default LocalTensor points at a legal address.
+
+Evidence:
+- gitcode.com/cann/ops-transformer df071b20ede9 (2026-07-09; https://gitcode.com/cann/ops-transformer/commit/df071b20ede948c56d040c5b9088ecf29f5ddb80)
+- gitcode.com/cann/ops-transformer issue #3691 (2026-07-09; https://gitcode.com/cann/ops-transformer/issues/3691)
+
+Distilled from: discussions-ops-transformer:dot-findnearestpower2-zero-skips-reduce

@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+for (uint32_t i = 0; i < 16; ++i) {
+    srcList[i] = halfLocal[(i < C) ? i * tileNA : 0];   // pad rows with row 0
+    dstList[i] = vnLocal[16 * i];
+}
+uint16_t dstRS = (repeats == 1) ? 0 : 16, srcRS = (repeats == 1) ? 0 : 1;
+TransDataTo5HD<half>(dstList, srcList, TransDataTo5HDParams(false, false, (uint8_t)repeats, dstRS, srcRS));
+Gather(halfOut, vnLocal, offsetBuf, 0, validCount);   // byte offsets of the C valid lanes
+```
+
+Why: The generic Transpose API has a high fixed cost at small C, and per-element scalar access or per-pixel DMA is worse.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-api-best-practices/references/api-transpose.md@910ffd14 (2026-05-06; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-api-best-practices/references/api-transpose.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-tiling-design/references/conversion/patterns.md@fec02a91 (2026-04-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-tiling-design/references/conversion/patterns.md)
+
+Distilled from: cannbot-skills:cbs-transdatato5hd-small-channel-transpose-constraints

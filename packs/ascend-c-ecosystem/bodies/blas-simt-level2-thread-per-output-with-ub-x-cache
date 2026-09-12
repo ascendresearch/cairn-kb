@@ -1,0 +1,33 @@
+Pattern:
+
+```cpp
+__simt_vf__ __aicore__ LAUNCH_BOUND(2048) inline void GemvNUb(uint32_t m, uint32_t n,
+    uint32_t lda, float alpha, float beta, __gm__ const float* a, __gm__ const float* x, __gm__ float* y) {
+  __ubuf__ float xUb[16384];                                // 64 KB, block-shared
+  for (uint32_t i = threadIdx.x; i < n; i += blockDim.x) xUb[i] = x[i];
+  asc_syncthreads();
+  for (uint32_t r = blockIdx.x * blockDim.x + threadIdx.x; r < m; r += gridDim.x * blockDim.x) {
+    float acc = 0.f;
+    for (uint32_t c = 0; c < n; ++c) acc += a[r + (uint64_t)c * lda] * xUb[c];   // column-major A
+    y[r] = alpha * acc + beta * y[r];
+  }
+}
+```
+
+Why: __ubuf__ plays the role of CUDA __shared__ and asc_syncthreads that of __syncthreads, so this is the closest one-to-one translation of a CUDA shared-memory Level-2 kernel.
+
+Evidence:
+- gitcode.com/cann/ops-blas blas/gemv/arch35/sgemv_kernel.cpp:28 (2026-06-23; https://gitcode.com/cann/ops-blas/blob/master/blas/gemv/arch35/sgemv_kernel.cpp)
+- gitcode.com/cann/ops-blas blas/gemv/arch35/sgemv_kernel.cpp:96-125 (2026-06-23; https://gitcode.com/cann/ops-blas/blob/master/blas/gemv/arch35/sgemv_kernel.cpp)
+- gitcode.com/cann/ops-blas blas/gemv/arch35/sgemv_kernel.cpp:170-196 (2026-06-23; https://gitcode.com/cann/ops-blas/blob/master/blas/gemv/arch35/sgemv_kernel.cpp)
+- gitcode.com/cann/ops-blas blas/gemv/arch35/sgemv_host.cpp:77-79 (2026-07-13; https://gitcode.com/cann/ops-blas/blob/master/blas/gemv/arch35/sgemv_host.cpp)
+- gitcode.com/cann/ops-blas blas/gemv/arch35/sgemv_host.cpp:118 (2026-07-13; https://gitcode.com/cann/ops-blas/blob/master/blas/gemv/arch35/sgemv_host.cpp)
+- gitcode.com/cann/ops-blas blas/sbmv/arch35/ssbmv_kernel.cpp (2026-06-23; https://gitcode.com/cann/ops-blas/blob/master/blas/sbmv/arch35/ssbmv_kernel.cpp)
+- gitcode.com/cann/ops-blas 45ad123 (2026-06-08; https://gitcode.com/cann/ops-blas/commit/45ad12396f624f886b86cbe21ecd806434c89dfb)
+- gitcode.com/cann/ops-blas ddd6d99 (2026-05-25; https://gitcode.com/cann/ops-blas/commit/ddd6d996c292264d18fb144b2d07665aef5b8227)
+- gitcode.com/cann/ops-blas blas/spmv/arch35/sspmv_kernel.cpp:22-58 (2026-06-23; https://gitcode.com/cann/ops-blas/blob/master/blas/spmv/arch35/sspmv_kernel.cpp)
+- gitcode.com/cann/ops-blas blas/spmv/arch22/sspmv_kernel.cpp (2026-07-13; https://gitcode.com/cann/ops-blas/blob/master/blas/spmv/arch22/sspmv_kernel.cpp)
+- gitcode.com/cann/ops-blas blas/symv/arch22/ssymv_kernel.cpp (2026-07-13; https://gitcode.com/cann/ops-blas/blob/master/blas/symv/arch22/ssymv_kernel.cpp)
+- gitcode.com/cann/ops-blas blas/symv/arch35/ssymv_kernel.cpp (2026-06-23; https://gitcode.com/cann/ops-blas/blob/master/blas/symv/arch35/ssymv_kernel.cpp)
+
+Distilled from: more-operator-libraries:blas-simt-level2-thread-per-output-with-ub-x-cache, more-operator-libraries:blas-simt-shrinks-irregular-level2-kernels

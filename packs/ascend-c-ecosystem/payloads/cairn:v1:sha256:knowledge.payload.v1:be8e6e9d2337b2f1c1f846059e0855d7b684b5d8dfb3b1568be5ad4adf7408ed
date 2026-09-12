@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+// pattern (b): src1 = one 32B block per row (8 floats), broadcast along the row
+SetMaskCount(); SetVectorMask<float, MaskMode::COUNTER>(0, K);
+for (uint32_t r = 0; r < M; r++)
+  Sub<float, false>(dst[r*K], src[r*K], rowMax[r*8], 1, 1,
+      {1, 1, 0, 8, 8, 0});   // src1 blkStride 0, repStride 0 -> same 8 values every block
+SetMaskNorm(); ResetMask();
+```
+
+Why: Scalar UB access costs a pipe synchronisation each time and serialises the scalar unit; broadcasting through stride parameters keeps the work in the vector pipe.
+
+Evidence:
+- gitee.com/ascend/ascendc-api-adv impl/activation/softmax/softmax_common/softmax_common_arithmetic.h:180-205 (2025-03-25; https://gitee.com/ascend/ascendc-api-adv/blob/master/impl/activation/softmax/softmax_common/softmax_common_arithmetic.h)
+- gitee.com/ascend/ascendc-api-adv impl/normalization/groupnorm/groupnorm_common_impl.h:72-80 (2025-04-01; https://gitee.com/ascend/ascendc-api-adv/blob/master/impl/normalization/groupnorm/groupnorm_common_impl.h)
+- gitee.com/ascend/ascendc-api-adv 93ecd32 (2024-12-31; https://gitee.com/ascend/ascendc-api-adv/commit/93ecd32f64bfa227b0369f90404f1055a6f8b4e1)
+
+Distilled from: api-and-templates:advapi-per-row-scalar-two-vendor-patterns

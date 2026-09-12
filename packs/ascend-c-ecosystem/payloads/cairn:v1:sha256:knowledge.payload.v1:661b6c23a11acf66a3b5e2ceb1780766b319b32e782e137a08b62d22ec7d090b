@@ -1,0 +1,7 @@
+Evidence:
+- gitcode.com/cann/ops-nn issue #4241 (2026-07-22; https://gitcode.com/cann/ops-nn/issues/4241)
+- gitcode.com/cann/ops-nn e231828e375d (2026-07-23; https://gitcode.com/cann/ops-nn/commit/e231828e375d5ee373e4fa9f9f99efba0dc088aa)
+- gitcode.com/cann/ops-nn issue #4094 (2026-07-15; https://gitcode.com/cann/ops-nn/issues/4094)
+- gitcode.com/cann/ops-nn dadf21ad40e0 (2026-07-20; https://gitcode.com/cann/ops-nn/commit/dadf21ad40e0124e71d6f0876eb688bf9c34d035)
+
+Distilled from: discussions-ops-nn:nnd-conv-load3d-limits-route-to-dma

@@ -1,0 +1,37 @@
+Pattern:
+
+```cpp
+errcode 340        -> UB operand offset not 32B-aligned (row stride * sizeof(T) % 32)
+errcode 341        -> UB alloc vs use: host budget, template chosen by kernel vs tiling, tmp sizes
+errcode 82/95/263  -> GM offset: index width, negative/underflowed counts, tail sizes
+errcode 271        -> free/release of a buffer never allocated on this path
+errcode 171        -> L0C ping-pong offsets, fixpipe vs mmad sync
+errcode 152        -> L0A/L0B capacity after aligning baseK/baseM/baseN
+errcode 0          -> integer overflow of loop bounds, flag imbalance
+```
+
+Why: The errcode is set by the faulting unit; the host code only records that the stream failed.
+
+Evidence:
+- gitcode.com/cann/ops-nn issue #5310 (2026-08-29; https://gitcode.com/cann/ops-nn/issues/5310)
+- gitcode.com/cann/ops-nn 940a7534f9d0 (2026-08-29; https://gitcode.com/cann/ops-nn/commit/940a7534f9d0d6ef56f4e01c8012deb45207150f)
+- gitcode.com/cann/ops-nn issue #2636 (2026-05-11; https://gitcode.com/cann/ops-nn/issues/2636)
+- gitcode.com/cann/ops-nn 9e1c0562052f (2026-05-11; https://gitcode.com/cann/ops-nn/commit/9e1c0562052fdcbb2c183e0b316f75a2cb0836e6)
+- gitcode.com/cann/ops-nn issue #2095 (2026-04-16; https://gitcode.com/cann/ops-nn/issues/2095)
+- gitcode.com/cann/ops-nn f78fef06561d (2026-04-16; https://gitcode.com/cann/ops-nn/commit/f78fef06561d922fecff30fe8403f31f1e8039c1)
+- gitcode.com/cann/ops-nn issue #2400 (2026-04-28; https://gitcode.com/cann/ops-nn/issues/2400)
+- gitcode.com/cann/ops-nn 5f417025b104 (2026-05-11; https://gitcode.com/cann/ops-nn/commit/5f417025b1049632dd44cfc41086e6ce058d3479)
+- gitcode.com/cann/ops-nn issue #926 (2026-02-09; https://gitcode.com/cann/ops-nn/issues/926)
+- gitcode.com/cann/ops-nn 7b8703779aa5 (2026-02-11; https://gitcode.com/cann/ops-nn/commit/7b8703779aa50c07894d56d8e1241000401ff2be)
+- gitcode.com/cann/ops-nn issue #2123 (2026-04-16; https://gitcode.com/cann/ops-nn/issues/2123)
+- gitcode.com/cann/ops-nn 6710c02b4b16 (2026-04-17; https://gitcode.com/cann/ops-nn/commit/6710c02b4b1602be038ccad113913bd2baf32585)
+- gitcode.com/cann/ops-nn issue #3249 (2026-06-10; https://gitcode.com/cann/ops-nn/issues/3249)
+- gitcode.com/cann/ops-nn c9e0b14dd7db (2026-06-10; https://gitcode.com/cann/ops-nn/commit/c9e0b14dd7db54e26780f7f0bc66556a2e3b2ba0)
+- gitcode.com/cann/ops-nn issue #5818 (2026-09-11; https://gitcode.com/cann/ops-nn/issues/5818)
+- gitcode.com/cann/ops-nn b7bcd3161b29 (2026-09-11; https://gitcode.com/cann/ops-nn/commit/b7bcd3161b2989b85e16b48afb4606591c5e834b)
+- gitcode.com/cann/ops-nn issue #869 (2026-02-06; https://gitcode.com/cann/ops-nn/issues/869)
+- gitcode.com/cann/ops-nn acadb4c7077c (2026-02-07; https://gitcode.com/cann/ops-nn/commit/acadb4c7077c74032353ca151a0b95531a6fa06e)
+- gitcode.com/cann/ops-nn issue #4994 (2026-08-22; https://gitcode.com/cann/ops-nn/issues/4994)
+- gitcode.com/cann/ops-nn 8ba5c519e76d (2026-08-22; https://gitcode.com/cann/ops-nn/commit/8ba5c519e76d868571a4c27f288f5c81f5cd3f72)
+
+Distilled from: discussions-ops-nn:nnd-sym-950-errcode-cause-index

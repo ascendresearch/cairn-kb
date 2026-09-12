@@ -1,0 +1,7 @@
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/guide/cross_gen_migration_guide/3510_arch_migration/2201_to_3510_arch_changes.md (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/cross_gen_migration_guide/3510_arch_migration/2201_to_3510_arch_changes.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/cross_gen_migration_guide/3510_arch_migration/2201_to_3510_guide/basic_api_migration.md (2026-09-07; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/cross_gen_migration_guide/3510_arch_migration/2201_to_3510_guide/basic_api_migration.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/cross_gen_migration_guide/3510_arch_migration/2201_to_3510_guide/advanced_api_migration.md (2026-08-17; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/cross_gen_migration_guide/3510_arch_migration/2201_to_3510_guide/advanced_api_migration.md)
+- gitcode.com/cann/asc-devkit 86059dc8ba6474b7d42f21f178c7d4a641b7b8e4 (2026-06-22; https://gitcode.com/cann/asc-devkit/commit/86059dc8ba6474b7d42f21f178c7d4a641b7b8e4)
+
+Distilled from: api-and-templates:apitpl-arch35-removed-debug-and-aux-apis

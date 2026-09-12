@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+int64_t total = numOut * rowLen;
+SplitWorkByCore(total, eStart, eLen);                 // all cores
+asc_vf_call<SimtGatherRows<T>>(dim3(2048), eStart, eLen, ...);
+```
+
+Why: Kernel time follows the most-loaded core; per-element integer div/mod is expensive in SIMT.
+
+Evidence:
+- gitcode.com/cann/ops-nn 8645fb66bb83ab6ce825d35907cf31f84ec1add7 (2026-06-29; https://gitcode.com/cann/ops-nn/commit/8645fb66bb83ab6ce825d35907cf31f84ec1add7)
+- gitcode.com/cann/ops-nn 282cb583d6 (2026-06-03; https://gitcode.com/cann/ops-nn/commit/282cb583d6)
+- gitcode.com/cann/ops-nn f6fac6f0b5 (2026-09-11; https://gitcode.com/cann/ops-nn/commit/f6fac6f0b5)
+- gitcode.com/cann/ops-nn fdca0da288 (2026-06-30; https://gitcode.com/cann/ops-nn/commit/fdca0da288)
+- gitcode.com/cann/ops-nn e115fa9032 (2026-08-14; https://gitcode.com/cann/ops-nn/commit/e115fa9032)
+
+Distilled from: ops-nn:nn-perf-simt-split-work-not-output-rows, cannbot:cannbot-core-count-and-split-axis

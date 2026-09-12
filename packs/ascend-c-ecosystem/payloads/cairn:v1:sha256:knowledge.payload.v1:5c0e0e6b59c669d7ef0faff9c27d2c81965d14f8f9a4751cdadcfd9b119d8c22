@@ -1,0 +1,5 @@
+Evidence:
+- ascend-factory-work/ports/cuda-matmul 776df04 (2026-07-24; git:/data/projects/ascend-factory-work/ports/cuda-matmul@776df04)
+- ascend-factory reference/cuda-matmul-te/mm_te.PROVEN.asc (2026-07-24; file:///data/projects/ascend-factory/reference/cuda-matmul-te/mm_te.PROVEN.asc)
+
+Distilled from: ascend-factory:separate-event-ids-unproven-necessity

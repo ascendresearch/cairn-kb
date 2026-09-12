@@ -1,0 +1,7 @@
+Why: Achieved time cannot fall below bytes moved divided by bandwidth.
+
+Evidence:
+- gitcode.com/cann/ops-transformer !9002 (2026-07-21; https://gitcode.com/cann/ops-transformer/merge_requests/9002)
+- gitcode.com/cann/ops-transformer gmm/quant_grouped_matmul_dequant (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/gmm/quant_grouped_matmul_dequant)
+
+Distilled from: discussions-ops-transformer:dot-weight-bandwidth-bound-when-to-stop

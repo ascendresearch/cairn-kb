@@ -1,0 +1,15 @@
+Why: A symptom index keyed by the literal string lets the reader jump from an error to causes already seen in the field.
+
+Evidence:
+- github.com/vllm-project/vllm-ascend issue #14122 (2026-08-12; https://github.com/vllm-project/vllm-ascend/issues/14122)
+- github.com/vllm-project/vllm-ascend issue #14320 (2026-08-15; https://github.com/vllm-project/vllm-ascend/issues/14320)
+- github.com/vllm-project/vllm-ascend issue #15903 (2026-09-07; https://github.com/vllm-project/vllm-ascend/issues/15903)
+- github.com/vllm-project/vllm-ascend issue #15200 (2026-08-28; https://github.com/vllm-project/vllm-ascend/issues/15200)
+- github.com/vllm-project/vllm-ascend issue #4972 (2025-12-12; https://github.com/vllm-project/vllm-ascend/issues/4972)
+- github.com/vllm-project/vllm-ascend issue #11514 (2026-07-06; https://github.com/vllm-project/vllm-ascend/issues/11514)
+- github.com/vllm-project/vllm-ascend issue #15195 (2026-08-28; https://github.com/vllm-project/vllm-ascend/issues/15195)
+- gitee.com/ascend/samples issue IAI2LW (2024-08-06; https://gitee.com/ascend/samples/issues/IAI2LW)
+- github.com/sgl-project/sgl-kernel-npu issue #424 (2026-04-03; https://github.com/sgl-project/sgl-kernel-npu/issues/424)
+- github.com/sgl-project/sgl-kernel-npu issue #769 (2026-09-01; https://github.com/sgl-project/sgl-kernel-npu/issues/769)
+
+Distilled from: discussions-model-and-community:device-error-strings-and-what-they-meant-in-resolved-threads

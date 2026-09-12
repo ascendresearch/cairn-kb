@@ -1,0 +1,10 @@
+Why: A tolerance written where the resolver does not read it is a silent no-op, and a tolerance on an integer or index output admits wrong answers.
+
+Evidence:
+- gitcode.com/cann/ops-test-kit ttk/core_modules/comparison/resolve.py:L130-138 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/core_modules/comparison/resolve.py)
+- gitcode.com/cann/ops-test-kit ttk/core_modules/comparison/resolve.py:L199-245 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/core_modules/comparison/resolve.py)
+- gitcode.com/cann/ops-test-kit docs/Precision_Comparison.md:L195-230 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/docs/Precision_Comparison.md)
+- gitcode.com/cann/ops-test-kit docs/Precision_Comparison.md:L356-415 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/docs/Precision_Comparison.md)
+- gitcode.com/cann/ops-test-kit docs/Test_Case_Generation.md:L52-53 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/docs/Test_Case_Generation.md)
+
+Distilled from: tools-and-tests:tt-ttk-standard-selection-by-dtype-not-op-class

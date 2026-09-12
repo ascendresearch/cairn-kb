@@ -1,0 +1,7 @@
+Why: With a causal mask the visible KV per query block grows along the diagonal, so equal task counts give unequal work.
+
+Evidence:
+- gitcode.com/cann/pyasc examples/10_fused_infer_attention/README.md#145-164 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/examples/10_fused_infer_attention/README.md#L145)
+- gitcode.com/cann/pyasc examples/10_fused_infer_attention/fused_infer_attention.py#25-60 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/examples/10_fused_infer_attention/fused_infer_attention.py#L25)
+
+Distilled from: tools-and-tests:tt-pyasc-fia-tiling-causal-skip-balance

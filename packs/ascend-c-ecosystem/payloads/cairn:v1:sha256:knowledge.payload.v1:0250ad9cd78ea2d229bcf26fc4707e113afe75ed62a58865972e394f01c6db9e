@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+constexpr uint32_t BLK = 32 / sizeof(T), REP = 8 * BLK;   // elements per block / per repeat
+uint32_t full = nRep / 255, tail = nRep % 255;
+for (uint32_t k = 0; k < full; k++)
+  BlockReduceSum(dst[k * 255 * 8], src[k * 255 * REP], 255, mask, 1, 1, 8);
+if (tail) BlockReduceSum(dst[full * 255 * 8], src[full * 255 * REP], tail, mask, 1, 1, 8);
+```
+
+Why: A unit slip only shows once the 255-repeat boundary is crossed, so small tests pass.
+
+Evidence:
+- gitee.com/ascend/ascendc-api-adv e17afe4 (2025-10-27; https://gitee.com/ascend/ascendc-api-adv/commit/e17afe4f584358132390a013c200021f9d37c37e)
+- gitee.com/ascend/ascendc-api-adv impl/reduce/reduce_common_util_v220_impl.h:352-392 (2025-10-27; https://gitee.com/ascend/ascendc-api-adv/blob/master/impl/reduce/reduce_common_util_v220_impl.h)
+
+Distilled from: api-and-templates:advapi-level0-255-repeat-chunk-offset-bug

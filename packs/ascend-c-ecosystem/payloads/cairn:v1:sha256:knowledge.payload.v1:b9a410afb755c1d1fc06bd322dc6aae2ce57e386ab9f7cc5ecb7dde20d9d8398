@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+class KernelOp {
+public:
+  __aicore__ inline void Init(GM_ADDR x, GM_ADDR y) { /* GlobalTensor, pipe.InitBuffer */ }
+  __aicore__ inline void Process() { for (...) { CopyIn(i); Compute(i); CopyOut(i); } }
+};
+extern "C" __global__ __aicore__ void kernel_entry(GM_ADDR x, GM_ADDR y) { KernelOp op; op.Init(x, y); op.Process(); }
+// host: kernel_entry<<<numBlocks, nullptr, stream>>>(xDev, yDev);
+```
+
+Why: These are the structural points a CUDA-trained model most often gets wrong.
+
+Evidence:
+- gitcode.com/cann/asc-devkit .agent/skills/asc-ar-dev/references/01_call_rules.md (2026-07-13; https://gitcode.com/cann/asc-devkit/blob/639b2b5c1031188107d23d785d52b935f1b4f13b/.agent/skills/asc-ar-dev/references/01_call_rules.md)
+- gitcode.com/cann/asc-devkit .agent/skills/asc-ar-dev/SKILL.md (2026-07-13; https://gitcode.com/cann/asc-devkit/blob/639b2b5c1031188107d23d785d52b935f1b4f13b/.agent/skills/asc-ar-dev/SKILL.md)
+
+Distilled from: vendor-agent-skills:vas-kernel-call-layer-rules

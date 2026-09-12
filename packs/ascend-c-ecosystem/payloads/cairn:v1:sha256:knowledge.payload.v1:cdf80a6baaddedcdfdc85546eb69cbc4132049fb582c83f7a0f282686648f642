@@ -1,0 +1,26 @@
+Pattern:
+
+```cpp
+auto plat = platform_ascendc::PlatformAscendC(context->GetPlatformInfo());
+uint32_t aic = plat.GetCoreNumAic(), aiv = plat.GetCoreNumAiv();
+tiling.aicNum = aic; tiling.aivNum = aiv;
+// kernel: no literal core ids or counts
+uint32_t n = GetBlockNum();
+for (uint32_t t = GetBlockIdx(); t < nTasks; t += n) Run(t);
+```
+
+Why: Cross-core waits and per-core layouts sized by a constant either wait for cores that do not exist (a hang) or overlap and ignore cores that do; core counts differ across generations and SKUs.
+
+Evidence:
+- sgl-project/sgl-kernel-npu 5661954 (2025-11-14; https://github.com/sgl-project/sgl-kernel-npu/commit/5661954)
+- sgl-project/sgl-kernel-npu 92f5bb9 (2025-12-17; https://github.com/sgl-project/sgl-kernel-npu/commit/92f5bb9)
+- sgl-project/sgl-kernel-npu 2cb8904 (2026-08-28; https://github.com/sgl-project/sgl-kernel-npu/commit/2cb8904)
+- gitcode.com/cann/ops-blas d67a43a (2026-06-25; https://gitcode.com/cann/ops-blas/commit/d67a43a51269af7e3e30c06024d6e2bb3f17b019)
+- gitcode.com/cann/ops-blas agent/skills/repo-coding-rules/references/R2-动态获取CoreNum.md (2026-07-27; https://gitcode.com/cann/ops-blas/blob/master/agent/skills/repo-coding-rules/references/R2-动态获取CoreNum.md)
+- gitcode.com/cann/ops-blas blas/asum/arch22/sasum_kernel.cpp:49-67 (2026-06-17; https://gitcode.com/cann/ops-blas/blob/master/blas/asum/arch22/sasum_kernel.cpp)
+- github.com/sgl-project/sgl-kernel-npu PR #673 review comment on csrc/deepep/ops/op_kernel/cam_moe_combine_normal_multi_round.h (2026-08-11; https://github.com/sgl-project/sgl-kernel-npu/pull/673#discussion_r3755755791)
+- github.com/sgl-project/sgl-kernel-npu PR #244 review comment on csrc/deepep/ops/op_kernel/dispatch_layout.h (2025-12-15; https://github.com/sgl-project/sgl-kernel-npu/pull/244#discussion_r2618644568)
+- github.com/sgl-project/sgl-kernel-npu PR #211 review comment on csrc/deepep/ops2/op_kernel/notify_dispatch.h (2025-11-29; https://github.com/sgl-project/sgl-kernel-npu/pull/211#discussion_r2572712350)
+- github.com/sgl-project/sgl-kernel-npu csrc/deepep/ops/op_kernel/cam_moe_combine_normal_multi_round.h (https://github.com/sgl-project/sgl-kernel-npu/blob/HEAD/csrc/deepep/ops/op_kernel/cam_moe_combine_normal_multi_round.h)
+
+Distilled from: model-adaptation:never-hardcode-core-counts-read-platform-aic-aiv, more-operator-libraries:blas-hardcoded-core-count-sweep, discussions-model-and-community:per-core-flag-regions-sized-by-core-count-differ-a3-vs-a5

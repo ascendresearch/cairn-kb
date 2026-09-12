@@ -1,0 +1,8 @@
+Evidence:
+- gitcode.com/cann/cannbot-skills runtime/runtime_migration/references/error_mapping.md:36@342679f3 (the claim: 2026-07-01; the whole 107024-107036 block is wrong)
+- toolchain-header CANN 9.1.0-beta.1 x86_64-linux/include/acl/error_codes/rt_error_codes.h:46 (build image on the Ascend build host) (#define ACL_ERROR_RT_STREAM_UNJOINED 107025 // invalid capture model; same line 46 in the host CANN 8.5.0)
+- vendor-code cannbot-skills runtime/runtime_migration/assets/src/cann_compat.c:519 (the same skill maps 107025 to STREAM_UNJOINED)
+- device-receipt ascend-factory probes/agent/*.receipt.json (2026-07-12) (rtStreamEndCapture on a stream that was not joined: runtime result = 107025)
+- field-report vllm-ascend #13792, #10251, #3818; PR #15415 comment (agree)
+
+Distilled from: central:refuted-claims:error-107025-mapped-as-memset-failed

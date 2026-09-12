@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+// intermediate tasks: no completion record; last one: completion record
+constexpr UrmaCfg NO_CQE = [](){ auto c = URMA_DEFAULT_CFG; c.cqe = 0; return c; }();
+for (i = 0; i < n - 1; ++i) hcomm.WriteNbi<false, PIPE_S, PIPE_MTE3, NO_CQE>(ch, dst[i], src[i], len);
+hcomm.WriteNbi<true>(ch, dst[n-1], src[n-1], len);   // cqe = 1, rings doorbell
+hcomm.Drain(ch);  // waits for exactly one CQE
+```
+
+Why: The completion queue only knows CQEs; any counter that conflates WQEs and CQEs turns a legal configuration into a hang.
+
+Evidence:
+- gitcode.com/cann/asc-comm 1e575b0 (2026-09-07; https://gitcode.com/cann/asc-comm/commit/1e575b02fb8bb3cf3e8f1e8f617972eac0d2a66e)
+- gitcode.com/cann/asc-comm a80e68c (2026-08-03; https://gitcode.com/cann/asc-comm/commit/a80e68c7844fca2ab4f02f1fe9f0944cb752857b)
+- gitcode.com/cann/asc-comm docs/zh/api/aicore/hcomm/Drain.md (2026-09-11; https://gitcode.com/cann/asc-comm/blob/master/docs/zh/api/aicore/hcomm/Drain.md)
+- gitcode.com/cann/asc-comm docs/zh/guide/hcomm_usage.md (2026-09-11; https://gitcode.com/cann/asc-comm/blob/master/docs/zh/guide/hcomm_usage.md)
+
+Distilled from: more-operator-libraries:comm-cqe-count-must-match-drain-expectation

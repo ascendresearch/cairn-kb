@@ -1,0 +1,12 @@
+Pattern:
+
+```cpp
+AscendC::MicroAPI::Compare(cmpMask, vregAbsX, kSQRT_HALF, CMPMode::GT, mask);
+AscendC::MicroAPI::Select(vregOutput, cmpMask, vregRes2, vregRes1, mask);
+```
+
+Evidence:
+- gitcode.com/cann/ops-math issue 1232 (2026-04-14; https://gitcode.com/cann/ops-math/issues/1232)
+- gitcode.com/cann/ops-math math/asin/op_kernel/arch35 (2026-04-14; https://gitcode.com/cann/ops-math/tree/master/math/asin/op_kernel/arch35)
+
+Distilled from: discussions-math-catlass:math-disc-asin-branch-computed-but-not-selected

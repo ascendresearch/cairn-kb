@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+if constexpr (!std::is_same_v<ElementCompute, ElementD>) {
+    AscendC::Cast(ubD, ubCompute, AscendC::RoundMode::CAST_NONE, COMPUTE_LENGTH);
+} else {
+    // no cast, no extra UB buffer: reuse the compute buffer as the output
+}
+```
+
+Why: A same-type Cast looks harmless and compiles without a warning on the device (the assertion only fires in CPU simulation). The generic epilogue was written for a narrowing conversion and inherited by a non-narrowing instantiation.
+
+Evidence:
+- gitcode.com/cann/catlass issue 78 (2025-12-25; https://gitcode.com/cann/catlass/issues/78)
+- gitcode.com/cann/catlass b30ff4e4 (2026-01-09; https://gitcode.com/cann/catlass/pull/428)
+- gitcode.com/cann/catlass include/catlass/epilogue/block/block_epilogue_elemwise_no_source.hpp (2026-01-09; https://gitcode.com/cann/catlass/blob/master/include/catlass/epilogue/block/block_epilogue_elemwise_no_source.hpp)
+
+Distilled from: discussions-math-catlass:catlass-disc-same-type-cast-rint-destroys-fraction

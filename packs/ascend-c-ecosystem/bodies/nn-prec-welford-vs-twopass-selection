@@ -1,0 +1,10 @@
+Why: Welford centres each update on the running mean, avoiding subtraction of two large accumulated quantities.
+
+Evidence:
+- gitcode.com/cann/ops-nn norm/layer_norm_v4/docs/ParallelWelford_and_BinaryAccumulation_LayerNormV4.md (2026-05-04; https://gitcode.com/cann/ops-nn/blob/master/norm/layer_norm_v4/docs/ParallelWelford_and_BinaryAccumulation_LayerNormV4.md)
+- gitcode.com/cann/ops-nn 8e3c1d64d8903a9b6e3cb73d222decd5d3a268d7 (2026-05-04; https://gitcode.com/cann/ops-nn/commit/8e3c1d64d8903a9b6e3cb73d222decd5d3a268d7)
+- gitcode.com/cann/ops-nn norm/group_norm_v2/op_host/arch35/group_norm_v2_tiling_arch35.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/norm/group_norm_v2/op_host/arch35/group_norm_v2_tiling_arch35.h)
+- gitcode.com/cann/ops-nn norm/group_norm_v2/op_host/arch35/group_norm_v2_tiling_arch35.cpp (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/norm/group_norm_v2/op_host/arch35/group_norm_v2_tiling_arch35.cpp)
+- gitcode.com/cann/ops-nn norm/layer_norm_v4/op_kernel/arch35/layer_norm_v4_welford.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/norm/layer_norm_v4/op_kernel/arch35/layer_norm_v4_welford.h)
+
+Distilled from: ops-nn:nn-prec-welford-vs-twopass-selection, ops-nn:nn-groupnorm-twopass-vs-welford

@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+// allocation: rows * xUbAlignB32_ elements
+auto dstAddr = tmpXPtr + i * xUbAlignB32_ + j * sizePerRepeat;  // was xTypeUbAlignB32_
+// same fix in the tail path, the full-block path and the FP4 path
+```
+
+Why: Two near-identical alignment variables per dtype make the bug invisible in fp32 tests.
+
+Evidence:
+- gitcode.com/cann/ops-nn 68bdf41de563349d1cb17148ddaffe2b46240a09 (2026-08-17; https://gitcode.com/cann/ops-nn/commit/68bdf41de563349d1cb17148ddaffe2b46240a09)
+
+Distilled from: ops-nn:nn-mem-tmpbuffer-stride-mismatch-alloc-vs-access

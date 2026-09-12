@@ -1,0 +1,7 @@
+Evidence:
+- gitcode.com/cann/ops-transformer issue #4026 (2026-07-30; https://gitcode.com/cann/ops-transformer/issues/4026)
+- gitcode.com/cann/ops-transformer issue #4307 (2026-08-13; https://gitcode.com/cann/ops-transformer/issues/4307)
+- gitcode.com/cann/ops-transformer issue #245 (2025-12-04; https://gitcode.com/cann/ops-transformer/issues/245)
+- gitcode.com/cann/ops-transformer attention/sparse_flash_mla (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/attention/sparse_flash_mla)
+
+Distilled from: discussions-ops-transformer:dot-sym-507057-is-usually-secondary

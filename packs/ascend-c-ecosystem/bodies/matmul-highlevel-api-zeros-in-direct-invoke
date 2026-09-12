@@ -1,0 +1,7 @@
+Why: The high-level API depends on a server running on the vector core that only its intended launch path starts, and nothing reports its absence.
+
+Evidence:
+- ascend-factory fce26fd (2026-07-24; git:/data/projects/ascend-factory@fce26fd)
+- ascend-factory reference/cuda-matmul-te/README.md (2026-07-24; file:///data/projects/ascend-factory/reference/cuda-matmul-te/README.md)
+
+Distilled from: ascend-factory:matmul-highlevel-api-zeros-in-direct-invoke

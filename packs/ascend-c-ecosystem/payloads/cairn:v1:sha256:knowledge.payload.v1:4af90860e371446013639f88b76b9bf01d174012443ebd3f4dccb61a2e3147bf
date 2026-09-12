@@ -1,0 +1,8 @@
+Why: UB is banked and addressed in 32-byte data blocks by both the DMA and the vector units.
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/data_move_guide/overview/overall_constraints.md:5-23 (2026-08-18; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/data_move_guide/overview/overall_constraints.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/operator_practice/simd_operator_impl/vector_programming/unaligned_scenario.md (2026-08-18; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/operator_practice/simd_operator_impl/vector_programming/unaligned_scenario.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/memory_vector_compute/data_move/DataCopy_GMAndUB_continuous.md (2026-08-31; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/memory_vector_compute/data_move/DataCopy_GMAndUB_continuous.md)
+
+Distilled from: api-and-templates:datacopy-alignment-table

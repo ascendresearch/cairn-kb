@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+srcOff = sum_d (outIdx_d % inShape_d) * inStride_d;   // stride 0 on broadcast dims
+// fold contiguous non-broadcast trailing dims into one fast run
+```
+
+Why: Materialising a broadcast adds a full HBM write and read; an AI CPU baseline is orders of magnitude slower than any AI Core kernel.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions f79c201 (2026-06-08; https://gitcode.com/cann/cann-ops-competitions/commit/f79c201)
+
+Distilled from: competitions:comp-case-broadcast-without-materialisation-and-aicpu-baselines

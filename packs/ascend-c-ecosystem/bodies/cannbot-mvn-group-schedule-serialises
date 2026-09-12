@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+// [R x 256] strided tile: trailing axis contiguous, reduced axis walked in UB
+DataCopyPad(in, gmX[off], {R, 256 * 4, (W - 256) * 4, 0, 0}, pad);
+// mean, variance and output on UB-resident data
+DataCopyPad(gmY[off], in, {R, 256 * 4, 0, (W - 256) * 4, 0});
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn 810f7b42c9 (2026-08-19; https://gitcode.com/cann/ops-nn/commit/810f7b42c9)
+- gitcode.com/cann/ops-nn 5985eb9a48 (2026-09-10; https://gitcode.com/cann/ops-nn/commit/5985eb9a48)
+
+Distilled from: cannbot:cannbot-mvn-group-schedule-serialises

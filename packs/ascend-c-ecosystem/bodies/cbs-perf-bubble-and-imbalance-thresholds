@@ -1,0 +1,12 @@
+Pattern:
+
+```cpp
+imbalance = max(core_time) / min(core_time)   # > 1.3: re-split work
+spread = (max - min) / max                   # msprof: < 10% fine, > 30% severe
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ops-simulator/references/pipeline-bubble-analysis.md@e3a2ee6d (2026-08-14; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ops-simulator/references/pipeline-bubble-analysis.md)
+- gitcode.com/cann/cannbot-skills ops/ops-profiling/scripts/msprof_perf_summary.py@df779a09 (2026-09-07; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ops-profiling/scripts/msprof_perf_summary.py)
+
+Distilled from: cannbot-skills:cbs-perf-bubble-and-imbalance-thresholds

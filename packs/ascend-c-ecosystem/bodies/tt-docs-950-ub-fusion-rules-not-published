@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+// hand-fused: keep the intermediate in UB between two stages
+CopyIn(x); Compute1(tmpUb, xUb); Compute2(yUb, tmpUb); CopyOut(y);   // one GM read, one GM write
+```
+
+Why: The DDR round trip per intermediate is the cost the fusion removes.
+
+Evidence:
+- gitcode.com/cann/docs docs/zh/fusion-patterns/README.md:5-7 @5202b44 (2026-09-02; https://gitcode.com/cann/docs/blob/master/docs/zh/fusion-patterns/README.md#L5)
+- gitcode.com/cann/docs docs/zh/fusion-patterns/Introduction.md:39-45 @8b32fe5 (2026-09-04; https://gitcode.com/cann/docs/blob/master/docs/zh/fusion-patterns/Introduction.md#L39)
+
+Distilled from: tools-and-tests:tt-docs-950-ub-fusion-rules-not-published

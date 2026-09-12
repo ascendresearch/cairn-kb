@@ -1,0 +1,6 @@
+Evidence:
+- gitcode.com/cann/ops-math issue 2396 (2026-07-28; https://gitcode.com/cann/ops-math/issues/2396)
+- gitcode.com/cann/ops-math c61ef1e67 (2026-07-28; https://gitcode.com/cann/ops-math/pull/4106)
+- gitcode.com/cann/ops-math conversion/fill_diagonal_v2/op_host/fill_diagonal_v2_tiling.cpp (2026-07-28; https://gitcode.com/cann/ops-math/blob/master/conversion/fill_diagonal_v2/op_host/fill_diagonal_v2_tiling.cpp)
+
+Distilled from: discussions-math-catlass:math-disc-950-ub-to-gm-through-l2-defeats-cache-invalidate

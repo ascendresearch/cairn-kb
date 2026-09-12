@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+// 13-term Horner split in two, recombined:
+//   e = e_lo - q7 * e_hi
+// a single 13-deep nested expression does not compile on Ascend C
+```
+
+Why: Two things a code reading cannot see: how many terms were needed and why (truncation dominating at large argument), and that the toolchain itself imposes a limit on expression nesting, which forces a staged evaluation that then looks like an arbitrary code shape.
+
+Evidence:
+- gitcode.com/cann/ops-math issue 2271 (2026-07-20; https://gitcode.com/cann/ops-math/issues/2271)
+- gitcode.com/cann/ops-math 967a6d4ad (2026-07-20; https://gitcode.com/cann/ops-math/pull/4131)
+- gitcode.com/cann/ops-math math/bessel_i1e/op_kernel/arch35 (2026-07-20; https://gitcode.com/cann/ops-math/tree/master/math/bessel_i1e/op_kernel/arch35)
+
+Distilled from: discussions-math-catlass:math-disc-bessel-i1e-terms-and-horner-depth

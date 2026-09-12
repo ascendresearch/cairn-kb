@@ -1,0 +1,6 @@
+Why: Guessing at barriers first spends experiments without narrowing the fault; the single-core rerun splits the space in one run.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/tilelang2ascendc-ops-generator/skills/tilelang2ascend-translator/SKILL.md@b4794d0d (2026-08-20; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/tilelang2ascendc-ops-generator/skills/tilelang2ascend-translator/SKILL.md)
+
+Distilled from: cannbot-skills:cbs-nondeterminism-triage-order

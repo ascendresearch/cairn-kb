@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+void Skip(uint64_t count) {
+  uint32_t lo = (uint32_t)count, hi = (uint32_t)(count >> 32);
+  ctr[0] += lo;  if (ctr[0] < lo) ++hi;                 // carry out of word 0
+  ctr[1] += hi;  if (ctr[1] < hi) { if (++ctr[2] == 0) ++ctr[3]; }
+}
+// per-lane (950 Reg API): AddCarryOut(c, ctr0, ctr0, inc, pg);
+//   AddCarryOuts(c, ctr1, ctr1, zero, c, pg); ... for ctr2, ctr3
+```
+
+Evidence:
+- gitcode.com/cann/ops-rand src/stateless_random_uniform_v2/arch35/stateless_random_uniform_v2.h:171-187 (2026-08-18; https://gitcode.com/cann/ops-rand/blob/master/src/stateless_random_uniform_v2/arch35/stateless_random_uniform_v2.h)
+- gitcode.com/cann/asc-devkit impl/adv_api/detail/math/philox/philox_3510_impl.h:57-68 (2026-09-12; https://gitcode.com/cann/asc-devkit/blob/master/impl/adv_api/detail/math/philox/philox_3510_impl.h)
+- gitcode.com/cann/ops-rand ce384a2 (2026-08-15; https://gitcode.com/cann/ops-rand/commit/ce384a2)
+
+Distilled from: more-operator-libraries:rand-128bit-counter-skip-with-carry

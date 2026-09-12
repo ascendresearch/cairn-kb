@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+// int8 add with wrap: promote to int16, add, keep the low byte
+// Cast(a16, a8); Add(r16, a16, b16); And(r16, r16, 0x00FF); pack to int8 without saturation
+// a float transit is exact only for |v| <= 2^24
+```
+
+Why: Saturation and wrap-around are different contracts, and integer outputs are compared exactly.
+
+Evidence:
+- gitcode.com/cann/ops-nn 681c97c80d5c8354fc57517a4db8b88854140cc7 (2026-09-08; https://gitcode.com/cann/ops-nn/commit/681c97c80d5c8354fc57517a4db8b88854140cc7)
+- gitcode.com/cann/ops-nn 3e7c55fbcdf2c9cd2f78d5964b015dee270694b6 (2026-09-12; https://gitcode.com/cann/ops-nn/commit/3e7c55fbcdf2c9cd2f78d5964b015dee270694b6)
+- gitcode.com/cann/cann-ops-competitions 4d566fb (2026-06-11; https://gitcode.com/cann/cann-ops-competitions/commit/4d566fb)
+- gitcode.com/cann/cann-ops-competitions dbbe4f8 (2026-06-11; https://gitcode.com/cann/cann-ops-competitions/commit/dbbe4f8)
+- gitcode.com/cann/cann-ops-competitions 03_university/CANN-ops-test-challenge-2026/final/submissions/gdufe_zuodeshadoudui-allrightteam/report/Cumsum.md (2026-05-20; https://gitcode.com/cann/cann-ops-competitions/blob/master/03_university/CANN-ops-test-challenge-2026/final/submissions/gdufe_zuodeshadoudui-allrightteam/report/Cumsum.md)
+- gitcode.com/cann/cann-ops-competitions 03_university/CANN-ops-test-challenge-2026/final/submissions/swust_no-name-team/report/Cumsum.md (2026-05-20; https://gitcode.com/cann/cann-ops-competitions/blob/master/03_university/CANN-ops-test-challenge-2026/final/submissions/swust_no-name-team/report/Cumsum.md)
+
+Distilled from: ops-nn:nn-prec-integer-wrap-vs-saturate, competitions:comp-case-integer-overflow-wraps-not-saturates

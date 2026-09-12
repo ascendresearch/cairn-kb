@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+float w = tiling.weight;          // keep attr as float
+float omw = 1.0f - w;              // derive in float
+Muls(t, x, static_cast<half>(w), n);   // convert once at the call
+```
+
+Why: A biased scalar shifts every output by the same relative amount, which exact-tolerance oracles catch immediately; the fix costs nothing.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions dbbe4f8 (2026-06-11; https://gitcode.com/cann/cann-ops-competitions/commit/dbbe4f8)
+- gitcode.com/cann/cann-ops-competitions 792566b (2026-06-11; https://gitcode.com/cann/cann-ops-competitions/commit/792566b)
+
+Distilled from: competitions:comp-case-scalar-attributes-stay-float-on-aicore

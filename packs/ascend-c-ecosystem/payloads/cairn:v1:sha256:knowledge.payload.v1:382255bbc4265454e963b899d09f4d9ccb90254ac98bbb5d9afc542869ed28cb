@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+for (int i = 0; i < tiles; ++i) {   // two UB sets, alternate per tile
+    int b = i & 1;
+    Mutex::Lock<PIPE_MTE2>(b); DataCopy(x[b], xGm[i * n], n); Mutex::Unlock<PIPE_MTE2>(b);
+    Mutex::Lock<PIPE_V>(b);    Compute(y[b], x[b], n);        Mutex::Unlock<PIPE_V>(b);
+    Mutex::Lock<PIPE_MTE3>(b); DataCopy(yGm[i * n], y[b], n); Mutex::Unlock<PIPE_MTE3>(b);
+}
+```
+
+Why: Double buffering overlaps stages of different tiles; it cannot shorten the slowest stage.
+
+Evidence:
+- gitcode.com/cann/asc-devkit examples/02_simd_c_api/02_features/01_reg_vector_compute/00_add_double_buffer/README.md (2026-09-09; https://gitcode.com/cann/asc-devkit/blob/master/examples/02_simd_c_api/02_features/01_reg_vector_compute/00_add_double_buffer/README.md)
+- gitcode.com/cann/asc-devkit 07ea6f9a3903693cf17716ba31af2374783826c3 (2026-08-24; https://gitcode.com/cann/asc-devkit/commit/07ea6f9a3903693cf17716ba31af2374783826c3)
+
+Distilled from: api-and-templates:devkit-commits-double-buffer-gain-depends-on-balance

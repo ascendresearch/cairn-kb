@@ -1,0 +1,7 @@
+Evidence:
+- gitcode.com/cann/cannbot-dsl figures/rms_norm.png (2026-08-07; https://gitcode.com/cann/cannbot-dsl/blob/master/figures/rms_norm.png)
+- gitcode.com/cann/cannbot-dsl samples/rms_norm/README.md:56-62 (2026-08-07; https://gitcode.com/cann/cannbot-dsl/blob/master/samples/rms_norm/README.md)
+- gitcode.com/cann/cannbot-dsl figures/flash_attn.png (2026-08-22; https://gitcode.com/cann/cannbot-dsl/blob/master/figures/flash_attn.png)
+- gitcode.com/cann/cannbot-dsl d2cd428520ec (2026-08-22; https://gitcode.com/cann/cannbot-dsl/commit/d2cd428520ec94de3406ed564a39bee3e5525e67)
+
+Distilled from: tools-and-tests:tt-dsl-generated-kernels-reach-builtin-speed

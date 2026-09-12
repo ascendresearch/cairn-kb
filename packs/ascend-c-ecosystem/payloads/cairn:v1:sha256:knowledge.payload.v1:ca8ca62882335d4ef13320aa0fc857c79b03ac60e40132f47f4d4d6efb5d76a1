@@ -1,0 +1,13 @@
+Evidence:
+- gitcode.com/cann/ops-fft e8ff31f (2026-07-30; https://gitcode.com/cann/ops-fft/commit/e8ff31f)
+- gitcode.com/cann/ops-fft cmake/func.cmake:31-56 (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/cmake/func.cmake)
+- gitcode.com/cann/ops-fft src/fft1_d/arch32/fft_b/fft1_d_b_kernel.h (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/src/fft1_d/arch32/fft_b/fft1_d_b_kernel.h)
+- gitcode.com/cann/ops-fft src/fft2_d/arch32/dd/fft2_d_dd_kernel.h:1758-1890 (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/src/fft2_d/arch32/dd/fft2_d_dd_kernel.h)
+- gitcode.com/cann/ops-fft src/fft1_d/arch35/fft/fft1_d_c2c_kernel.h (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/src/fft1_d/arch35/fft/fft1_d_c2c_kernel.h)
+- gitcode.com/cann/ops-fft src/fft1_d/arch35/mix/fft1_d_c2c_mix_kernel.h (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/src/fft1_d/arch35/mix/fft1_d_c2c_mix_kernel.h)
+- gitcode.com/cann/ops-fft src/common/kernel/fft/complex_split_RI.h:14-120 (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/src/common/kernel/fft/complex_split_RI.h)
+- gitcode.com/cann/ops-fft src/common/kernel/fft/complex_combination_RI.h:265-280 (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/src/common/kernel/fft/complex_combination_RI.h)
+- gitcode.com/cann/ops-fft src/common/kernel/fft/fft_all_common.h:183-250 (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/src/common/kernel/fft/fft_all_common.h)
+- gitcode.com/cann/ops-fft src/fft2_d/arch32/dd/fft2_d_dd_kernel.h:1800-1960 (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/src/fft2_d/arch32/dd/fft2_d_dd_kernel.h)
+
+Distilled from: more-operator-libraries:fft-910b-cube-dft-vs-950-simt-stockham, more-operator-libraries:fft-910b-complex-split-ri-planes-for-cube

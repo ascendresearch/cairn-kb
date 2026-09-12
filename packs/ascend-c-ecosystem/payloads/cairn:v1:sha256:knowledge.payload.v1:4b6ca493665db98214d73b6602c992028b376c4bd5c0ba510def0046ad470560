@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+// acc[0..2] live in registers; row t contributes to outputs t, t+1, t+2
+for (t = 0; t < T; ++t) {
+  x = CastToF32(Load(row t));
+  acc[(t)   % 3] += w2 * x;
+  acc[(t+1) % 3] += w1 * x;
+  acc[(t+2) % 3] += w0 * x;
+  Store(out[t-2], acc[(t+1) % 3]); acc[(t+1) % 3] = 0;
+}
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer !11301 (2026-09-04; https://gitcode.com/cann/ops-transformer/merge_requests/11301)
+- gitcode.com/cann/ops-transformer attention/fused_causal_conv1d/op_kernel/arch35/vf/fused_causal_conv1d_128dim.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/attention/fused_causal_conv1d/op_kernel/arch35/vf/fused_causal_conv1d_128dim.h)
+
+Distilled from: discussions-ops-transformer:dot-sliding-window-conv-load-once-rotating-accumulators

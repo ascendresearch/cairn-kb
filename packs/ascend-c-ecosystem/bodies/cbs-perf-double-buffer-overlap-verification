@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+overlap = |MTE2 & VEC| / |MTE2 | VEC|              # per tile
+if overlap < 0.05:
+    if bufNum == 1: use 2 buffers
+    elif itersPerCore < 3: shrink the tile or test a production-size shape
+    elif queue chain broken: fix Alloc -> DataCopy -> EnQue -> DeQue -> ... -> Free
+    else: while (bufNum < 8 && ubSize / (bufNum + 1) >= perLoopBytes) ++bufNum;
+elif overlap < 0.30: check pairing, then more rows per iteration (ubFactor)
+# no vector compute (SIMD and SIMT < 0.05): verify by total clocks only
+```
+
+Why: Turns 'did double buffering help?' into a measured check with a named cause for each failure; the gain of double buffering is overlap only.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ops-simulator/references/performance-issues-aiv.md@e3a2ee6d (2026-08-14; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ops-simulator/references/performance-issues-aiv.md)
+- gitcode.com/cann/cannbot-skills ops/ops-simulator/references/performance-metrics-reference.md@e3a2ee6d (2026-08-14; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ops-simulator/references/performance-metrics-reference.md)
+- gitcode.com/cann/cannbot-skills ops/ops-simulator/references/pipeline-bubble-analysis.md@e3a2ee6d (2026-08-14; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ops-simulator/references/pipeline-bubble-analysis.md)
+
+Distilled from: cannbot-skills:cbs-perf-double-buffer-overlap-verification

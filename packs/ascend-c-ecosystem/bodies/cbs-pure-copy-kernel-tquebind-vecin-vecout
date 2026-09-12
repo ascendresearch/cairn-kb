@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+TQueBind<TPosition::VECIN, TPosition::VECOUT, BUFFER_NUM> que;
+auto buf = que.AllocTensor<T>();
+DataCopyPad(buf, xGm[off], ext, pad);   // MTE2
+que.EnQue(buf);
+buf = que.DeQue<T>();                   // orders MTE2 before MTE3
+DataCopyPad(yGm[off], buf, ext);        // MTE3
+que.FreeTensor(buf);
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-math.jsonl@1f6b39bf (2026-09-03; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-math.jsonl)
+- gitee.com/ascend/cann-ops c044b0f41bbf0ba9d66784dbc421d6b2ebf06a57 (2025-03-29; https://gitee.com/ascend/cann-ops/commit/c044b0f41bbf0ba9d66784dbc421d6b2ebf06a57)
+- gitee.com/ascend/cann-ops 9e08025e7a5efefa16e1232ec8352a9cfc424453 (2025-04-02; https://gitee.com/ascend/cann-ops/commit/9e08025e7a5efefa16e1232ec8352a9cfc424453)
+
+Distilled from: cannbot-skills:cbs-pure-copy-kernel-tquebind-vecin-vecout, samples-and-community:cannops-pipe-all-replaced-by-precise-events-in-relay-loop

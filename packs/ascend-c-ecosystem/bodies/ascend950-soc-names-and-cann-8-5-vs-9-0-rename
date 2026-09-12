@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+# CMake
+check_cxx_source_compiles("#include <tiling/platform/platform_ascendc.h>
+int main(){auto v = platform_ascendc::SocVersion::ASCEND950; (void)v;}" HAS_ASCEND950)
+if(HAS_ASCEND950) add_compile_definitions(VLLM_ASCEND_950_SOC_ENUM=ASCEND950)
+else() add_compile_definitions(VLLM_ASCEND_950_SOC_ENUM=ASCEND910_95) endif()
+```
+
+Evidence:
+- vllm-project/vllm-ascend cb893bcdb (2026-03-03; https://github.com/vllm-project/vllm-ascend/commit/cb893bcdb)
+- vllm-project/vllm-ascend c5eca44ec (2026-05-13; https://github.com/vllm-project/vllm-ascend/commit/c5eca44ec)
+- vllm-project/vllm-ascend 55edd9f66 (2026-05-19; https://github.com/vllm-project/vllm-ascend/commit/55edd9f66)
+- vllm-project/vllm-ascend Dockerfile.a5 (2026-09-12; https://github.com/vllm-project/vllm-ascend/blob/main/Dockerfile.a5)
+- sgl-project/sgl-kernel-npu 982f837 (2026-08-17; https://github.com/sgl-project/sgl-kernel-npu/commit/982f837)
+- vllm-project/vllm-ascend PR #10064 (2026-06-05; https://github.com/vllm-project/vllm-ascend/pull/10064)
+
+Distilled from: model-adaptation:ascend950-soc-names-and-cann-8-5-vs-9-0-rename

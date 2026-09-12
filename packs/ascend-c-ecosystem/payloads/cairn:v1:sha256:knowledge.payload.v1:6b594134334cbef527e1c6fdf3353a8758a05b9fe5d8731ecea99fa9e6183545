@@ -1,0 +1,6 @@
+Evidence:
+- gitcode.com/cann/ops-transformer c520600b4def761ed7f89aa2a7c110ed304f9dec (2026-08-31; https://gitcode.com/cann/ops-transformer/commit/c520600b4def761ed7f89aa2a7c110ed304f9dec)
+- gitcode.com/cann/ops-transformer 7cbe70e653d012a1557ffc74f94fe7539516a15f (2026-09-11; https://gitcode.com/cann/ops-transformer/commit/7cbe70e653d012a1557ffc74f94fe7539516a15f)
+- gitcode.com/cann/ops-transformer 16a1688d8cfb60ce0a175464f290cb95332f1f72 (2026-09-11; https://gitcode.com/cann/ops-transformer/commit/16a1688d8cfb60ce0a175464f290cb95332f1f72)
+
+Distilled from: ops-transformer:ot-moe-950-port-by-reuse

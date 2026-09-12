@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+#if defined(__CCE_AICORE__) && __CCE_AICORE__ == 310
+#include "arch35/<op>.h"   // Ascend 950 (dav-3510)
+#else
+#include "<op>.h"          // A2/A3 (dav-c220)
+#endif
+```
+
+Evidence:
+- vllm-project/vllm-ascend csrc/attention/recurrent_gated_delta_rule/op_kernel/recurrent_gated_delta_rule.cpp (2026-09-12; https://github.com/vllm-project/vllm-ascend/blob/main/csrc/attention/recurrent_gated_delta_rule/op_kernel/recurrent_gated_delta_rule.cpp)
+- vllm-project/vllm-ascend 4a5d2bd26 (2026-08-27; https://github.com/vllm-project/vllm-ascend/commit/4a5d2bd26)
+- vllm-project/vllm-ascend ab32a0cfb (2026-06-02; https://github.com/vllm-project/vllm-ascend/commit/ab32a0cfb)
+- sgl-project/sgl-kernel-npu fd5f19d (2026-06-09; https://github.com/sgl-project/sgl-kernel-npu/commit/fd5f19d)
+
+Distilled from: model-adaptation:arch35-kernel-selection-by-cce-aicore-310

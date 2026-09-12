@@ -1,0 +1,10 @@
+Why: Separating host and kernel failures first saves a device debugging session.
+
+Evidence:
+- gitcode.com/cann/ops-transformer issue #3981 (2026-07-28; https://gitcode.com/cann/ops-transformer/issues/3981)
+- gitcode.com/cann/ops-transformer issue #2029 (2026-04-22; https://gitcode.com/cann/ops-transformer/issues/2029)
+- gitcode.com/cann/ops-transformer issue #558 (2026-01-23; https://gitcode.com/cann/ops-transformer/issues/558)
+- gitcode.com/cann/ops-transformer issue #138 (2025-11-10; https://gitcode.com/cann/ops-transformer/issues/138)
+- gitcode.com/cann/ops-transformer gmm/grouped_matmul (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/gmm/grouped_matmul)
+
+Distilled from: discussions-ops-transformer:dot-sym-getworkspacesize-codes-are-host-side

@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+using A  = MatmulType<TPosition::GM, CubeFormat::ND, float>;
+using Bn = MatmulType<TPosition::GM, CubeFormat::NZ, float>;
+Matmul<A, Bn, A> mm;                // X[b x N] * DFT[N x 2(N/2+1)] -> Y (interleaved re/im)
+mm.SetTensorA(xGm[offset * N]);
+mm.SetTensorB(dftGm);               // host: double angles, norm folded, cast to float
+mm.IterateAll(yGm[offset * (N + 2)]);
+mm.End();
+```
+
+Evidence:
+- gitcode.com/cann/ops-fft src/rfft1_d/arch35/fast_dft/rfft1_d_fast.h:40-232 (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/src/rfft1_d/arch35/fast_dft/rfft1_d_fast.h)
+- gitcode.com/cann/ops-fft src/rfft1_d/arch35/fast_dft/rfft1_d_fast_dft.cpp (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/src/rfft1_d/arch35/fast_dft/rfft1_d_fast_dft.cpp)
+- gitcode.com/cann/ops-fft src/fft1_d/arch32/dft/fft1_d_dft_kernel.h (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/src/fft1_d/arch32/dft/fft1_d_dft_kernel.h)
+
+Distilled from: more-operator-libraries:fft-small-n-dft-as-cube-matmul-with-host-matrix

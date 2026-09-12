@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+diff_res = np.isclose(tmp_out, tmp_gold, precision, 0, True)   # not (tmp_gold, tmp_gold)
+assert not compare(golden * 0 + 1, golden)   # red test: a wrong output must fail
+```
+
+Why: A verification that compares a thing with itself verifies nothing, and a bulk sync from an internal branch can silently restore a fixed test bug.
+
+Evidence:
+- gitcode.com/cann/ops-nn issue #216 (2025-12-06; https://gitcode.com/cann/ops-nn/issues/216)
+- gitcode.com/cann/ops-nn 82bb3dde14c3 (2025-12-19; https://gitcode.com/cann/ops-nn/commit/82bb3dde14c3006825ef085ea793b21c93725edc)
+- gitcode.com/cann/ops-nn 2f541bc3e6aa (2025-12-21; https://gitcode.com/cann/ops-nn/commit/2f541bc3e6aa1c36f6b1db5f5047e91f22903a44)
+- gitcode.com/cann/ops-nn 6b9a0c398290 (2025-12-24; https://gitcode.com/cann/ops-nn/commit/6b9a0c3982909cefb48233bf5f59927edcb57e39)
+- gitcode.com/cann/ops-nn 3268cdb075fd (2026-01-28; https://gitcode.com/cann/ops-nn/commit/3268cdb075fd473013c3935256a6f64598797e2d)
+- gitcode.com/cann/ops-nn norm/add_layer_norm/tests/ut/op_kernel/add_layer_norm_data/compare_data.py (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/norm/add_layer_norm/tests/ut/op_kernel/add_layer_norm_data/compare_data.py)
+- gitcode.com/cann/ops-nn activation/gelu_mul/tests/ut/op_kernel/gelu_mul_data/compare_data.py (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/activation/gelu_mul/tests/ut/op_kernel/gelu_mul_data/compare_data.py)
+- gitcode.com/cann/ops-nn issue #5657 (2026-09-08; https://gitcode.com/cann/ops-nn/issues/5657)
+- gitcode.com/cann/ops-nn issue #2383 (2026-04-28; https://gitcode.com/cann/ops-nn/issues/2383)
+
+Distilled from: discussions-ops-nn:nnd-test-self-comparison-survived-syncs

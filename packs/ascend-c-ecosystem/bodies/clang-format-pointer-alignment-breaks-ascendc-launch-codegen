@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+// clang-format off
+#define GM_ADDR __gm__ uint8_t*
+extern "C" __global__ __aicore__ void my_kernel(GM_ADDR x, GM_ADDR w, GM_ADDR y, GM_ADDR tiling);
+// clang-format on
+```
+
+Why: The launch-stub generator parses kernel signatures textually, so formatting is semantically significant there.
+
+Evidence:
+- sgl-project/sgl-kernel-npu d5630df (2026-07-05; https://github.com/sgl-project/sgl-kernel-npu/commit/d5630df)
+
+Distilled from: model-adaptation:clang-format-pointer-alignment-breaks-ascendc-launch-codegen

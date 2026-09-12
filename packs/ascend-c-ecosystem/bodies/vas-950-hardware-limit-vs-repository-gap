@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+for each proposed exclusion:
+  capability = <exact instruction / dtype / data path>
+  fact = <scoped asc-devkit statement: file + section>   # none -> it is a repository gap
+  used = <evidence the current code path uses it>
+  if fact and used: exclude only that implementation, keep searching legal ones
+  else: record 'repository gap' + the search that established it
+```
+
+Why: It stops a port from abandoning a correct approach, or inventing a replacement, because a specialisation is missing.
+
+Evidence:
+- gitcode.com/cann/catlass .agents/skills/catlass-ascend950-migration/references/09-hazards.md (2026-08-07; https://gitcode.com/cann/catlass/blob/59754de8679d5562a9645ff779811cd96af33cc7/.agents/skills/catlass-ascend950-migration/references/09-hazards.md)
+- gitcode.com/cann/catlass .agents/skills/catlass-ascend950-migration/references/03-analyze.md (2026-08-07; https://gitcode.com/cann/catlass/blob/59754de8679d5562a9645ff779811cd96af33cc7/.agents/skills/catlass-ascend950-migration/references/03-analyze.md)
+- gitcode.com/cann/catlass 0dfcf9df304f297361edab86448ac5ea6aed1647 (2026-08-07; https://gitcode.com/cann/catlass/commit/0dfcf9df304f297361edab86448ac5ea6aed1647)
+
+Distilled from: vendor-agent-skills:vas-950-hardware-limit-vs-repository-gap

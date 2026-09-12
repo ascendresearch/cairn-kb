@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+// keep complex data interleaved (AoS) and use real-arithmetic ops on it
+// if a count-mode Level-2 API must be used, test counts well above the largest you rely on
+```
+
+Why: The practical count limit is not stated in the documentation, so only a large-count test reveals it.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-12-aclsparseSpMM-A2A3/2501_91839129/docs/design.md (2026-09-02; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-12-aclsparseSpMM-A2A3/2501_91839129/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 21409b7 (2026-09-02; https://gitcode.com/cann/cann-ops-competitions/commit/21409b7)
+
+Distilled from: competitions:comp-case-count-mode-level2-api-undocumented-element-limit

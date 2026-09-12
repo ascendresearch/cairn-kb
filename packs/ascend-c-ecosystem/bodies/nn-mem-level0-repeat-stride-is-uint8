@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+CopyRepeatParams cp;
+cp.srcStride = 1; cp.dstStride = alignedN / c0Size;
+cp.dstRepeatSize = alignedN / 2;    // uint16: no wrap at 256
+cp.srcRepeatSize = 8;
+Copy(ndT[i * BLOCK], nzT[i * ubM * BLOCK], mask, repeatTimes, cp);
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn 8314e34eaf33df4bed8b99431dfeed3589737954 (2026-07-09; https://gitcode.com/cann/ops-nn/commit/8314e34eaf33df4bed8b99431dfeed3589737954)
+
+Distilled from: ops-nn:nn-mem-level0-repeat-stride-is-uint8

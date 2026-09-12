@@ -1,0 +1,10 @@
+Evidence:
+- gitcode.com/cann/asc-comm docs/zh/programming_model/communication_pattern_selection.md (2026-09-11; https://gitcode.com/cann/asc-comm/blob/master/docs/zh/programming_model/communication_pattern_selection.md)
+- gitcode.com/cann/asc-comm docs/zh/guide/hcomm_usage.md (2026-09-11; https://gitcode.com/cann/asc-comm/blob/master/docs/zh/guide/hcomm_usage.md)
+- gitcode.com/cann/asc-comm src/aicore/hcomm/impl/platform_v220/hcomm_aiv.h:80-97 (2026-08-08; https://gitcode.com/cann/asc-comm/blob/master/src/aicore/hcomm/impl/platform_v220/hcomm_aiv.h)
+- gitcode.com/cann/asc-comm src/aicore/hcomm/impl/platform_v220/hcomm_aiv.h (2026-08-08; https://gitcode.com/cann/asc-comm/blob/master/src/aicore/hcomm/impl/platform_v220/hcomm_aiv.h)
+- gitcode.com/cann/asc-comm src/aicore/hcomm/impl/platform_v310/hcomm_aiv_urma.h (2026-09-11; https://gitcode.com/cann/asc-comm/blob/master/src/aicore/hcomm/impl/platform_v310/hcomm_aiv_urma.h)
+- gitcode.com/cann/asc-comm src/aicore/hcomm/impl/platform_v310/hcomm_simt_urma.h (2026-09-07; https://gitcode.com/cann/asc-comm/blob/master/src/aicore/hcomm/impl/platform_v310/hcomm_simt_urma.h)
+- gitcode.com/cann/asc-comm docs/zh/guide/hcomm_usage.md (2026-09-11; https://gitcode.com/cann/asc-comm/blob/master/docs/zh/guide/hcomm_usage.md)
+
+Distilled from: more-operator-libraries:comm-protocol-is-fixed-by-the-link, more-operator-libraries:comm-hcomm-backends-per-generation

@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+context->SetBlockDim(ascendcPlatform.GetCoreNumAic());   // not 24
+const uint32_t curCopyM = min(tiling.singleCoreM, tiling.baseM);
+const uint32_t curCopyN = min(tiling.singleCoreN, tiling.baseN);
+```
+
+Why: The launch dimension of a MIX kernel counts AIC units, each carrying two AIVs; a constant tuned for one chip exceeds the Cube cores of another.
+
+Evidence:
+- gitee.com/ascend/samples 16d72e045b (2025-08-02; https://gitee.com/ascend/samples/commit/16d72e045b37af63bc33ef08888b7ef955e0df58)
+- gitee.com/ascend/samples 8bdb3362bb (2025-02-17; https://gitee.com/ascend/samples/commit/8bdb3362bbce27a2214cf71cedc729fa30e8fb13)
+
+Distilled from: samples-and-community:samples-mix-blockdim-counts-cube-cores

@@ -1,0 +1,9 @@
+Why: The SIMT data cache reuses the UB lines above the user allocation.
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/advanced_programming/advanced_ai_core_programming_model/simd_simt_hybrid_programming/memory_hierarchy.md (2026-08-18; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/advanced_programming/advanced_ai_core_programming_model/simd_simt_hybrid_programming/memory_hierarchy.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/programming_model/ai_core_simt_programming/memory_hierarchy.md (2026-08-27; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/programming_model/ai_core_simt_programming/memory_hierarchy.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/advanced_programming/advanced_ai_core_programming_model/simd_simt_hybrid_programming/kernel_and_vf_functions.md (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/advanced_programming/advanced_ai_core_programming_model/simd_simt_hybrid_programming/kernel_and_vf_functions.md)
+- gitcode.com/cann/asc-devkit examples/05_simd_simt_hybrid/01_trouble_shooting/simd_simt_ub_usage_limit/README.md (2026-09-11; https://gitcode.com/cann/asc-devkit/blob/master/examples/05_simd_simt_hybrid/01_trouble_shooting/simd_simt_ub_usage_limit/README.md)
+
+Distilled from: api-and-templates:apitpl-arch35-simt-ub-dcache-silent-corruption

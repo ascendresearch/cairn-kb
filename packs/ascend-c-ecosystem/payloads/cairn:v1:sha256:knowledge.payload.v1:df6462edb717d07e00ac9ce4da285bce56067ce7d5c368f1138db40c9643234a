@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+using yCopyT = std::conditional_t<IsSameType<yT, int4b_t>::value, uint8_t, yT>;
+DynamicQuantNDOpt::SetFloatOverflowModeForRegbase<yT>();
+DataCopyExtParams cp{(uint16_t)multiRow, (uint32_t)(rowLen*sizeof(xT)), 0, 0, 0};
+DataCopyPadExtParams<xT> pad{true, 0, rightPadding, 0};
+DataCopyPad(inLocal, inGm[loop * lenGMMultiRow], cp, pad); inQueue.EnQue(inLocal);
+// VF: absmax per row -> scale = absmax / MAX -> y = Cast<sat,rint>(x / scale)
+```
+
+Why: Low-bit float targets have very different ranges, so saturation and overflow mode must be set explicitly; packing int4 as bytes lets the existing byte DMA path move it.
+
+Evidence:
+- gitcode.com/cann/ops-nn quant/dynamic_quant/op_kernel/arch35/dynamic_quant_regbase_full_load.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/quant/dynamic_quant/op_kernel/arch35/dynamic_quant_regbase_full_load.h)
+- gitcode.com/cann/ops-nn quant/dynamic_quant/op_kernel/arch35/dynamic_quant_regbase_base.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/quant/dynamic_quant/op_kernel/arch35/dynamic_quant_regbase_base.h)
+
+Distilled from: ops-nn:nn-dynamic-quant-arch35-structure

@@ -1,0 +1,7 @@
+Evidence:
+- gitcode.com/cann/cannbot-skills 9ccbab70 (2026-08-27; https://gitcode.com/cann/cannbot-skills/commit/9ccbab70)
+- gitcode.com/cann/cannbot-skills ops/ascendc-sync-audit/SKILL.md@9ccbab70 (2026-08-27; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-sync-audit/SKILL.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-sync-audit/workflows/full-audit.md@9ccbab70 (2026-08-27; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-sync-audit/workflows/full-audit.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-sync-audit/evals/evals.json@9ccbab70 (2026-08-27; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-sync-audit/evals/evals.json)
+
+Distilled from: cannbot-skills:cbs-model-reasoning-must-not-dismiss-sync-warnings

@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+if (curPadAKL1 != curGmAKL1) {
+  initConstValueParams.repeatTimes = CeilDiv(curAlignM, C0_SIZE);
+  initConstValueParams.blockNum    = curPadAKL1 - curGmAKL1;
+  initConstValueParams.dstGap      = curGmAKL1;
+  InitConstValue(aL1[curGmAKL1 * BLOCK_CUBE], initConstValueParams);   // zero the K pad
+}
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer a5ab3d96e29870c6e65b9ee5777daf82092580f7 (2026-03-18; https://gitcode.com/cann/ops-transformer/commit/a5ab3d96e29870c6e65b9ee5777daf82092580f7)
+
+Distilled from: ops-transformer:ot-moe-nd2nz-pads-inner-axis-only

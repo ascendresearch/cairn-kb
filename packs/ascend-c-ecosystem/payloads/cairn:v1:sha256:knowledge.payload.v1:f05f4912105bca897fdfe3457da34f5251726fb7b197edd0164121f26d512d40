@@ -1,0 +1,11 @@
+Pattern:
+
+```cpp
+// do not nest: __simd_callee__ P(...) { return Q(...); }
+// flatten every Horner chain into the single __simd_callee__ that the VF calls
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit issue 1223 (2026-07-15; https://gitcode.com/cann/asc-devkit/issues/1223)
+
+Distilled from: discussions-math-catlass:devkit-disc-nested-simd-callee-first-repeat-garbage

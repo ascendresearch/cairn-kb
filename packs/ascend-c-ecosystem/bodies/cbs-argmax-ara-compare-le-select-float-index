@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+DataCopy(maxL, x, a0Aligned); Duplicate<float>(idxL, 0.0f, a0Aligned);
+// (order the copy and the Duplicate before the loop)
+float rowIdxF = 1.0f;
+for (uint32_t r = 1; r < R; ++r) {
+    Compare(cmp, x[r * a0Aligned], maxL, CMPMODE::LE, a0Aligned);   // 1 = keep old
+    Select(maxL, cmp, maxL, x[r * a0Aligned], SELMODE::VSEL_TENSOR_TENSOR_MODE, a0Aligned);
+    Select(idxL, cmp, idxL, rowIdxF, SELMODE::VSEL_TENSOR_SCALAR_MODE, a0Aligned);
+    rowIdxF += 1.0f;
+}
+Cast(yIdx, idxL, RoundMode::CAST_ROUND, a0Aligned);   // exact integer-valued floats -> int32
+```
+
+Why: A Pattern::Reduce::RA reduction has no index output, so index tracking needs compare and select; the LE polarity is what makes tie-breaking and the scalar-operand trick work together.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-tiling-design/references/reduction/with-index.md@fec02a91 (2026-04-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-tiling-design/references/reduction/with-index.md)
+
+Distilled from: cannbot-skills:cbs-argmax-ara-compare-le-select-float-index

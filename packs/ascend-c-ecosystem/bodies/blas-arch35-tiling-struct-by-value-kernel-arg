@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+struct OpTiling { uint32_t totalN, perCoreN, remainder; float alpha; int64_t incx; };
+__global__ __aicore__ void op_kernel(GM_ADDR x, GM_ADDR y, OpTiling t) { /* use t.* */ }
+OpTiling t{...}; op_kernel<<<blocks, nullptr, stream>>>(x, y, t);   // no H2D copy
+```
+
+Why: By-value arguments remove a device allocation, a host-to-device copy and GM reads at kernel start.
+
+Evidence:
+- gitcode.com/cann/ops-blas blas/asum/arch22/sasum_kernel.cpp:57-68 (2026-06-17; https://gitcode.com/cann/ops-blas/blob/master/blas/asum/arch22/sasum_kernel.cpp)
+- gitcode.com/cann/ops-blas blas/asum/arch35/sasum_kernel.cpp:330-345 (2026-06-25; https://gitcode.com/cann/ops-blas/blob/master/blas/asum/arch35/sasum_kernel.cpp)
+- gitcode.com/cann/ops-blas 79481c5 (2026-07-09; https://gitcode.com/cann/ops-blas/commit/79481c5f78967901bdf8160b7be78e388076b1a2)
+
+Distilled from: more-operator-libraries:blas-arch35-tiling-struct-by-value-kernel-arg

@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+B = CeilDiv(M,m1)*CeilDiv(N,n1); C = aicCores;
+if (tiny && K <= k1)                 -> small matmul
+else if (B < C && K large)           -> multi-core split-K (+AIV ReduceAdd)
+else if (B > C && B%C && B%C <= 0.8*C && K/k1 >= 2) -> Stream-K (tail only)
+else                                 -> basic / preload; tune m1, n1, then swizzle
+```
+
+Why: Each route trades Cube occupancy against extra workspace traffic, AIV work and MIX launch cost.
+
+Evidence:
+- gitcode.com/cann/catlass docs/zh/1_Practice/others/matmul_kernels_optimization.md (2026-07-18; https://gitcode.com/cann/catlass/blob/master/docs/zh/1_Practice/others/matmul_kernels_optimization.md)
+- gitcode.com/cann/catlass docs/zh/1_Practice/others/fused_kernel_optimization.md (2026-07-31; https://gitcode.com/cann/catlass/blob/master/docs/zh/1_Practice/others/fused_kernel_optimization.md)
+- gitcode.com/cann/catlass docs/zh/1_Practice/11_matmul_optimization.md (2026-09-10; https://gitcode.com/cann/catlass/blob/master/docs/zh/1_Practice/11_matmul_optimization.md)
+
+Distilled from: api-and-templates:catlass-splitk-streamk-small-route-choice

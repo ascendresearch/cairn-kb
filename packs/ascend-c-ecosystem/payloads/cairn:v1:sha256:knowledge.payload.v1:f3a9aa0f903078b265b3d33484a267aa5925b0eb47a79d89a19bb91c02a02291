@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+const uint64_t whole = (len / 64) * 64;           // whole fp32 repeats
+const uint64_t rest  = len - whole;                // multiple of 8, < 64
+if (rest > 0) Add<float>(src, src, src[whole], rest);  // fold, no padding
+BlockReduceSum<float>(dst, src, whole / 64, 64, 1, 1, 8);
+```
+
+Why: A UB buffer allocated to 32-byte alignment ends up to 56 fp32 elements short of the next whole repeat, so any write sized in repeats can cross into the next allocation.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-5-huber_loss/2403_87936996/docs/design.md (2026-08-19; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-5-huber_loss/2403_87936996/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 4571ad4 (2026-08-18; https://gitcode.com/cann/cann-ops-competitions/commit/4571ad4)
+
+Distilled from: competitions:comp-case-blockreducesum-floor-drops-tail-and-pad-overruns-ub

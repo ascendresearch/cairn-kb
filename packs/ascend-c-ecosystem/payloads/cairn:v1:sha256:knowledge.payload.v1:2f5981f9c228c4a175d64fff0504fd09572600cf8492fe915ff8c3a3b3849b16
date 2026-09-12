@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+KERNEL_TASK_TYPE_DEFAULT(KERNEL_TYPE_MIX_AIC_1_2);
+uint32_t logicalBlockIdx = GetBlockIdx();
+if ASCEND_IS_AIV { logicalBlockIdx = GetBlockIdx() / 2; }
+if (logicalBlockIdx >= tiling->cubeBlockDimM) { /* drain flags, then */ return; }
+if ASCEND_IS_AIC { /* Mmad + Fixpipe, CrossCoreSetFlag to AIVs */ }
+if ASCEND_IS_AIV { /* CrossCoreWaitFlag, vector post-processing */ }
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer mhc/mhc_pre/op_kernel/mhc_pre_apt.cpp (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/mhc/mhc_pre/op_kernel/mhc_pre_apt.cpp)
+- gitcode.com/cann/ops-transformer mhc/mhc_pre_sinkhorn/op_kernel/arch35/mhc_pre_sinkhorn_m_split_core_arch35.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/mhc/mhc_pre_sinkhorn/op_kernel/arch35/mhc_pre_sinkhorn_m_split_core_arch35.h)
+- gitcode.com/cann/ops-transformer posembedding/rotary_position_embedding/op_kernel/rotary_position_embedding_apt.cpp (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/posembedding/rotary_position_embedding/op_kernel/rotary_position_embedding_apt.cpp)
+
+Distilled from: ops-transformer:ot-a35-mix-aic-1-2-core-mapping

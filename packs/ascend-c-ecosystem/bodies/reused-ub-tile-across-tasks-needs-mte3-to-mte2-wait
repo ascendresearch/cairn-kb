@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+for (task = blockIdx; task < nTasks; task += blockNum) {
+    if (task != blockIdx) {                 // tile reused from the previous task
+        SetFlag<HardEvent::MTE3_MTE2>(ev); WaitFlag<HardEvent::MTE3_MTE2>(ev);
+    }
+    DataCopy(tileUb, stateGm[off(task)], n);   // MTE2
+    /* compute */
+    DataCopy(outGm[off(task)], tileUb, n);     // MTE3
+}
+```
+
+Evidence:
+- sgl-project/sgl-kernel-npu d5630df (2026-07-05; https://github.com/sgl-project/sgl-kernel-npu/commit/d5630df)
+
+Distilled from: model-adaptation:reused-ub-tile-across-tasks-needs-mte3-to-mte2-wait

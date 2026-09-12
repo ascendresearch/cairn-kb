@@ -1,0 +1,7 @@
+Evidence:
+- cairn probe ascend-distill/probes/syncprobe pipeall.asc (arm P), 950PR card 2 (2026-09-12; the same pipeline guarded only by PipeBarrier<PIPE_ALL>: 0 wrong in 15 runs at n=256, 4,096 and 98,304)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/ (the claim: side A)
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/okf/runbooks/field-notes/precision/v351-pipe-all-tbuf-stale-001.md@de7e2941 (the claim: side B, 55_OutlookAttention, Ascend950DT, CANN 9.2.0)
+- cairn-probe ascend-distill/probes/syncprobe arm P, 950PR card 2, CANN 9.1.0-beta.1, 2026-09-12 (the same DataCopy->TBuf->vector->DataCopy pipeline guarded only by PipeBarrier<PIPE_ALL>(): 0 wrong values in 15 runs across n=256, 4,096 and 98,304, where the unguarded arms were wrong on nearly every element)
+
+Distilled from: central:refuted-claims:pipe-all-on-tbuf-sufficient-or-not

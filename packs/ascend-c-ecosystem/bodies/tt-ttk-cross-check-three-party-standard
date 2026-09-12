@@ -1,0 +1,10 @@
+Why: Cairn has the original CUDA program, so a GPU run of it is a natural third party. Judging the NPU error relative to the GPU's error against a high-precision reference tolerates legitimate float differences, such as transcendental approximations, without a hand-tuned absolute tolerance. Merged entries ot-misc-skill-precision-compare-relative-to-high-precision-golden (the same 5/1.5/1.5/2 in a pytest) and three-way-cross-check-finds-kernel-bugs cover the idea; this gives the kit's levels and small-value constants.
+
+Evidence:
+- gitcode.com/cann/ops-test-kit ttk/core_modules/comparison/resolve.py:L43-55 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/core_modules/comparison/resolve.py)
+- gitcode.com/cann/ops-test-kit ttk/core_modules/comparison/resolve.py:L168-194 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/core_modules/comparison/resolve.py)
+- gitcode.com/cann/ops-test-kit ttk/core_modules/comparison/cross_check.py:L17-171 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/core_modules/comparison/cross_check.py)
+- gitcode.com/cann/ops-test-kit docs/Precision_Comparison.md:L300-354 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/docs/Precision_Comparison.md)
+- gitcode.com/cann/ops-test-kit docs/XPU_Cross_Check.md:L1-66 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/docs/XPU_Cross_Check.md)
+
+Distilled from: tools-and-tests:tt-ttk-cross-check-three-party-standard

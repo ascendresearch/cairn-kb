@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+// before (shared tiling entry)
+if (Ops::Cv::OpTiling::IsRegbaseSocVersion(context)) return optiling::UpsampleBicubic2dTilingFunc(context);
+// after: branch removed; ascend950 dropped from UpsampleBicubic2d binary compute_units; arch35 kernel/tiling deleted
+```
+
+Why: aclnn two-phase APIs may route per architecture to different l0 operators or decompositions.
+
+Evidence:
+- cann/ops-cv 932ec6b7b0f5847604750e31db4ccded16f59a9e (2026-08-26; https://gitcode.com/cann/ops-cv/commit/932ec6b7b0f5847604750e31db4ccded16f59a9e)
+- gitcode.com/cann/ops-cv 0df7a71502 (2026-06-27; https://gitcode.com/cann/ops-cv/commit/0df7a71502)
+- gitcode.com/cann/ops-cv 932ec6b7b0 (2026-08-26; https://gitcode.com/cann/ops-cv/commit/932ec6b7b0)
+
+Distilled from: ops-math-cv:aclnn-decomposition-bypasses-new-kernel, cannbot:cannbot-kernel-unreachable-from-api

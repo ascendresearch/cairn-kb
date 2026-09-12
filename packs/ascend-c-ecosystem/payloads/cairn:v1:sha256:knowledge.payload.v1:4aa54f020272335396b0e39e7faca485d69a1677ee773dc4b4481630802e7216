@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+uint32_t hIdx = (h + hIdxStart) % (CeilDiv(hSize, K_L1) * K_L1);   // staggered per core
+hIdx = batchConsistency ? h : hIdx;                                  // fixed order
+base = ChooseBase(usedLen[b]);   // from this element, not from a batch-wide predicate
+```
+
+Why: Floating-point addition is not associative, so any per-core or per-batch change of order changes the rounding.
+
+Evidence:
+- gitcode.com/cann/ops-transformer 9ec03f8edc (2026-08-11; https://gitcode.com/cann/ops-transformer/commit/9ec03f8edc38a013b551e5599fa3992eeda125ac)
+- gitcode.com/cann/ops-transformer 2ed03329ce (2026-08-14; https://gitcode.com/cann/ops-transformer/commit/2ed03329ce1eeba2bfe2c51f3ae03a5e586d3d47)
+- gitcode.com/cann/ops-transformer c612dde78e (2026-08-17; https://gitcode.com/cann/ops-transformer/commit/c612dde78ea6f692a735924751cb406f1ae54923)
+- github.com/vllm-project/vllm-ascend issue #9496 (2026-05-24; https://github.com/vllm-project/vllm-ascend/issues/9496)
+- github.com/vllm-project/vllm-ascend csrc/attention/compressor/op_kernel/arch32/compressor_kernel_perf.h (https://github.com/vllm-project/vllm-ascend/blob/HEAD/csrc/attention/compressor/op_kernel/arch32/compressor_kernel_perf.h)
+
+Distilled from: ops-transformer:ot-attn-case-batch-consistency-accumulation-order, discussions-model-and-community:batch-dependent-tile-size-changes-one-requests-result

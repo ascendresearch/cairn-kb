@@ -1,0 +1,8 @@
+Why: Queue operations are not free at small per-call work.
+
+Evidence:
+- gitcode.com/cann/ops-blas 709c953 (2026-06-23; https://gitcode.com/cann/ops-blas/commit/709c9537d8d912d212271544ec519cf0e9496820)
+- gitcode.com/cann/ops-blas 5df6617 (2026-06-17; https://gitcode.com/cann/ops-blas/commit/5df661783c3fcef7b5a95560f4fa1b6a00259137)
+- gitcode.com/cann/ops-blas blas/swap/arch35/sswap_kernel.cpp:28-29 (2026-06-23; https://gitcode.com/cann/ops-blas/blob/master/blas/swap/arch35/sswap_kernel.cpp)
+
+Distilled from: more-operator-libraries:blas-tbuf-instead-of-tque-for-copy-only-kernels

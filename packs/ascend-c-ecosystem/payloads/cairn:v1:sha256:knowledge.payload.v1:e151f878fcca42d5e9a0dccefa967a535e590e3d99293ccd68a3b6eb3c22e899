@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+// column-major (m x n) C == row-major (n x m) C^T
+rowMajorGemm(/*M=*/n, /*N=*/m, /*K=*/k,
+             /*A=*/B, /*transA=*/transB, /*lda=*/ldb,
+             /*B=*/A, /*transB=*/transA, /*ldb=*/lda,
+             /*C=*/C, /*ldc=*/ldc);
+if (!(alpha == 1.f && beta == 0.f)) epilogue_aiv(C, tmp, alpha, beta);   // vector kernel
+```
+
+Evidence:
+- gitcode.com/cann/ops-blas 155df57 (2026-07-15; https://gitcode.com/cann/ops-blas/commit/155df57fb199cffb676292a18a087ebd16ee0f25)
+- gitcode.com/cann/ops-blas 1fdd879 (2026-07-27; https://gitcode.com/cann/ops-blas/commit/1fdd879c46779f5af75c5e90fe92b51e65345683)
+
+Distilled from: more-operator-libraries:blas-column-major-gemm-by-operand-swap

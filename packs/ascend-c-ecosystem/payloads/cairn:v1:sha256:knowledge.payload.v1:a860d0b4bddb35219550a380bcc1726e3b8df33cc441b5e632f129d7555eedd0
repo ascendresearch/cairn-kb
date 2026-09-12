@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+// __aicore__ side
+uint32_t tiles = (n + tile - 1) / tile;          // not ceil_div(n, tile)
+uint32_t len   = (a < b) ? a : b;                 // not std::min(a, b)
+Sqrt<float>(dst, src, cnt);                       // not std::sqrt per element
+// host tiling (.cpp, no kernel_operator.h) may use std:: freely
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/references/common-failure-modes.md@103867eb (2026-06-04; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/references/common-failure-modes.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-api-best-practices/references/api-restrictions.md@fec02a91 (2026-04-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-api-best-practices/references/api-restrictions.md)
+- gitcode.com/cann/cannbot-skills plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/hooks/pre-build-check.sh@103867eb (2026-06-04; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/hooks/pre-build-check.sh)
+
+Distilled from: cannbot-skills:cbs-kernel-host-helpers-and-std-rejected

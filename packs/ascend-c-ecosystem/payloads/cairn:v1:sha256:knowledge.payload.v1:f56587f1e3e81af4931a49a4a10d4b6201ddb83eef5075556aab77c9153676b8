@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+// if the reference is finite there, clamp the exponent argument, or treat it as a documented boundary
+asc_min(t, t, vLnMaxMinusEps);   // only if matching the reference requires it
+```
+
+Why: It explains a class of edge mismatches that belongs to the device exp, so a reviser does not chase it in the kernel logic.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-1-ELU/三寸人间/docs/design.md (2026-08-19; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-1-ELU/三寸人间/docs/design.md)
+
+Distilled from: competitions:comp-case-950-asc-exp-overflows-before-flt-max

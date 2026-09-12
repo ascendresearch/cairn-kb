@@ -1,0 +1,22 @@
+Pattern:
+
+```cpp
+while (matmulObj.template Iterate<true>()) {
+  LocalTensor<C> t = reluOutQueue_.AllocTensor<C>();
+  matmulObj.template GetTensorC<true>(t, false, true);
+  LeakyRelu(t, t, (C)alpha, baseM * baseN);
+  reluOutQueue_.EnQue(t);  reluOutQueue_.DeQue<C>();
+  uint32_t start = r % roundM * baseM * N + r / roundM * baseN;
+  DataCopy(cGlobal[start], t, DataCopyParams{(uint16_t)baseM,
+      (uint16_t)(baseN * sizeof(C) / 32), 0, (uint16_t)((N - baseN) * sizeof(C) / 32)});
+  reluOutQueue_.FreeTensor(t); r++;
+}
+matmulObj.End();
+```
+
+Why: The strided DataCopy places a tile inside a row-major matrix in one instruction.
+
+Evidence:
+- gitee.com/ascend/cann-ops src/math/matmul_leakyrelu/op_kernel/matmul_leakyrelu.cpp (2025-06-23; https://gitee.com/ascend/cann-ops/blob/master/src/math/matmul_leakyrelu/op_kernel/matmul_leakyrelu.cpp)
+
+Distilled from: samples-and-community:cannops-matmul-api-with-vector-epilogue-fusion

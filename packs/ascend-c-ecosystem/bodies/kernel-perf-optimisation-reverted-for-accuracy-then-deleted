@@ -1,0 +1,10 @@
+Why: Operator tests with loose tolerances do not bound how errors compound through a model.
+
+Evidence:
+- vllm-project/vllm-ascend PR #7100 (2026-03-10; https://github.com/vllm-project/vllm-ascend/pull/7100)
+- vllm-project/vllm-ascend 42bcad7e9 (2026-03-19; https://github.com/vllm-project/vllm-ascend/commit/42bcad7e9)
+- vllm-project/vllm-ascend PR #7557 (2026-03-23; https://github.com/vllm-project/vllm-ascend/pull/7557)
+- vllm-project/vllm-ascend 475b4b0ce (2026-03-24; https://github.com/vllm-project/vllm-ascend/commit/475b4b0ce)
+- vllm-project/vllm-ascend 5bc82acaf (2026-09-12; https://github.com/vllm-project/vllm-ascend/commit/5bc82acaf)
+
+Distilled from: model-adaptation:kernel-perf-optimisation-reverted-for-accuracy-then-deleted

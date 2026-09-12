@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+for (int k = 0; k < K; ++k) {
+  auto t = outQ.AllocTensor<half>();   // waits until the previous copy-out freed it
+  Duplicate(t, vals[k], n);
+  outQ.EnQue(t); t = outQ.DeQue<half>();
+  DataCopy(yGm[off[k]], t, n);
+  outQ.FreeTensor(t);
+}
+// TBuf form: SetFlag/WaitFlag<HardEvent::V_MTE3> before the copy, <HardEvent::MTE3_V> before the refill
+```
+
+Why: Queue operations emit the cross-pipe flags; a TBuf emits none.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/collaborative-agent-kernel-evolution/skills/ascendc-op-debug/hypotheses/H15_tbuf_compiler_merge.md@3f9bcb4f (2026-07-21; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/collaborative-agent-kernel-evolution/skills/ascendc-op-debug/hypotheses/H15_tbuf_compiler_merge.md)
+- gitcode.com/cann/cannbot-skills plugins-community/collaborative-agent-kernel-evolution/skills/ascendc-op-debug/INDEX.md@3f9bcb4f (2026-07-21; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/collaborative-agent-kernel-evolution/skills/ascendc-op-debug/INDEX.md)
+
+Distilled from: cannbot-skills:cbs-last-value-everywhere-tbuf-reuse

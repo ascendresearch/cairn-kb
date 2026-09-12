@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+uint16_t loops = (uint16_t)CeilDiv(count, VL);   // outside the scope
+__VEC_SCOPE__ {
+  for (uint16_t i = 0; i < loops; ++i) { /* ... */ }
+}
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/target/ascendc/ERROR_CORRECTIONS.md@662d5364 (2026-08-05; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/target/ascendc/ERROR_CORRECTIONS.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-blaze-best-practice/references/troubleshooting/compile-troubleshooting.md@a22f1523 (2026-08-04; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-blaze-best-practice/references/troubleshooting/compile-troubleshooting.md)
+
+Distilled from: cannbot-skills:cbs-a5-vec-scope-induction-uint16-compile-error

@@ -1,0 +1,22 @@
+Pattern:
+
+```cpp
+for (...) {
+  LocalTensor<T> t = q.AllocTensor<T>();
+  DataCopyPad(t, xGm[off], cp, pad);
+  q.EnQue(t);
+  t = q.DeQue<T>();
+  Compute(t);
+  q.FreeTensor(t);   // every iteration and every early-exit path; missing -> next Alloc spins
+}
+```
+
+Why: Buffer state (FREE, OCCUPIED, ENQUE, DEQUE) is software-tracked; FreeTensor is the only transition back to FREE, and it is also where the WAR flag is set.
+
+Evidence:
+- gitcode.com/cann/asc-devkit impl/basic_api/kernel_tquebind_impl.h:250-270 (2026-08-26; https://gitcode.com/cann/asc-devkit/blob/master/impl/basic_api/kernel_tquebind_impl.h)
+- gitcode.com/cann/asc-devkit impl/basic_api/kernel_tquebind_impl.h:596-665 (2026-08-26; https://gitcode.com/cann/asc-devkit/blob/master/impl/basic_api/kernel_tquebind_impl.h)
+- gitcode.com/cann/asc-devkit impl/basic_api/dav_3510/kernel_tpipe_impl_c310_vec.h:296-300 (2026-07-25; https://gitcode.com/cann/asc-devkit/blob/master/impl/basic_api/dav_3510/kernel_tpipe_impl_c310_vec.h)
+- gitcode.com/cann/ops-transformer a58b3373ce133716160ef568df91e4e3be96cd3b (2026-09-10; https://gitcode.com/cann/ops-transformer/commit/a58b3373ce133716160ef568df91e4e3be96cd3b)
+
+Distilled from: api-and-templates:tque-alloc-without-free-spins, ops-transformer:ot-moe-alloc-without-free-hang

@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+do { cur = *reinterpret_cast<volatile __gm__ PackedType*>(slotPtr); }
+while (detail::BitWiseCompare(cur, packedSentinel));
+```
+
+Why: SIMT GM loads go through the SIMT data cache with cache-all semantics by default, so a hit returns stale data; volatile forces the load past the cache without serialising it like an atomic.
+
+Evidence:
+- gitcode.com/cann/ops-collections 24fe0af (2026-05-27; https://gitcode.com/cann/ops-collections/commit/24fe0af6bc87ea58be4e5cb9decc873a0e8519a5)
+- gitcode.com/cann/ops-collections include/detail/open_addressing/open_addressing_ref_impl.h (2026-08-26; https://gitcode.com/cann/ops-collections/blob/master/include/detail/open_addressing/open_addressing_ref_impl.h)
+
+Distilled from: more-operator-libraries:coll-spin-wait-needs-volatile-gm-load

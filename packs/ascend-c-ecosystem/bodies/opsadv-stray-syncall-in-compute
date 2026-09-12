@@ -1,0 +1,4 @@
+Evidence:
+- gitee.com/ascend/cann-ops-adv 95b5d15b3e (2025-05-30; https://gitee.com/ascend/cann-ops-adv/commit/95b5d15b3e98d33bd647d9ba6fb89ee84268a27a)
+
+Distilled from: samples-and-community:opsadv-stray-syncall-in-compute

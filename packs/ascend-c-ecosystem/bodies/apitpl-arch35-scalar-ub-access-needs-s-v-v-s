@@ -1,0 +1,40 @@
+Pattern:
+
+```cpp
+tmp.SetValue(0, seed);                                   // PIPE_S writes UB
+SetFlag<HardEvent::S_V>(e0); WaitFlag<HardEvent::S_V>(e0);
+Exp(dst, tmp, n);                                        // PIPE_V reads it
+SetFlag<HardEvent::V_S>(e1); WaitFlag<HardEvent::V_S>(e1);
+float r = dst.GetValue(0);                               // PIPE_S reads the result
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit impl/basic_api/dav_3510/kernel_operator_vec_binary_scalar_impl.h:95-130 (2026-08-21; https://gitcode.com/cann/asc-devkit/blob/master/impl/basic_api/dav_3510/kernel_operator_vec_binary_scalar_impl.h)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/key_features.md (2026-08-21; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/key_features.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/intra_core_sync_overview.md (2026-09-08; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/intra_core_sync_overview.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/data_structures/LocalTensor/SetValue.md (2026-08-31; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/data_structures/LocalTensor/SetValue.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/compilation_and_execution/operator_compilation/ai_core_operator_compilation.md (2026-09-08; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/compilation_and_execution/operator_compilation/ai_core_operator_compilation.md)
+- gitee.com/ascend/ascendc-api-adv impl/normalization/layernorm/layernorm_common_impl.h:203-255 (2025-10-16; https://gitee.com/ascend/ascendc-api-adv/blob/master/impl/normalization/layernorm/layernorm_common_impl.h)
+- gitee.com/ascend/ascendc-api-adv impl/normalization/groupnorm/groupnorm_common_impl.h:55-70 (2025-04-01; https://gitee.com/ascend/ascendc-api-adv/blob/master/impl/normalization/groupnorm/groupnorm_common_impl.h)
+- gitcode.com/cann/asc-devkit impl/adv_api/detail/activation/softmax/regbase/3510/softmax_impl.h:1570-1600 (2026-08-28; https://gitcode.com/cann/asc-devkit/blob/master/impl/adv_api/detail/activation/softmax/regbase/3510/softmax_impl.h)
+- gitee.com/ascend/ascendc-api-adv 49174cf (2025-07-22; https://gitee.com/ascend/ascendc-api-adv/commit/49174cfe4dd1e111dd1a0b8c7cb3f330279f4335)
+- gitee.com/ascend/ascendc-api-adv 3060ede (2025-08-25; https://gitee.com/ascend/ascendc-api-adv/commit/3060edef02da7bef5a03555fd0dc43ed5530a1b6)
+- gitee.com/ascend/ascendc-api-adv impl/index/arithprogression/arithprogression_common_impl.h:20-60 (2025-08-25; https://gitee.com/ascend/ascendc-api-adv/blob/master/impl/index/arithprogression/arithprogression_common_impl.h)
+- gitee.com/ascend/ascendc-api-adv 49174cfe4dd1e111dd1a0b8c7cb3f330279f4335 (2025-07-22; https://gitee.com/ascend/ascendc-api-adv/commit/49174cfe4dd1e111dd1a0b8c7cb3f330279f4335)
+- gitee.com/ascend/ascendc-api-adv 3060edef02da7bef5a03555fd0dc43ed5530a1b6 (2025-08-25; https://gitee.com/ascend/ascendc-api-adv/commit/3060edef02da7bef5a03555fd0dc43ed5530a1b6)
+- gitee.com/ascend/ascendc-api-adv impl/index/arithprogression/arithprogression_common_impl.h:60-120 (2025-08-25; https://gitee.com/ascend/ascendc-api-adv/blob/master/impl/index/arithprogression/arithprogression_common_impl.h)
+- gitee.com/ascend/ascendc-api-adv impl/normalization/rmsnorm/rmsnorm_common_impl.h:105-122 (2024-10-10; https://gitee.com/ascend/ascendc-api-adv/blob/master/impl/normalization/rmsnorm/rmsnorm_common_impl.h)
+- gitcode.com/cann/asc-devkit impl/adv_api/detail/index/arithprogression/arithprogression_common_impl.h (2026-06-30; https://gitcode.com/cann/asc-devkit/blob/master/impl/adv_api/detail/index/arithprogression/arithprogression_common_impl.h)
+- gitee.com/ascend/cann-ops src/norm/rms_norm_grad/op_kernel/rms_norm_grad_split_d_high_precision.h (2025-09-01; https://gitee.com/ascend/cann-ops/blob/master/src/norm/rms_norm_grad/op_kernel/rms_norm_grad_split_d_high_precision.h)
+- gitee.com/ascend/cann-ops src/norm/layer_norm_grad_v3/op_kernel/layer_norm_grad_v3_single_read.h (2025-09-05; https://gitee.com/ascend/cann-ops/blob/master/src/norm/layer_norm_grad_v3/op_kernel/layer_norm_grad_v3_single_read.h)
+- gitee.com/ascend/cann-ops src/math/pre_layer_norm/op_kernel/pre_layer_norm.cpp (2025-05-09; https://gitee.com/ascend/cann-ops/blob/master/src/math/pre_layer_norm/op_kernel/pre_layer_norm.cpp)
+- gitee.com/ascend/cann-ops src/math/moe_soft_max_topk/op_kernel/moe_soft_max_topk.cpp (2025-05-09; https://gitee.com/ascend/cann-ops/blob/master/src/math/moe_soft_max_topk/op_kernel/moe_soft_max_topk.cpp)
+- gitee.com/ascend/cann-ops c8fc233a21930ea5fad04d4e0f1ad15314519015 (2025-09-01; https://gitee.com/ascend/cann-ops/commit/c8fc233a21930ea5fad04d4e0f1ad15314519015)
+- gitcode.com/cann/ops-nn 366a307b3513a27ee66bf9e23ded18638196073d (2026-08-10; https://gitcode.com/cann/ops-nn/commit/366a307b3513a27ee66bf9e23ded18638196073d)
+- gitcode.com/cann/ops-nn 9d625220558bc13dd95760fb7867c08346e04365 (2026-03-26; https://gitcode.com/cann/ops-nn/commit/9d625220558bc13dd95760fb7867c08346e04365)
+- gitcode.com/cann/ops-nn 5ae876f3e2503c79f4105d6e52da2ba2cbb0b58a (2026-03-19; https://gitcode.com/cann/ops-nn/commit/5ae876f3e2503c79f4105d6e52da2ba2cbb0b58a)
+- cann/ops-math 580bcbbaf7fedd101b999ee7e23d24da5301cc3b (2026-08-24; https://gitcode.com/cann/ops-math/commit/580bcbbaf7fedd101b999ee7e23d24da5301cc3b)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/03-20-ApplyAdagradD/HPC+AI/apply_adagrad_d/op_kernel/apply_adagrad_d.h (2026-05-21; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/03-20-ApplyAdagradD/HPC+AI/apply_adagrad_d/op_kernel/apply_adagrad_d.h)
+- gitcode.com/cann/cann-ops-competitions 11ebe68 (2026-05-21; https://gitcode.com/cann/cann-ops-competitions/commit/11ebe68)
+
+Distilled from: api-and-templates:advapi-getvalue-after-vector-write-needs-v-s, api-and-templates:advapi-scalar-setvalue-loop-needs-v-s-before-and-s-v-after, api-and-templates:apitpl-arch35-scalar-ub-access-needs-s-v-v-s, competitions:comp-case-scalar-read-of-vector-cast-result-without-sync, ops-math-cv:scalar-write-then-vector-read-needs-s-v, ops-nn:nn-a35-vector-scalar-ub-race-needs-v-s-s-v-events, ops-nn:nn-sync-vector-to-scalar-read-needs-v-s, samples-and-community:cannops-auto-sync-reliant-scalar-reads, samples-and-community:cannops-vendor-v-s-s-v-bracket-around-scalar-access

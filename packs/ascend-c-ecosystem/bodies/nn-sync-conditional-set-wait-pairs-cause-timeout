@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+// before: if (ni>0 && idx<BUFFER_NUM) Wait...; if (idx>=BUFFER_NUM) Wait...; if (...) Set...
+uint32_t b = basicBlockIdx % BUFFER_NUM;
+SetFlag<HardEvent::MTE3_MTE2>(MTE3_MTE2_EVENT + b);
+WaitFlag<HardEvent::MTE3_MTE2>(MTE3_MTE2_EVENT + b);
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn 1fbb1d5fd929381747438eb99ea501b54acf02ec (2026-03-11; https://gitcode.com/cann/ops-nn/commit/1fbb1d5fd929381747438eb99ea501b54acf02ec)
+
+Distilled from: ops-nn:nn-sync-conditional-set-wait-pairs-cause-timeout

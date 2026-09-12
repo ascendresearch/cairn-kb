@@ -1,0 +1,24 @@
+Pattern:
+
+```cpp
+// 910B source
+#if defined(__CCE_AICORE__) && __CCE_AICORE__ == 220
+  ComputeBf16(...);
+#endif
+// dav-3510 port: no guard, bf16 is native
+ComputeBf16(...);
+// half -> float scalar: convert with Cast/Reg::Cast, not ToFloat<half>
+```
+
+Why: A copied guard is the cheapest way for a model that learned from 910B samples to ship a kernel whose bf16 branch is dead code on 950; nothing fails at build time. The vendor's finalize critic greps arch35/ sources for the 3003/3113 guard and blocks. Complements apitpl-arch35-compile-target-and-arch-macro (which gives the --npu-arch/__NPU_ARCH__ values) with the stale-guard failure.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/hardware/target/ascend950pr.md@662d5364 (2026-08-05; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/hardware/target/ascend950pr.md)
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/target/ascendc/migration/_SOURCE_SKILL.md@662d5364 (2026-08-05; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/target/ascendc/migration/_SOURCE_SKILL.md)
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/skills/aog-self-critic/SKILL.md@e31ba54a (2026-07-30; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/skills/aog-self-critic/SKILL.md)
+- gitcode.com/cann/cannbot-skills ops/npu-arch/SKILL.md@5c843b8a (2026-05-14; https://gitcode.com/cann/cannbot-skills/blob/master/ops/npu-arch/SKILL.md)
+- gitee.com/ascend/cann-ops src/norm/rms_norm/op_kernel/reduce_common.h (2025-09-08; https://gitee.com/ascend/cann-ops/blob/master/src/norm/rms_norm/op_kernel/reduce_common.h)
+- gitee.com/ascend/cann-ops c8fc233a21930ea5fad04d4e0f1ad15314519015 (2025-09-01; https://gitee.com/ascend/cann-ops/commit/c8fc233a21930ea5fad04d4e0f1ad15314519015)
+- gitee.com/ascend/cann-ops b5de338d1a99fa69d73a72bc1b2134afcc852a80 (2025-09-08; https://gitee.com/ascend/cann-ops/commit/b5de338d1a99fa69d73a72bc1b2134afcc852a80)
+
+Distilled from: cannbot-skills:cbs-a5-v220-guards-false-on-arch35, samples-and-community:cannops-220-guarded-fast-paths-need-porting-review

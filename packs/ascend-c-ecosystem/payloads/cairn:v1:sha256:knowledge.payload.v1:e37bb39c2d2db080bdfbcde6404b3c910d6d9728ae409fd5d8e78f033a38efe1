@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+AscendC::FixpipeParamsArch3510<AscendC::CO2Layout::NZ> p;
+p.mSize = baseM; p.nSize = CeilAlign(baseN, c0Size);
+p.srcStride = CeilAlign(baseM, CUBE_BLOCK);
+p.dstStride = baseM * c0Size;   // 2201 V220: baseM*c0Size*sizeof(T)/32 (32 B units)
+AscendC::Fixpipe<outT, l0cT, AscendC::CFG_NZ>(cGM, cL0C, p);
+```
+
+Why: The hardware fractal and Fixpipe register definitions changed.
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/guide/cross_gen_migration_guide/3510_arch_migration/2201_to_3510_guide/basic_api_migration.md (2026-09-07; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/cross_gen_migration_guide/3510_arch_migration/2201_to_3510_guide/basic_api_migration.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/cross_gen_migration_guide/3510_arch_migration/2201_to_3510_arch_changes.md (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/cross_gen_migration_guide/3510_arch_migration/2201_to_3510_arch_changes.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/cross_gen_migration_guide/instructions_for_new_features/3510_new_features.md (2026-09-02; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/cross_gen_migration_guide/instructions_for_new_features/3510_new_features.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/cross_gen_migration_guide/3510_arch_migration/2201_to_3510_guide/advanced_api_migration.md (2026-08-17; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/cross_gen_migration_guide/3510_arch_migration/2201_to_3510_guide/advanced_api_migration.md)
+- gitcode.com/cann/asc-devkit 43d83a92f572bcff04625cb2f0f9524fbae0aa0c (2026-04-08; https://gitcode.com/cann/asc-devkit/commit/43d83a92f572bcff04625cb2f0f9524fbae0aa0c)
+- gitcode.com/cann/asc-devkit 4f12fb6649baf061d8090cfc4b3fa852a0023c25 (2026-03-25; https://gitcode.com/cann/asc-devkit/commit/4f12fb6649baf061d8090cfc4b3fa852a0023c25)
+
+Distilled from: api-and-templates:apitpl-arch35-cube-l0a-nz-and-fixpipe-units

@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+Mul(y, x, x, n);            // x^2
+Mul(y, y, x, n);            // x^3
+Muls(y, y, 0.044715f, n);
+Add(y, x, y, n);            // x + 0.044715x^3
+Muls(y, y, -1.595769f, n);  // -2*sqrt(2/pi)*(...)
+Exp(y, y, n);
+Adds(y, y, 1.0f, n);
+Div(y, x, y, n);            // x / (1 + e^...)
+```
+
+Why: sigmoid(2u) needs one Exp and one Div, where the tanh form needs an Exp, two Adds and a Div plus the outer 0.5*x*(1+...).
+
+Evidence:
+- gitcode.com/cann/asc-devkit examples/01_simd_cpp_api/05_best_practices/02_reg_compute/gelu_high_performance/README.md:61-139 (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/examples/01_simd_cpp_api/05_best_practices/02_reg_compute/gelu_high_performance/README.md)
+- gitcode.com/cann/asc-devkit tags v9.1.0, v9.1.1 (git ls-tree) (2026-09-11; https://gitcode.com/cann/asc-devkit/tags/v9.1.0)
+
+Distilled from: api-and-templates:advapi-950-simplify-formula-fewer-instructions-and-buffers

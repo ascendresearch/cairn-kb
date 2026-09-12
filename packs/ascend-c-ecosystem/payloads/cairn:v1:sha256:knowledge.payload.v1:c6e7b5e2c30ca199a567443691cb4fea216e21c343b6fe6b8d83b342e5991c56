@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+LocalTensor<int32_t> ub = stageBuf.Get<int32_t>();
+ub.SetValue(0, v);                       // scalar write to UB
+event_t e = (event_t)GetTPipePtr()->FetchEventID(HardEvent::S_MTE3);
+SetFlag<HardEvent::S_MTE3>(e); WaitFlag<HardEvent::S_MTE3>(e);
+DataCopyPad(outGm[idx], ub, DataCopyExtParams{1, sizeof(int32_t), 0, 0, 0});
+// small per-work-unit scalars: give each its own 32B-aligned GM slot (16x padded)
+```
+
+Why: Scalar GM writes go through the scalar data cache, not the MTE path, and are not guaranteed to reach GM before the kernel ends.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/target/ascendc/PLATFORM_BUGS.md@662d5364 (2026-08-05; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/target/ascendc/PLATFORM_BUGS.md)
+
+Distilled from: cannbot-skills:cbs-a5-scalar-gm-write-lost-use-ub-staging

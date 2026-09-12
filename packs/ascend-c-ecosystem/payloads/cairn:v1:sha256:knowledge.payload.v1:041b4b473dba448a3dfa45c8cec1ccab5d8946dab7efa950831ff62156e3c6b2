@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+// AIC: Mmad -> Fixpipe to GM workspace slot -> SyncAll<false>()
+// AIV: DataCopy slot -> element-wise / decay / mask -> DataCopy to next slot -> SyncAll<false>()
+// every core runs the padded loop and reaches every SyncAll, doing no work when out of range
+```
+
+Why: Route-choice evidence with numbers: the vector unit cannot approach Cube throughput on matrix products.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/ops-perf-evolution/skills/evolution-strategies/references/cards/P102_scalar_matmul_to_cv_fusion_rewrite.md@04085978 (2026-07-31; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ops-perf-evolution/skills/evolution-strategies/references/cards/P102_scalar_matmul_to_cv_fusion_rewrite.md)
+- gitcode.com/cann/cannbot-skills plugins-community/ops-perf-evolution/skills/evolution-strategies/references/cards/P103_cube_neumann_triangular_solve.md@04085978 (2026-07-31; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ops-perf-evolution/skills/evolution-strategies/references/cards/P103_cube_neumann_triangular_solve.md)
+- gitcode.com/cann/cannbot-skills plugins-community/ops-perf-evolution/skills/evolution-strategies/references/mix-cv-fusion-guide.md@04085978 (2026-07-31; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ops-perf-evolution/skills/evolution-strategies/references/mix-cv-fusion-guide.md)
+
+Distilled from: cannbot-skills:cbs-perf-matrix-emulation-needs-cube

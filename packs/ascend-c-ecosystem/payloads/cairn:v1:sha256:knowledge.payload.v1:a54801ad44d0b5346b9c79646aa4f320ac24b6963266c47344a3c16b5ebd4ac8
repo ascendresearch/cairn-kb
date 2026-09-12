@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+export ASCEND_DUMP_SCENE=aic_err_norm_dump   # brief | norm | detail (A2/A3 per docs)
+export ASCEND_DUMP_PATH=$PWD/aic_dump
+./run_kernel   # on fault: extra-info/data-dump/<dev>/exception_info.<stream>.<task>.<ts>
+```
+
+Evidence:
+- gitcode.com/cann/docs docs/zh/env-vars/ASCEND_DUMP_SCENE.md:5-42 @96217e9 (2026-08-06; https://gitcode.com/cann/docs/blob/master/docs/zh/env-vars/ASCEND_DUMP_SCENE.md#L5)
+- gitcode.com/cann/docs docs/zh/env-vars/NPU_COLLECT_PATH.md:5-30 @0eadb61 (2026-08-13; https://gitcode.com/cann/docs/blob/master/docs/zh/env-vars/NPU_COLLECT_PATH.md#L5)
+- gitcode.com/cann/docs docs/zh/env-vars/ASCEND_DUMP_PATH.md:5-26 @96217e9 (2026-08-06; https://gitcode.com/cann/docs/blob/master/docs/zh/env-vars/ASCEND_DUMP_PATH.md#L5)
+- gitcode.com/cann/docs docs/zh/troubleshooting/collect_ai_core_error_info.md:30 @c083323 (2026-09-02; https://gitcode.com/cann/docs/blob/master/docs/zh/troubleshooting/collect_ai_core_error_info.md#L30)
+
+Distilled from: tools-and-tests:tt-docs-exception-dump-controls-and-950-limit

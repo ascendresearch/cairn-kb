@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+for (int i = 0; i < 2; ++i) ev[i] = GetTPipePtr()->AllocEventID<HardEvent::MTE2_V>();
+const uint32_t slot = loopIdx & (BUF_NUM - 1);        // one root for flag and buffer
+DataCopy(bufIn[slot * tile], xGm[off], tile);
+SetFlag<HardEvent::MTE2_V>(ev[slot]);
+WaitFlag<HardEvent::MTE2_V>(ev[slot]);
+Exp(bufOut[slot * tile], bufIn[slot * tile], tile);
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-sync-audit/references/sync-checklist.md@9ccbab70 (2026-08-27; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-sync-audit/references/sync-checklist.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-sync-audit/references/examples/sync14_output_bundle_index.cpp@9ccbab70 (2026-08-27; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-sync-audit/references/examples/sync14_output_bundle_index.cpp)
+- gitcode.com/cann/cannbot-skills ops/ascendc-sync-audit/data/README.md@9ccbab70 (2026-08-27; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-sync-audit/data/README.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-transformer.jsonl@1f6b39bf (2026-09-03; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-transformer.jsonl)
+
+Distilled from: cannbot-skills:cbs-flag-index-and-buffer-index-share-one-root, cannbot-skills:cbs-event-id-pingpong-parity-and-pool-collision

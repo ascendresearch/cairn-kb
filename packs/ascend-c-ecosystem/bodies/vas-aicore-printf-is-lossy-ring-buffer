@@ -1,0 +1,6 @@
+Why: Without it, lost output can be mistaken for control flow while debugging a vector kernel.
+
+Evidence:
+- gitcode.com/cann/asc-devkit .agent/skills/asc-ar-dev/references/04_debug_dump.md (2026-08-17; https://gitcode.com/cann/asc-devkit/blob/639b2b5c1031188107d23d785d52b935f1b4f13b/.agent/skills/asc-ar-dev/references/04_debug_dump.md)
+
+Distilled from: vendor-agent-skills:vas-aicore-printf-is-lossy-ring-buffer

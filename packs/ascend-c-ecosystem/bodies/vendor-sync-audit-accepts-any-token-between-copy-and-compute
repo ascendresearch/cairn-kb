@@ -1,0 +1,8 @@
+Why: Token presence is not ordering: a token orders only the pair of pipes it names.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-sync-audit/scripts/sync_audit.py:_check_load_compute, _has_sync_between@9ccbab70 (the claim: SYNC-02 rule; checklist sync-checklist.md:75-81 has no S->V or V->S row)
+- reproduction cannbot-skills group, reproductions run 2026-09-11 on a scratch copy (failure 2 (PipeBarrier<PIPE_MTE2>) gave no finding; a wrong-direction V_MTE3 gave zero findings; failure 1 flagged only the GetValue, with the wrong PIPE_V advice)
+- reproduction 2026-09-12 re-check, sync_audit.py @9ccbab70 (identical to HEAD) on .cpp copies (arm A: 2x SYNC-02 (correct); arm D PIPE_MTE2 only: nothing (miss); arm E, correct on device: 2x SYNC-04 and 2x SYNC-01 (false positives on the loop-carried wait and the drain); arm P PIPE_ALL: 3x SYNC-09 perf only (correct); DataCopy+PIPE_MTE2+vector: nothing (miss); V_MTE3 where MTE2_V is needed: nothing (miss); SetValue loop+Muls+GetValue: 1x SYNC-02 at GetValue with PIPE_V advice, S->V not flagged)
+
+Distilled from: central:refuted-claims:vendor-sync-detector-accepts-any-sync-token

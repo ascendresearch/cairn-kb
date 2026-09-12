@@ -1,0 +1,22 @@
+Pattern:
+
+```cpp
+// op_host/<op>_def.cpp
+OpAICoreConfig cfg;
+cfg.DynamicCompileStaticFlag(true).DynamicShapeSupportFlag(true)
+   .ExtendCfgInfo("opFile.value", "mhc_pre_sinkhorn_apt");
+this->AICore().AddConfig("ascend950", cfg);
+// op_kernel/<op>_apt.cpp
+#include "arch35/rotary_position_embedding_ab.h"
+if (TILING_KEY_IS(TILING_KEY_AB)) { ... op.Init(...); op.Process(); }
+```
+
+Why: The A2/A3 kernel (arch22 or root op_kernel) and the 950 kernel are separate sources compiled per SoC. When debugging on 950, first confirm which file the 950 build actually compiles; a fix in arch22 does not reach 950.
+
+Evidence:
+- gitcode.com/cann/ops-transformer mhc/mhc_pre_sinkhorn/op_host/mhc_pre_sinkhorn_def.cpp (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/mhc/mhc_pre_sinkhorn/op_host/mhc_pre_sinkhorn_def.cpp)
+- gitcode.com/cann/ops-transformer posembedding/rotary_position_embedding/op_kernel/rotary_position_embedding_apt.cpp (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/posembedding/rotary_position_embedding/op_kernel/rotary_position_embedding_apt.cpp)
+- gitcode.com/cann/ops-transformer docs/zh/develop/aicore_develop_guide.md (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/docs/zh/develop/aicore_develop_guide.md)
+- gitcode.com/cann/ops-transformer build.sh (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/build.sh)
+
+Distilled from: ops-transformer:ot-a35-how-arch35-code-is-selected

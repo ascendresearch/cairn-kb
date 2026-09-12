@@ -1,0 +1,7 @@
+Why: Cairn's reference is a CUDA kernel; whether it reads C when beta is 0 (cuBLAS does not) decides the right behaviour. Special-value semantics must be copied from the reference.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-12-aclsparseSpMM-A2A3/2501_91839129/docs/design.md (2026-09-02; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-12-aclsparseSpMM-A2A3/2501_91839129/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-13-aclsparseSpMM-950/Gaomuer/docs/design.md (2026-08-26; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-13-aclsparseSpMM-950/Gaomuer/docs/design.md)
+
+Distilled from: competitions:comp-case-beta-zero-shortcut-breaks-nan-propagation

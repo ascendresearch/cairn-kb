@@ -1,0 +1,6 @@
+Why: A golden is also code; hand-written dtype conversions in the reference are a common source of 1-ULP noise. Validating the helper against the native conversion is cheap.
+
+Evidence:
+- gitcode.com/cann/ops-sparse 77527c9 (2026-07-08; https://gitcode.com/cann/ops-sparse/commit/77527c9)
+
+Distilled from: more-operator-libraries:sparse-test-golden-fp16-conversion-must-round-to-nearest-even

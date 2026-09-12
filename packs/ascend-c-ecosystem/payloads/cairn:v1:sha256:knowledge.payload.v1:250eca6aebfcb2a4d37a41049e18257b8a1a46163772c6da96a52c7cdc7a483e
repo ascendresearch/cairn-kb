@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+auto l0cLayout = Te::MakeFrameLayout<Te::NZLayoutPtn, Std::Int<16>>(curM, curN);   // C0 = 16 even for fp32
+auto aL0Layout = Te::MakeFrameLayout<Te::NZLayoutPtn, Te::LayoutTraitDefault<T>>(curM, curK);
+auto bL0Layout = Te::MakeFrameLayout<Te::ZNLayoutPtn, Te::LayoutTraitDefault<T>>(curK, curN);
+auto l0c = Te::MakeTensor(Te::MakeMemPtr<Te::Location::L0C, float>(0), l0cLayout);
+```
+
+Why: A wrong layout or C0 gives silently wrong numbers; nothing in the Mmad signature says which layout each buffer needs.
+
+Evidence:
+- ascend-factory reference/cuda-matmul-te/mm_te.PROVEN.asc (2026-07-24; file:///data/projects/ascend-factory/reference/cuda-matmul-te/mm_te.PROVEN.asc)
+- ascend-factory kb/t1/ascend950pr.jsonl#cuda-matmul-te-correct (2026-07-24; file:///data/projects/ascend-factory/kb/t1/ascend950pr.jsonl)
+- ascend-factory-work/ports/cuda-matmul 776df04 (2026-07-24; git:/data/projects/ascend-factory-work/ports/cuda-matmul@776df04)
+
+Distilled from: ascend-factory:te-gemm-layout-conventions

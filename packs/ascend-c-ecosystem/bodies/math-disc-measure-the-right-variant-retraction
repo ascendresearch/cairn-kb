@@ -1,0 +1,7 @@
+Why: A missing optimisation in a prototype silently becomes a claim about the design.
+
+Evidence:
+- gitcode.com/cann/ops-math issue 3024 (2026-09-03; https://gitcode.com/cann/ops-math/issues/3024)
+- gitcode.com/cann/ops-math merge_requests 5442 (2026-09-08; https://gitcode.com/cann/ops-math/merge_requests/5442)
+
+Distilled from: discussions-math-catlass:math-disc-measure-the-right-variant-retraction

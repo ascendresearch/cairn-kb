@@ -1,0 +1,7 @@
+Why: Each separate operator pays a launch and a full read and write of the data; one pass pays both once.
+
+Evidence:
+- vllm-project/vllm-ascend 79803932e (2026-02-03; https://github.com/vllm-project/vllm-ascend/commit/79803932e)
+- vllm-project/vllm-ascend PR #6366 (2026-02-03; https://github.com/vllm-project/vllm-ascend/pull/6366)
+
+Distilled from: model-adaptation:fuse-per-layer-load-transpose-store-into-one-kernel-7ms-to-0p24ms

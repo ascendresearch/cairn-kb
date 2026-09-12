@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+// rowMax laid out as [M][8] floats (one 32-byte block per row)
+WholeReduceMax(red, src, K, M, 1, 1, K / 8, ReduceOrder::ORDER_ONLY_VALUE);
+Brcb(rowMax, red, (M + 7) / 8, {1, 8});    // broadcast each value to a block
+// offset of row r: r * 8
+```
+
+Evidence:
+- gitee.com/ascend/ascendc-api-adv 7643b67 (2025-03-25; https://gitee.com/ascend/ascendc-api-adv/commit/7643b67971c5529139e1b65573fb5d6d9fa8abbc)
+- gitee.com/ascend/ascendc-api-adv impl/activation/softmax/regbase/v300/softmax_common_impl.h:1-120 (2025-02-15; https://gitee.com/ascend/ascendc-api-adv/blob/master/impl/activation/softmax/regbase/v300/softmax_common_impl.h)
+
+Distilled from: api-and-templates:advapi-row-reduction-results-occupy-one-32b-block-per-row

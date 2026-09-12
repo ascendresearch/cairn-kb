@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+uint32_t per = T / C, rem = T % C;
+uint32_t num   = per + (id < rem ? 1 : 0);
+uint32_t start = id * per + (id < rem ? id : rem);
+if (num == 0) return;   // idle core exits before any alloc or copy
+```
+
+Why: Kernel time is the slowest core's time; a last-core remainder can add up to C - 1 extra units to one core.
+
+Evidence:
+- gitcode.com/cann/ops-transformer 2a7daf5996 (2026-08-11; https://gitcode.com/cann/ops-transformer/commit/2a7daf5996a1488dcaf3e78acd93a2832012cb3c)
+- gitcode.com/cann/ops-transformer posembedding/und_gen_qkv_rms_norm_rope_cache/op_kernel/arch35/und_gen_qkv_rms_norm_rope_cache_regbase.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/posembedding/und_gen_qkv_rms_norm_rope_cache/op_kernel/arch35/und_gen_qkv_rms_norm_rope_cache_regbase.h)
+- github.com/sgl-project/sgl-kernel-npu PR #442 review comment on csrc/apply_token_bitmask/op_kernel/apply_token_bitmask.cpp (2026-04-28; https://github.com/sgl-project/sgl-kernel-npu/pull/442#discussion_r3155161237)
+- github.com/sgl-project/sgl-kernel-npu 1020b1d6b6 (2026-04-30; https://github.com/sgl-project/sgl-kernel-npu/commit/1020b1d6b6bb43b715669bab531da7189cfabb8e)
+
+Distilled from: ops-transformer:ot-fact-remainder-core-split, discussions-model-and-community:remainder-rows-dumped-on-last-core-serialises-the-kernel

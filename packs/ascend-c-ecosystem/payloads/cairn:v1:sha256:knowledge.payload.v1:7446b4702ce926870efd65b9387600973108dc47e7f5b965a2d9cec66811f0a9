@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+// keep every tile dimension 32-byte aligned before choosing a K split
+using L1TileShape = GemmShape<128, 256, 256>;    // correct
+// using L1TileShape = GemmShape<128, 256, 16>;  // single K fractal -> srcStride 0, wrong
+```
+
+Why: The constraint is a property of the fractal move instruction, not of the algorithm, so it cannot be found by reading the GEMM loop.
+
+Evidence:
+- gitcode.com/cann/catlass issue 61 (2025-12-22; https://gitcode.com/cann/catlass/issues/61)
+- gitcode.com/cann/catlass issue 46 (2025-12-08; https://gitcode.com/cann/catlass/issues/46)
+- gitcode.com/cann/catlass 0d592a71 (2026-01-04; https://gitcode.com/cann/catlass/pull/422)
+- gitcode.com/cann/catlass include/catlass/gemm/tile/copy_l1_to_l0b.hpp (2025-12-22; https://gitcode.com/cann/catlass/blob/master/include/catlass/gemm/tile/copy_l1_to_l0b.hpp)
+
+Distilled from: discussions-math-catlass:catlass-disc-l1-to-l0b-int8-fractal-32b-tile-rule

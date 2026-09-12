@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+for (int i = 0; i < k; ++i) buf.SetValue(i, v[i]);   // PIPE_S
+SetFlag<HardEvent::S_V>(id); WaitFlag<HardEvent::S_V>(id);
+VectorOp(out, buf, n);                                // PIPE_V
+SetFlag<HardEvent::V_S>(id); WaitFlag<HardEvent::V_S>(id);
+float r = out.GetValue(0);                            // PIPE_S
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/key_features.md:131-145 (2026-08-21; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/key_features.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/key_features.md:178-206 (2026-08-21; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/key_features.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/technical_appendix/concepts_and_terms/memory_access/scalar_read_write.md:55-75 (2026-08-18; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/technical_appendix/concepts_and_terms/memory_access/scalar_read_write.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/compilation_and_execution/operator_compilation/ai_core_operator_compilation.md:121-122 (2026-09-08; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/compilation_and_execution/operator_compilation/ai_core_operator_compilation.md)
+
+Distilled from: api-and-templates:sync-cce-auto-sync-preconditions

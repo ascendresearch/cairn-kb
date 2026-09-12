@@ -1,0 +1,7 @@
+Why: Naive sum-of-squares norms under/overflow at modest magnitudes; BLAS nrm2 scales by the running maximum for this reason. A branch on norm == 0 turns the numerical issue into a control-flow difference against a float64 oracle.
+
+Evidence:
+- gitcode.com/cann/ops-multimodal-fusion docs/zh/operators/c2_lars.md (2026-07-30; https://gitcode.com/cann/ops-multimodal-fusion/blob/master/docs/zh/operators/c2_lars.md)
+- gitcode.com/cann/ops-multimodal-fusion 4b9bff2 (2026-07-30; https://gitcode.com/cann/ops-multimodal-fusion/commit/4b9bff297311e4902baf5c2adfb071a47d07d2e7)
+
+Distilled from: more-operator-libraries:mmf-l2-norm-sum-of-squares-underflow-branch

@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+Arange(idxReg, 0);   // src = (idx / (repeats*cp)) * cp + idx % cp, all in registers
+for (uint16_t b = 0; b < fullBatches; b++) {
+  DataCopyGather(vDst, xInUb, srcIdx, maskFull);
+  DataCopyUnAlign<T, PostLiteral::POST_MODE_UPDATE>(xOutUb, vDst, uOut, fullOutElems);
+  Adds(srcIdx, srcIdx, offsetStep, m);
+}
+DataCopyUnAlignPost(xOutUb, uOut, 0);
+```
+
+Why: A register gather fills a whole vector register per instruction, whereas the per-element copy uses 1/64 of it.
+
+Evidence:
+- gitcode.com/cann/ops-nn 4fb47e657566b6862f5191b1cc893d2b1622bdbc (2026-07-08; https://gitcode.com/cann/ops-nn/commit/4fb47e657566b6862f5191b1cc893d2b1622bdbc)
+
+Distilled from: ops-nn:nn-perf-gather-instead-of-per-element-unaligned-copy

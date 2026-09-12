@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+SetDeqScale(static_cast<half>(1.0f));   // before an int32 -> half Cast
+Cast(dstHalf, srcInt32, roundMode, n);    // round mode per the Cast dtype table
+// alternative without deq state: int32 -> float, then float -> half
+```
+
+Why: Not in the merged corpus. A port that casts int32 to half directly can pick up whatever deq scale is currently set. Example: refined/ops-math.jsonl row 16, 1040996d151d_353_5 (ops-math PR 353, experimental cast_v2.h, 2025-12-18).
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-math.jsonl@1f6b39bf (2026-09-03; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-math.jsonl)
+
+Distilled from: cannbot-skills:cbs-cast-int32-to-half-needs-deqscale

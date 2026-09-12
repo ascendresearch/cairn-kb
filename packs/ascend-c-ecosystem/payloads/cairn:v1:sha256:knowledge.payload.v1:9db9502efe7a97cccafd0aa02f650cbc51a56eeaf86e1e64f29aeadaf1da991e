@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+// every GM view gets the length of the tensor it points at
+xGm.SetGlobalBuffer((__gm__ T*)x, xElems);          // not yElems
+yGm.SetGlobalBuffer((__gm__ T*)y, yElems);
+InitOutput<T>(yGm, min(fillElems, yElems), 0);      // never larger than y
+uint32_t blocks = min(ubBudgetBlocks, blockNum);    // host tiling
+// test shapes where sibling dims differ (M != N) and dims equal 1
+```
+
+Why: The 950's MTE enforces the allocation bounds that earlier generations silently ignored.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/target/ascendc/ERROR_CORRECTIONS.md@662d5364 (2026-08-05; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/target/ascendc/ERROR_CORRECTIONS.md)
+
+Distilled from: cannbot-skills:cbs-950-traps-gm-overrun-910b-tolerated

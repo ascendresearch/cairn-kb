@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+# check before blaming the kernel: the host g++ and libstdc++ headers the compiler will use
+g++ --version && echo '#include <cstdint>' | g++ -x c++ -fsyntax-only -
+```
+
+Why: Environment faults surface as compile errors inside vendor headers, which is a misleading place to start.
+
+Evidence:
+- gitee.com/ascend/samples issue ICWQ4R (2025-09-06; https://gitee.com/ascend/samples/issues/ICWQ4R)
+- gitee.com/ascend/samples issue ICWQ51 (2025-09-06; https://gitee.com/ascend/samples/issues/ICWQ51)
+- gitee.com/ascend/samples issue IAMWMC (2024-08-27; https://gitee.com/ascend/samples/issues/IAMWMC)
+- github.com/vllm-project/vllm-ascend issue #3135 (2025-09-24; https://github.com/vllm-project/vllm-ascend/issues/3135)
+
+Distilled from: discussions-model-and-community:cstdint-not-found-when-bisheng-lacks-host-cxx-headers

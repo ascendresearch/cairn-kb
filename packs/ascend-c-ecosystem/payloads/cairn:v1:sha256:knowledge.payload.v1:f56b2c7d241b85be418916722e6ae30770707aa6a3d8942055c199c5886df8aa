@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+- AscendC::Select(out, inLocal /*packed bits*/, posLocal, negLocal, SELMODE::VSEL_CMPMASK_SPR, nElems);
++ AscendC::Select(out, inLocal /*packed bits*/, posLocal, negLocal, SELMODE::VSEL_TENSOR_TENSOR_MODE, nElems);
+```
+
+Why: The special register holds one repeat's worth of mask; nothing advances it across repeats.
+
+Evidence:
+- gitcode.com/cann/ops-math 5d9e3417c4 (2026-07-31; https://gitcode.com/cann/ops-math/commit/5d9e3417c4)
+- gitcode.com/cann/ops-math 870d3b2c84 (2026-08-11; https://gitcode.com/cann/ops-math/commit/870d3b2c84)
+
+Distilled from: cannbot:cannbot-select-cmpmask-spr-reuses-first-mask

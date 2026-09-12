@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+static bool CanImplement(const Arguments &args) {
+    return ... &&
+        (std::is_same_v<LayoutTagB, layout::RowMajor> ||   // LayoutTagB, not LayoutB
+         std::is_same_v<LayoutTagB, layout::ColumnMajor>);
+}
+// and: make the launcher report, not return, when CanImplement is false
+```
+
+Why: Any gate that silently skips work produces zeros, and a type predicate on a template alias is an easy way to make the gate always false.
+
+Evidence:
+- gitcode.com/cann/catlass issue 262 (2026-06-18; https://gitcode.com/cann/catlass/issues/262)
+- gitcode.com/cann/catlass include/catlass/gemm/kernel/grouped_mx_matmul_slice_m_tla.hpp (2026-06-18; https://gitcode.com/cann/catlass/blob/master/include/catlass/gemm/kernel/grouped_mx_matmul_slice_m_tla.hpp)
+
+Distilled from: discussions-math-catlass:catlass-disc-canimplement-returns-silently

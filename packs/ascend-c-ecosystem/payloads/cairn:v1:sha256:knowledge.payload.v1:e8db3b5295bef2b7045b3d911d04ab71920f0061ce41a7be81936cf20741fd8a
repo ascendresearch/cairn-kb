@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+int64_t perRow = rAligned*4 + 2*rAligned*xBytes + 2*rAligned*yBytes + treeTmpPerRow;
+int64_t rowsPerPass = (ubSize - 1024) / perRow;
+if (rowsPerPass <= 0) return GRAPH_PARAM_INVALID;   // next template: recompute
+```
+
+Why: A template that assumes a whole row in UB is valid only below one row length; an explicit capability test routes larger rows to a streaming variant.
+
+Evidence:
+- gitcode.com/cann/ops-nn activation/softmax_v2/op_host/arch35/softmax_v2_ar_full_load_tiling.cpp (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/activation/softmax_v2/op_host/arch35/softmax_v2_ar_full_load_tiling.cpp)
+- gitcode.com/cann/ops-nn activation/softmax_v2/op_kernel/softmax_v2_apt.cpp (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/activation/softmax_v2/op_kernel/softmax_v2_apt.cpp)
+
+Distilled from: ops-nn:nn-softmax-template-selection-ub-budget

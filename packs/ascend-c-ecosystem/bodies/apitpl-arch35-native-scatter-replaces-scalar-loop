@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+#if defined(__NPU_ARCH__) && (__NPU_ARCH__ == 3510)
+    AscendC::Scatter(dstLocal, srcLocal, dstOffsetLocal, (uint32_t)0, count); // native on 950PR
+#else
+    for (uint32_t i = 0; i < count; ++i)                  // A2/A3: scalar fallback, byte offsets
+        dstLocal.SetValue(dstOffsetLocal.GetValue(i) / sizeof(T), srcLocal.GetValue(i));
+#endif
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit examples/01_simd_cpp_api/06_compatibility_guide/scatter/README.md (2026-07-15; https://gitcode.com/cann/asc-devkit/blob/master/examples/01_simd_cpp_api/06_compatibility_guide/scatter/README.md)
+- gitcode.com/cann/asc-devkit examples/01_simd_cpp_api/06_compatibility_guide/scatter/scatter_custom.asc:46-56 (2026-08-06; https://gitcode.com/cann/asc-devkit/blob/master/examples/01_simd_cpp_api/06_compatibility_guide/scatter/scatter_custom.asc)
+
+Distilled from: api-and-templates:apitpl-arch35-native-scatter-replaces-scalar-loop

@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+__simt_callee__ inline bool ZeroWeightSpecial(float v, float wd, float wh, float ww) {
+  return (wd == 0.0f || wh == 0.0f || ww == 0.0f) && (isinf(v) || isnan(v));
+}
+float src = fmaf(static_cast<float>(dst) + 0.5f, scale, -0.5f);   // single rounding
+src = src < 0.0f ? 0.0f : src;
+```
+
+Why: Mathematically a zero-weight neighbour contributes nothing, but IEEE arithmetic makes inf*0 NaN; frameworks that skip zero-weight taps (or index only valid neighbours) never see it.
+
+Evidence:
+- cann/ops-cv 1bdc7babd5380d3334a80457ee7c95d75d9cb8f4 (2026-07-09; https://gitcode.com/cann/ops-cv/commit/1bdc7babd5380d3334a80457ee7c95d75d9cb8f4)
+- gitcode.com/cann/ops-cv 4ff6899de4 (2026-06-27; https://gitcode.com/cann/ops-cv/commit/4ff6899de4)
+- gitcode.com/cann/ops-cv 97dbe59afc (2026-07-13; https://gitcode.com/cann/ops-cv/commit/97dbe59afc)
+
+Distilled from: ops-math-cv:inf-times-zero-weight-in-interpolation, cannbot:cannbot-interpolation-edge-clamp-and-zero-weight

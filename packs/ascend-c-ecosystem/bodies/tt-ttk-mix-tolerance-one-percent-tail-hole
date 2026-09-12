@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+bad = where(~ok)[0]
+if bad.size:
+    runs = split(bad, where(diff(bad) != 1)[0] + 1)
+    report(first=bad[0], n=bad.size, longest_run=max(map(len, runs)))
+```
+
+Evidence:
+- gitcode.com/cann/ops-test-kit ttk/core_modules/comparison/mix_tolerance.py:L53-64 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/core_modules/comparison/mix_tolerance.py)
+- gitcode.com/cann/ops-test-kit ttk/core_modules/comparison/resolve.py:L32-40 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/core_modules/comparison/resolve.py)
+
+Distilled from: tools-and-tests:tt-ttk-mix-tolerance-one-percent-tail-hole

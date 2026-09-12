@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+# CMake: set_target_properties / CMAKE_ASC_ARCHITECTURES=dav-3510
+# or script builds: -v Ascend950PR_<sku>  (never rely on the default SoC)
+# check: the build log must show --npu-arch=dav-3510 for every device TU
+```
+
+Why: The illegal instruction is decoded at the first instruction the wrong ISA does not have, so every kernel faults at the same offset regardless of its code.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/target/ascendc/PLATFORM_BUGS.md@662d5364 (2026-08-05; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/target/ascendc/PLATFORM_BUGS.md)
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/target/ascendc/ERROR_CORRECTIONS.md@662d5364 (2026-08-05; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/target/ascendc/ERROR_CORRECTIONS.md)
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/okf/runbooks/field-notes/build/pb-12-soc-version-ascend910b2-causes-507035-on-ascend950.md@662d5364 (2026-08-05; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/okf/runbooks/field-notes/build/pb-12-soc-version-ascend910b2-causes-507035-on-ascend950.md)
+
+Distilled from: cannbot-skills:cbs-a5-soc-version-mismatch-507035-illegal-instruction

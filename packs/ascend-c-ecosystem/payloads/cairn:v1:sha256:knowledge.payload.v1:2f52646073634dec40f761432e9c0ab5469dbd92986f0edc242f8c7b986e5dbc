@@ -1,0 +1,23 @@
+Pattern:
+
+```cpp
+// before: SetFlag<MTE2_V>/WaitFlag<MTE2_V> + SetFlag<V_MTE2>/WaitFlag<V_MTE2> per ping-pong event id
+// after (one mutex per UB slot):
+AscendC::Mutex::Lock<PIPE_MTE2>(xMutex);
+AscendC::DataCopyPad<float>(xLocal, xGm[off], cpIn, pad);
+AscendC::Mutex::Unlock<PIPE_MTE2>(xMutex);
+AscendC::Mutex::Lock<PIPE_V>(xMutex);
+Compute(xLocal, yLocal);
+AscendC::Mutex::Unlock<PIPE_V>(xMutex);
+```
+
+Why: A flag pair encodes one direction of one edge and needs hand-placed tokens and drains; a mutex encodes buffer ownership, so both directions, the first round and the drain follow from Lock/Unlock symmetry.
+
+Evidence:
+- gitcode.com/cann/cann-samples c313681135 (2026-08-11; https://gitcode.com/cann/cann-samples/commit/c313681135b2caf7b7f1fbed6456367947142f31)
+- gitcode.com/cann/cann-samples 8f59f1afea (2026-08-31; https://gitcode.com/cann/cann-samples/commit/8f59f1afeadad4a1e56163b9e077e6bbcb9102d6)
+- gitcode.com/cann/cann-samples 7c6094dc47 (2026-08-27; https://gitcode.com/cann/cann-samples/commit/7c6094dc472a0e2ab30204edc4449a4bc4f91039)
+- gitcode.com/cann/cann-samples merge_requests 416 (2026-08-25; https://gitcode.com/cann/cann-samples/merge_requests/416)
+- gitcode.com/cann/cann-samples Samples/2_Performance/matmul_story (2026-08-25; https://gitcode.com/cann/cann-samples/tree/master/Samples/2_Performance/matmul_story)
+
+Distilled from: samples-and-community:cannsamples-mutex-replaces-setflag-waitflag, discussions-math-catlass:samples-disc-setflag-to-mutex-conversion-rules

@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+if (!IsContiguous(kCacheRef) || !IsContiguous(vCacheRef)) {
+  OP_LOGE(ACLNN_ERR_PARAM_INVALID, "kCacheRef/vCacheRef must be contiguous ...");
+  return false;   // do NOT call l0op::Contiguous on a Ref tensor
+}
+```
+
+Why: Contiguous breaks the aliasing that in-place semantics depend on.
+
+Evidence:
+- gitcode.com/cann/ops-transformer posembedding/und_gen_qkv_rms_norm_rope_cache/op_host/op_api/aclnn_und_gen_qkv_rms_norm_rope_cache.cpp (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/posembedding/und_gen_qkv_rms_norm_rope_cache/op_host/op_api/aclnn_und_gen_qkv_rms_norm_rope_cache.cpp)
+- gitcode.com/cann/ops-transformer 2a7daf5996 (2026-08-11; https://gitcode.com/cann/ops-transformer/commit/2a7daf5996a1488dcaf3e78acd93a2832012cb3c)
+
+Distilled from: ops-transformer:ot-case-inplace-output-through-contiguous-copy

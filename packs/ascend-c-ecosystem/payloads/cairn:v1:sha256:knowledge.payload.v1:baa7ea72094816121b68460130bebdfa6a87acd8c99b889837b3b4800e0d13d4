@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+def max_full_load_a_k(L1_SIZE, L1M, L1K, L1N, stages=2, elem=2):
+    # L1Used = L1M*k*elem + L1K*L1N*stages*elem <= L1_SIZE
+    return (L1_SIZE - L1K * L1N * stages * elem) // (L1M * elem)
+```
+
+Why: Full-load-A trades K generality for fewer A reloads; beyond the bound the tile no longer fits.
+
+Evidence:
+- gitcode.com/cann/catlass issue 531 (2026-09-03; https://gitcode.com/cann/catlass/issues/531)
+- gitcode.com/cann/catlass include/catlass/arch/arch.hpp (2026-09-03; https://gitcode.com/cann/catlass/blob/master/include/catlass/arch/arch.hpp)
+
+Distilled from: discussions-math-catlass:catlass-disc-full-load-a-k-bound-from-l1

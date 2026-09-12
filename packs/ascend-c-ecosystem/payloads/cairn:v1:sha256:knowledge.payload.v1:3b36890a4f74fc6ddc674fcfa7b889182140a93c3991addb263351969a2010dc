@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+TBuf<TPosition::VECCALC> guard;
+pipe.InitBuffer(guard, kStaticRegionBytes);   // occupies [0, kStaticRegionBytes)
+pipe.InitBuffer(inQ, 2, tileBytes);          // lands after the static region
+```
+
+Why: Static and hand-placed regions are laid out outside the TPipe pool's bookkeeping.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-api-best-practices/references/api-buffer.md@aa55f948 (2026-08-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-api-best-practices/references/api-buffer.md)
+- gitcode.com/cann/asc-devkit f94e7fc9737093035d4794d11eaf38bae612c9be (2026-03-28; https://gitcode.com/cann/asc-devkit/commit/f94e7fc9737093035d4794d11eaf38bae612c9be)
+- gitcode.com/cann/asc-devkit examples/05_simd_simt_hybrid/01_trouble_shooting/simd_simt_ub_usage_limit/README.md (2026-09-11; https://gitcode.com/cann/asc-devkit/blob/master/examples/05_simd_simt_hybrid/01_trouble_shooting/simd_simt_ub_usage_limit/README.md)
+
+Distilled from: cannbot-skills:cbs-static-ub-region-guard-tbuf, api-and-templates:devkit-commits-tpipe-after-static-ub-3510

@@ -1,0 +1,11 @@
+Pattern:
+
+```cpp
+for (uint32_t a = 0; a < A; a++)
+  WholeReduceSum(dst[a], src[a * R], mask, repeats, 1, 1, repStride);
+```
+
+Evidence:
+- gitee.com/ascend/ascendc-api-adv 7420554 (2025-05-16; https://gitee.com/ascend/ascendc-api-adv/commit/7420554df94a1687d3933c6ba7a2866810eeb566)
+
+Distilled from: api-and-templates:advapi-wholereduce-per-row-src-offset-bug

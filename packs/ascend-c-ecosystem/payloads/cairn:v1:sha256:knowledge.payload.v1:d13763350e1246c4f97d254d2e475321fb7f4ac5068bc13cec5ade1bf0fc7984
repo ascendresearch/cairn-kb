@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+// avoid: using R = Bind<Vec::FusedMulAdd<float>, X1, X2, X3>;   // writes into X2's buffer
+using M = Bind<Vec::Mul<float>, X1, X2>;
+using R = Bind<Vec::Add<float>, M, X3>;          // separate dst, inputs untouched
+```
+
+Why: In-place primitives assume their input is dead after the op; broadcast reuse keeps it alive.
+
+Evidence:
+- cann/ops-math ff854701e5ed21f70fb4dc48d94baabf31207343 (2026-05-30; https://gitcode.com/cann/ops-math/commit/ff854701e5ed21f70fb4dc48d94baabf31207343)
+
+Distilled from: ops-math-cv:vec-fusedmuladd-inplace-clobbers-reused-input

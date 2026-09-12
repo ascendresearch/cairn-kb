@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+int64_t ubRemain = (int64_t)totalUb - (int64_t)fixedUb - (int64_t)blockSize * k;
+int64_t ubAlign = ubRemain / alignUnit * alignUnit;
+OP_CHECK_IF(ubAlign <= 0, OP_LOGE(ctx, "UB too small"), return ge::GRAPH_FAILED);
+uint16_t loops = (quot >= VL) ? (uint16_t)(quot / VL - 1) : 0;
+```
+
+Why: The usual arithmetic conversions apply before the assignment, so the stored signed value has already wrapped.
+
+Evidence:
+- gitcode.com/cann/ops-nn 9708049d43ed7a2fe42a01a4fce7539493829831 (2026-08-05; https://gitcode.com/cann/ops-nn/commit/9708049d43ed7a2fe42a01a4fce7539493829831)
+- gitcode.com/cann/ops-nn 8ba5c519e76d868571a4c27f288f5c81f5cd3f72 (2026-08-22; https://gitcode.com/cann/ops-nn/commit/8ba5c519e76d868571a4c27f288f5c81f5cd3f72)
+
+Distilled from: ops-nn:nn-mem-unsigned-underflow-in-tiling-and-loop-counts

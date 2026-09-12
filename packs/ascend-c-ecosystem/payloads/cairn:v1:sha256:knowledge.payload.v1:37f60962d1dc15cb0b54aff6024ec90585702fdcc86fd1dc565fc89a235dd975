@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+// host: stride of each input over the output shape, 0 where broadcast
+for (int d = 0; d < rank; ++d) aStr[d] = (aDim[d] == 1) ? 0 : aContigStr[d];
+// kernel: unravel the output index once per row, then
+// a = A[dot(coords, aStr)], b = B[dot(coords, bStr)]
+// copy contiguous last-axis runs with DataCopyPad; a stride-0 last axis is loaded once and Duplicate'd
+```
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/07-aclnnRemainderTensorTensor/jbbryant/docs/design.md (2026-09-11; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/07-aclnnRemainderTensorTensor/jbbryant/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/07-15-aclnnRemainderTensorTensor/zhanghua145/docs/design.md (2026-08-19; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/07-15-aclnnRemainderTensorTensor/zhanghua145/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/07-15-aclnnRemainderTensorTensor/anning-2026/design.md (2026-08-19; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/07-15-aclnnRemainderTensorTensor/anning-2026/design.md)
+- gitcode.com/cann/cann-ops-competitions 144ac3c (2026-07-27; https://gitcode.com/cann/cann-ops-competitions/commit/144ac3c)
+- gitcode.com/cann/ops-math issue 2895 (2026-08-27; https://gitcode.com/cann/ops-math/issues/2895)
+- gitcode.com/cann/ops-math issue 2744 (2026-08-19; https://gitcode.com/cann/ops-math/issues/2744)
+
+Distilled from: competitions:comp-case-broadcastto-materialisation-triples-peak-memory, discussions-math-catlass:math-disc-broadcast-in-kernel-by-stride

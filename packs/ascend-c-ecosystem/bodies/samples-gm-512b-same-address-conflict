@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+for (int32_t i = 0; i < loopCount; i++) {
+  int32_t tile = (i + GetBlockIdx()) % loopCount;   // cores start on different windows
+  CopyIn(tile); Compute(tile); CopyOut(tile);
+}
+```
+
+Evidence:
+- gitee.com/ascend/samples operator/ascendc/4_best_practices/15_mata_address_conflict/README.md@464b844ab5 (2025-07-16; https://gitee.com/ascend/samples/blob/master/operator/ascendc/4_best_practices/15_mata_address_conflict/README.md)
+
+Distilled from: samples-and-community:samples-gm-512b-same-address-conflict

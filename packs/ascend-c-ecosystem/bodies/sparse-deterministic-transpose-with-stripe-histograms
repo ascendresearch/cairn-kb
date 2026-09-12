@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+K1: for idx in my nnz:  asc_atomic_add(&hist[stripe(idx)*(n+1) + col[idx]], 1)
+K2: colPtr = exclusive_scan(sum over stripes of hist)
+K3: cursor[s][c] = colPtr[c] + sum_{s'<s} hist[s'][c]
+K4: one thread per stripe, idx ascending: pos = cursor[s][col[idx]]++; rowIdx[pos] = row(idx)
+```
+
+Evidence:
+- gitcode.com/cann/ops-sparse sparse/csr2csc_ex2/arch35/csr2csc_ex2_kernel.cpp:14-80 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/csr2csc_ex2/arch35/csr2csc_ex2_kernel.cpp)
+- gitcode.com/cann/ops-sparse sparse/gebsr2gebsc/arch35/gebsr2gebsc_kernel.cpp:60-85 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/gebsr2gebsc/arch35/gebsr2gebsc_kernel.cpp)
+- gitcode.com/cann/ops-sparse aa01c68 (2026-07-25; https://gitcode.com/cann/ops-sparse/commit/aa01c68)
+
+Distilled from: more-operator-libraries:sparse-deterministic-transpose-with-stripe-histograms

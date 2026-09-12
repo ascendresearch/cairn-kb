@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+ls docs/zh/ops-lib/ascendir-ops-list/ascend950_ops_list/ops/<Op>.md   # present => supported on 950
+```
+
+Why: Starting from an A2-only vendor operator wastes experiments on a path that has no 950 build.
+
+Evidence:
+- gitcode.com/cann/docs docs/zh/ops-lib/ascendir-ops-list/ascend950_ops_list/README.md:1-16 @96217e9 (2026-08-06; https://gitcode.com/cann/docs/blob/master/docs/zh/ops-lib/ascendir-ops-list/ascend950_ops_list/README.md#L1)
+- gitcode.com/cann/docs docs/zh/ops-lib/ascendir-ops-list/ascend950_ops_list/ops/SoftmaxV2.md:32-34 @96217e9 (2026-08-06; https://gitcode.com/cann/docs/blob/master/docs/zh/ops-lib/ascendir-ops-list/ascend950_ops_list/ops/SoftmaxV2.md#L32)
+- gitcode.com/cann/docs 777a89b (新增算子规格, 7,918 files) (2026-08-05; https://gitcode.com/cann/docs/commit/777a89b)
+
+Distilled from: tools-and-tests:tt-docs-950-op-catalog-delta-vs-a2

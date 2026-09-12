@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+if (iter % ratio == 0) CopyScaleToL1(scaleL1, k0, ratio * kL1);   // one larger transfer
+offset = (iter % ratio) * kL1;   // ratio*kL1 must be a whole multiple of kL1
+```
+
+Why: Fewer cores moving long contiguous runs beat more cores moving 32 B pieces.
+
+Evidence:
+- gitcode.com/cann/ops-nn !9893 (2026-09-04; https://gitcode.com/cann/ops-nn/merge_requests/9893)
+- gitcode.com/cann/ops-nn cfa80545e522 (2026-07-27; https://gitcode.com/cann/ops-nn/commit/cfa80545e52294161b3cec8504613b33d9bb812b)
+- gitcode.com/cann/cannbot-skills ops/ascendc-performance-best-practices/references/matmul/scale_coalescing_design.md@cd0d092b (2026-07-27; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-performance-best-practices/references/matmul/scale_coalescing_design.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-performance-best-practices/references/matmul/guide.md@d5e0d44b (2026-09-03; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-performance-best-practices/references/matmul/guide.md)
+
+Distilled from: discussions-ops-nn:nnd-mr-per-core-row-burst-granularity, cannbot-skills:cbs-perf-small-transfer-coalescing-matmul-950

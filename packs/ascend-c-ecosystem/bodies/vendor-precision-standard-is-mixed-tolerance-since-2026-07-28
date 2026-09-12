@@ -1,0 +1,6 @@
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ops-precision-standard/@before 31a772c8 (the claim: our staged entry ops-precision-standard-thresholds carries the old rule)
+- gitcode.com/cann/cannbot-skills catlass-op-develop rules.md:154, SKILL.md:151, precision-verification.md:22@af605910 (the claim: still presents MERE/MARE as the official standard at HEAD (2026-08-15))
+- dated-change cannbot-skills ops/ops-precision-standard/references/float_compute.md @31a772c8 (2026-07-28) (HEAD float_compute.md:46-49, FP32: rtol 2^-10, atol 2^-16, matched ratio 0.99, cap "1e-2 or 32xULP"; FP16 and BF16 stated too; integers exact; casts bitwise)
+
+Distilled from: central:refuted-claims:ops-precision-standard-mere-mare-thresholds, cannbot-skills:cbs-precision-standard-mixed-tolerance-2026-07

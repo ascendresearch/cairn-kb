@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+mTiles = CeilDiv(M, m1); nTiles = CeilDiv(N, n1);
+taskBlocks = mTiles * nTiles;   // prefer taskBlocks % aicCores == 0, or several full rounds
+```
+
+Why: The kernel ends when the busiest core ends.
+
+Evidence:
+- gitcode.com/cann/catlass docs/zh/1_Practice/11_matmul_optimization.md (2026-09-10; https://gitcode.com/cann/catlass/blob/master/docs/zh/1_Practice/11_matmul_optimization.md)
+- gitcode.com/cann/catlass docs/zh/1_Practice/others/matmul_kernels_optimization.md (2026-07-18; https://gitcode.com/cann/catlass/blob/master/docs/zh/1_Practice/others/matmul_kernels_optimization.md)
+
+Distilled from: api-and-templates:catlass-load-balance-taskblocks-numbers

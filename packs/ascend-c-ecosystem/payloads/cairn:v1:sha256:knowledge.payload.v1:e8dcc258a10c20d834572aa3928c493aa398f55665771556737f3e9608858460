@@ -1,0 +1,23 @@
+Pattern:
+
+```cpp
+// scalar retreat: one element per iteration on PIPE_S
+for (int i = 0; i < len; i++) y.SetValue(i, f(x.GetValue(i)));
+// vector formulation: whole tiles per instruction
+Compare(mask, x, zero, CMPMODE::GT, len);
+Select(y, mask, x, zero, SELMODE::VSEL_TENSOR_TENSOR_MODE, len);
+```
+
+Why: The vector unit processes 256 bytes per repeat; the scalar unit issues one load or store per element with no overlap.
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/guide/operator_practice/typical_operator_cases/simd_operator_impl/add_vector_operator/intermediate_optimization.md:11-45 (2026-08-18; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/operator_practice/typical_operator_cases/simd_operator_impl/add_vector_operator/intermediate_optimization.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/data_structures/LocalTensor/SetValue.md (2026-08-31; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/data_structures/LocalTensor/SetValue.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/02-16-ReluGradV2/HKUST复仇者/docs/self_validation_report.md (2026-06-29; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/02-16-ReluGradV2/HKUST%E5%A4%8D%E4%BB%87%E8%80%85/docs/self_validation_report.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/02-16-ReluGradV2/HKUST复仇者/docs/design.md (2026-06-29; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/02-16-ReluGradV2/HKUST%E5%A4%8D%E4%BB%87%E8%80%85/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 423bd62 (2026-06-29; https://gitcode.com/cann/cann-ops-competitions/commit/423bd62)
+- gitee.com/ascend/cann-ops src/math/gcd/op_kernel/gcd.cpp (2025-07-19; https://gitee.com/ascend/cann-ops/blob/master/src/math/gcd/op_kernel/gcd.cpp)
+- gitee.com/ascend/cann-ops src/math/gcd/docs/Gcd.md (2025-07-07; https://gitee.com/ascend/cann-ops/blob/master/src/math/gcd/docs/Gcd.md)
+- gitee.com/ascend/cann-ops src/math/heaviside/op_kernel/heaviside.cpp (2025-06-16; https://gitee.com/ascend/cann-ops/blob/master/src/math/heaviside/op_kernel/heaviside.cpp)
+
+Distilled from: api-and-templates:sync-scalar-loop-cost, competitions:comp-case-scalar-fallback-measured-hundreds-of-times-slower, samples-and-community:cannops-scalar-fallback-is-a-documented-perf-cliff

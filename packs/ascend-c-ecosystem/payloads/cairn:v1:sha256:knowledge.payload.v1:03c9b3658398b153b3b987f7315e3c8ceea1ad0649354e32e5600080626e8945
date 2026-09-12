@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+#ifdef ASCENDC_CPU_DEBUG
+    uint8_t *x = (uint8_t *)AscendC::GmAlloc(inputByteSize);
+    AscendC::SetKernelMode(KernelMode::AIV_MODE);
+    ICPU_RUN_KF(my_kernel, blockDim, x, y, tiling);
+    AscendC::GmFree((void *)x);
+#else
+    // aclrtMalloc / aclrtMemcpy / my_kernel<<<blockDim, nullptr, stream>>>(...)
+#endif
+```
+
+Why: The CPU twin runs each core as a host thread with the same intrinsics, so a debugger can be used before a device run.
+
+Evidence:
+- gitee.com/ascend/samples operator/ascendc/0_introduction/19_unaligned_wholereduces_kernellaunch/WholeReduceSumKernelInvocation/main.cpp@9ebe5c2ae7 (2024-11-05; https://gitee.com/ascend/samples/blob/master/operator/ascendc/0_introduction/19_unaligned_wholereduces_kernellaunch/WholeReduceSumKernelInvocation/main.cpp)
+- gitee.com/ascend/samples operator/ascendc/0_introduction/19_unaligned_wholereduces_kernellaunch/WholeReduceSumKernelInvocation/run.sh@8420e15a89 (2025-08-26; https://gitee.com/ascend/samples/blob/master/operator/ascendc/0_introduction/19_unaligned_wholereduces_kernellaunch/WholeReduceSumKernelInvocation/run.sh)
+
+Distilled from: samples-and-community:samples-cpu-twin-debug-icpu-run-kf

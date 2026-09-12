@@ -1,0 +1,7 @@
+Evidence:
+- gitcode.com/cann/ops-sparse sparse/scatter/arch35/scatter_kernel.cpp (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/scatter/arch35/scatter_kernel.cpp)
+- gitcode.com/cann/ops-sparse sparse/spmm_op/arch35/spmm_op_kernel.cpp (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/spmm_op/arch35/spmm_op_kernel.cpp)
+- gitcode.com/cann/ops-sparse 17eea03 (2026-08-06; https://gitcode.com/cann/ops-sparse/commit/17eea03)
+- gitcode.com/cann/ops-sparse agent/skills/repo-op-templates/SKILL.md (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/agent/skills/repo-op-templates/SKILL.md)
+
+Distilled from: more-operator-libraries:sparse-arch35-programming-model-census

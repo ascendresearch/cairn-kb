@@ -1,0 +1,9 @@
+Evidence:
+- gitcode.com/cann/ops-test-kit docs/NPUSim/npusim_design.md:L24-37 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/docs/NPUSim/npusim_design.md)
+- gitcode.com/cann/ops-test-kit docs/NPUSim/npusim_design.md:L124 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/docs/NPUSim/npusim_design.md)
+- gitcode.com/cann/ops-test-kit docs/NPUSim/npusim_usage.md:L99-161 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/docs/NPUSim/npusim_usage.md)
+- gitcode.com/cann/ops-test-kit .claude/skills/ttk-how-diagnose/references/npusim-errors.md:L1-28 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/.claude/skills/ttk-how-diagnose/references/npusim-errors.md)
+- gitcode.com/cann/ops-test-kit f7afb523a3a2919dd577030e0d932f39ea63f67e (2026-08-18; https://gitcode.com/cann/ops-test-kit/commit/f7afb523a3a2919dd577030e0d932f39ea63f67e)
+- gitcode.com/cann/ops-test-kit c1bac9c6298a649ec18cc7e02951a6fd234765ee (2026-08-12; https://gitcode.com/cann/ops-test-kit/commit/c1bac9c6298a649ec18cc7e02951a6fd234765ee)
+
+Distilled from: tools-and-tests:tt-ttk-npusim-backend-scope-and-limits

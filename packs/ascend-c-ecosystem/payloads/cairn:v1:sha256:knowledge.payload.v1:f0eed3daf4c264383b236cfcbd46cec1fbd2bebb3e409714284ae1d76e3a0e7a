@@ -1,0 +1,6 @@
+Why: Independent accumulator chains let the dual-issue pipe overlap latency; pairwise summation cuts serial steps from n to log n.
+
+Evidence:
+- gitcode.com/cann/cann-samples Samples/2_Performance/simd_vf_story/README.md@2b4b1c9074 (2026-06-17; https://gitcode.com/cann/cann-samples/blob/master/Samples/2_Performance/simd_vf_story/README.md)
+
+Distilled from: samples-and-community:cannsamples-vf-reduce-multi-accumulator

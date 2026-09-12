@@ -1,0 +1,23 @@
+Pattern:
+
+```cpp
+for (chunk = 0; chunk < n; chunk += CH) {
+  DataCopyPad(metaUb, metaGm[chunk*F], {1, cur*F*4, 0, 0, 0}, {false,0,0,0});
+  SyncFunc<HardEvent::MTE2_S>();   // indices visible to scalar
+  for (i < cur) { int32_t r = metaUb.GetValue(i*F); ... }
+  SyncFunc<HardEvent::S_MTE2>();   // scalar done before the next chunk overwrites
+}
+// one scalar per step: g = gGm.GetValue(off);   // no copy, no cross-pipe flag
+```
+
+Why: A GM scalar read travels the scalar pipe with memory latency; a UB scalar read is short but needs the MTE2->S dependency on the copy that filled it.
+
+Evidence:
+- gitcode.com/cann/ops-transformer 2a7daf5996 (2026-08-11; https://gitcode.com/cann/ops-transformer/commit/2a7daf5996a1488dcaf3e78acd93a2832012cb3c)
+- gitcode.com/cann/ops-transformer 7a67facea6 (2026-03-25; https://gitcode.com/cann/ops-transformer/commit/7a67facea6cc8d4d26104db0757643e43e3b9f2c)
+- gitcode.com/cann/ops-transformer df3fc9fc3a (2026-07-20; https://gitcode.com/cann/ops-transformer/commit/df3fc9fc3a376b9b46127a71c3c4911fd676b2f5)
+- gitcode.com/cann/ops-transformer posembedding/und_gen_qkv_rms_norm_rope_cache/op_kernel/arch35/und_gen_qkv_rms_norm_rope_cache_regbase.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/posembedding/und_gen_qkv_rms_norm_rope_cache/op_kernel/arch35/und_gen_qkv_rms_norm_rope_cache_regbase.h)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-12-aclsparseSpMM-A2A3/2501_91839129/docs/design.md (2026-09-02; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-12-aclsparseSpMM-A2A3/2501_91839129/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 21409b7 (2026-09-02; https://gitcode.com/cann/cann-ops-competitions/commit/21409b7)
+
+Distilled from: ops-transformer:ot-perf-batch-gm-scalar-index-reads, competitions:comp-case-prefetch-blocked-by-index-still-in-gm

@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+// tiling key has a separate rope dtype
+using XT = bfloat16_t; using RT = float;
+Cast(xF32, xB16, RoundMode::CAST_NONE, n);
+Mul(t0, xF32, cosF32, n);          // cos/sin stay fp32, never rounded to bf16
+Mul(t1, xRotF32, sinF32, n);
+Add(yF32, t0, t1, n);
+Cast(yB16, yF32, RoundMode::CAST_RINT, n);
+```
+
+Why: The error from rounding the rotary coefficients grows with position. Only the coefficients need fp32. Activations can stay bf16.
+
+Evidence:
+- vllm-project/vllm-ascend 77e1e1fc6 (2026-05-30; https://github.com/vllm-project/vllm-ascend/commit/77e1e1fc6)
+- vllm-project/vllm-ascend PR #9739 (2026-05-30; https://github.com/vllm-project/vllm-ascend/pull/9739)
+- vllm-project/vllm-ascend df4b33c2d (2026-05-27; https://github.com/vllm-project/vllm-ascend/commit/df4b33c2d)
+- vllm-project/vllm-ascend ab32a0cfb (2026-06-02; https://github.com/vllm-project/vllm-ascend/commit/ab32a0cfb)
+
+Distilled from: model-adaptation:keep-rope-sin-cos-in-fp32-with-bf16-activations

@@ -1,0 +1,11 @@
+Pattern:
+
+```cpp
+fixpipeArg->dstStride = RoundUp(nSize, 32) / 2;   // SPLIT_N: each AIV gets half the columns
+```
+
+Evidence:
+- gitcode.com/cann/catlass issue 461 (2026-08-26; https://gitcode.com/cann/catlass/issues/461)
+- gitcode.com/cann/catlass include/catlass/gemm/tile/ascend950/copy_l0c_to_ub.hpp (2026-08-26; https://gitcode.com/cann/catlass/blob/master/include/catlass/gemm/tile/ascend950/copy_l0c_to_ub.hpp)
+
+Distilled from: discussions-math-catlass:catlass-disc-l0c-to-ub-split-n-dststride

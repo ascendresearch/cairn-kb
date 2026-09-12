@@ -1,0 +1,7 @@
+Why: When DMA bounds the kernel, compute savings are hidden and only per-launch and per-transfer fixed costs remain visible.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions dbbe4f8 (2026-06-11; https://gitcode.com/cann/cann-ops-competitions/commit/dbbe4f8)
+- gitcode.com/cann/cann-ops-competitions 03_university/fdu/CANN-ops-fdu-challenge-2026/submissions/_liangsiqi/readme.md (2026-06-11; https://gitcode.com/cann/cann-ops-competitions/blob/master/03_university/fdu/CANN-ops-fdu-challenge-2026/submissions/_liangsiqi/readme.md)
+
+Distilled from: competitions:comp-case-memory-bound-elementwise-only-fixed-overhead-helps

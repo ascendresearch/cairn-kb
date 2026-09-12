@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+// avoid: this->tiling_->a->b in the hot loop, big structs by value, arrays in tiling structs
+const uint32_t baseM = tilingData.baseM;   // local copy near use
+for (uint32_t i = 0; i < loops; ++i) { /* uses baseM */ }
+```
+
+Why: Each class-member access is this+offset competing for registers, each pointer level adds a load dependency, and spilled values come back from GM through the data cache.
+
+Evidence:
+- gitcode.com/cann/cann-samples Samples/2_Performance/scalar_story/README.md@eb28af3237 (2026-05-09; https://gitcode.com/cann/cann-samples/blob/master/Samples/2_Performance/scalar_story/README.md)
+
+Distilled from: samples-and-community:cannsamples-scalarbound-register-spill

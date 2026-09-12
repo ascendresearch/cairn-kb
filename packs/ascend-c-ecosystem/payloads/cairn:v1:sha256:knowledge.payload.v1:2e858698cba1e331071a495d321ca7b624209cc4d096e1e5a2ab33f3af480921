@@ -1,0 +1,39 @@
+Pattern:
+
+```cpp
+// host: remember how far the aligned split overshoots
+tiling->overlap = CeilDiv(totalBytes, BLOCK) * BLOCK / sizeof(T) - totalElems;
+// kernel: last core trims its tail, the tail copies exact bytes
+if (GetBlockIdx() == GetBlockNum() - 1) tailNum -= tiling->overlap;
+DataCopyExtParams p{1, static_cast<uint32_t>(tailNum * sizeof(T)), 0, 0, 0};
+DataCopyPad(xLocal, xGm[off], p, DataCopyPadExtParams<T>{false, 0, 0, 0});
+DataCopyPad(yGm[off], yLocal, p);
+```
+
+Why: The DMA moves whole 32-byte blocks and checks no bounds; only the Pad variant masks the GM write to blockLen.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 03_university/CANN-ops-challenge-2026-jiangshan/preliminary/problems/Erf.md (2026-07-01; https://gitcode.com/cann/cann-ops-competitions/blob/master/03_university/CANN-ops-challenge-2026-jiangshan/preliminary/problems/Erf.md)
+- gitcode.com/cann/cann-ops-competitions 03_university/CANN-ops-challenge-2026-jiangshan/preliminary/submissions/njust_JDpan_Lemon/code/Erf/op_kernel/erf.cpp (2026-07-01; https://gitcode.com/cann/cann-ops-competitions/blob/master/03_university/CANN-ops-challenge-2026-jiangshan/preliminary/submissions/njust_JDpan_Lemon/code/Erf/op_kernel/erf.cpp)
+- gitcode.com/cann/cann-ops-competitions 03_university/CANN-ops-challenge-2026-jiangshan/preliminary/submissions/sdu_shengoovlei/code/Erf/op_kernel/erf.cpp (2026-07-01; https://gitcode.com/cann/cann-ops-competitions/blob/master/03_university/CANN-ops-challenge-2026-jiangshan/preliminary/submissions/sdu_shengoovlei/code/Erf/op_kernel/erf.cpp)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/02-18-Selu/HPC+AI/op_host/selu_tiling.cpp (2026-04-29; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/02-18-Selu/HPC+AI/op_host/selu_tiling.cpp)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/02-18-Selu/HPC+AI/op_kernel/selu.h (2026-04-29; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/02-18-Selu/HPC+AI/op_kernel/selu.h)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/02-5-NanToNum/算子小队/op_host/nan_to_num_tiling.cpp (2026-05-21; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/02-5-NanToNum/%E7%AE%97%E5%AD%90%E5%B0%8F%E9%98%9F/op_host/nan_to_num_tiling.cpp)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/02-14-GeluGradV2/nanan/code/op_host/gelu_grad_v2_tiling.cpp (2026-07-07; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/02-14-GeluGradV2/nanan/code/op_host/gelu_grad_v2_tiling.cpp)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/03-5-Atan2/StarLight/code/op_host/atan2_tiling.cpp (2026-05-07; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/03-5-Atan2/StarLight/code/op_host/atan2_tiling.cpp)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/02-16-ReluGradV2/25时/op_host/relu_grad_v3_tiling.cpp (2026-08-21; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/02-16-ReluGradV2/25%E6%97%B6/op_host/relu_grad_v3_tiling.cpp)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/03-20-ApplyAdagradD/HPC+AI/apply_adagrad_d/op_host/apply_adagrad_d_tiling.cpp (2026-05-21; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/03-20-ApplyAdagradD/HPC+AI/apply_adagrad_d/op_host/apply_adagrad_d_tiling.cpp)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/03-20-ApplyAdagradD/HPC+AI/apply_adagrad_d/op_kernel/apply_adagrad_d.h (2026-05-21; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/03-20-ApplyAdagradD/HPC+AI/apply_adagrad_d/op_kernel/apply_adagrad_d.h)
+- vllm-project/vllm-ascend b80fa2678 (2026-07-30; https://github.com/vllm-project/vllm-ascend/commit/b80fa2678)
+- vllm-project/vllm-ascend PR #11940 (2026-07-30; https://github.com/vllm-project/vllm-ascend/pull/11940)
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/target/ascendc/ERROR_CORRECTIONS.md@662d5364 (2026-08-05; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/target/ascendc/ERROR_CORRECTIONS.md)
+- gitee.com/ascend/cann-ops src/math/cos/op_host/cos.cpp (2025-06-27; https://gitee.com/ascend/cann-ops/blob/master/src/math/cos/op_host/cos.cpp)
+- gitee.com/ascend/cann-ops src/math/gcd/op_kernel/gcd.cpp (2025-07-19; https://gitee.com/ascend/cann-ops/blob/master/src/math/gcd/op_kernel/gcd.cpp)
+- gitcode.com/cann/ops-nn 1e622ecb80afbee99541c62e31aad6a9333c1b62 (2026-04-21; https://gitcode.com/cann/ops-nn/commit/1e622ecb80afbee99541c62e31aad6a9333c1b62)
+- gitcode.com/cann/ops-nn 13a343de69b00ce37db63614353fe2b4f0a0c83c (2026-03-19; https://gitcode.com/cann/ops-nn/commit/13a343de69b00ce37db63614353fe2b4f0a0c83c)
+- gitcode.com/cann/asc-devkit 6c03a8e1fa43d258b9a33fe11cb2196f6a3f401c (2026-04-28; https://gitcode.com/cann/asc-devkit/commit/6c03a8e1fa43d258b9a33fe11cb2196f6a3f401c)
+- gitcode.com/cann/ops-nn 88776dc040b9c22d4cdaa18126b764ac31aa85d9 (2026-07-11; https://gitcode.com/cann/ops-nn/commit/88776dc040b9c22d4cdaa18126b764ac31aa85d9)
+- gitcode.com/cann/ops-transformer 643888601b0fbb594fac4b81a607f8c71df5c437 (2026-07-07; https://gitcode.com/cann/ops-transformer/commit/643888601b0fbb594fac4b81a607f8c71df5c437)
+- gitcode.com/cann/ops-transformer posembedding/norm_rope_concat/op_kernel/norm_rope_concat.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/posembedding/norm_rope_concat/op_kernel/norm_rope_concat.h)
+
+Distilled from: api-and-templates:devkit-commits-datacopy-rounds-to-32b-overread, cannbot-skills:cbs-mismatch-count-factorises-rows-times-overshoot, competitions:comp-case-aligned-core-split-writes-past-tensor-end, competitions:comp-case-tail-rounded-up-datacopy-writes-past-core-slice, model-adaptation:datacopy-length-must-be-32b-multiple-use-datacopypad-for-odd-rows, ops-nn:nn-a35-clamp-last-tile-gm-read, ops-nn:nn-mem-datacopypad-blocklen-actual-bytes-not-aligned, ops-transformer:ot-misc-datacopy-aligned-length-reads-past-small-weights, samples-and-community:cannops-32b-roundup-split-overruns-tensor-end

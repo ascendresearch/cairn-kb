@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+// operands built by an AIV de-interleave kernel into workspace:
+// A2 row i  = [ar0, ai0, ar1, ai1, ...]           (2k floats)
+// BCI row j = [ai0, -ar0, ai1, -ar1, ...]         signed pairs (2k floats)
+Ci = alpha * GEMM(A2, BCI^T, K = 2k) + beta * Im(C);   // one accumulator chain
+Cr = alpha * (GEMM(Ar, Ar^T) + GEMM(Ai, Ai^T)) + beta * Re(C);
+```
+
+Why: Subtracting two large same-sign fp32 results loses the low bits; alternating the terms inside one accumulation keeps partial sums small.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-29-aclblasCherk-A2A3/m0_56676577/docs/design.md (2026-09-01; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-29-aclblasCherk-A2A3/m0_56676577/docs/design.md)
+
+Distilled from: competitions:comp-complex-gemm-4m-imag-cancellation-interleaved

@@ -1,0 +1,9 @@
+Why: Cairn's comparator must not compute errors in the output dtype. Promote to at least float32, or float64 for sums and squares, or the metric itself overflows or loses the error it is meant to measure.
+
+Evidence:
+- gitcode.com/cann/ops-test-kit ttk/core_modules/comparison/mix_tolerance.py:L36-38 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/core_modules/comparison/mix_tolerance.py)
+- gitcode.com/cann/ops-test-kit ttk/core_modules/comparison/stat_rel_err.py:L35-78 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/core_modules/comparison/stat_rel_err.py)
+- gitcode.com/cann/ops-test-kit ttk/core_modules/comparison/cosine_similarity.py:L48-66 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/core_modules/comparison/cosine_similarity.py)
+- gitcode.com/cann/ops-test-kit ttk/core_modules/comparison/registry.py:L136-151 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/core_modules/comparison/registry.py)
+
+Distilled from: tools-and-tests:tt-ttk-compare-in-promoted-float32

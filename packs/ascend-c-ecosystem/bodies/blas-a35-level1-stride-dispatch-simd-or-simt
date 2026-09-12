@@ -1,0 +1,23 @@
+Pattern:
+
+```cpp
+if (t.incx == 1 && t.incy == 1)
+  op_aiv_kernel<<<blocks, nullptr, stream>>>(x, y, t);   // TPipe + DataCopy + vector API
+else
+  op_simt_kernel<<<blocks, nullptr, stream>>>(x, y, t);  // asc_vf_call<Fn>(dim3{t.nthreads, 1, 1}, ...)
+__simt_vf__ __aicore__ LAUNCH_BOUND(2048) inline void Fn(uint32_t cnt, uint32_t start,
+    uint32_t inc, __gm__ float* x, __gm__ float* y, float a) {
+  for (uint32_t i = threadIdx.x; i < cnt; i += blockDim.x)
+    y[(start + i) * inc] += a * x[(start + i) * inc];
+}
+```
+
+Evidence:
+- gitcode.com/cann/ops-blas blas/axpy/arch35/saxpy_kernel.cpp:170-178 (2026-06-17; https://gitcode.com/cann/ops-blas/blob/master/blas/axpy/arch35/saxpy_kernel.cpp)
+- gitcode.com/cann/ops-blas blas/asum/arch35/sasum_kernel.cpp (2026-06-25; https://gitcode.com/cann/ops-blas/blob/master/blas/asum/arch35/sasum_kernel.cpp)
+- gitcode.com/cann/ops-blas blas/iamax/arch35/isamax_kernel.cpp:366-384 (2026-06-27; https://gitcode.com/cann/ops-blas/blob/master/blas/iamax/arch35/isamax_kernel.cpp)
+- gitcode.com/cann/ops-blas 5df6617 (2026-06-17; https://gitcode.com/cann/ops-blas/commit/5df661783c3fcef7b5a95560f4fa1b6a00259137)
+- gitcode.com/cann/ops-blas 134145d (2026-06-29; https://gitcode.com/cann/ops-blas/commit/134145df30047ad03fe3baad6d778fde9e9b4f70)
+- gitcode.com/cann/ops-blas 038db6e (2026-06-27; https://gitcode.com/cann/ops-blas/commit/038db6e1b93f142351647ba73de3777236f060ba)
+
+Distilled from: more-operator-libraries:blas-a35-level1-stride-dispatch-simd-or-simt

@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+# on-chip tile decoupled from the GM crop, then zeroed
+l1 = tla.make_tensor(buf, tla.make_layout_with_tag(shape_k64, dtype, tag))
+l1.fill(0)
+tla.copy(gm_tile, tla.get_tile(l1, coord, shape_real))
+```
+
+Evidence:
+- gitcode.com/cann/catlass merge_requests 1224 (2026-09-03; https://gitcode.com/cann/catlass/merge_requests/1224)
+
+Distilled from: discussions-math-catlass:catlass-disc-mx-mmad-k-multiple-of-64

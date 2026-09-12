@@ -1,0 +1,24 @@
+Pattern:
+
+```cpp
+// deterministic gather: one writer per output element
+for (uint64_t p = blockIdx * nThreads + threadIdx.x; p < totalXdiff; p += nThreads * nBlocks) {
+  float acc = 0.f;
+  for (int r = 0; r < numRois; ++r) {             // fixed order
+    if (roiBatch(r) != b) continue;
+    for (each sample s of r) if (|sy - Y| < 1 && |sx - X| < 1) acc += w(s, Y, X) * ydiff(r, s);
+  }
+  xdiff[p] = acc;                                   // single write, no atomics
+}
+```
+
+Why: Floating-point addition is not associative, and SIMT threads have no ordering guarantee between each other, so determinism has to come from a single writer or a fixed order.
+
+Evidence:
+- cann/ops-cv objdetect/roi_align_grad/op_kernel/arch35/roi_align_grad_simt.h (2026-09-11; https://gitcode.com/cann/ops-cv/blob/master/objdetect/roi_align_grad/op_kernel/arch35/roi_align_grad_simt.h)
+- cann/ops-cv image/grid_sampler2_d_grad/op_kernel/arch35/grid_sampler2_d_grad_simt_det.h (2026-09-11; https://gitcode.com/cann/ops-cv/blob/master/image/grid_sampler2_d_grad/op_kernel/arch35/grid_sampler2_d_grad_simt_det.h)
+- cann/ops-cv 313afced0b2f94d460966e4ff876ea07811d88c8 (2026-03-14; https://gitcode.com/cann/ops-cv/commit/313afced0b2f94d460966e4ff876ea07811d88c8)
+- cann/ops-cv 9bcfcc222a69197c2c5393f7c9fe4202af325f98 (2026-07-30; https://gitcode.com/cann/ops-cv/commit/9bcfcc222a69197c2c5393f7c9fe4202af325f98)
+- gitcode.com/cann/cann-samples Samples/2_Performance/simt_scatter_story/README.md@c4d637c6db (2026-07-23; https://gitcode.com/cann/cann-samples/blob/master/Samples/2_Performance/simt_scatter_story/README.md)
+
+Distilled from: ops-math-cv:deterministic-backward-gather-instead-of-atomic-scatter, samples-and-community:cannsamples-simt-scatter-conflict-semantics

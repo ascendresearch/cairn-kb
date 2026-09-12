@@ -1,0 +1,8 @@
+Why: The arithmetic of both routes is the same; what differs is extra space and extra GM traffic.
+
+Evidence:
+- gitcode.com/cann/catlass issue 544 (2026-09-08; https://gitcode.com/cann/catlass/issues/544)
+- gitcode.com/cann/catlass include/catlass/gemm/kernel/splitk_matmul.hpp (2026-09-08; https://gitcode.com/cann/catlass/blob/master/include/catlass/gemm/kernel/splitk_matmul.hpp)
+- gitcode.com/cann/catlass include/catlass/gemm/kernel/streamk_matmul.hpp (2026-09-08; https://gitcode.com/cann/catlass/blob/master/include/catlass/gemm/kernel/streamk_matmul.hpp)
+
+Distilled from: discussions-math-catlass:catlass-disc-splitk-vs-streamk-workspace-formulas

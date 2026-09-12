@@ -1,0 +1,24 @@
+Pattern:
+
+```cpp
+mssanitizer -t memcheck -t racecheck -t synccheck --log-level error -- <test runner>
+msprof op ./app      # Task Duration, aiv_mte2_time
+```
+
+Why: A single passing case, a golden that shares the bug, an untested tiling corner, a race that passes by timing and an unmeasured speed-up are each ruled out by one step.
+
+Evidence:
+- gitcode.com/cann/ops-nn issue #5310 (2026-08-29; https://gitcode.com/cann/ops-nn/issues/5310)
+- gitcode.com/cann/ops-nn 940a7534f9d0 (2026-08-29; https://gitcode.com/cann/ops-nn/commit/940a7534f9d0d6ef56f4e01c8012deb45207150f)
+- gitcode.com/cann/ops-nn issue #4692 (2026-08-11; https://gitcode.com/cann/ops-nn/issues/4692)
+- gitcode.com/cann/ops-nn 2595ef52187b (2026-08-12; https://gitcode.com/cann/ops-nn/commit/2595ef52187bfb8e5ba9256556bd6814c780b687)
+- gitcode.com/cann/ops-nn issue #4924 (2026-08-19; https://gitcode.com/cann/ops-nn/issues/4924)
+- gitcode.com/cann/ops-nn 7941353d28c6 (2026-08-25; https://gitcode.com/cann/ops-nn/commit/7941353d28c647ef65a2613c06381b6fbf80f066)
+- gitcode.com/cann/ops-nn issue #3802 (2026-07-03; https://gitcode.com/cann/ops-nn/issues/3802)
+- gitcode.com/cann/ops-nn aa72aacaedc0 (2026-07-06; https://gitcode.com/cann/ops-nn/commit/aa72aacaedc081675df10957cd65c2f5c72b40bd)
+- gitcode.com/cann/ops-nn issue #5051 (2026-08-24; https://gitcode.com/cann/ops-nn/issues/5051)
+- gitcode.com/cann/ops-nn bc3f7192faf2 (2026-08-24; https://gitcode.com/cann/ops-nn/commit/bc3f7192faf20106ff35a8a74dec5541db2fa579)
+- gitcode.com/cann/ops-nn issue #838 (2026-02-05; https://gitcode.com/cann/ops-nn/issues/838)
+- gitcode.com/cann/ops-nn b628a1685b13 (2026-02-06; https://gitcode.com/cann/ops-nn/commit/b628a1685b137a5a0cfa3049c2dec540879ed6c4)
+
+Distilled from: discussions-ops-nn:nnd-skill-verification-ladder

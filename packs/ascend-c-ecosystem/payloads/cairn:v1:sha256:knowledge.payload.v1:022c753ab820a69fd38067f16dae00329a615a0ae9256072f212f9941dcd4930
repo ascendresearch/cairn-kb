@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+// wrong: pipe->InitBuffer(q, 1, AlignBytes(perLoopCols, sizeof(float)));
+pipe->InitBuffer(q, 1, AlignBytes(Align(perLoopCols, sizeof(T)), sizeof(float)));
+// wrong: pipe->InitBuffer(buf, Ceil(bytes, 32));      // returns a number of blocks
+pipe->InitBuffer(buf, Ceil(bytes, 32) * 32);         // bytes
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer 5cbb446c1e3c28e6841b7d7a45b6769fe3bcb831 (2026-07-03; https://gitcode.com/cann/ops-transformer/commit/5cbb446c1e3c28e6841b7d7a45b6769fe3bcb831)
+- gitcode.com/cann/ops-transformer ecfb4f44154be12e62cd87c413f1f2aa6eaf7d0d (2026-06-10; https://gitcode.com/cann/ops-transformer/commit/ecfb4f44154be12e62cd87c413f1f2aa6eaf7d0d)
+- gitcode.com/cann/ops-transformer b77913b4d7a41aba8b048c3f8c4b30d85505d175 (2026-06-16; https://gitcode.com/cann/ops-transformer/commit/b77913b4d7a41aba8b048c3f8c4b30d85505d175)
+
+Distilled from: ops-transformer:ot-moe-ub-size-bytes-vs-blocks

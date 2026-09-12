@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+Duplicate(rcp, 1.0f, M * 8);
+Div(rcp, rcp, rowSum, M * 8);        // M*8 divisions
+/* then Mul(row, row, rcp-block) with src1 block stride 0 */
+```
+
+Why: One reciprocal per row replaces K divisions with K multiplications.
+
+Evidence:
+- gitee.com/ascend/ascendc-api-adv impl/activation/softmax/softmax_common/softmax_common_arithmetic.h:258-267 (2025-03-25; https://gitee.com/ascend/ascendc-api-adv/blob/master/impl/activation/softmax/softmax_common/softmax_common_arithmetic.h)
+- gitee.com/ascend/ascendc-api-adv impl/activation/softmax/membase/common/softmax_impl/softmax_generic_nd_impl.h:36-42 (2025-03-11; https://gitee.com/ascend/ascendc-api-adv/blob/master/impl/activation/softmax/membase/common/softmax_impl/softmax_generic_nd_impl.h)
+
+Distilled from: api-and-templates:advapi-softmax-reciprocal-then-mul

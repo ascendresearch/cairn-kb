@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+const int64_t u32Max = std::numeric_limits<uint32_t>::max();
+const int64_t stride = coreNum * (int64_t)THREAD_NUM;
+if (widest <= u32Max && accTotal <= u32Max - stride + 1) Launch<uint32_t>(...);
+else                                                      Launch<uint64_t>(...);
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn 4377a2327f1ffb168f770732bc626921a1394e3a (2026-08-31; https://gitcode.com/cann/ops-nn/commit/4377a2327f1ffb168f770732bc626921a1394e3a)
+
+Distilled from: ops-nn:nn-mem-simt-uint32-grid-stride-loop-wraps

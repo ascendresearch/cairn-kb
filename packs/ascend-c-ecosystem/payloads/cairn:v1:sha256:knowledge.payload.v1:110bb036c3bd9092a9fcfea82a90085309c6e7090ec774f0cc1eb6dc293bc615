@@ -1,0 +1,11 @@
+Pattern:
+
+```cpp
+for (t = blockIdx; t < nb * nb; t += blockNum) { mb = t / nb; jb = t % nb; if (mb == jb) continue; Tile(mb, jb); }
+for (row = blockIdx; row < n; row += blockNum) DiagRow(row);
+```
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-50-aclblasCsyrk-950/ji096929/docs/design.md (2026-09-02; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-50-aclblasCsyrk-950/ji096929/docs/design.md)
+
+Distilled from: competitions:comp-tile-stride-diagonal-gcd-imbalance

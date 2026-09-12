@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+TBuf<QuePosition::VECCALC> allReduceUb_;
+pipe_->InitBuffer(allReduceUb_, realCoreNum * sumNum * BLOCK_UB);
+LocalTensor<float> red = allReduceUb_.Get<float>();   // not inputQueue_.AllocTensor()
+```
+
+Why: TQue slots are fixed-size ring entries; reusing one for another purpose does not grow it.
+
+Evidence:
+- gitcode.com/cann/ops-nn b18cc5465f92d63fc1ac423f0fc10278519a55f8 (2026-09-08; https://gitcode.com/cann/ops-nn/commit/b18cc5465f92d63fc1ac423f0fc10278519a55f8)
+- gitcode.com/cann/ops-nn 7fa7a0285085051abe5027f933c52a10d7d573c3 (2026-08-26; https://gitcode.com/cann/ops-nn/commit/7fa7a0285085051abe5027f933c52a10d7d573c3)
+
+Distilled from: ops-nn:nn-mem-queue-buffer-size-is-initbuffer-size

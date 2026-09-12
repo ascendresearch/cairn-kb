@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+// RegBase: after the two casts the int8 values occupy b32 lanes
+Reg::Pack((Reg::RegTensor<uint16_t>&)t16, (Reg::RegTensor<uint32_t>&)q8);
+Reg::Pack((Reg::RegTensor<uint8_t>&)q8, (Reg::RegTensor<uint16_t>&)t16);
+// Level-2 form
+Cast(h, f, RoundMode::CAST_NONE, n);
+Cast(q, h, RoundMode::CAST_ROUND, n);
+```
+
+Why: A model that assumes a direct float->int8 cast gets a compile error or wrong rounding; the chain order and saturation mode are part of the numeric contract. Adds the dav-3510 RegBase chain to int8-div-via-half-and-nonsaturating-cast and nn-prec-fp8-hif8-saturation-mode.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/target/ascendc/migration/l2-register-based-guide.md@662d5364 (2026-08-05; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/target/ascendc/migration/l2-register-based-guide.md)
+- gitcode.com/cann/cannbot-skills plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/references/common-failure-modes.md@103867eb (2026-06-04; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/references/common-failure-modes.md)
+
+Distilled from: cannbot-skills:cbs-a5-fp32-to-int8-quant-three-step-pack

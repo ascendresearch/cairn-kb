@@ -1,0 +1,7 @@
+Why: A tolerance chosen by the author of the thing under test can accept output that the authoritative metric rejects.
+
+Evidence:
+- gitcode.com/cann/cannbot plugins/ops-direct-invoke/skills/repo-knowledge/references/evaluation-contract.md:55-75 (2026-09-03; https://gitcode.com/cann/cannbot/blob/master/plugins/ops-direct-invoke/skills/repo-knowledge/references/evaluation-contract.md)
+- gitcode.com/cann/cannbot plugins/ops-direct-invoke/skills/repo-test-develop/references/precision-and-perf.md:40-65 (2026-09-03; https://gitcode.com/cann/cannbot/blob/master/plugins/ops-direct-invoke/skills/repo-test-develop/references/precision-and-perf.md)
+
+Distilled from: tools-and-tests:tt-cannbot-self-tolerance-vs-authoritative-metric

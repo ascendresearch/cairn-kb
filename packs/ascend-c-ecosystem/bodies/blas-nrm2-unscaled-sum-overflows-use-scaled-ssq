@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+// per core: s = max|x| over its range (ReduceMax of |x|), q = sum((x / s)^2); ws[2i] = s, ws[2i+1] = q
+float G = 0; for (i) G = max(G, ws[2*i]);
+float Q = 0; for (i) if (ws[2*i] > 0) { float r = ws[2*i] / G; Q += r * r * ws[2*i+1]; }
+result = (G == 0) ? 0 : G * sqrt(Q);
+```
+
+Why: Squaring doubles the exponent, so an fp32 sum of squares overflows at half the exponent range.
+
+Evidence:
+- gitcode.com/cann/ops-blas blas/nrm2/arch35/snrm2_kernel.cpp:212-222 (2026-06-25; https://gitcode.com/cann/ops-blas/blob/master/blas/nrm2/arch35/snrm2_kernel.cpp)
+- gitcode.com/cann/ops-blas blas/nrm2/arch35/snrm2_ex_kernel.cpp:34-37 (2026-07-03; https://gitcode.com/cann/ops-blas/blob/master/blas/nrm2/arch35/snrm2_ex_kernel.cpp)
+- gitcode.com/cann/ops-blas fdafab7 (2026-07-03; https://gitcode.com/cann/ops-blas/commit/fdafab720c2d29e5efa5c3514f5f48107b5ec95c)
+- gitcode.com/cann/ops-blas cd498f8 (2026-06-25; https://gitcode.com/cann/ops-blas/commit/cd498f8a33a58694b12896c8d0bcd222eab52b7a)
+- gitcode.com/cann/ops-math 6dd763bcea (2026-06-27; https://gitcode.com/cann/ops-math/commit/6dd763bcea)
+- gitcode.com/cann/ops-math 83c65c9de6 (2026-08-10; https://gitcode.com/cann/ops-math/commit/83c65c9de6)
+
+Distilled from: cannbot:cannbot-norm-overflow-single-element, more-operator-libraries:blas-nrm2-unscaled-sum-overflows-use-scaled-ssq

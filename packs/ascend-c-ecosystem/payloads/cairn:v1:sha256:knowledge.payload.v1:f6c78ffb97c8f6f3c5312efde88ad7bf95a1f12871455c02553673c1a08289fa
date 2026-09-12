@@ -1,0 +1,6 @@
+Evidence:
+- gitcode.com/cann/catlass quoted from the Ascend community API documentation (the claim: catlass issue 124)
+- maintainer-reply catlass issue 124 (「社区这个文档的描述应该是不准确的」; modes 0b10 and 0b11 fully support L0C accumulation; unit-flag is a 512-byte-granular hardware handshake, so FIX_PIPE drains each 512 B as MMAD finishes it)
+- vendor-code catlass basic_matmul (does exactly this)
+
+Distilled from: central:refuted-claims:unitflag-not-applicable-to-l0c-accumulation

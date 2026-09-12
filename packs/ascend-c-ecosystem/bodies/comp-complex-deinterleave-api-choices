@@ -1,0 +1,14 @@
+Why: De-interleave is the first step of every complex kernel; the choice decides the alignment constraints and the instruction count.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-27-blasCher2k/dengdeng122/design.md (2026-08-30; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-27-blasCher2k/dengdeng122/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-26-aclblasCgemm/gcw_gYpnrvNC/design.md (2026-09-10; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-26-aclblasCgemm/gcw_gYpnrvNC/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-20-aclblasCgemmStridedBatched-950/Ivyalways/docs/design.md (2026-08-31; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-20-aclblasCgemmStridedBatched-950/Ivyalways/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-26-aclblasCsymm/sinat_28068203/design.md (2026-08-31; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-26-aclblasCsymm/sinat_28068203/design.md)
+- gitcode.com/cann/cann-ops-competitions 0cb52650de515c49fd3c09172b8946fc9128171b (2026-09-08; https://gitcode.com/cann/cann-ops-competitions/commit/0cb52650de515c49fd3c09172b8946fc9128171b)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-48-aclblasScasum/anning-2026/docs/design.md (2026-09-02; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-48-aclblasScasum/anning-2026/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-47-aclblasIcamin/longcat_chen/docs/design.md (2026-08-31; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-47-aclblasIcamin/longcat_chen/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-35-aclblasCgemv-950/xiying1996/docs/design.md (2026-09-10; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-35-aclblasCgemv-950/xiying1996/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-49-aclblasCdotu/LambdaMiX/docs/design.md (2026-09-02; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-49-aclblasCdotu/LambdaMiX/docs/design.md)
+
+Distilled from: competitions:comp-complex-deinterleave-api-choices

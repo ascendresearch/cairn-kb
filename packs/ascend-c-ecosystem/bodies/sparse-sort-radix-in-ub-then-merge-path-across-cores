@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+static constexpr SortConfig sc{SortType::RADIX_SORT, false};
+Sort<int32_t, false, sc>(dstKey, dstIdx, keys, tmp, n);   // pad keys[n..align) = INT32_MAX
+```
+
+Why: Merge-path lets every core share each merge round even when one pair of runs is left.
+
+Evidence:
+- gitcode.com/cann/ops-sparse sparse/coosort/arch35/coosort_multi_core_kernel.h:24-60 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/coosort/arch35/coosort_multi_core_kernel.h)
+- gitcode.com/cann/ops-sparse sparse/coosort/arch35/coosort_multi_core_kernel.h:188-365 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/coosort/arch35/coosort_multi_core_kernel.h)
+- gitcode.com/cann/ops-sparse sparse/csrsort/arch35/csrsort_kernel.cpp:15-30 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/csrsort/arch35/csrsort_kernel.cpp)
+- gitcode.com/cann/ops-sparse sparse/csrsort/arch35/csrsort_kernel.cpp:240-252 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/csrsort/arch35/csrsort_kernel.cpp)
+- gitcode.com/cann/ops-sparse 3ec04cb (2026-07-21; https://gitcode.com/cann/ops-sparse/commit/3ec04cb)
+- gitcode.com/cann/ops-sparse 3dbb717 (2026-07-24; https://gitcode.com/cann/ops-sparse/commit/3dbb717)
+
+Distilled from: more-operator-libraries:sparse-sort-radix-in-ub-then-merge-path-across-cores

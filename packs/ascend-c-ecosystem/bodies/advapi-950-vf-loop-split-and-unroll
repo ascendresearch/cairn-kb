@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+__simd_vf__ inline void GeluEltwise(...) {
+  #pragma unroll 6
+  for (uint16_t i = 0; i < rep; ++i) { /* gelu -> StoreAlign(tmp) */ }
+  Reg::LocalMemBar<Reg::MemType::VEC_STORE, Reg::MemType::VEC_LOAD>();
+  #pragma unroll 6
+  for (uint16_t i = 0; i < rep; ++i) { /* LoadAlign(tmp) -> eltwise -> StoreAlign(y) */ }
+}
+```
+
+Why: A single long dependent chain per element starves the dual-issue queue; two shorter loops have independent iterations the compiler can interleave.
+
+Evidence:
+- gitcode.com/cann/asc-devkit examples/01_simd_cpp_api/05_best_practices/02_reg_compute/gelu_eltwise_high_performance/README.md:87-330 (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/examples/01_simd_cpp_api/05_best_practices/02_reg_compute/gelu_eltwise_high_performance/README.md)
+- gitcode.com/cann/asc-devkit tags v9.1.0, v9.1.1 (git ls-tree) (2026-09-11; https://gitcode.com/cann/asc-devkit/tags/v9.1.0)
+- gitcode.com/cann/asc-devkit issue 603 (2026-05-07; https://gitcode.com/cann/asc-devkit/issues/603)
+- gitcode.com/cann/asc-devkit examples/01_simd_cpp_api (2026-05-07; https://gitcode.com/cann/asc-devkit/tree/master/examples/01_simd_cpp_api)
+
+Distilled from: api-and-templates:advapi-950-vf-loop-split-and-unroll, discussions-math-catlass:devkit-disc-regbase-ipc-levers

@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+// arch35 (SIMT)
+for (uint64_t i = blockIdx.x * blockDim.x + threadIdx.x; i < nnz; i += blockDim.x * gridDim.x)
+  y[indices[i] - base] = values[i];
+// arch22: detect runs idx[i] == idx[i-1] + 1 and issue one DataCopyPad per run
+```
+
+Evidence:
+- gitcode.com/cann/ops-sparse sparse/scatter/arch22/scatter_kernel.cpp:12-200 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/scatter/arch22/scatter_kernel.cpp)
+- gitcode.com/cann/ops-sparse sparse/scatter/arch35/scatter_kernel.cpp:12-60 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/scatter/arch35/scatter_kernel.cpp)
+- gitcode.com/cann/ops-sparse e87d196 (2026-08-06; https://gitcode.com/cann/ops-sparse/commit/e87d196)
+- gitcode.com/cann/ops-sparse 413c5b6 (2026-07-29; https://gitcode.com/cann/ops-sparse/commit/413c5b6)
+
+Distilled from: more-operator-libraries:sparse-index-scatter-arch22-run-coalescing-vs-arch35-simt

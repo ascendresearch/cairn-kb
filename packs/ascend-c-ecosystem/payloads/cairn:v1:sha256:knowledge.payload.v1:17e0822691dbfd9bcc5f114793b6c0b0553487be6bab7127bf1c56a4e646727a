@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+// before: Reduce<ReduceType::SUM>(dst, src, mask);
+AscendC::Reg::Reduce<AscendC::Reg::ReduceType::SUM>(dst, src, mask);
+```
+
+Why: 'using namespace AscendC' does not pull in nested namespaces.
+
+Evidence:
+- gitcode.com/cann/ops-nn ed5039fdcae2ab53aa5e9f323b2d71ff3214a1b9 (2026-08-21; https://gitcode.com/cann/ops-nn/commit/ed5039fdcae2ab53aa5e9f323b2d71ff3214a1b9)
+
+Distilled from: ops-nn:nn-a35-reducetype-namespace-compile-error-cann900

@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+Mins(t, x, 3.92f, n); Maxs(x, t, -3.92f, n);
+Mul(x2, x, x, n);
+// P: ((((p5*x2+p4)*x2+p3)*x2+p2)*x2+p1)*x2+p0, times x
+// Q: ((((x2+q4)*x2+q3)*x2+q2)*x2+q1)*x2+q0
+Div(y, P, Q, n);
+```
+
+Why: erf saturates to +/-1 beyond |x| ~ 3.9 in fp32, so clipping bounds the polynomial range; a rational form reaches fp32 accuracy with few terms and uses only Level-2 vector arithmetic (no scalar loop).
+
+Evidence:
+- gitee.com/ascend/ascendc-api-adv impl/math/erf/erf_common_impl.h:26-135 (2025-03-22; https://gitee.com/ascend/ascendc-api-adv/blob/master/impl/math/erf/erf_common_impl.h)
+
+Distilled from: api-and-templates:advapi-erf-clip-and-rational-polynomial

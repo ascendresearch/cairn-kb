@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+if mismatch only vs a golden from another chip, on dim != -1 fp16 reductions:
+    compare y_ref against the movedim-equivalent on both chips
+    msprof the reference call (kernel name, BlockDim)
+    compare both against an fp64 CPU result
+    record as chip-specific reference behaviour, not a kernel bug
+```
+
+Why: An element-wise comparison against a reference taken on one architecture inherits that architecture's reduction order; fp64 separates the two.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/okf/runbooks/operator-optimization/p-p51-lift-nblk-to-runtime-aiv-count-for-v220-portabil.md@662d5364 (2026-08-05; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/okf/runbooks/operator-optimization/p-p51-lift-nblk-to-runtime-aiv-count-for-v220-portabil.md)
+
+Distilled from: cannbot-skills:cbs-a3-reference-chip-specific-reduction-order

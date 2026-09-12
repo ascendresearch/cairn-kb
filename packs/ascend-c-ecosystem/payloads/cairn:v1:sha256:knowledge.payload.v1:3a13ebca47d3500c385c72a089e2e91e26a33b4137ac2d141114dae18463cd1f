@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+#pragma pack(push, 8)
+struct alignas(8) OpTilingData {
+  int64_t totalLen; int64_t ubFactor;      // 64-bit fields first
+  uint32_t usedCoreNum; uint32_t hasBias;   // no bool
+  TCubeTiling cubeTiling;                   // embedded, not located by sizeof
+};
+#pragma pack(pop)
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-math.jsonl@1f6b39bf (2026-09-03; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-math.jsonl)
+- gitcode.com/cann/cannbot-skills ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-transformer.jsonl@1f6b39bf (2026-09-03; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-transformer.jsonl)
+- gitcode.com/cann/cannbot-skills ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-nn.jsonl@1f6b39bf (2026-09-03; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-nn.jsonl)
+- gitcode.com/cann/cannbot-skills ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/clean/ops-nn.jsonl@1f6b39bf (2026-09-03; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/clean/ops-nn.jsonl)
+
+Distilled from: cannbot-skills:cbs-host-kernel-shared-constants-and-tiling-struct-layout

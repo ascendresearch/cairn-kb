@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/ops-easyasc-dsl/agent/references/constraints/a5.md@2c9e9a42 (2026-08-13; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ops-easyasc-dsl/agent/references/constraints/a5.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-regbase-best-practice/references/api/regbase_api_reference.md@6326ec20 (2026-05-15; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-regbase-best-practice/references/api/regbase_api_reference.md)
+
+Distilled from: cannbot-skills:cbs-a5-reg-inactive-lanes-zeroed-and-c0-mask

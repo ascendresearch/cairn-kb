@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+if ASCEND_IS_AIV {          // no parentheses
+    // AIV body
+}
+```
+
+Why: The macro carries its own constexpr, so extra parentheses produce an invalid if.
+
+Evidence:
+- gitcode.com/cann/asc-devkit issue 1119 (2026-07-02; https://gitcode.com/cann/asc-devkit/issues/1119)
+
+Distilled from: discussions-math-catlass:devkit-disc-ascend-is-aiv-is-a-bare-macro

@@ -1,0 +1,7 @@
+Evidence:
+- gitcode.com/cann/ops-transformer issue #3597 (2026-07-06; https://gitcode.com/cann/ops-transformer/issues/3597)
+- gitcode.com/cann/ops-transformer !8340 (2026-07-06; https://gitcode.com/cann/ops-transformer/merge_requests/8340)
+- gitcode.com/cann/ops-transformer !8511 (2026-07-09; https://gitcode.com/cann/ops-transformer/merge_requests/8511)
+- gitcode.com/cann/ops-transformer posembedding/kv_rms_norm_rope_cache/op_kernel/arch35/kv_rms_norm_rope_cache_regbase_recompute.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/posembedding/kv_rms_norm_rope_cache/op_kernel/arch35/kv_rms_norm_rope_cache_regbase_recompute.h)
+
+Distilled from: discussions-ops-transformer:dot-co-resident-simt-kernel-shrinks-ub-hypothesis

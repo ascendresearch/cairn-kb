@@ -1,0 +1,8 @@
+Why: Shapes that do not iterate and have no tail leave the steady-state loop and the tail path untested.
+
+Evidence:
+- ascend-factory skills/port-a-cuda-kernel.md (2026-07-23; file:///data/projects/ascend-factory/skills/port-a-cuda-kernel.md)
+- ascend-factory docs/NEXT_SESSION.md (2026-07-24; file:///data/projects/ascend-factory/docs/NEXT_SESSION.md)
+- ascend-factory 09b4ae3 (2026-07-24; git:/data/projects/ascend-factory@09b4ae3)
+
+Distilled from: ascend-factory:skill-port-a-cuda-kernel-revised

@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+x_dtype = x.dtype
+if str(x_dtype) in ('float16',) or 'bfloat16' in str(x_dtype):
+    return np.sum(x.astype(np.float32), axis=axis).astype(x_dtype)
+return np.sum(x, axis=axis, dtype=x_dtype)
+```
+
+Evidence:
+- gitcode.com/cann/ops-math issue 2911 (2026-08-27; https://gitcode.com/cann/ops-math/issues/2911)
+- gitcode.com/cann/ops-math issue 2921 (2026-08-28; https://gitcode.com/cann/ops-math/issues/2921)
+- gitcode.com/cann/ops-math math/reduce_sum/tests/assets/golden.py (2026-08-27; https://gitcode.com/cann/ops-math/blob/master/math/reduce_sum/tests/assets/golden.py)
+
+Distilled from: discussions-math-catlass:math-disc-golden-precision-must-match-the-kernel-accumulator

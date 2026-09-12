@@ -1,0 +1,27 @@
+Pattern:
+
+```cpp
+uint64_t off = aAlignSize + bAlignSize + uint64_t(m) * n * worldSize * sizeof(int32_t);
+// widen the first operand, not the product
+int64_t offsetD = info.offsetD;          // keep int64 end to end
+// check 16-bit DataCopy stride fields in tiling before launching
+```
+
+Why: A product computed in 32 bits wraps before it is widened. Shapes used in unit tests almost never reach 2^32 elements, so these bugs surface only in production shapes or with large communication buffers.
+
+Evidence:
+- gitcode.com/cann/ops-transformer 7d52c89fcc86 (2026-05-16; https://gitcode.com/cann/ops-transformer/commit/7d52c89fcc86a0d79b454b591a505718d85471a1)
+- gitcode.com/cann/ops-transformer issue #2286 (2026-05-08; https://gitcode.com/cann/ops-transformer/issues/2286)
+- gitcode.com/cann/ops-transformer 96321c075111 (2026-06-30; https://gitcode.com/cann/ops-transformer/commit/96321c0751117b4eb21bdf96837d047165ea62b6)
+- gitcode.com/cann/ops-transformer issue #3433 (2026-06-30; https://gitcode.com/cann/ops-transformer/issues/3433)
+- gitcode.com/cann/ops-transformer ee6f77a53ea8 (2026-06-29; https://gitcode.com/cann/ops-transformer/commit/ee6f77a53ea815a2998ce91354604e778e51fe28)
+- gitcode.com/cann/ops-transformer issue #3351 (2026-06-27; https://gitcode.com/cann/ops-transformer/issues/3351)
+- gitcode.com/cann/ops-transformer 6f1daffd5ee7 (2026-06-26; https://gitcode.com/cann/ops-transformer/commit/6f1daffd5ee74d1d04b1bc3a84270431fa0de690)
+- gitcode.com/cann/ops-transformer issue #3289 (2026-06-24; https://gitcode.com/cann/ops-transformer/issues/3289)
+- gitcode.com/cann/ops-transformer 33e62ff21dbc (2026-03-20; https://gitcode.com/cann/ops-transformer/commit/33e62ff21dbc9c232f7feb753b2cd0e0e1ab7486)
+- gitcode.com/cann/ops-transformer issue #1323 (2026-03-20; https://gitcode.com/cann/ops-transformer/issues/1323)
+- gitcode.com/cann/ops-transformer efb0ba3a70fd (2026-03-24; https://gitcode.com/cann/ops-transformer/commit/efb0ba3a70fd6bfeccfd192251ff2cd0c8342365)
+- gitcode.com/cann/ops-transformer issue #1392 (2026-03-24; https://gitcode.com/cann/ops-transformer/issues/1392)
+- gitcode.com/cann/ops-transformer !6567 (2026-06-09; https://gitcode.com/cann/ops-transformer/merge_requests/6567)
+
+Distilled from: discussions-ops-transformer:dot-sym-large-shape-only-failure-is-narrow-integer

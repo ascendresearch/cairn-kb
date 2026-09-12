@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+__aicore__ void Init(...) { abL1LoopCnt_ = 0; scaleLoopCnt_ = 0; l0PingPong_ = 0; l0cPingPong_ = 0; }
+__aicore__ uint32_t GetL1BufferId(uint32_t cnt) const {
+  return (l1BufNum_ == 3) ? cnt % 3 : cnt & (l1BufNum_ - 1);  // mask only for 2/4
+}
+```
+
+Why: A mask stands in for modulo only for powers of two, and a counter that outlives its initialisation desynchronises buffers from their events.
+
+Evidence:
+- gitcode.com/cann/ops-tensor 780b9fa (2026-07-07; https://gitcode.com/cann/ops-tensor/commit/780b9faaa968afdae84d6b1160e14f925355953e)
+- gitcode.com/cann/ops-tensor 757a453 (2026-07-14; https://gitcode.com/cann/ops-tensor/commit/757a453a9825462ef4ceffa04ecfb7f7ccf80e6f)
+
+Distilled from: more-operator-libraries:tensor-buffer-rotation-counters-and-modulo

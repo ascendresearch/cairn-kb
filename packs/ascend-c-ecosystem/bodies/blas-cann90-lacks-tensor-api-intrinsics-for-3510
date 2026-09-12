@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/ops-blas f3e7e65 (2026-08-05; https://gitcode.com/cann/ops-blas/commit/f3e7e651172768b6078f59c53f4f5e67de3a7ce1)
+- gitcode.com/cann/ops-blas cf84a0c (2026-07-13; https://gitcode.com/cann/ops-blas/commit/cf84a0ce2af8b8cf2ab7d190fbb18ca6a28b3862)
+
+Distilled from: more-operator-libraries:blas-cann90-lacks-tensor-api-intrinsics-for-3510

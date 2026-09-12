@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+// instead of PipeBarrier<PIPE_ALL>() between cube stages
+SetFlag<HardEvent::MTE2_MTE1>(ev[ping]); WaitFlag<HardEvent::MTE2_MTE1>(ev[ping]);  // L1 ready
+SetFlag<HardEvent::MTE1_M>(ev2[ping]);   WaitFlag<HardEvent::MTE1_M>(ev2[ping]);   // L0 ready
+// and pipe.InitBuffer(q, 2, bytes) / ping-pong L1 and L0 so stages overlap
+```
+
+Evidence:
+- gitcode.com/cann/ops-blas 155df57 (2026-07-15; https://gitcode.com/cann/ops-blas/commit/155df57fb199cffb676292a18a087ebd16ee0f25)
+- gitcode.com/cann/ops-nn 31079287ff (2026-07-07; https://gitcode.com/cann/ops-nn/commit/31079287ff)
+- gitcode.com/cann/ops-nn 5035bbbf03 (2026-07-06; https://gitcode.com/cann/ops-nn/commit/5035bbbf03)
+- gitcode.com/cann/ops-nn fe62c7f339 (2026-09-02; https://gitcode.com/cann/ops-nn/commit/fe62c7f339)
+- gitcode.com/cann/ops-math 4ced8ca9ec (2026-06-29; https://gitcode.com/cann/ops-math/commit/4ced8ca9ec)
+- gitcode.com/cann/ops-nn 8910f9a967 (2026-07-30; https://gitcode.com/cann/ops-nn/commit/8910f9a967)
+- gitcode.com/cann/cannbot-skills ops/ascendc-code-review/references/ascendc-perf.md@fec02a91 (2026-04-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-code-review/references/ascendc-perf.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-math.jsonl@1f6b39bf (2026-09-03; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-math.jsonl)
+- gitcode.com/cann/cannbot-skills ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-transformer.jsonl@1f6b39bf (2026-09-03; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-transformer.jsonl)
+
+Distilled from: more-operator-libraries:blas-sgemmex-pipe-all-scalar-bound, cannbot:cannbot-unfixed-performance-weaknesses, cannbot-skills:cbs-review-rule-pipe-all-flagged-pipe-v-tolerated

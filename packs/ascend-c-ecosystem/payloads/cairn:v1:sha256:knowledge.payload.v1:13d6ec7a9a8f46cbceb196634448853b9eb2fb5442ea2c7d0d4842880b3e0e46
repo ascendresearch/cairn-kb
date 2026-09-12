@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+P=~/ascend/log/debug/plog/plog-<PID>_*.log
+grep -E 'ProcessDavinciStarsCoreErrorInfo|kernel_symbol_locator|errModule|coreType|errorStr' $P | head -40
+grep -E 'GetArgsInfo|AIC_INFO\] args' $P
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/cannbot-dsl/debug-skills/cannbotdsl-npu-plog-diagnosis/SKILL.md@394e3e24 (2026-08-05; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/cannbot-dsl/debug-skills/cannbotdsl-npu-plog-diagnosis/SKILL.md)
+- gitcode.com/cann/cannbot-skills plugins-community/cannbot-dsl/debug-skills/cannbotdsl-npu-plog-diagnosis/references/plog-fields.md@394e3e24 (2026-08-05; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/cannbot-dsl/debug-skills/cannbotdsl-npu-plog-diagnosis/references/plog-fields.md)
+- gitcode.com/cann/cannbot-skills plugins-community/cannbot-dsl/debug-skills/cannbotdsl-npu-plog-diagnosis/references/args-decoding.md@394e3e24 (2026-08-05; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/cannbot-dsl/debug-skills/cannbotdsl-npu-plog-diagnosis/references/args-decoding.md)
+- gitcode.com/cann/cannbot-skills plugins-community/cannbot-dsl/debug-skills/cannbotdsl-npu-plog-diagnosis/references/error-codes.md@394e3e24 (2026-08-05; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/cannbot-dsl/debug-skills/cannbotdsl-npu-plog-diagnosis/references/error-codes.md)
+
+Distilled from: cannbot-skills:cbs-skill-plog-decode-fault

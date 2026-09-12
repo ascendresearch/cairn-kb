@@ -1,0 +1,23 @@
+Pattern:
+
+```cpp
+// balanced element split + exact-byte copies (no std::min in __aicore__ code)
+int32_t base = total / coreNum, rem = total % coreNum;
+int32_t start = coreIdx * base + (coreIdx < rem ? coreIdx : rem);
+int32_t cnt   = base + (coreIdx < rem ? 1 : 0);
+DataCopyExtParams p{1, (uint32_t)(cnt * sizeof(int32_t)), 0, 0, 0};
+DataCopyPad(ub, gm[start], p, DataCopyPadExtParams<int32_t>{false, 0, 0, 0});
+// ... compute ...
+DataCopyPad(gm[start], ub, p);
+// alternative: split in whole 32-byte blocks (big cores get one extra block) and use DataCopy
+```
+
+Why: A tensor that starts aligned stays aligned for each core only if every core's element count is a multiple of 32 bytes / sizeof(T).
+
+Evidence:
+- vllm-project/vllm-ascend 68ff52636 (2026-05-08; https://github.com/vllm-project/vllm-ascend/commit/68ff52636)
+- vllm-project/vllm-ascend PR #8789 (2026-05-08; https://github.com/vllm-project/vllm-ascend/pull/8789)
+- gitee.com/ascend/cann-ops src/math/cos/op_host/cos.cpp (2025-06-27; https://gitee.com/ascend/cann-ops/blob/master/src/math/cos/op_host/cos.cpp)
+- gitee.com/ascend/cann-ops src/math/cos/op_kernel/cos.cpp (2025-06-27; https://gitee.com/ascend/cann-ops/blob/master/src/math/cos/op_kernel/cos.cpp)
+
+Distilled from: model-adaptation:multicore-split-of-int32-arrays-gives-unaligned-slices, samples-and-community:cannops-big-small-core-split-for-elementwise

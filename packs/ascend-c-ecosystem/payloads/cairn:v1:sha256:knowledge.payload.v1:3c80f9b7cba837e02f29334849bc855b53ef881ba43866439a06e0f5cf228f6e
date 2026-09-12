@@ -1,0 +1,4 @@
+Evidence:
+- ascend/pytorch 00acf37e3 (2024-12-17; https://gitee.com/ascend/pytorch/commit/00acf37e3)
+
+Distilled from: model-adaptation:a2-a3-default-to-inf-nan-mode-not-saturation

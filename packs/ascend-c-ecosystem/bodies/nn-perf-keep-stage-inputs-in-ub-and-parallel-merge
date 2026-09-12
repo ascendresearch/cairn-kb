@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+if constexpr (MODE == FUSED_SINGLE) {        // compile-time tiling-key dispatch
+  Stage0LoadKeep(dyUb, xUb);                  // stays resident
+  Stage1CrossCoreReduce(/*cores*/ aLoopTimes);  // not only block 0
+  Stage2CalDx(dyUb, xUb);                     // no second GM read
+} else {
+  Stage0(); Stage1(); Stage2ReloadAndCalDx();
+}
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn cfa80545e52294161b3cec8504613b33d9bb812b (2026-07-27; https://gitcode.com/cann/ops-nn/commit/cfa80545e52294161b3cec8504613b33d9bb812b)
+
+Distilled from: ops-nn:nn-perf-keep-stage-inputs-in-ub-and-parallel-merge

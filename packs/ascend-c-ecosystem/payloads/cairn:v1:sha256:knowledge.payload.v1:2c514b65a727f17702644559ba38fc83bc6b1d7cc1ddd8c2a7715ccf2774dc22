@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+// move the computation inside the branch that consumes it
+uint32_t firstTileIdxNext = (kLoopsNext > 0) ? (startTileIdx % kLoopsNext) : 0;
+```
+
+Why: A lookahead for a next tile that does not exist reads a default-constructed shape.
+
+Evidence:
+- gitcode.com/cann/catlass issue 423 (2026-08-19; https://gitcode.com/cann/catlass/issues/423)
+- gitcode.com/cann/catlass include/catlass/gemm/block/block_mmad_gemm.hpp (2026-08-19; https://gitcode.com/cann/catlass/blob/master/include/catlass/gemm/block/block_mmad_gemm.hpp)
+- gitcode.com/cann/catlass include/catlass/gemm/kernel/gemm.hpp (2026-08-19; https://gitcode.com/cann/catlass/blob/master/include/catlass/gemm/kernel/gemm.hpp)
+
+Distilled from: discussions-math-catlass:catlass-disc-modulo-by-zero-on-default-constructed-shape

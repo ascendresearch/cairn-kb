@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+Mutex::Lock<PIPE_V>(id);  Vector1(); Vector2();  Mutex::Unlock<PIPE_V>(id);
+Mutex::Lock<PIPE_MTE3>(id); DataCopyPad(...);      Mutex::Unlock<PIPE_MTE3>(id);
+// equivalent to locking Vector1 and Vector2 in separate <PIPE_V> regions
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit issue 1388 (2026-08-20; https://gitcode.com/cann/asc-devkit/issues/1388)
+- gitcode.com/cann/asc-devkit merge_requests 5211 (2026-08-20; https://gitcode.com/cann/asc-devkit/pull/5211)
+- gitcode.com/cann/asc-devkit examples/01_simd_cpp_api/03_basic_api/05_sync_control/mutex/mutex.asc (2026-08-20; https://gitcode.com/cann/asc-devkit/blob/master/examples/01_simd_cpp_api/03_basic_api/05_sync_control/mutex/mutex.asc)
+
+Distilled from: discussions-math-catlass:devkit-disc-mutex-lock-unlock-equivalences

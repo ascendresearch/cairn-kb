@@ -1,0 +1,6 @@
+Why: Converting to contiguous turns a read of N small elements into writing and reading N times the broadcast factor; in-kernel broadcast indexing keeps traffic at the original size.
+
+Evidence:
+- cann/ops-math d4ffb72a15ab42b7252885f653651c979696dda6 (2026-09-10; https://gitcode.com/cann/ops-math/commit/d4ffb72a15ab42b7252885f653651c979696dda6)
+
+Distilled from: ops-math-cv:broadcast-input-kernel-copy-beats-contiguous

@@ -35,7 +35,21 @@ cairn-cli pack verify packs/cairn-observed   # the same judgement importing make
 ```
 
 Sealing runs the same entry constructor importing runs, so a pack that seals is a pack that
-imports. Verifying runs the import's own check without writing to any store.
+imports. Verifying runs the import's own check without writing to any store, including the
+refusal of an entry scoped by a dimension no task resolves (Cairn resolves `soc`, `architecture`
+and `cann`; an entry scoped by anything else could never reach an episode).
+
+## Reads
+
+```sh
+cairn-cli pack reads packs reads.json   # what the packs make episodes read, through Cairn's projection
+```
+
+`reads.json` names requests an episode actually makes (the map, a subject lookup, a toolchain
+symptom), the entries that must reach each one and the entries that must not. It runs the
+projection a deployment runs, over the whole tree, without a store. Run it before deploying a pack
+revision: a projection or pack change that stops surfacing a correction, or that brings back an
+entry that was withdrawn, fails here by name.
 
 ## What may not go in a pack
 
@@ -44,6 +58,10 @@ imports. Verifying runs the import's own check without writing to any store.
 - **A fixture's answer.** No expected output, task identity, or bespoke prompt. A symptom pattern
   may match toolchain output and nothing else, which is what stops the symptom index from becoming
   a channel for carrying a known task's answer into production knowledge.
+- **A claim known to be wrong.** A vendor statement that probes or the vendor's own code refute
+  enters as a correction keyed on the claim's subject: the correct rule, naming the claim and
+  quoting it in the body. The wrong statement itself is never an entry, and `reads.json` asserts
+  it never surfaces.
 - **A tier's admission basis it does not meet.** `platform` is derived from the toolchain by
   machine and never hand-edited. `exemplar` requires a reference implementation that compiled and
   passed the oracle on the exact target. Writing either by hand is a claim about how the statement
@@ -67,3 +85,5 @@ stops startup rather than being imported.
 | Pack | Holds | Established from |
 | --- | --- | --- |
 | `cairn-observed` | Toolchain facts about building Ascend C on `dav-3510` under CANN `9.1.0-beta.1` | This deployment's own recorded build receipts |
+| `ascend-factory-seed` | The predecessor project's platform constants, measurements and skills (99 entries since 2026-09-12, when an entry describing evaluation-side material was withdrawn) | ascend-factory `kb/` and `skills/`, as of 2026-07 |
+| `ascend-c-ecosystem` | Hazards, facts, cases and skills distilled from 36 Ascend C repositories and their issue, merge-request and comment histories, plus corrections of vendor claims that probes refuted. **Sealed, verified and read-tested; not deployed**: Cairn's map projection returns at most 64 entries in identifier order, which is not a reader for a pack this size, and `reads.json` shows it | The ascend-distill snapshot named in its `pack.json`; probes on the 950PR |

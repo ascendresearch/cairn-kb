@@ -1,0 +1,29 @@
+Pattern:
+
+```cpp
+__ubuf__ T* inUb = (__ubuf__ T*)inTensor.GetPhyAddr();   // tile moved in by TQue + DataCopyPad
+__VEC_SCOPE__ {
+  Reg::RegTensor<float> x, s, c, o; Reg::MaskReg p;
+  uint32_t cnt = halfD;                 // consumed by UpdateMask
+  for (uint16_t i = 0; i < repeatTimes; i++) {
+    p = Reg::UpdateMask<float>(cnt);    // tail mask, cnt -= VL
+    // load x/s/c at i*VL (cast-on-load for fp16/bf16)
+    Mul(c, c, x, p); Mul(s, s, xHalf, p); Sub(o, c, s, p);
+    // store o at i*VL with mask p
+  }
+}
+```
+
+Why: Keeping intermediates in vector registers avoids writing each one back to UB, while the queue layer still overlaps MTE2, V and MTE3.
+
+Evidence:
+- gitcode.com/cann/ops-nn docs/zh/develop/cross_platform_migration_guide.md (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/docs/zh/develop/cross_platform_migration_guide.md)
+- gitcode.com/cann/ops-nn activation/softmax_v2/op_kernel/arch35/softmax_v2_ar_full_load.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/activation/softmax_v2/op_kernel/arch35/softmax_v2_ar_full_load.h)
+- gitcode.com/cann/ops-transformer posembedding/apply_rotary_pos_emb/op_kernel/arch35/apply_rotary_pos_emb_common.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/posembedding/apply_rotary_pos_emb/op_kernel/arch35/apply_rotary_pos_emb_common.h)
+- gitcode.com/cann/ops-transformer posembedding/rotary_position_embedding/op_kernel/arch35/rotary_position_embedding_ab.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/posembedding/rotary_position_embedding/op_kernel/arch35/rotary_position_embedding_ab.h)
+- gitcode.com/cann/ops-transformer docs/zh/develop/cross_platform_migration_guide.md (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/docs/zh/develop/cross_platform_migration_guide.md)
+- cann/ops-math 22bb4795f842a5d7297aab49965c2251b16ed09e (2026-08-26; https://gitcode.com/cann/ops-math/commit/22bb4795f842a5d7297aab49965c2251b16ed09e)
+- cann/ops-math docs/zh/develop/cross_platform_migration_guide.md (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/docs/zh/develop/cross_platform_migration_guide.md)
+- cann/ops-math math/exp/op_kernel/arch35/exp_dag.h (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/math/exp/op_kernel/arch35/exp_dag.h)
+
+Distilled from: ops-math-cv:regbase-vs-membase-when-to-use, ops-math-cv:ubuf-address-space-for-regbase, ops-nn:nn-regbase-when-to-use, ops-transformer:ot-a35-regbase-vf-hybrid-pattern

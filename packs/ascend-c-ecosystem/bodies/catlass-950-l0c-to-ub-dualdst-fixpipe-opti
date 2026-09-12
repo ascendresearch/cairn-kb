@@ -1,0 +1,6 @@
+Evidence:
+- gitcode.com/cann/catlass examples/46_ascend950_matmul_fixpipe_opti/46_ascend950_matmul_fixpipe_opti.md (2026-07-31; https://gitcode.com/cann/catlass/blob/master/examples/46_ascend950_matmul_fixpipe_opti/46_ascend950_matmul_fixpipe_opti.md)
+- gitcode.com/cann/catlass docs/zh/1_Practice/others/matmul_kernels_optimization.md (2026-07-18; https://gitcode.com/cann/catlass/blob/master/docs/zh/1_Practice/others/matmul_kernels_optimization.md)
+- gitcode.com/cann/catlass 132005f5c4925862605f9b5a2b70cb624a735b7a (2026-03-25; https://gitcode.com/cann/catlass/commit/132005f5c4925862605f9b5a2b70cb624a735b7a)
+
+Distilled from: api-and-templates:catlass-950-l0c-to-ub-dualdst-fixpipe-opti

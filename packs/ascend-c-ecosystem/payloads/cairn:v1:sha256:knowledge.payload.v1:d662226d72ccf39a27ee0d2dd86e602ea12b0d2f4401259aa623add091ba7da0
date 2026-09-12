@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+for (COMP_T c = blockIdx.x * blockDim.y + threadIdx.y; c < numChunks; c += gridDim.x * blockDim.y) {
+    ...  // per-bag work
+}
+if (includeLastOfst == 1 && blockIdx.x == 0 && threadIdx.y == 0 && threadIdx.x == 0) {
+    bagSize[numBags] = static_cast<P>(0);
+}
+```
+
+Why: A grid-stride loop covers only its logical range; an element outside it keeps whatever GM held.
+
+Evidence:
+- gitcode.com/cann/ops-nn 414ae099551d237adf27f200037fcf3a1b30d473 (2026-08-10; https://gitcode.com/cann/ops-nn/commit/414ae099551d237adf27f200037fcf3a1b30d473)
+
+Distilled from: ops-nn:nn-a35-simt-single-writer-for-shared-tail

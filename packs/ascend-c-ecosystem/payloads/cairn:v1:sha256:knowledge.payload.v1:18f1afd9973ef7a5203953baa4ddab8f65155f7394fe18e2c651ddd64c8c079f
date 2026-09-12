@@ -1,0 +1,33 @@
+Pattern:
+
+```cpp
+// host tiling: precompute and choose; kernel: template on the choice
+template <bool HAS_BIAS, bool NEED_COUNT>
+__aicore__ void Process(const Tiling& t) {
+  if constexpr (HAS_BIAS) { /* ... */ }    // no runtime branch in the hot loop
+  uint32_t off = i * t.rowStride;          // one integer type for all offset math
+  if constexpr (NEED_COUNT) { /* per-position bookkeeping only where it is read */ }
+}
+```
+
+Why: A path that needs no state should not pay for state another mode needs.
+
+Evidence:
+- gitcode.com/cann/ops-nn issue #1197 (2026-02-27; https://gitcode.com/cann/ops-nn/issues/1197)
+- gitcode.com/cann/ops-nn 7902ec01d407 (2026-02-27; https://gitcode.com/cann/ops-nn/commit/7902ec01d40728d21ccd880d0b6680c25547f06c)
+- gitcode.com/cann/ops-nn issue #2231 (2026-04-22; https://gitcode.com/cann/ops-nn/issues/2231)
+- gitcode.com/cann/ops-nn efd214a04e45 (2026-04-23; https://gitcode.com/cann/ops-nn/commit/efd214a04e45cd430cfdbfbd98058682cac22c72)
+- gitcode.com/cann/ops-nn issue #2783 (2026-05-20; https://gitcode.com/cann/ops-nn/issues/2783)
+- gitcode.com/cann/ops-nn 7575293788a0 (2026-05-20; https://gitcode.com/cann/ops-nn/commit/7575293788a0bb600bf85d5f0ee2f3a3b9560295)
+- gitcode.com/cann/ops-nn issue #4906 (2026-08-19; https://gitcode.com/cann/ops-nn/issues/4906)
+- gitcode.com/cann/ops-nn ab28a0760cba (2026-08-19; https://gitcode.com/cann/ops-nn/commit/ab28a0760cba20f1a3e3896db45a4923cd31aace)
+- gitcode.com/cann/ops-nn issue #1327 (2026-03-05; https://gitcode.com/cann/ops-nn/issues/1327)
+- gitcode.com/cann/ops-nn 0253078d581f (2026-03-05; https://gitcode.com/cann/ops-nn/commit/0253078d581f0a93fb3c83ce4dd02f02372f1533)
+- gitcode.com/cann/ops-nn issue #2576 (2026-05-08; https://gitcode.com/cann/ops-nn/issues/2576)
+- gitcode.com/cann/ops-nn 5194d1f39c95 (2026-05-11; https://gitcode.com/cann/ops-nn/commit/5194d1f39c9548e84fbfc388beccae98006d414c)
+- gitcode.com/cann/ops-nn issue #2011 (2026-04-10; https://gitcode.com/cann/ops-nn/issues/2011)
+- gitcode.com/cann/ops-nn 155ac7dd44a8 (2026-04-10; https://gitcode.com/cann/ops-nn/commit/155ac7dd44a83e33f440127d7a13260fa671eaa0)
+- gitcode.com/cann/ops-nn !10096 (2026-09-08; https://gitcode.com/cann/ops-nn/merge_requests/10096)
+- gitcode.com/cann/ops-nn d382188b4c32 (2026-06-25; https://gitcode.com/cann/ops-nn/commit/d382188b4c321ea698b9cd7e560a9e596f5bd928)
+
+Distilled from: discussions-ops-nn:nnd-perf-scalar-branch-overhead-to-tiling, discussions-ops-nn:nnd-mr-dead-bookkeeping-after-generalisation

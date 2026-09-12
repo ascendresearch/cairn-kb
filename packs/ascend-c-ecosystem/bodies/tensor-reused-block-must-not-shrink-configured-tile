@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+const uint64_t curKL1 = Min(oriK, kL1_);   // local, per problem
+if constexpr (!IS_GROUPED_MATMUL) { kL1_ = curKL1; }
+kL1Iter_ = CeilDiv(oriK, curKL1);
+```
+
+Why: Min-clamping a member is idempotent for one problem; across problems it only ever decreases.
+
+Evidence:
+- gitcode.com/cann/ops-tensor 90b16b4 (2026-09-10; https://gitcode.com/cann/ops-tensor/commit/90b16b48c7bf5db2622a815dd47edb37ad5aaf3c)
+
+Distilled from: more-operator-libraries:tensor-reused-block-must-not-shrink-configured-tile

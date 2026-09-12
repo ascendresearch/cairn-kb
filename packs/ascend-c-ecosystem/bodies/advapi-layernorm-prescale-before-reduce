@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+Muls(t, x, 1.0f / R, n);
+ReduceSum(mean, t, work, R);
+/* read mean on the scalar side with V_S / S_V events around GetValue */
+Adds(t, x, -m, R);
+Mul(t, t, t, R);
+Muls(t, t, 1.0f / R, R);
+ReduceSum(var, t, work, R);
+```
+
+Evidence:
+- gitee.com/ascend/ascendc-api-adv impl/normalization/layernorm/layernorm_common_impl.h:203-255 (2025-10-16; https://gitee.com/ascend/ascendc-api-adv/blob/master/impl/normalization/layernorm/layernorm_common_impl.h)
+
+Distilled from: api-and-templates:advapi-layernorm-prescale-before-reduce

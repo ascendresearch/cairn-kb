@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+// read the installed header, not the docs:
+//   grep -rn 'asc_get_vf_len\|asc_copy_gm2ub_align' $ASCEND_HOME_PATH/**/include
+constexpr uint32_t VL_F32 = 256 / sizeof(float);   // 64 lanes on dav-3510
+```
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-1-ELU/jinlu/docs/design.md (2026-08-19; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-1-ELU/jinlu/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-1-ELU/三寸人间/docs/design.md (2026-08-19; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-1-ELU/三寸人间/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-1-ELU/gcw_tyr92V3x/docs/design.md (2026-08-19; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-1-ELU/gcw_tyr92V3x/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions e8c2e5b (2026-08-20; https://gitcode.com/cann/cann-ops-competitions/commit/e8c2e5b)
+
+Distilled from: competitions:comp-case-950-c-api-docs-ahead-of-installed-toolkit

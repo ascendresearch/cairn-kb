@@ -1,0 +1,7 @@
+Why: A debugging aid that consumes the resource under investigation perturbs the result.
+
+Evidence:
+- gitcode.com/cann/asc-devkit issue 1448 (2026-08-07; https://gitcode.com/cann/asc-devkit/issues/1448)
+- gitcode.com/cann/asc-devkit issue 1450 (2026-08-07; https://gitcode.com/cann/asc-devkit/issues/1450)
+
+Distilled from: discussions-math-catlass:devkit-disc-vf-printf-eats-business-ub

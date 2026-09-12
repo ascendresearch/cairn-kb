@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+constexpr uint32_t kStridedRowCap = 32;               // dav-3510, vendor-measured
+uint32_t rowsPerCall = (srcGapBytes || dstGapBlocks) ? min(tileRows, kStridedRowCap) : min(tileRows, 4095u);
+for (uint32_t r = 0; r < tileRows; r += rowsPerCall) {
+  uint32_t n = min(rowsPerCall, tileRows - r);
+  DataCopyExtParams p{(uint16_t)n, cols * sizeof(T), srcGapBytes, dstGapBlocks, 0};
+  DataCopyPad(ub[r * pitchElems], gm[r * gmPitchElems], p, pad);
+}
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-api-best-practices/references/api-datacopy.md@aa55f948 (2026-08-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-api-best-practices/references/api-datacopy.md)
+
+Distilled from: cannbot-skills:cbs-datacopypad-strided-blockcount-silent-zero-rows-3510

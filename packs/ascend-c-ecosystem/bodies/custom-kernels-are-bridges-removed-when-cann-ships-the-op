@@ -1,0 +1,12 @@
+Why: A custom kernel covers a missing fusion, dtype or host-sync-free path until the vendor library closes the gap.
+
+Evidence:
+- vllm-project/vllm-ascend cdade1490 (2026-07-21; https://github.com/vllm-project/vllm-ascend/commit/cdade1490)
+- vllm-project/vllm-ascend d5f72835e (2025-12-29; https://github.com/vllm-project/vllm-ascend/commit/d5f72835e)
+- vllm-project/vllm-ascend 6c49f95da (2026-02-07; https://github.com/vllm-project/vllm-ascend/commit/6c49f95da)
+- vllm-project/vllm-ascend 4f4049497 (2026-07-23; https://github.com/vllm-project/vllm-ascend/commit/4f4049497)
+- vllm-project/vllm-ascend 2ee50f384 (2026-07-18; https://github.com/vllm-project/vllm-ascend/commit/2ee50f384)
+- vllm-project/vllm-ascend c3fff895f (2026-07-16; https://github.com/vllm-project/vllm-ascend/commit/c3fff895f)
+- vllm-project/vllm-ascend 5bc82acaf (2026-09-12; https://github.com/vllm-project/vllm-ascend/commit/5bc82acaf)
+
+Distilled from: model-adaptation:custom-kernels-are-bridges-removed-when-cann-ships-the-op

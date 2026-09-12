@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+if vec_total_cflt > 0.05:
+    if bankgroup_cflt > 0.03: contiguous reads (srcBlkStride = 1), stride on the write side
+    if bank_cflt > 0.03: offset operand start addresses
+// 220x recipe for three 16 KB fp32 operands of one instruction:
+pipe.InitBuffer(qX, 1, 16384 + 256);
+pipe.InitBuffer(qY, 1, 64 * 1024 - (16384 + 256));
+pipe.InitBuffer(qZ, 1, 16384);
+```
+
+Why: Operands that land in one bank group serialise a repeat's data blocks.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-performance-best-practices/references/common/ub_resident_design.md@cd0d092b (2026-07-27; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-performance-best-practices/references/common/ub_resident_design.md)
+- gitcode.com/cann/cannbot-skills ops/ops-profiling/references/csv_fields_reference.md@fec02a91 (2026-04-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ops-profiling/references/csv_fields_reference.md)
+- gitcode.com/cann/cannbot-skills ops/ops-profiling/references/optimization_quickref.md@fec02a91 (2026-04-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ops-profiling/references/optimization_quickref.md)
+
+Distilled from: cannbot-skills:cbs-perf-bank-conflict-thresholds-and-strides

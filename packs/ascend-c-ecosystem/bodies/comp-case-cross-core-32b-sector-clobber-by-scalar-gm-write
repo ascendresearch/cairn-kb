@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+stage.SetValue(k++, v);                 // write into UB, never outGm.SetValue near another core's range
+SetFlag<HardEvent::S_MTE3>(0); WaitFlag<HardEvent::S_MTE3>(0);
+DataCopyPad(outGm[base], stage, DataCopyExtParams{1, uint32_t(k * sizeof(T)), 0, 0, 0});
+```
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 2dc3335 (2026-09-07; https://gitcode.com/cann/cann-ops-competitions/commit/2dc3335)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/09-13-aclsparseXcscsort-A2A3/skytosky/docs/design.md (2026-09-07; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/09-13-aclsparseXcscsort-A2A3/skytosky/docs/design.md)
+
+Distilled from: competitions:comp-case-cross-core-32b-sector-clobber-by-scalar-gm-write

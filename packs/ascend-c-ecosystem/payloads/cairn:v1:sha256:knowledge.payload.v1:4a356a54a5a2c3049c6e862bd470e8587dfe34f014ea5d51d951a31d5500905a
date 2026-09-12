@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+TQue<QuePosition::VECIN, 2>  xInQueue_;    // depth >= tensors in flight
+TQue<QuePosition::VECOUT, 2> outQueue_;
+pipe_.InitBuffer(xInQueue_, 2, bytes);      // 2 physical buffers
+```
+
+Why: Double buffering needs two physical slots, and a producer that runs one tile ahead also needs room for two outstanding tensors.
+
+Evidence:
+- gitcode.com/cann/ops-transformer 6d7a1c2bb165161487896db1981bd243faad89ad (2026-06-10; https://gitcode.com/cann/ops-transformer/commit/6d7a1c2bb165161487896db1981bd243faad89ad)
+- gitcode.com/cann/ops-transformer a2ee2d92804d6d04fcc64e748628000539ab1464 (2026-08-18; https://gitcode.com/cann/ops-transformer/commit/a2ee2d92804d6d04fcc64e748628000539ab1464)
+- gitcode.com/cann/ops-transformer mhc/mhc_pre/op_kernel/arch35/mhc_pre_vector_compute.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/mhc/mhc_pre/op_kernel/arch35/mhc_pre_vector_compute.h)
+
+Distilled from: ops-transformer:ot-misc-tque-depth-vs-buffer-count

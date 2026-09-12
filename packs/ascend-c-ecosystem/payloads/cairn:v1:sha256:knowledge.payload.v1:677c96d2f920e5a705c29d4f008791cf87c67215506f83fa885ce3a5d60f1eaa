@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+# only when src/dst of multi-repeat vector calls can never overlap:
+bisheng kernel.asc --npu-arch=dav-3510 -DNO_OVERLAP_IN_MULTI_REPEAT
+# otherwise: prefer count-mode calls, or fuse the chain into one __simd_vf__
+```
+
+Why: Registers are the only operand source; the per-repeat barrier protects a repeat that reads what the previous repeat wrote.
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/guide/cross_gen_migration_guide/3510_arch_migration/2201_to_3510_arch_changes.md (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/cross_gen_migration_guide/3510_arch_migration/2201_to_3510_arch_changes.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/advanced_programming/hardware_implementation/architecture_spec/npu_arch_3510.md (2026-09-02; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/advanced_programming/hardware_implementation/architecture_spec/npu_arch_3510.md)
+- gitcode.com/cann/asc-devkit impl/basic_api/dav_3510/kernel_operator_vec_template_impl.h:180-205 (2026-08-21; https://gitcode.com/cann/asc-devkit/blob/master/impl/basic_api/dav_3510/kernel_operator_vec_template_impl.h)
+- gitcode.com/cann/asc-devkit impl/basic_api/dav_3510/kernel_operator_data_copy_impl.h:935-975 (2026-08-24; https://gitcode.com/cann/asc-devkit/blob/master/impl/basic_api/dav_3510/kernel_operator_data_copy_impl.h)
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/compilation_and_execution/operator_compilation/ai_core_operator_compilation.md (2026-09-08; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/compilation_and_execution/operator_compilation/ai_core_operator_compilation.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/programming_model/ai_core_simd_programming/c_pointer_programming/reg_vector_computation.md (2026-08-27; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/programming_model/ai_core_simd_programming/c_pointer_programming/reg_vector_computation.md)
+
+Distilled from: api-and-templates:apitpl-arch35-regbase-memory-api-per-call-roundtrip

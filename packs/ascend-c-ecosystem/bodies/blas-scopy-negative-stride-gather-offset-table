@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+// offsets precomputed once per tile size (or loaded from workspace with one DataCopy)
+//   off[i] = (tile - 1 - i) * sizeof(float)
+LocalTensor<uint32_t> off = offBuf.Get<uint32_t>();
+Gather(dst, src, off[tile - cnt], (uint32_t)0, cnt);   // reverse cnt elements in one instruction
+// fallback only when (tile - cnt) % 8 != 0:
+// for (i) dst.SetValue(i, src.GetValue(cnt - 1 - i));
+```
+
+Why: A per-element loop in UB runs on the scalar pipe; Gather with an index table performs the same permutation as one vector instruction.
+
+Evidence:
+- gitcode.com/cann/ops-blas c141212 (2026-06-23; https://gitcode.com/cann/ops-blas/commit/c141212ff13a0951b77fee2b09dc617806281ce9)
+- gitcode.com/cann/ops-blas blas/copy/arch35/scopy_kernel.cpp:93-95 (2026-06-23; https://gitcode.com/cann/ops-blas/blob/master/blas/copy/arch35/scopy_kernel.cpp)
+- gitcode.com/cann/ops-blas blas/copy/arch35/scopy_kernel.cpp:245-282 (2026-06-23; https://gitcode.com/cann/ops-blas/blob/master/blas/copy/arch35/scopy_kernel.cpp)
+
+Distilled from: more-operator-libraries:blas-scopy-negative-stride-gather-offset-table

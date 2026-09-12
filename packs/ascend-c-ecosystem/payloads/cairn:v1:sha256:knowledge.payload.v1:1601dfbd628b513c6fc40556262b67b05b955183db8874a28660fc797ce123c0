@@ -1,0 +1,8 @@
+Evidence:
+- gitcode.com/cann/ops-transformer issue #3397 (2026-06-29; https://gitcode.com/cann/ops-transformer/issues/3397)
+- gitcode.com/cann/ops-transformer 41620dda9922 (2026-08-25; https://gitcode.com/cann/ops-transformer/commit/41620dda9922d82d26938309edca8f1fc6e7de28)
+- gitcode.com/cann/ops-transformer issue #4334 (2026-08-14; https://gitcode.com/cann/ops-transformer/issues/4334)
+- gitcode.com/cann/ops-transformer f114cbff7a99 (2026-03-28; https://gitcode.com/cann/ops-transformer/commit/f114cbff7a99c53d9a07a89b7004495530b39dd5)
+- gitcode.com/cann/ops-transformer issue #1541 (2026-03-28; https://gitcode.com/cann/ops-transformer/issues/1541)
+
+Distilled from: discussions-ops-transformer:dot-deterministic-mode-cost-and-hangs

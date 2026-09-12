@@ -1,0 +1,12 @@
+Pattern:
+
+```cpp
+perf_log: lever | targets_dim | changes_numeric_path? | time_before | time_after | precision vs threshold | kept/reverted | evidence
+negative_results: lever | symptom | evidence   # read before proposing a lever
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-official/ops-direct-invoke/skills/plugin-perf-iteration/references/task-prompts.md@fc2d21aa (2026-09-01; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-official/ops-direct-invoke/skills/plugin-perf-iteration/references/task-prompts.md)
+- gitcode.com/cann/cannbot-skills plugins-official/ops-direct-invoke/skills/plugin-perf-iteration/SKILL.md@fc2d21aa (2026-09-01; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-official/ops-direct-invoke/skills/plugin-perf-iteration/SKILL.md)
+
+Distilled from: cannbot-skills:cbs-skill-perf-iteration-log-with-precision-regression-gate

@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+SetFlag<HardEvent::M_FIX>(pp); WaitFlag<HardEvent::M_FIX>(pp);
+FixpipeParamsC310<CO2Layout::ROW_MAJOR> fp;
+fp.nSize = Align(baseN, c0); fp.mSize = Align(baseM, 2);
+fp.srcStride = Align(baseM, BLOCK_CUBE); fp.dstStride = fp.nSize;
+fp.dualDstCtl = (uint8_t)McgShfMode::DUAL_DST_SPLIT_M; // half M to each AIV
+fp.unitFlag = FINAL_ACCUMULATION;
+Fixpipe<float, float, Impl::CFG_ROW_MAJOR_UB>(ubDst, pp ? cL0Pong : cL0Ping, fp);
+SetFlag<HardEvent::FIX_M>(pp); pp ^= 1;
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer mhc/mhc_pre/op_kernel/arch35/mhc_pre_cube_compute.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/mhc/mhc_pre/op_kernel/arch35/mhc_pre_cube_compute.h)
+- gitcode.com/cann/ops-transformer mhc/mhc_pre/op_kernel/mhc_pre_apt.cpp (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/mhc/mhc_pre/op_kernel/mhc_pre_apt.cpp)
+- gitcode.com/cann/ops-transformer docs/zh/develop/cross_platform_migration_guide.md (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/docs/zh/develop/cross_platform_migration_guide.md)
+
+Distilled from: ops-transformer:ot-a35-fixpipe-l0c-direct-to-ub

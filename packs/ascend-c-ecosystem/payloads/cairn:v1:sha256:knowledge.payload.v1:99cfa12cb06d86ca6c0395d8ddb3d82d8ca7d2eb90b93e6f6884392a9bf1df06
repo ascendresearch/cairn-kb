@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+- float f = threshold_; int64_t fl = (int64_t)f;
+- if (f < (float)fl) fl -= 1;                 // floor
+- return static_cast<T>(fl);
++ return static_cast<T>((int64_t)threshold_);  // trunc, same as the framework's cast
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn 10e1ae2dc0 (2026-06-18; https://gitcode.com/cann/ops-nn/commit/10e1ae2dc0)
+- gitcode.com/cann/ops-nn d1a36869a5 (2026-07-03; https://gitcode.com/cann/ops-nn/commit/d1a36869a5)
+
+Distilled from: cannbot:cannbot-float-threshold-to-int-truncation

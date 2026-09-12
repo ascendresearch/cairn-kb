@@ -1,0 +1,8 @@
+Why: An optimisation is trustworthy only over the shape range its tests cover.
+
+Evidence:
+- gitcode.com/cann/ops-transformer 0b820f11f9 (2026-07-30; https://gitcode.com/cann/ops-transformer/commit/0b820f11f9e792d87b3056339837b8b818cc6337)
+- gitcode.com/cann/ops-transformer 2014a28bb9 (2026-09-07; https://gitcode.com/cann/ops-transformer/commit/2014a28bb9d7b492206f31aa36bfc68242f3a164)
+- gitcode.com/cann/ops-transformer 18a4812515 (2026-09-10; https://gitcode.com/cann/ops-transformer/commit/18a481251509b00a064fb18e6985c46ef2ddd208)
+
+Distilled from: ops-transformer:ot-attn-perf-l1-reuse-then-narrowed

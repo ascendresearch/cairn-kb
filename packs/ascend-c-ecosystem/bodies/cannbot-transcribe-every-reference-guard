@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+// before
+Adds(t, var, eps); Sqrt(t, t); Div(r, one, t); Mul(s, scale, r); Mul(out, grads, s);
+// after
+Adds(t, var, eps); Abs(t, t); Sqrt(t, t); Div(r, one, t);
+Mul(a, scale, r); Mul(a, a, grads);          // reference order
+Mul(b, grads, scale); Mul(b, b, r);          // alternate association
+Abs(c, a); CompareScalar(m, c, FLT_MAX, LE);  // false for Inf/NaN
+Select(out, m, a, b, VSEL_TENSOR_TENSOR_MODE);
+```
+
+Why: The kernel must reproduce the reference's guards (abs before sqrt). Where the reference computes in higher precision, an FP32 kernel must avoid intermediate overflow; choosing a finite alternative association keeps the result while preserving the reference order when it is finite.
+
+Evidence:
+- gitcode.com/cann/ops-nn acfc134257 (2026-07-30; https://gitcode.com/cann/ops-nn/commit/acfc134257)
+- gitcode.com/cann/ops-nn e03971ebc7 (2026-09-01; https://gitcode.com/cann/ops-nn/commit/e03971ebc7)
+
+Distilled from: cannbot:cannbot-transcribe-every-reference-guard

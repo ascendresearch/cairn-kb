@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/catlass README.md:software support table (the claim: catlass issue 243)
+- compile catlass issue 243 (missing APIs in the beta; builds on the release)
+
+Distilled from: central:refuted-claims:catlass-minimum-cann-for-950-is-9.0.0-beta.2

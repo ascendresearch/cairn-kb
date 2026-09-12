@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+buf[threadIdx.x] = partial;
+asc_syncthreads();
+for (uint32_t s = RoundUpPow2(blockDim.x) >> 1; s > 0; s >>= 1) {
+  if (threadIdx.x < s && threadIdx.x + s < blockDim.x) buf[threadIdx.x] += buf[threadIdx.x + s];
+  asc_syncthreads();
+}
+```
+
+Evidence:
+- gitcode.com/cann/ops-blas cd498f8 (2026-06-25; https://gitcode.com/cann/ops-blas/commit/cd498f8a33a58694b12896c8d0bcd222eab52b7a)
+- gitcode.com/cann/ops-blas blas/asum/arch35/sasum_kernel.cpp:215-245 (2026-06-25; https://gitcode.com/cann/ops-blas/blob/master/blas/asum/arch35/sasum_kernel.cpp)
+- gitcode.com/cann/ops-blas blas/asum/arch35/sasum_kernel.cpp:135 (2026-06-25; https://gitcode.com/cann/ops-blas/blob/master/blas/asum/arch35/sasum_kernel.cpp)
+- gitcode.com/cann/ops-blas blas/common/helper/kernel_utils.h:54-75 (2026-08-25; https://gitcode.com/cann/ops-blas/blob/master/blas/common/helper/kernel_utils.h)
+
+Distilled from: more-operator-libraries:blas-simt-tree-reduction-non-power-of-two-and-copypad-u16

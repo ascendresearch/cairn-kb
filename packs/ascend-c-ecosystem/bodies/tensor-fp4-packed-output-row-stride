@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+if constexpr (IsSameType<Out, fp4x2_e2m1_t>::value) {
+  if (singleN % 64 != 0) {                             // N/2 bytes not a multiple of 32
+    uint32_t srcStride = Align16(singleN / 2), dstStride = Align32(singleN / 2);
+    for (m...) { LoadUnAlign(src + m * srcStride); StoreUnAlign(dst + m * dstStride); }
+  }
+}
+```
+
+Evidence:
+- gitcode.com/cann/ops-tensor a239c62 (2026-08-31; https://gitcode.com/cann/ops-tensor/commit/a239c62d75fec1063e4b665405d89f1d06bb0abe)
+- gitcode.com/cann/ops-tensor 065c886 (2026-09-10; https://gitcode.com/cann/ops-tensor/commit/065c886d37d5bf81daa7ce40a3c3dc50d9267fb6)
+
+Distilled from: more-operator-libraries:tensor-fp4-packed-output-row-stride

@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+uint32_t castCnt = CeilDiv(cnt, 128u) * 128u;
+if (castCnt > allocElems) castCnt = allocElems;   // never past the destination
+Cast(dstF32, srcF16, RoundMode::CAST_NONE, castCnt);
+```
+
+Why: UB is carved by offsets with no bounds check, so an overrun lands in the next buffer.
+
+Evidence:
+- gitcode.com/cann/ops-blas 9280415 (2026-07-13; https://gitcode.com/cann/ops-blas/commit/9280415bcdf7dba2e0fc97bc4dc8d655bd2bfb60)
+- gitcode.com/cann/ops-blas blas/gemv_strided_batched/arch35/gemv_strided_batched_kernel.cpp:155-175 (2026-07-13; https://gitcode.com/cann/ops-blas/blob/master/blas/gemv_strided_batched/arch35/gemv_strided_batched_kernel.cpp)
+- gitcode.com/cann/ops-blas blas/gemv_strided_batched/arch35/gemv_strided_batched_kernel.cpp:258-295 (2026-07-13; https://gitcode.com/cann/ops-blas/blob/master/blas/gemv_strided_batched/arch35/gemv_strided_batched_kernel.cpp)
+
+Distilled from: more-operator-libraries:blas-cast-count-rounded-to-repeat-overruns-buffer

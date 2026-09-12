@@ -1,0 +1,12 @@
+Pattern:
+
+```cpp
+mmadParams.m = baseUseM;    // not CeilDiv(baseUseM, 16) * 16
+mmadParams.n = baseUseN;
+```
+
+Evidence:
+- gitee.com/ascend/ascendc-api-adv PR !264 (2025-01-03; https://gitee.com/ascend/ascendc-api-adv/pulls/264)
+- gitee.com/ascend/ascendc-api-adv 6eaf466a3a (2025-01-06; https://gitee.com/ascend/ascendc-api-adv/commit/6eaf466a3a40cb92d13cf2dba052742e9a3350a2)
+
+Distilled from: discussions-model-and-community:mmad-extent-must-be-actual-base-not-block-rounded

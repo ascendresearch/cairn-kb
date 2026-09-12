@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+t_nopad ~ unalignedBytes / unalignedBW
+t_pad   ~ aivPadRW + alignedBytes / alignedBW + mixLaunch
+usePadding = t_pad < t_nopad;       // avoid for small shapes and single reads
+```
+
+Evidence:
+- gitcode.com/cann/catlass docs/zh/1_Practice/others/matmul_kernels_optimization.md (2026-07-18; https://gitcode.com/cann/catlass/blob/master/docs/zh/1_Practice/others/matmul_kernels_optimization.md)
+- gitcode.com/cann/catlass 213d35bdbee4bccfd7737d244873594723d7c315 (2025-05-29; https://gitcode.com/cann/catlass/commit/213d35bdbee4bccfd7737d244873594723d7c315)
+- gitee.com/ascend/catlass PR !124 (2025-05-27; https://gitee.com/ascend/catlass/pulls/124)
+- gitcode.com/cann/catlass 3b8a576cfd6a30657396b3f7ffc767c4eae0753b (2025-12-01; https://gitcode.com/cann/catlass/commit/3b8a576cfd6a30657396b3f7ffc767c4eae0753b)
+- gitcode.com/cann/catlass include/catlass/gemm/kernel/basic_matmul_tla.hpp:132-139 (2026-07-16; https://gitcode.com/cann/catlass/blob/master/include/catlass/gemm/kernel/basic_matmul_tla.hpp)
+
+Distilled from: api-and-templates:catlass-padding-unaligned-stride-tradeoff

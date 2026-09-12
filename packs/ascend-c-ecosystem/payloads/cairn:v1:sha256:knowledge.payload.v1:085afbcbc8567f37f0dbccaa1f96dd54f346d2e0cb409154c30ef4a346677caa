@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+__simt_vf__ __aicore__ LAUNCH_BOUND(2048) void CopyVf(__gm__ uint64_t* x, __gm__ uint64_t* y, uint64_t n) {
+  for (uint64_t i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += gridDim.x * blockDim.x) y[i] = x[i];
+}
+// grid-stride keeps the block count under the launch limit
+```
+
+Evidence:
+- ascend-factory kb/VENDOR_SKILLS.md#4 (2026-07-12; file:///data/projects/ascend-factory/kb/VENDOR_SKILLS.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-44-aclblasCcopy-950/xukunming2025/docs/design.md (2026-08-30; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-44-aclblasCcopy-950/xukunming2025/docs/design.md)
+
+Distilled from: competitions:comp-950-small-vector-simt-avoids-tpipe-init

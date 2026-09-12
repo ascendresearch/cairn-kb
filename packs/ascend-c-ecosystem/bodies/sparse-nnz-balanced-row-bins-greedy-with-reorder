@@ -1,0 +1,22 @@
+Pattern:
+
+```cpp
+order = argsort(rowNnz, descending)
+for r in order: b = argmin(binLoad); bins[b].push(r); binLoad[b] += rowNnz[r]
+reorder = concat(bins); binEdge = prefix sizes
+// kernel
+for (i = binEdge[core]; i < binEdge[core+1]; ++i) { row = reorder[i]; ... }
+```
+
+Why: Row count is the only quantity known without reading rowPtr; balancing by nnz needs one pass over it.
+
+Evidence:
+- gitcode.com/cann/ops-sparse sparse/spmm/arch22/spmm_csr_mat.cpp:21-100 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/spmm/arch22/spmm_csr_mat.cpp)
+- gitcode.com/cann/ops-sparse sparse/spmm/arch35/spmm_csr_mat.cpp:26-60 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/spmm/arch35/spmm_csr_mat.cpp)
+- gitcode.com/cann/ops-sparse sparse/spmm/arch22/spmm_kernel.cpp:30-45 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/spmm/arch22/spmm_kernel.cpp)
+- gitcode.com/cann/ops-sparse 076314a (2026-08-17; https://gitcode.com/cann/ops-sparse/commit/076314a)
+- gitcode.com/cann/ops-sparse sparse/spmv/arch22/kernels/spmv_kernel.h:80-95 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/spmv/arch22/kernels/spmv_kernel.h)
+- gitcode.com/cann/ops-sparse sparse/spmv_op/arch35/spmv_op_host.cpp:305-330 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/spmv_op/arch35/spmv_op_host.cpp)
+- gitcode.com/cann/ops-sparse sparse/spmv_op/arch35/spmv_op_kernel.cpp:45-70 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/spmv_op/arch35/spmv_op_kernel.cpp)
+
+Distilled from: more-operator-libraries:sparse-nnz-balanced-row-bins-greedy-with-reorder, more-operator-libraries:sparse-csr-even-row-split-ignores-nnz-skew

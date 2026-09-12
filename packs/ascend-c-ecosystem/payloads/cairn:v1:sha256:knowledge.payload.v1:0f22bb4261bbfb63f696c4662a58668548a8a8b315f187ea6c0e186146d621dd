@@ -1,0 +1,8 @@
+Why: Zero or constant inputs make a broken kernel look correct, and a threshold tested on one side leaves the other route unexercised.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 03_university/CANN-ops-test-challenge-2026/README.md (2026-05-20; https://gitcode.com/cann/cann-ops-competitions/blob/master/03_university/CANN-ops-test-challenge-2026/README.md)
+- gitcode.com/cann/cann-ops-competitions 03_university/CANN-ops-test-challenge-2026/final/submissions/cjit_cloud-code/report/Cumsum.md (2026-05-20; https://gitcode.com/cann/cann-ops-competitions/blob/master/03_university/CANN-ops-test-challenge-2026/final/submissions/cjit_cloud-code/report/Cumsum.md)
+- gitcode.com/cann/cann-ops-competitions 03_university/CANN-ops-test-challenge-2026/final/submissions/gdufe_zuodeshadoudui-allrightteam/report/Cumsum.md (2026-05-20; https://gitcode.com/cann/cann-ops-competitions/blob/master/03_university/CANN-ops-test-challenge-2026/final/submissions/gdufe_zuodeshadoudui-allrightteam/report/Cumsum.md)
+
+Distilled from: competitions:comp-skill-test-inputs-nonzero-and-crossing-route-thresholds

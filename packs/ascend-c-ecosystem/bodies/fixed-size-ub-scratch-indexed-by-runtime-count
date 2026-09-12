@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+constexpr uint32_t MAX_RANK_PER_CORE = CeilDiv(CAM_MAX_RANK_SIZE, MAX_CORE_NUM);   // derive, do not guess
+static_assert(TOKEN_CNT_ELEMS >= MAX_TEMP * MAX_WORLD);
+pipe.InitBuffer(buf, AlignUp(count * sizeof(T), 32));       // size from the same expression as the loop bound
+```
+
+Why: Sizing the buffer from the loop bound's own expression removes the gap between the two.
+
+Evidence:
+- github.com/sgl-project/sgl-kernel-npu PR #551 review comment on csrc/deepep/ops2/op_kernel/moe_distribute_dispatch_v2_layered_custom.h (2026-06-12; https://github.com/sgl-project/sgl-kernel-npu/pull/551#discussion_r3400275302)
+- github.com/sgl-project/sgl-kernel-npu PR #37 review comment on csrc/deepep/ops/op_kernel/notify_dispatch.h (2025-08-20; https://github.com/sgl-project/sgl-kernel-npu/pull/37#discussion_r2288129103)
+- github.com/sgl-project/sgl-kernel-npu PR #556 review comment on csrc/deepep/ops/op_kernel/cam_moe_dispatch_normal.h (2026-06-15; https://github.com/sgl-project/sgl-kernel-npu/pull/556#discussion_r3413674166)
+- github.com/sgl-project/sgl-kernel-npu PR #176 review comment on csrc/deepep/ops2/op_kernel/moe_distribute_combine_v2_single.h (2025-11-11; https://github.com/sgl-project/sgl-kernel-npu/pull/176#discussion_r2514439413)
+- github.com/sgl-project/sgl-kernel-npu acd885a24e (2026-04-12; https://github.com/sgl-project/sgl-kernel-npu/commit/acd885a24e38e8a630632e33ebd6634500d0df67)
+
+Distilled from: discussions-model-and-community:fixed-size-ub-scratch-indexed-by-runtime-count

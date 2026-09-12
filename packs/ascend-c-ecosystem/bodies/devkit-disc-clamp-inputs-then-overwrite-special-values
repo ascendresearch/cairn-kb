@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+pSafe = min(max(p, FLT_MIN), 1.0f - 0x1p-24f);    // keep log/div in domain
+// evaluate both branches on pSafe, select
+result = select(p == 0.0f, -INF, result);          // special values from the original p
+result = select(p == 1.0f, +INF, result);
+result = select(isnan(p) | outOfDomain(p), NAN, result);
+```
+
+Why: A clamp can keep intermediate operations defined or enforce a mathematical bound the arithmetic cannot reach; the two are different and both are invisible without the rationale.
+
+Evidence:
+- gitcode.com/cann/asc-devkit issue 1223 (2026-07-15; https://gitcode.com/cann/asc-devkit/issues/1223)
+- gitcode.com/cann/asc-devkit issue 1222 (2026-07-15; https://gitcode.com/cann/asc-devkit/issues/1222)
+- gitcode.com/cann/asc-devkit include/adv_api/experimental/ndtri.h (2026-07-15; https://gitcode.com/cann/asc-devkit/blob/master/include/adv_api/experimental/ndtri.h)
+- gitcode.com/cann/asc-devkit examples/01_simd_cpp_api/04_advanced_api/10_math/ndtri (2026-07-15; https://gitcode.com/cann/asc-devkit/tree/master/examples/01_simd_cpp_api/04_advanced_api/10_math/ndtri)
+
+Distilled from: discussions-math-catlass:devkit-disc-clamp-inputs-then-overwrite-special-values

@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+for (t = 0; t < nTilesAll; ++t) if (intersects(t, uplo)) need[nNeed++] = t;   // host
+// kernel: core c takes need[c], need[c + blockNum], ...
+```
+
+Why: Kernel time is the slowest core's time.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-10-矩阵乘系列算子开发/Euler_teng/docs/design.md (2026-08-28; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-10-矩阵乘系列算子开发/Euler_teng/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions a02c4da (2026-08-28; https://gitcode.com/cann/cann-ops-competitions/commit/a02c4da)
+
+Distilled from: competitions:comp-case-triangular-output-core-split-round-robin

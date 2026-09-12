@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-sync-audit/data/README.md@9ccbab70 (2026-08-27; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-sync-audit/data/README.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-sync-audit/data/sync_cases.jsonl@9ccbab70 (2026-08-27; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-sync-audit/data/sync_cases.jsonl)
+
+Distilled from: cannbot-skills:cbs-vendor-sync-fix-corpus-by-class

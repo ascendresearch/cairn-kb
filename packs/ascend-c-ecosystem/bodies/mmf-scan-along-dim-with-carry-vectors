@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+Compare<T, CMPMODE::GE>(upd, x, carry, mask);
+Select<T>(carry, x, carry, upd);
+Duplicate<int32_t>(newIdx, dimIndex, mask);
+Select<int32_t>(idx, newIdx, idx, upd);
+Compare<T, CMPMODE::NE>(isNan, x, x, mask);    // NaN wins
+Select<T>(carry, x, carry, isNan);
+Select<int32_t>(idx, newIdx, idx, isNan);
+```
+
+Evidence:
+- gitcode.com/cann/ops-multimodal-fusion applications/llm/cummax/arch35/cummax.asc:90-190 (2026-06-18; https://gitcode.com/cann/ops-multimodal-fusion/blob/master/applications/llm/cummax/arch35/cummax.asc)
+
+Distilled from: more-operator-libraries:mmf-scan-along-dim-with-carry-vectors

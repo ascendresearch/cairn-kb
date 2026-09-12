@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+// offsets[i] = i * 32 (bytes), built once
+DataCopyExtParams cp{(uint16_t)cnt, sizeof(T), srcStrideBytes, 0, 0};
+DataCopyPad(staging, gm[base], cp, DataCopyPadExtParams<T>{false, 0, 0, 0});
+SetFlag<HardEvent::MTE2_V>(e0); WaitFlag<HardEvent::MTE2_V>(e0);
+Gather(dst[off], staging, offsets, 0, cnt);
+SetFlag<HardEvent::V_MTE2>(e1); WaitFlag<HardEvent::V_MTE2>(e1);   // before staging is refilled
+```
+
+Evidence:
+- gitcode.com/cann/ops-sparse sparse/spmm_op/arch35/spmm_op_kernel.cpp:45-65 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/spmm_op/arch35/spmm_op_kernel.cpp)
+- gitcode.com/cann/ops-sparse sparse/sddmm/arch35/sddmm_kernel.cpp:450-490 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/sddmm/arch35/sddmm_kernel.cpp)
+- gitcode.com/cann/ops-sparse sparse/sddmm/arch22/sddmm_simd_kernel.h:260-290 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/sddmm/arch22/sddmm_simd_kernel.h)
+
+Distilled from: more-operator-libraries:sparse-strided-operand-load-pad-then-gather

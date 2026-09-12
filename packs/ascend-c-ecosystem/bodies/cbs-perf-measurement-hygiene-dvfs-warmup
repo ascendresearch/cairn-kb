@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+for _ in range(3): run()                            # warm-up, discard
+t = [run() for _ in range(N)]                       # report median and spread
+ghz = max_core_cycles / (aicore_time_us * 1e3)      # when no freq field is exported
+flag(current_freq < rated_freq)                     # DVFS: timing not comparable
+```
+
+Why: A down-clocked or cold run otherwise reads as a slower kernel.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ops-profiling/references/msprof-guide.md@92faf510 (2026-08-31; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ops-profiling/references/msprof-guide.md)
+- gitcode.com/cann/cannbot-skills ops/ops-profiling/references/csv_fields_reference.md@fec02a91 (2026-04-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ops-profiling/references/csv_fields_reference.md)
+- gitcode.com/cann/cannbot-skills ops/ops-profiling/scripts/msprof_perf_summary.py@df779a09 (2026-09-07; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ops-profiling/scripts/msprof_perf_summary.py)
+- gitcode.com/cann/cannbot-skills ops/ops-profiling/msopprof-visualization/scripts/visualize_parsers.py@1b287ed1 (2026-08-04; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ops-profiling/msopprof-visualization/scripts/visualize_parsers.py)
+
+Distilled from: cannbot-skills:cbs-perf-measurement-hygiene-dvfs-warmup

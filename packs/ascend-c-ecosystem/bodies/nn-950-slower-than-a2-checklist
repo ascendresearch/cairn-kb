@@ -1,0 +1,6 @@
+Why: A2-tuned tiling gives smaller tiles and more loop overhead on the 950, and conflict-avoidance offsets add useless address arithmetic.
+
+Evidence:
+- gitcode.com/cann/ops-nn docs/zh/develop/cross_platform_migration_guide.md (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/docs/zh/develop/cross_platform_migration_guide.md)
+
+Distilled from: ops-nn:nn-950-slower-than-a2-checklist

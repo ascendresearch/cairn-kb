@@ -1,0 +1,24 @@
+Pattern:
+
+```cpp
+#define SORT_RADIX_MORE_CORE_TILING_KEY 258   // must be a macro, not constexpr
+template <uint64_t schId, uint64_t isInt32>
+__global__ __aicore__ void sort(GM_ADDR x, GM_ADDR y, GM_ADDR idx, GM_ADDR ws, GM_ADDR tiling) {
+  KERNEL_TASK_TYPE_DEFAULT(KERNEL_TYPE_AIV_ONLY);
+  KERNEL_TASK_TYPE(SORT_RADIX_MORE_CORE_TILING_KEY, KERNEL_TYPE_MIX_AIV_1_0);  // uses SyncAll
+  ...
+}
+```
+
+Why: The task type tells the runtime which core resources to reserve together; under AIV_ONLY the partner resources that hard synchronisation expects are not guaranteed.
+
+Evidence:
+- gitcode.com/cann/ops-nn issue #651 (2026-01-30; https://gitcode.com/cann/ops-nn/issues/651)
+- gitcode.com/cann/ops-nn 1c68777ab28d (2026-01-30; https://gitcode.com/cann/ops-nn/commit/1c68777ab28dca42c53ff9ffc3b7692191cbc826)
+- gitcode.com/cann/ops-nn issue #3479 (2026-06-22; https://gitcode.com/cann/ops-nn/issues/3479)
+- gitcode.com/cann/ops-nn 12b49c1041e0 (2026-06-22; https://gitcode.com/cann/ops-nn/commit/12b49c1041e0467bbcaa305f6538afcabca2ef89)
+- gitcode.com/cann/ops-nn issue #440 (2026-01-22; https://gitcode.com/cann/ops-nn/issues/440)
+- gitcode.com/cann/ops-nn 92375e82166c (2026-01-22; https://gitcode.com/cann/ops-nn/commit/92375e82166c28d64f37e197f15d5bf4c4a54143)
+- cann/ops-math 22838bbe5ac361c809d37f8900ab6eecf4a342cf (2026-09-07; https://gitcode.com/cann/ops-math/commit/22838bbe5ac361c809d37f8900ab6eecf4a342cf)
+
+Distilled from: discussions-ops-nn:nnd-kernel-task-type-mix-for-cross-core-sync, ops-math-cv:kernel-task-type-mix-only-for-syncall

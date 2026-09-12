@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+__aicore__ inline uint8_t L1Mutex(uint16_t id)    { return id; }
+__aicore__ inline uint8_t L0Mutex(uint16_t id)    { return id + 8; }
+__aicore__ inline uint8_t L0CMutex(uint16_t id)   { return id + 16; }
+__aicore__ inline uint8_t ScaleMutex(uint16_t id) { return id + 24; }
+// nested: Lock L0C then Scale; Unlock Scale then L0C
+// with TPipe/TQue/TQueBind/TBufPool in the same kernel:
+int id = AscendC::AllocMutexID();
+Mutex::Lock<PIPE_V>(id);  ...  Mutex::Unlock<PIPE_V>(id);
+AscendC::ReleaseMutexID(id);
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit merge_requests 5784 (2026-09-09; https://gitcode.com/cann/asc-devkit/merge_requests/5784)
+- gitcode.com/cann/asc-devkit merge_requests 4702 (2026-08-05; https://gitcode.com/cann/asc-devkit/merge_requests/4702)
+- gitcode.com/cann/asc-devkit examples/01_simd_cpp_api/03_basic_api/05_sync_control/mutex (2026-09-09; https://gitcode.com/cann/asc-devkit/tree/master/examples/01_simd_cpp_api/03_basic_api/05_sync_control/mutex)
+- gitcode.com/cann/cann-samples 8f59f1afea (2026-08-31; https://gitcode.com/cann/cann-samples/commit/8f59f1afeadad4a1e56163b9e077e6bbcb9102d6)
+
+Distilled from: discussions-math-catlass:devkit-disc-mutex-ids-are-shared-with-the-queues, samples-and-community:cannsamples-mutex-ids-per-edge-type

@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+__simt_callee__ inline int32_t SafeTruncToInt32(float v) {
+  uint32_t absU = __float_as_uint(v) & 0x7FFFFFFFu;
+  if (absU >= 0x4F000000U) { return INT32_MIN; }   // |v| >= 2^31, Inf, NaN
+  return static_cast<int32_t>(v);
+}
+```
+
+Why: NPU conversion instructions saturate; x86 returns the 'integer indefinite' value. When a golden comes from x86 code, reproduce its out-of-range behaviour explicitly.
+
+Evidence:
+- cann/ops-cv 180bb0f6ccaa4c2d2ed63a153dc6b02938875088 (2026-07-02; https://gitcode.com/cann/ops-cv/commit/180bb0f6ccaa4c2d2ed63a153dc6b02938875088)
+
+Distilled from: ops-math-cv:float-to-int-overflow-semantics

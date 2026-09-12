@@ -1,0 +1,10 @@
+Why: A refusal parser needs the string-to-cause pairs to classify a device failure before anyone reads the kernel.
+
+Evidence:
+- gitcode.com/cann/docs docs/zh/troubleshooting/ai_core_error_description.md:20-30 @0eadb61 (2026-08-13; https://gitcode.com/cann/docs/blob/master/docs/zh/troubleshooting/ai_core_error_description.md#L20)
+- gitcode.com/cann/docs docs/zh/troubleshooting/ai_core_timeout_fault.md:5-35 @0eadb61 (2026-08-13; https://gitcode.com/cann/docs/blob/master/docs/zh/troubleshooting/ai_core_timeout_fault.md#L5)
+- gitcode.com/cann/docs docs/zh/troubleshooting/process_interrupt_analysis.md:21-70 @96217e9 (2026-08-06; https://gitcode.com/cann/docs/blob/master/docs/zh/troubleshooting/process_interrupt_analysis.md#L21)
+- gitcode.com/cann/docs docs/zh/troubleshooting/ai_core_operator_execution_error.md:9-27 @0eadb61 (2026-08-13; https://gitcode.com/cann/docs/blob/master/docs/zh/troubleshooting/ai_core_operator_execution_error.md#L9)
+- gitcode.com/cann/docs docs/zh/troubleshooting/single_operator_run_error.md:35-41 @3eee588 (2026-08-28; https://gitcode.com/cann/docs/blob/master/docs/zh/troubleshooting/single_operator_run_error.md#L35)
+
+Distilled from: tools-and-tests:tt-docs-aicore-errorstr-symptom-index

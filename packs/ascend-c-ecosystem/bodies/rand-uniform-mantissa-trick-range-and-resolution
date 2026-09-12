@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+Duplicate(vMant, 0x007FFFFF, all);  Duplicate(vOne, 127u << 23, all);
+And(t, u, vMant, mask);  Or(t, t, vOne, mask);                  // 1.mantissa in [1, 2)
+Adds((RegTensor<float>&)t, (RegTensor<float>&)t, -1.0f, mask);   // [0, 1)
+```
+
+Why: The mantissa trick avoids an int-to-float conversion and a multiply, at the price of a fixed range and resolution.
+
+Evidence:
+- gitcode.com/cann/ops-rand src/stateless_random_uniform_v2/arch35/stateless_random_uniform_v2.h:213-376 (2026-08-18; https://gitcode.com/cann/ops-rand/blob/master/src/stateless_random_uniform_v2/arch35/stateless_random_uniform_v2.h)
+- gitcode.com/cann/ops-rand docs/zh/develop/aicore_develop_guide.md:410-426 (2026-08-18; https://gitcode.com/cann/ops-rand/blob/master/docs/zh/develop/aicore_develop_guide.md)
+- gitcode.com/cann/ops-rand src/stateless_random_uniform_v2/tests/stateless_random_uniform_v2_test.cpp:30-42 (2026-08-18; https://gitcode.com/cann/ops-rand/blob/master/src/stateless_random_uniform_v2/tests/stateless_random_uniform_v2_test.cpp)
+- gitcode.com/cann/ops-rand d5830c0 (2026-03-26; https://gitcode.com/cann/ops-rand/commit/d5830c0)
+
+Distilled from: more-operator-libraries:rand-uniform-mantissa-trick-range-and-resolution

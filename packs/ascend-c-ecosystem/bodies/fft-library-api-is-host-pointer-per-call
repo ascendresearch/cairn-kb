@@ -1,0 +1,7 @@
+Evidence:
+- gitcode.com/cann/ops-fft src/fft1_d/arch35/fft/fft1_d_c2c.cpp:160-221 (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/src/fft1_d/arch35/fft/fft1_d_c2c.cpp)
+- gitcode.com/cann/ops-fft docs/zh/API_Reference/FFT_1D.md:130-230 (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/docs/zh/API_Reference/FFT_1D.md)
+- gitcode.com/cann/ops-rand src/stateless_random_uniform_v2/stateless_random_uniform_v2.cpp:156-228 (2026-08-18; https://gitcode.com/cann/ops-rand/blob/master/src/stateless_random_uniform_v2/stateless_random_uniform_v2.cpp)
+- gitcode.com/cann/ops-rand lib/generator.cpp (2026-08-18; https://gitcode.com/cann/ops-rand/blob/master/lib/generator.cpp)
+
+Distilled from: more-operator-libraries:fft-library-api-is-host-pointer-per-call

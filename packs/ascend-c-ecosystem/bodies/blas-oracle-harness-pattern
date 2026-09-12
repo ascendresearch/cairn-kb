@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+# per-op test = param.h + golden.h (cblas signature) + npu_wrapper.h + test.csv
+# csv: case,level,n,incx,incy,fill,seed,expect_status
+# golden: double accumulation for reductions; same early exits as reference BLAS
+# before the call: fill outputs with a sentinel (e.g. 12345.0f) to catch missing writes
+# compare: EXACT for data movement, MIXED_TOLERANCE for math
+# shapes: m<n and m>n, lda>m, prime n, n=1, n=0, negative stride
+```
+
+Evidence:
+- gitcode.com/cann/ops-blas docs/zh/develop/st_develop_guide.md (2026-07-20; https://gitcode.com/cann/ops-blas/blob/master/docs/zh/develop/st_develop_guide.md)
+- gitcode.com/cann/ops-blas 2a0ca68 (2026-07-16; https://gitcode.com/cann/ops-blas/commit/2a0ca68d13e0beb7c1c7ba5c9625574686c51f4c)
+- gitcode.com/cann/ops-blas fdafab7 (2026-07-03; https://gitcode.com/cann/ops-blas/commit/fdafab720c2d29e5efa5c3514f5f48107b5ec95c)
+- gitcode.com/cann/ops-blas 35101c8 (2026-07-23; https://gitcode.com/cann/ops-blas/commit/35101c89511ec94cc2d9a359b611f1995d873b8d)
+- gitcode.com/cann/ops-blas 3e863b0 (2026-09-01; https://gitcode.com/cann/ops-blas/commit/3e863b06432b4c8d60d6f59f7111796457ff2f19)
+
+Distilled from: more-operator-libraries:blas-oracle-harness-pattern

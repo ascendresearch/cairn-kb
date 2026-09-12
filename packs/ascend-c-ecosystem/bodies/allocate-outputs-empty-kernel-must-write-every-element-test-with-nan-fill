@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+torch.use_deterministic_algorithms(True)
+torch.utils.deterministic.fill_uninitialized_memory = True
+out = torch.empty(shape, dtype=torch.float32, device='npu')   # NaN-filled
+kernel(x, out)
+assert not out.isnan().any()
+```
+
+Why: Only a fill value the kernel never produces reveals elements it never wrote.
+
+Evidence:
+- sgl-project/sgl-kernel-npu 2a2aef2 (2025-10-09; https://github.com/sgl-project/sgl-kernel-npu/commit/2a2aef2)
+- vllm-project/vllm-ascend 4588cdac0 (2025-12-02; https://github.com/vllm-project/vllm-ascend/commit/4588cdac0)
+- ascend/pytorch 0c1ab2bb2 (2024-09-27; https://gitee.com/ascend/pytorch/commit/0c1ab2bb2)
+
+Distilled from: model-adaptation:allocate-outputs-empty-kernel-must-write-every-element-test-with-nan-fill

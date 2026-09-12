@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+if constexpr (isAtomicAdd) AscendC::SetAtomicAdd<float>();
+SetHF32(isHf32);
+/* every branch, single batch and multi batch */
+UnsetHF32(isHf32);
+if constexpr (isAtomicAdd) AscendC::SetAtomicNone();
+```
+
+Evidence:
+- gitcode.com/cann/ops-tensor 8f3d090 (2026-08-18; https://gitcode.com/cann/ops-tensor/commit/8f3d090f96ce192a027c5c598a606f4652df5ea3)
+- gitcode.com/cann/ops-tensor 4b89acf (2026-08-04; https://gitcode.com/cann/ops-tensor/commit/4b89acff06e9dc76176c89b5c2580f8abd6bae08)
+- gitcode.com/cann/ops-tensor d4207cf (2026-07-09; https://gitcode.com/cann/ops-tensor/commit/d4207cfd16b1806fddd6a0996b68288b290e57e4)
+- gitcode.com/cann/ops-tensor include/blaze/gemm/utils/common_utils.h (2026-09-09; https://gitcode.com/cann/ops-tensor/blob/master/include/blaze/gemm/utils/common_utils.h)
+- gitcode.com/cann/ops-nn 5acdcc5aedc34fbd7c33bcccc815f0ce0c6e6913 (2026-06-10; https://gitcode.com/cann/ops-nn/commit/5acdcc5aedc34fbd7c33bcccc815f0ce0c6e6913)
+
+Distilled from: more-operator-libraries:tensor-restore-mode-registers-on-every-exit, ops-nn:nn-prec-ctrl-spr-must-be-restored

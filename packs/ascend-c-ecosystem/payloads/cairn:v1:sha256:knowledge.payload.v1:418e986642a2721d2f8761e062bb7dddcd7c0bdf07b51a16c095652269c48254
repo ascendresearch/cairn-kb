@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+// producer -> consumer : event
+// MTE2->V : MTE2_V    V->MTE3 : V_MTE3    S->V : S_V    V->S : V_S
+// MTE2->S : MTE2_S    S->MTE3 : S_MTE3    MTE3->MTE2 (UB reuse) : MTE3_MTE2
+// reader-before-overwrite: V->MTE2 : V_MTE2   MTE3->V : MTE3_V
+SetFlag<HardEvent::MTE2_V>(id); WaitFlag<HardEvent::MTE2_V>(id);
+```
+
+Why: The flag handshake is the only way to make one pipe wait for another.
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/intra_core_sync_overview.md:89-96 (2026-09-08; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/intra_core_sync_overview.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/SetFlag_WaitFlag_ISASI.md:64 (2026-09-08; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/SetFlag_WaitFlag_ISASI.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/programming_model/ai_core_simd_programming/cpp_tensor_programming/static_tensor_programming.md:53-61 (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/programming_model/ai_core_simd_programming/cpp_tensor_programming/static_tensor_programming.md)
+- gitcode.com/cann/asc-devkit impl/basic_api/kernel_event.h:38-81 (2026-09-11; https://gitcode.com/cann/asc-devkit/blob/master/impl/basic_api/kernel_event.h)
+- gitcode.com/cann/asc-devkit impl/basic_api/kernel_event.h:587-630 (2026-09-11; https://gitcode.com/cann/asc-devkit/blob/master/impl/basic_api/kernel_event.h)
+
+Distilled from: api-and-templates:sync-hardevent-hazard-map

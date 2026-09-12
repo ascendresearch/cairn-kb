@@ -1,0 +1,12 @@
+Pattern:
+
+```cpp
+uint32_t strideBlocks = nBlocks;                // 16 -> every row hits one bank
+if (strideBlocks % 16 == 0) strideBlocks += 1;   // one padding DataBlock per row
+// store with strideBlocks inside UB; DataCopy to GM uses the compact nBlocks stride
+```
+
+Evidence:
+- gitcode.com/cann/cann-samples Samples/2_Performance/vf_data_transform_story/README.md@60dc4ad220 (2026-09-08; https://gitcode.com/cann/cann-samples/blob/master/Samples/2_Performance/vf_data_transform_story/README.md)
+
+Distilled from: samples-and-community:cannsamples-ub-bank-mapping-strided-store

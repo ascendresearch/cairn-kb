@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+# torch extension JIT: prefer the active CANN headers
+def include_paths(self):
+    paths = super().include_paths()
+    cann_inc = os.path.join(self._cann_path, 'include')
+    return [cann_inc] + [p for p in paths if os.path.normpath(p) != cann_inc]
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer issue #670 (2026-02-02; https://gitcode.com/cann/ops-transformer/issues/670)
+- gitcode.com/cann/ops-transformer issue #3264 (2026-06-23; https://gitcode.com/cann/ops-transformer/issues/3264)
+- gitcode.com/cann/ops-transformer issue #3832 (2026-07-18; https://gitcode.com/cann/ops-transformer/issues/3832)
+- gitcode.com/cann/ops-transformer issue #4220 (2026-08-10; https://gitcode.com/cann/ops-transformer/issues/4220)
+- gitcode.com/cann/ops-transformer issue #558 (2026-01-23; https://gitcode.com/cann/ops-transformer/issues/558)
+- gitcode.com/cann/ops-transformer issue #5221 (2026-09-11; https://gitcode.com/cann/ops-transformer/issues/5221)
+- gitcode.com/cann/ops-transformer issue #731 (2026-02-05; https://gitcode.com/cann/ops-transformer/issues/731)
+- gitcode.com/cann/ops-transformer docs/zh/install/quick_install.md (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/docs/zh/install/quick_install.md)
+
+Distilled from: discussions-ops-transformer:dot-caller-cann-and-source-version-mismatch

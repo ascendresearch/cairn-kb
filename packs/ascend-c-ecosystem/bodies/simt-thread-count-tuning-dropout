@@ -1,0 +1,8 @@
+Why: Philox is ALU- and register-heavy, so fewer threads with more registers each run faster; SIMT for the bitwise part and SIMD for streaming arithmetic uses both units.
+
+Evidence:
+- cann/ops-math e8a7f7698d3d13e0b21691a445f851f32347ff40 (2026-03-25; https://gitcode.com/cann/ops-math/commit/e8a7f7698d3d13e0b21691a445f851f32347ff40)
+- cann/ops-math d9dc25ee42f464f1042240b222fcbaf9c101c10e (2026-08-31; https://gitcode.com/cann/ops-math/commit/d9dc25ee42f464f1042240b222fcbaf9c101c10e)
+- cann/ops-math dac223a0a68161876beb28399a2d89bc94b4f554 (2026-09-11; https://gitcode.com/cann/ops-math/commit/dac223a0a68161876beb28399a2d89bc94b4f554)
+
+Distilled from: ops-math-cv:simt-thread-count-tuning-dropout

@@ -1,0 +1,25 @@
+Pattern:
+
+```cpp
+// integers: stay in an integer type wide enough, or use float only below its exact range
+// int8/uint8 -> half is exact (|v| <= 2048); int32 -> float is exact only for |v| <= 2^24
+if constexpr (std::is_same_v<T, int32_t>) { /* integer arithmetic, or split hi/lo */ }
+Cast(gradF32, gradI32, RoundMode::CAST_NONE, n);   // direct int32 -> fp32 exists on dav-3510
+```
+
+Why: fp32 has a 24-bit significand and fp16 an 11-bit one, and bitwise integer comparisons expose every lost bit.
+
+Evidence:
+- gitcode.com/cann/ops-nn issue #4519 (2026-08-03; https://gitcode.com/cann/ops-nn/issues/4519)
+- gitcode.com/cann/ops-nn a3e8f30f7cd2 (2026-08-14; https://gitcode.com/cann/ops-nn/commit/a3e8f30f7cd2c8674c8634199fd5d58f9a300fc5)
+- gitcode.com/cann/ops-nn issue #4846 (2026-08-17; https://gitcode.com/cann/ops-nn/issues/4846)
+- gitcode.com/cann/ops-nn e75664a60154 (2026-08-24; https://gitcode.com/cann/ops-nn/commit/e75664a6015431edf5d1b9134e87a01e308c5047)
+- gitcode.com/cann/ops-nn issue #5509 (2026-09-03; https://gitcode.com/cann/ops-nn/issues/5509)
+- gitcode.com/cann/ops-nn bf5d69197108 (2026-09-03; https://gitcode.com/cann/ops-nn/commit/bf5d69197108a675d59027c3f1f5d25bcf421582)
+- gitcode.com/cann/ops-nn issue #1105 (2026-02-24; https://gitcode.com/cann/ops-nn/issues/1105)
+- gitcode.com/cann/ops-nn 762ae9ad9a33 (2026-02-24; https://gitcode.com/cann/ops-nn/commit/762ae9ad9a33682cf0ecebace8a202449226bcad)
+- gitcode.com/cann/ops-nn c512b98325 (2026-06-27; https://gitcode.com/cann/ops-nn/commit/c512b98325)
+- gitcode.com/cann/ops-nn e75664a601 (2026-08-24; https://gitcode.com/cann/ops-nn/commit/e75664a601)
+- gitcode.com/cann/asc-devkit e243eaf7f0f71feef1a5e64f4173428ef8e08663 (2026-06-10; https://gitcode.com/cann/asc-devkit/commit/e243eaf7f0f71feef1a5e64f4173428ef8e08663)
+
+Distilled from: api-and-templates:devkit-commits-integer-index-through-float, cannbot:cannbot-false-api-limitation-cast-chain, discussions-ops-nn:nnd-int-through-float-loses-bits

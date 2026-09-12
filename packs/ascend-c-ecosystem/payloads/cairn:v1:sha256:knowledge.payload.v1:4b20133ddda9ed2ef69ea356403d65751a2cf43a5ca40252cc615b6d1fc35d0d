@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+updRe = __fma(axRe, xr, 0.0f) - __fma(axIm, xi, 0.0f);
+updIm = __fma(axRe, xi, 0.0f) + __fma(axIm, xr, 0.0f);
+// or per file: set_source_files_properties(k.cpp PROPERTIES COMPILE_OPTIONS -ffp-contract=off)
+```
+
+Why: An FMA keeps the unrounded product, so an overflowing product no longer becomes Inf before the subtraction.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-36-aclblasCgerc/wsnidie1/docs/design.md (2026-09-11; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-36-aclblasCgerc/wsnidie1/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/09-29-aclblasCsyr-950/2401_85860193/docs/design.md (2026-09-11; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/09-29-aclblasCsyr-950/2401_85860193/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/09-aclblasCtpmv-950/Genshin-moyu/docs/design.md (2026-09-09; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/09-aclblasCtpmv-950/Genshin-moyu/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-aclblasCtpmv-A2A3/aaaccc9/docs/design.md (2026-09-10; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-aclblasCtpmv-A2A3/aaaccc9/docs/design.md)
+
+Distilled from: competitions:comp-fp-contraction-changes-inf-nan-class

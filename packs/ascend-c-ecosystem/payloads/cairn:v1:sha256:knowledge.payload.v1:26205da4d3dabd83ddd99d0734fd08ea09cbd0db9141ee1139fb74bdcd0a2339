@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+AscendC::FixpipeParamsV220 params;   // not: FixpipeParamsV220 params = {n, m, ...};
+params.nSize = n;
+params.mSize = m;
+params.srcStride = stride;
+params.dstStride = n;
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit .agent/skills/asc-api-ut-gen/references/troubleshooting/faq.md (2026-05-16; https://gitcode.com/cann/asc-devkit/blob/639b2b5c1031188107d23d785d52b935f1b4f13b/.agent/skills/asc-api-ut-gen/references/troubleshooting/faq.md)
+
+Distilled from: vendor-agent-skills:vas-params-struct-no-brace-init

@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+uint64_t per512 = 512 / sizeof(T);
+uint64_t perCore = AlignUp(CeilDiv(total, coreNum), per512);   // core starts on 512 B
+// merge row copies: one DataCopyPad with blockCount = rows, srcStride = gap
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-performance-best-practices/references/common/datacopy_optimization_design.md@cd0d092b (2026-07-27; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-performance-best-practices/references/common/datacopy_optimization_design.md)
+- gitcode.com/cann/cannbot-skills ops/ops-profiling/references/msprof-guide.md@92faf510 (2026-08-31; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ops-profiling/references/msprof-guide.md)
+
+Distilled from: cannbot-skills:cbs-perf-dma-alignment-and-size-bands-910b

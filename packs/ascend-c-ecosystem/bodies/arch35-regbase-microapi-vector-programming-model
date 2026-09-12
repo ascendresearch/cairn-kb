@@ -1,0 +1,30 @@
+Pattern:
+
+```cpp
+__VEC_SCOPE__ {
+  RegTensor<float> v, e, s, one; Reg::MaskReg p = Reg::CreateMask<float>();
+  Reg::Duplicate<float, Reg::MaskMergeMode::ZEROING, float>(one, 1.0f, p);
+  for (uint16_t i = 0; i < loops; ++i) {
+    p = Reg::UpdateMask<float>(size);              // tail mask, size decremented
+    ops::LoadOneTensorForDtypeT<T>(in, v, p, i * VL_FLOAT);
+    Reg::Muls(e, v, -1.0f, p); Reg::Exp(e, e, p); Reg::Adds(e, e, 1.0f, p);
+    Reg::Div<float, &DIV_MODE>(s, one, e, p);     // sigmoid
+    Reg::StoreAlign(out + i * VL_FLOAT, s, p);
+  }
+}
+```
+
+Why: Register-resident chains avoid a UB write and read per operation, and predicate masks replace the Level-2 mask/repeat parameters.
+
+Evidence:
+- vllm-project/vllm-ascend b0c49dc7a (2026-09-08; https://github.com/vllm-project/vllm-ascend/commit/b0c49dc7a)
+- sgl-project/sgl-kernel-npu csrc/causal_conv1d/op_kernel/arch35/causal_conv1d_regbase.h (2026-09-11; https://github.com/sgl-project/sgl-kernel-npu/blob/main/csrc/causal_conv1d/op_kernel/arch35/causal_conv1d_regbase.h)
+- vllm-project/vllm-ascend csrc/attention/recurrent_gated_delta_rule/op_kernel/arch35/recurrent_gated_delta_rule.h (2026-09-12; https://github.com/vllm-project/vllm-ascend/blob/main/csrc/attention/recurrent_gated_delta_rule/op_kernel/arch35/recurrent_gated_delta_rule.h)
+- gitcode.com/cann/ops-transformer moe/moe_gating_top_k/op_kernel/arch35/moe_gating_top_k_e_k_fullload_regbase.h (2026-09-11; https://gitcode.com/cann/ops-transformer/blob/master/moe/moe_gating_top_k/op_kernel/arch35/moe_gating_top_k_e_k_fullload_regbase.h)
+- gitcode.com/cann/ops-transformer a57da515d27982b5785d13f1e943a733b8535b5a (2026-08-12; https://gitcode.com/cann/ops-transformer/commit/a57da515d27982b5785d13f1e943a733b8535b5a)
+- gitcode.com/cann/ops-transformer 87dea67aae0b2e3abdfd0bd889264f31fa7568aa (2026-09-03; https://gitcode.com/cann/ops-transformer/commit/87dea67aae0b2e3abdfd0bd889264f31fa7568aa)
+- gitcode.com/cann/ops-transformer 2cabab4a648d1188ebccdc89e4df15d177af1cfd (2026-09-01; https://gitcode.com/cann/ops-transformer/commit/2cabab4a648d1188ebccdc89e4df15d177af1cfd)
+- gitcode.com/cann/ops-nn e2e7e7239481de292caedc2350c86eaa2d588cfe (2026-07-16; https://gitcode.com/cann/ops-nn/commit/e2e7e7239481de292caedc2350c86eaa2d588cfe)
+- gitcode.com/cann/ops-nn 0f2d651849762d358945ca3e21ab6522361a6fcd (2026-06-09; https://gitcode.com/cann/ops-nn/commit/0f2d651849762d358945ca3e21ab6522361a6fcd)
+
+Distilled from: model-adaptation:arch35-regbase-microapi-vector-programming-model, ops-transformer:ot-moe-arch35-regbase-rewrite, ops-nn:nn-a35-vec-scope-to-simd-vf-asc-vf-call

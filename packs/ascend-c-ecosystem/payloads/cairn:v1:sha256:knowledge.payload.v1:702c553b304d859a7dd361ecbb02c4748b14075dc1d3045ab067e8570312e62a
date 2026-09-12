@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+// int64 equality with 32-bit compares (dav-c220)
+auto a32 = a.ReinterpretCast<int32_t>();
+auto b32 = b.ReinterpretCast<int32_t>();
+Compare(m2, a32, b32, CMPMODE::EQ, 2 * n);   // bit 2i = low word, bit 2i+1 = high word
+// element i equal iff both bits of its pair are set: AND the mask with itself shifted by one bit, keep even bits
+```
+
+Why: Porting a CUDA kernel that uses double or int64 needs a plan before coding; the vector path simply does not exist for these types on A2/A3.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/02-16-ReluGradV2/HKUST复仇者/docs/design.md (2026-06-29; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/02-16-ReluGradV2/HKUST%E5%A4%8D%E4%BB%87%E8%80%85/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/02-16-ReluGradV2/HKUST复仇者/docs/self_validation_report.md (2026-06-29; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/02-16-ReluGradV2/HKUST%E5%A4%8D%E4%BB%87%E8%80%85/docs/self_validation_report.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-31-Equal-A2A3/chenpengjhony/docs/Equal_design.md (2026-09-03; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-31-Equal-A2A3/chenpengjhony/docs/Equal_design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/05-20-IndexFillTensor/Aeolion/docs/design.md (2026-06-04; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/05-20-IndexFillTensor/Aeolion/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-UpsampleNearest3d/Andy Zhang/docs/design.md (2026-09-02; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-UpsampleNearest3d/Andy%20Zhang/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/07-14-aclnnBernoulli/shashasha123/docs/design.md (2026-08-19; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/07-14-aclnnBernoulli/shashasha123/docs/design.md)
+
+Distilled from: competitions:comp-fact-dav-c220-64bit-types-have-no-vector-math

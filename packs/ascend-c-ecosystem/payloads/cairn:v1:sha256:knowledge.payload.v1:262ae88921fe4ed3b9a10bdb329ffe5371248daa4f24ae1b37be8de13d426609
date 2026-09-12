@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+// host: pass reinterpret_cast<__gm__ float*>(x) to the kernel
+__gm__ float* xf = ...;               // re = xf[2*i], im = xf[2*i+1]
+bool pair = ((uintptr_t)x % 8 == 0) && ((uintptr_t)A % 8 == 0);
+if (pair) { float2 v = ((__gm__ float2*)xf)[i]; } else { float re = xf[2*i], im = xf[2*i+1]; }
+```
+
+Why: The error text names neither SIMT nor address spaces, so every complex SIMT port meets it first.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/算子实操工坊-上海站-aclblasCtpmv算子开发(950)/dzzw123/docs/design.md (2026-09-09; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/算子实操工坊-上海站-aclblasCtpmv算子开发(950)/dzzw123/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-48-aclblasScasum/anning-2026/docs/design.md (2026-09-02; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-48-aclblasScasum/anning-2026/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/09-29-aclblasCsyr-950/2401_85860193/docs/design.md (2026-09-11; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/09-29-aclblasCsyr-950/2401_85860193/docs/design.md)
+
+Distilled from: competitions:comp-950-simt-complex-struct-no-viable-constructor

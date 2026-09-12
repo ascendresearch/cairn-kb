@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+InitConstValue(l1Bias, {..., 0});   // MTE2 write
+PipeBarrier<PIPE_MTE2>();             // same range written again next
+DataCopy(l1Bias, biasGm, params);
+copyUb2Gm(gmOut[row * n], ubTile, ...);   // atomic-add store
+PipeBarrier<PIPE_MTE3>();                 // next store may hit the same GM rows
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit 0555de77da955f902525cfd397460f7fc25f96c8 (2026-04-17; https://gitcode.com/cann/asc-devkit/commit/0555de77da955f902525cfd397460f7fc25f96c8)
+- gitcode.com/cann/asc-devkit ef2a89037c4dd7cdb95022393e3fec76e2f40086 (2026-05-11; https://gitcode.com/cann/asc-devkit/commit/ef2a89037c4dd7cdb95022393e3fec76e2f40086)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/PipeBarrier_ISASI.md (2026-08-31; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/PipeBarrier_ISASI.md)
+- gitcode.com/cann/catlass c9c5279ba88dcd9b2e10d97f4b2adca3e9d109f4 (2026-06-25; https://gitcode.com/cann/catlass/commit/c9c5279ba88dcd9b2e10d97f4b2adca3e9d109f4)
+- gitcode.com/cann/ops-nn ebf9f9fbf69f8d4cba7055e2c56849d354a7f8f4 (2026-07-03; https://gitcode.com/cann/ops-nn/commit/ebf9f9fbf69f8d4cba7055e2c56849d354a7f8f4)
+- gitcode.com/cann/ops-nn c2a1aba00b3878612d97ebf6bf8fd1d6cd2237a7 (2026-05-06; https://gitcode.com/cann/ops-nn/commit/c2a1aba00b3878612d97ebf6bf8fd1d6cd2237a7)
+
+Distilled from: api-and-templates:devkit-commits-unneeded-mte3-barriers-cost, api-and-templates:catlass-case-determinism-accumulate-mte3, ops-nn:nn-sync-same-pipe-hazards-found-by-mssanitizer

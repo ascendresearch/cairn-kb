@@ -1,0 +1,34 @@
+Pattern:
+
+```cpp
+// AIV init: give the cube one credit per UB slot
+CrossCoreSetFlag<4, PIPE_V>(CC_MM_0); CrossCoreSetFlag<4, PIPE_V>(CC_MM_1);
+// AIC, per mm1:
+CrossCoreWaitFlag<4, PIPE_FIX>(id); CrossCoreWaitFlag<4, PIPE_FIX>(id + AIV0_AIV1_OFFSET);
+Fixpipe(... L0C -> UB ...);
+CrossCoreSetFlag<4, PIPE_FIX>(id); CrossCoreSetFlag<4, PIPE_FIX>(id + AIV0_AIV1_OFFSET);
+// AIV vec1:
+CrossCoreWaitFlag<4, PIPE_V>(id); ProcessVec1(); CrossCoreSetFlag<4, PIPE_V>(id);
+// AIC end: drain all credits (Wait on every id and id+offset)
+```
+
+Why: Per-slot flags let the producer run ahead by exactly the number of slots; priming and draining keep the per-id counts balanced.
+
+Evidence:
+- gitcode.com/cann/ops-transformer attention/flash_attention_score/op_kernel/arch35/flash_attention_noquant_kernel_base.h (2026-09-11; https://gitcode.com/cann/ops-transformer/blob/master/attention/flash_attention_score/op_kernel/arch35/flash_attention_noquant_kernel_base.h)
+- gitcode.com/cann/ops-transformer attention/flash_attn/op_kernel/arch35/flash_attn_block_cube_nd.h (2026-09-11; https://gitcode.com/cann/ops-transformer/blob/master/attention/flash_attn/op_kernel/arch35/flash_attn_block_cube_nd.h)
+- gitcode.com/cann/ops-transformer attention/flash_attn/op_kernel/arch35/flash_attn_block_vec_nd.h (2026-09-11; https://gitcode.com/cann/ops-transformer/blob/master/attention/flash_attn/op_kernel/arch35/flash_attn_block_vec_nd.h)
+- gitcode.com/cann/ops-transformer attention/common/op_kernel/arch35/arch_info_arch35.h (2026-09-11; https://gitcode.com/cann/ops-transformer/blob/master/attention/common/op_kernel/arch35/arch_info_arch35.h)
+- gitcode.com/cann/ops-transformer docs/zh/develop/cross_platform_migration_guide.md (2026-09-11; https://gitcode.com/cann/ops-transformer/blob/master/docs/zh/develop/cross_platform_migration_guide.md)
+- gitcode.com/cann/ops-transformer c7da5cb411 (2026-08-29; https://gitcode.com/cann/ops-transformer/commit/c7da5cb411a5a6b89cd90583b8ba92f294a550a8)
+- gitcode.com/cann/cann-samples merge_requests 399 (2026-08-18; https://gitcode.com/cann/cann-samples/merge_requests/399)
+- gitcode.com/cann/cann-samples Samples/2_Performance/matmul_story/matmul_recipes/examples/quant_matmul_hifp8 (2026-08-18; https://gitcode.com/cann/cann-samples/tree/master/Samples/2_Performance/matmul_story/matmul_recipes/examples/quant_matmul_hifp8)
+- gitcode.com/cann/pyasc examples/10_fused_infer_attention/fused_infer_attention.py#25-37 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/examples/10_fused_infer_attention/fused_infer_attention.py#L25)
+- gitcode.com/cann/pyasc examples/10_fused_infer_attention/fused_infer_attention.py#225-276 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/examples/10_fused_infer_attention/fused_infer_attention.py#L225)
+- gitcode.com/cann/pyasc examples/10_fused_infer_attention/fused_infer_attention.py#488-560 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/examples/10_fused_infer_attention/fused_infer_attention.py#L488)
+- gitcode.com/cann/pyasc examples/10_fused_infer_attention/ascendc/fused_infer_attention.asc#406-460 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/examples/10_fused_infer_attention/ascendc/fused_infer_attention.asc#L406)
+- gitcode.com/cann/pyasc examples/10_fused_infer_attention/ascendc/fused_infer_attention.asc#726-760 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/examples/10_fused_infer_attention/ascendc/fused_infer_attention.asc#L726)
+- gitcode.com/cann/pyasc examples/10_fused_infer_attention/README.md#187-200 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/examples/10_fused_infer_attention/README.md#L187)
+- gitcode.com/cann/pyasc 3d2e2ff (2026-09-01; https://gitcode.com/cann/pyasc/commit/3d2e2ff)
+
+Distilled from: ops-transformer:ot-attn-fa-arch35-crosscore-flag-map, discussions-math-catlass:samples-disc-cross-core-handshake-and-flag-leakage, tools-and-tests:tt-pyasc-fia-cross-core-double-buffer-protocol

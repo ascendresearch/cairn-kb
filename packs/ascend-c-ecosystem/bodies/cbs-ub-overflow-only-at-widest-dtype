@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+constexpr uint32_t WIDEST = sizeof(float);
+static_assert((2 * 2 + 2) * TILE * WIDEST <= UB_BYTES / 2, "tile too big for fp32");
+```
+
+Why: The same element count is a different byte count per dtype, and only the widest instantiation reaches the limit.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/okf/runbooks/field-notes/build/ol-273-dtype-templated-ub-widest-dtype-507035.md@662d5364 (2026-08-05; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/okf/runbooks/field-notes/build/ol-273-dtype-templated-ub-widest-dtype-507035.md)
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/okf/runbooks/field-notes/build/ol-265-ub-budget-gate-d-hwnum-normalization.md@662d5364 (2026-08-05; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/okf/runbooks/field-notes/build/ol-265-ub-budget-gate-d-hwnum-normalization.md)
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/target/ascendc/OPERATIONAL_KNOWLEDGE.md@de7e2941 (2026-09-04; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/target/ascendc/OPERATIONAL_KNOWLEDGE.md)
+
+Distilled from: cannbot-skills:cbs-ub-overflow-only-at-widest-dtype

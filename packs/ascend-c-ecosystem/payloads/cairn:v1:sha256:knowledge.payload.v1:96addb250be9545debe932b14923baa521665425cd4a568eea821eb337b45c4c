@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+auto off = offsetBuf.Get<int32_t>();
+for (uint32_t p = 0; p < 16; ++p)
+    for (uint32_t c = 0; c < C; ++c) off.SetValue(p * C + c, (p * 16 + c) * sizeof(half));
+event_t e = GetTPipePtr()->FetchEventID(HardEvent::S_V);
+SetFlag<HardEvent::S_V>(e); WaitFlag<HardEvent::S_V>(e);      // scalar seed -> vector
+for (uint32_t g = 1; g < tileNA / 16; ++g)
+    Adds(off[g * 16 * C], off[0], (int32_t)(g * 16 * 16 * sizeof(half)), 16 * C);
+```
+
+Why: Per-element scalar UB writes run serially on PIPE_S; one Adds per period replaces 16 x C scalar writes.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-api-best-practices/references/api-transpose.md@910ffd14 (2026-05-06; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-api-best-practices/references/api-transpose.md)
+
+Distilled from: cannbot-skills:cbs-scalar-table-seed-then-adds-expand

@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+// tiling carries xBatch; kernel checks before using the value
+int32_t b = static_cast<int32_t>(roisLocal.GetValue(n * roiStride));
+if (b < 0 || b >= tiling.xBatch) { continue; }   // or fail explicitly
+```
+
+Why: Shape validation and value validation are separated at the kernel boundary, and nothing above the kernel can see the values.
+
+Evidence:
+- gitcode.com/cann/ops-cv issue 727 (2026-08-10; https://gitcode.com/cann/ops-cv/issues/727)
+- gitcode.com/cann/ops-cv objdetect/roi_pooling_with_arg_max (2026-08-10; https://gitcode.com/cann/ops-cv/tree/master/objdetect/roi_pooling_with_arg_max)
+
+Distilled from: discussions-math-catlass:cv-disc-index-from-tensor-data-is-unchecked

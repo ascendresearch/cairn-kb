@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+uint32_t cnt = AlignUp(n, 256 / sizeof(T));        // 64 fp32 or 128 fp16
+// src, dst sized for cnt elements; mask sized for cnt / 8 bytes
+Compares(mask, x, T(0), CMPMODE::NE, cnt);
+Select(y, mask, g, T(0), SELMODE::VSEL_TENSOR_SCALAR_MODE, cnt);
+DataCopyPad(yGm[off], y, DataCopyExtParams{1, uint32_t(n * sizeof(T)), 0, 0, 0});
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-api-best-practices/references/api-restrictions.md@fec02a91 (2026-04-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-api-best-practices/references/api-restrictions.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-tiling-design/references/reduction/with-index.md@fec02a91 (2026-04-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-tiling-design/references/reduction/with-index.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/02-16-ReluGradV2/25时/op_kernel/relu_grad_v3.h (2026-08-21; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/02-16-ReluGradV2/25%E6%97%B6/op_kernel/relu_grad_v3.h)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/02-16-ReluGradV2/25时/README.md (2026-08-21; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/02-16-ReluGradV2/25%E6%97%B6/README.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/05-6-MinDim&MaxDim/看不见我/docs/design.md (2026-06-08; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/05-6-MinDim&MaxDim/%E7%9C%8B%E4%B8%8D%E8%A7%81%E6%88%91/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/02-14-GeluGradV2/nanan/code/op_kernel/gelu_grad_v2.h (2026-07-07; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/02-14-GeluGradV2/nanan/code/op_kernel/gelu_grad_v2.h)
+
+Distilled from: cannbot-skills:cbs-compare-count-256b-aligned-pad-extreme, competitions:comp-case-compare-select-work-in-256-byte-units

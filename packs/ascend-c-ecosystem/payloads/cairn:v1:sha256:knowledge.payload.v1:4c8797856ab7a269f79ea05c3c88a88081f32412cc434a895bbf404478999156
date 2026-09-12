@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+rowBytes = embDim * sizeof(T);
+route     = (rowBytes < 128) ? SIMT : SIMD;             // scatter_add
+sortRoute = (rowBytes < 512) ? SIMT_SORT : SIMD_SORT;
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn 328e5e25e20ebabfc6bf432e218169a8230665b3 (2026-03-27; https://gitcode.com/cann/ops-nn/commit/328e5e25e20ebabfc6bf432e218169a8230665b3)
+- gitcode.com/cann/ops-nn ddbf5f943a531a69f9c3a4734075999a22d9087c (2026-09-10; https://gitcode.com/cann/ops-nn/commit/ddbf5f943a531a69f9c3a4734075999a22d9087c)
+- gitcode.com/cann/ops-nn 4abc76c3f59dd6c392276654c63d7705983c6b3f (2026-06-09; https://gitcode.com/cann/ops-nn/commit/4abc76c3f59dd6c392276654c63d7705983c6b3f)
+- gitcode.com/cann/ops-nn 5194d1f39c9548e84fbfc388beccae98006d414c (2026-05-11; https://gitcode.com/cann/ops-nn/commit/5194d1f39c9548e84fbfc388beccae98006d414c)
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/okf/runbooks/operator-optimization/ol-59-simd-simt-scatter-tail-dim-threshold.md@662d5364 (2026-08-05; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/okf/runbooks/operator-optimization/ol-59-simd-simt-scatter-tail-dim-threshold.md)
+
+Distilled from: ops-nn:nn-perf-simd-vs-simt-template-threshold, cannbot-skills:cbs-simt-scatter-tail-dim-128b-threshold

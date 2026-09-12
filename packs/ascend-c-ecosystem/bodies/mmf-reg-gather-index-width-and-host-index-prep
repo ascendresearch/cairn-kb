@@ -1,0 +1,7 @@
+Why: The 65,535 cap for 16-bit sources is a hardware constraint that dictates tiling or a 32-bit detour.
+
+Evidence:
+- gitcode.com/cann/ops-multimodal-fusion applications/llm/take/arch35/take.asc:13-80 (2026-06-27; https://gitcode.com/cann/ops-multimodal-fusion/blob/master/applications/llm/take/arch35/take.asc)
+- gitcode.com/cann/ops-multimodal-fusion applications/llm/take/arch35/take.asc:110-150 (2026-06-27; https://gitcode.com/cann/ops-multimodal-fusion/blob/master/applications/llm/take/arch35/take.asc)
+
+Distilled from: more-operator-libraries:mmf-reg-gather-index-width-and-host-index-prep

@@ -1,0 +1,11 @@
+Why: For a migration agent the practical content is the triage order: before reading the kernel, check the toolkit version against the README, the compiler version against the supported list, and whether a framework import is dragging in a package the toolkit does not ship. Four distinct and confusing error messages in this repository all reduce to one of those three.
+
+Evidence:
+- gitcode.com/cann/cann-samples issue 175 (2026-05-20; https://gitcode.com/cann/cann-samples/issues/175)
+- gitcode.com/cann/cann-samples issue 174 (2026-05-20; https://gitcode.com/cann/cann-samples/issues/174)
+- gitcode.com/cann/cann-samples issue 215 (2026-07-06; https://gitcode.com/cann/cann-samples/issues/215)
+- gitcode.com/cann/cann-samples issue 153 (2026-05-08; https://gitcode.com/cann/cann-samples/issues/153)
+- gitcode.com/cann/cann-samples merge_requests 362 (2026-07-28; https://gitcode.com/cann/cann-samples/merge_requests/362)
+- gitcode.com/cann/cann-samples README.md (2026-07-06; https://gitcode.com/cann/cann-samples/blob/master/README.md)
+
+Distilled from: discussions-math-catlass:samples-disc-most-sample-failures-are-version-skew

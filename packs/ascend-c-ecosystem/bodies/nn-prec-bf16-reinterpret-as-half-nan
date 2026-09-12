@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+LocalTensor<int16_t> dstI = dst.template ReinterpretCast<int16_t>();
+LocalTensor<int16_t> srcI = src.template ReinterpretCast<int16_t>();
+Muls(dstI, srcI, static_cast<int16_t>(1), mask, repeatTimes, repeatParams);
+```
+
+Why: Floating-point instructions canonicalise or propagate NaN encodings; an integer view carries 16-bit payloads unchanged.
+
+Evidence:
+- gitcode.com/cann/ops-nn 678cacee27a2331b654f1ea4f3e1b200a513dc15 (2026-06-27; https://gitcode.com/cann/ops-nn/commit/678cacee27a2331b654f1ea4f3e1b200a513dc15)
+
+Distilled from: ops-nn:nn-prec-bf16-reinterpret-as-half-nan

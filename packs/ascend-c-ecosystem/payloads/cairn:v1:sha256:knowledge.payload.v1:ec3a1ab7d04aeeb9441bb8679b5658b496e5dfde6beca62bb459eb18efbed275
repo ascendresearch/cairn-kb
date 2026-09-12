@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+uint64_t total = (uint64_t)kCount * rowSize;
+for (uint64_t idx = blockIdx.x * blockDim.x + threadIdx.x; idx < total; idx += blockDim.x * gridDim.x) {
+  int64_t k = idx / rowSize, j = idx % rowSize;
+  Tindices row = indices[k];
+  if (row < 0 || row >= firstDim) continue;   // guard
+  // update var/accum/accum_update at row*rowSize + j in place
+}
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn 8910f9a9679647e82dc92e49527be4f9ace2c8c7 (2026-07-30; https://gitcode.com/cann/ops-nn/commit/8910f9a9679647e82dc92e49527be4f9ace2c8c7)
+- gitcode.com/cann/ops-nn 8e30ab6330 (2026-06-25; https://gitcode.com/cann/ops-nn/commit/8e30ab6330)
+- gitcode.com/cann/ops-nn 8910f9a967 (2026-07-30; https://gitcode.com/cann/ops-nn/commit/8910f9a967)
+- gitcode.com/cann/ops-nn 3a5b501be8 (2026-06-30; https://gitcode.com/cann/ops-nn/commit/3a5b501be8)
+- gitcode.com/cann/ops-nn 939d944184 (2026-07-18; https://gitcode.com/cann/ops-nn/commit/939d944184)
+
+Distilled from: ops-nn:nn-perf-simt-grid-stride-over-work-items, cannbot:cannbot-simt-work-mapping-and-core-count

@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+SimtParam.SetValue(6, magicStrideW);
+SimtParam.SetValue(7, shiftStrideW);
+DataSyncBarrier<MemDsbT::UB>();          // scalar UB stores visible before SIMT reads
+asc_vf_call<Kernel>(dim3(THREAD_DIM), gradData, (__ubuf__ DIV_T*)SimtParam.GetPhyAddr(), ...);
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn 094a917ab8d8b60fa8a6fff64f8ea0b0ec37f7db (2026-02-10; https://gitcode.com/cann/ops-nn/commit/094a917ab8d8b60fa8a6fff64f8ea0b0ec37f7db)
+
+Distilled from: ops-nn:nn-a35-simt-param-ub-needs-datasyncbarrier

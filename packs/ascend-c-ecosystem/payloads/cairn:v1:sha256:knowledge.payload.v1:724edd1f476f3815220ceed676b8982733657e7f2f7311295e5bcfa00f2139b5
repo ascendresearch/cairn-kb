@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+int64_t flat = globalRow * numSamples + sampleBase;       // independent of blockIdx/tiling
+PhiloxKey key{uint32_t(seed), uint32_t(uint64_t(seed) >> 32)};
+PhiloxCounter ctr{uint32_t(flat), uint32_t(uint64_t(flat) >> 32), 0u, 0u};
+PhiloxRandom<7, float>(uBuf, key, ctr, uint16_t(tileN));   // tileN <= 32768
+```
+
+Why: Counter-based RNG has no per-core state; a counter derived from the element index is what makes results reproducible across tilings.
+
+Evidence:
+- gitcode.com/cann/ops-multimodal-fusion applications/llm/multinomial/arch35/multinomial.asc:50-82 (2026-07-08; https://gitcode.com/cann/ops-multimodal-fusion/blob/master/applications/llm/multinomial/arch35/multinomial.asc)
+- gitcode.com/cann/ops-multimodal-fusion applications/llm/multinomial/arch35/multinomial.asc:318-335 (2026-07-08; https://gitcode.com/cann/ops-multimodal-fusion/blob/master/applications/llm/multinomial/arch35/multinomial.asc)
+- gitcode.com/cann/ops-multimodal-fusion applications/llm/multinomial/arch35/multinomial.asc:440-470 (2026-07-08; https://gitcode.com/cann/ops-multimodal-fusion/blob/master/applications/llm/multinomial/arch35/multinomial.asc)
+- gitcode.com/cann/ops-multimodal-fusion applications/llm/poisson/arch35/poisson.asc:20-45 (2026-06-27; https://gitcode.com/cann/ops-multimodal-fusion/blob/master/applications/llm/poisson/arch35/poisson.asc)
+- gitcode.com/cann/ops-rand src/stateless_random_uniform_v2/arch35/stateless_random_uniform_v2.h:88-187 (2026-08-18; https://gitcode.com/cann/ops-rand/blob/master/src/stateless_random_uniform_v2/arch35/stateless_random_uniform_v2.h)
+- gitcode.com/cann/ops-rand src/stateless_random_uniform_v2/stateless_random_uniform_v2.cpp:121-133 (2026-08-18; https://gitcode.com/cann/ops-rand/blob/master/src/stateless_random_uniform_v2/stateless_random_uniform_v2.cpp)
+- gitcode.com/cann/ops-rand src/stateless_random_uniform_v2/tests/stateless_random_uniform_v2_test.cpp:127-151 (2026-08-18; https://gitcode.com/cann/ops-rand/blob/master/src/stateless_random_uniform_v2/tests/stateless_random_uniform_v2_test.cpp)
+
+Distilled from: more-operator-libraries:mmf-philox-counter-from-global-output-index, more-operator-libraries:rand-philox-stateless-counter-layout

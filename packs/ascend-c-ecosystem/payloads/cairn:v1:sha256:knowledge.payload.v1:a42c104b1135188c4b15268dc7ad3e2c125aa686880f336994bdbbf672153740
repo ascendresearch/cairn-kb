@@ -1,0 +1,5 @@
+Evidence:
+- vllm-project/vllm-ascend f932d3404 (2026-07-11; https://github.com/vllm-project/vllm-ascend/commit/f932d3404)
+- vllm-project/vllm-ascend PR #11825 (2026-07-11; https://github.com/vllm-project/vllm-ascend/pull/11825)
+
+Distilled from: model-adaptation:tail-iteration-must-use-current-tile-size-not-nominal-factor

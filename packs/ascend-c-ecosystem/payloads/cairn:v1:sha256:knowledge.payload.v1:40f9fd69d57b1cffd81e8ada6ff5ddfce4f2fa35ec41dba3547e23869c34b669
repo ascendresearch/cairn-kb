@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+bool simd = (inner * dsz >= 2048) ||
+            (dsz == 1 && inner * dsz >= 218) || (dsz == 2 && inner * dsz >= 360) ||
+            (dsz == 4 && inner * dsz >= 620);
+simd = simd && rows >= aivNum / 2;
+tilingMode = simd ? TILING_SIMD : TILING_SIMT;
+threadNum = std::min(perCoreElements * inner, (int64_t)2048);   // host tiling code
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn index/gather_v2/op_host/arch35/gather_v2_tiling.cpp (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/index/gather_v2/op_host/arch35/gather_v2_tiling.cpp)
+- gitcode.com/cann/ops-nn docs/zh/develop/cross_platform_migration_guide.md (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/docs/zh/develop/cross_platform_migration_guide.md)
+
+Distilled from: ops-nn:nn-simt-vs-simd-selection-gather

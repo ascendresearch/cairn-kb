@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+// before
+PipeBarrier<PIPE_ALL>();
+// after: only the edge the next step needs
+SetFlag<HardEvent::S_MTE2>(ev);
+WaitFlag<HardEvent::S_MTE2>(ev);   // scalar done with the buffer before MTE2 refills it
+DataCopy(expInfoUb, expInfoGm, n);
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer issue #3348 (2026-06-26; https://gitcode.com/cann/ops-transformer/issues/3348)
+- gitcode.com/cann/ops-transformer 8d66e303ad1f (2026-03-12; https://gitcode.com/cann/ops-transformer/commit/8d66e303ad1f7ffb7d2711ef5dc611139918d85e)
+- gitcode.com/cann/ops-transformer 0889195e4b77 (2026-03-12; https://gitcode.com/cann/ops-transformer/commit/0889195e4b77592298e0bdbcd81b7b3634de38d3)
+- gitcode.com/cann/ops-transformer issue #1168 (2026-03-12; https://gitcode.com/cann/ops-transformer/issues/1168)
+- gitcode.com/cann/cann-ops-competitions 0cb52650de515c49fd3c09172b8946fc9128171b (2026-09-08; https://gitcode.com/cann/cann-ops-competitions/commit/0cb52650de515c49fd3c09172b8946fc9128171b)
+
+Distilled from: discussions-ops-transformer:dot-pipe-all-subsumes-event-pairs, competitions:comp-950-pipe-all-not-pipe-v-around-dma

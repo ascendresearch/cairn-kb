@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+WelfordFinalize(meanTensor[cacheCount], varTensor[cacheCount], ...);  // not [paramAddr + cacheCount]
+cacheCount++;
+if (cacheCount == AGGREGATION_COUNT) { RefreshCache(meanGm[paramAddr], ...); ResetCache(); }
+```
+
+Why: GM offsets and UB slot indices are both integers applied to operator[], so mixing them is not caught at compile time.
+
+Evidence:
+- gitcode.com/cann/ops-nn ab52a1c2e7a77913e0d3790b669d456923db78b9 (2026-06-18; https://gitcode.com/cann/ops-nn/commit/ab52a1c2e7a77913e0d3790b669d456923db78b9)
+
+Distilled from: ops-nn:nn-prec-gm-offset-used-as-ub-index

@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+// WRONG: ReduceMax<float>(dstBuf[r * G + g], src, tmp, 32, false);   // odd g -> 4-byte aligned
+ReduceMax<float>(dstBuf[(r * G + g) * 2], src, tmp, 32, false);        // 8-byte slot per result
+// consumer: value(r, g) = dstBuf[(r * G + g) * 2]
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-api-best-practices/references/api-reduce.md@44031230 (2026-06-10; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-api-best-practices/references/api-reduce.md)
+- gitcode.com/cann/cannbot-skills plugins-community/tilelang2ascendc-ops-generator/skills/tilelang2ascend-translator/references/ascendc_reduce_patterns.md@b4794d0d (2026-08-20; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/tilelang2ascendc-ops-generator/skills/tilelang2ascend-translator/references/ascendc_reduce_patterns.md)
+
+Distilled from: cannbot-skills:cbs-reduce-level2-dst-8b-aligned

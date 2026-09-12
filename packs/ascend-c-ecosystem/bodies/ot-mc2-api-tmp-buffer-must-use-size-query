@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+uint32_t maxTmp, minTmp;
+AscendC::GetCumSumMaxMinTmpSize(shape, sizeof(T), ..., maxTmp, minTmp);
+tiling->cumsumTmpMinSize = minTmp;   // kernel InitBuffers at least this
+```
+
+Why: High-level APIs use hidden scratch whose size depends on the shape, and UB has no bounds check.
+
+Evidence:
+- gitcode.com/cann/ops-transformer 151ca80270a5 (2026-02-28; https://gitcode.com/cann/ops-transformer/commit/151ca80270a588e97b4caeafb75ccb132855913f)
+- gitcode.com/cann/ops-transformer 4b3d39658e1d (2026-08-03; https://gitcode.com/cann/ops-transformer/commit/4b3d39658e1d4f5d1f5b60acedfe2df8201e08b2)
+
+Distilled from: ops-transformer:ot-mc2-api-tmp-buffer-must-use-size-query

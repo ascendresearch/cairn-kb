@@ -1,0 +1,7 @@
+Why: A saturated or infinite intermediate is a range failure, and the remedy is the working dtype, not the algorithm.
+
+Evidence:
+- gitcode.com/cann/docs docs/zh/app-dev/operator_precision_issues_cases.md:3-38 @3eee588 (2026-08-28; https://gitcode.com/cann/docs/blob/master/docs/zh/app-dev/operator_precision_issues_cases.md#L3)
+- gitcode.com/cann/docs docs/zh/app-dev/config_precision_mode.md:3-40 @96217e9 (2026-08-06; https://gitcode.com/cann/docs/blob/master/docs/zh/app-dev/config_precision_mode.md#L3)
+
+Distilled from: tools-and-tests:tt-docs-fp16-intermediate-exceeds-65504

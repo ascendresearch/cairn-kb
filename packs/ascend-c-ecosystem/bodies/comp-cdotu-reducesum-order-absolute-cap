@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+// per core: accumulate chunk sums in FP32 pairs (Kahan/TwoSum) instead of one ReduceSum per chunk;
+// cross-core: fixed-order sum of partials on one core
+// keep small/strided inputs on the in-order path
+```
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-49-aclblasCdotu/LambdaMiX/docs/design.md (2026-09-02; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-49-aclblasCdotu/LambdaMiX/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-50-aclblasCdotc-950/LLl312/docs/design.md (2026-09-02; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-50-aclblasCdotc-950/LLl312/docs/design.md)
+
+Distilled from: competitions:comp-cdotu-reducesum-order-absolute-cap

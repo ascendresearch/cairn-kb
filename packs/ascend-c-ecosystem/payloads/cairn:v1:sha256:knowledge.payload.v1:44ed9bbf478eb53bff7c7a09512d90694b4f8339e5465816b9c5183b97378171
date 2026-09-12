@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+Duplicate<T>(ub, T(0), ubElems);
+SetFlag<HardEvent::V_MTE3>(EVENT_ID0); WaitFlag<HardEvent::V_MTE3>(EVENT_ID0);
+const uint32_t chunk = min(ubElems, 255u * 32u / sizeof(T));
+for (off = 0; off + chunk <= count; off += chunk)
+  DataCopyPad(gm[off], ub, DataCopyExtParams(1, chunk * sizeof(T), 0, 0, 0));
+if (count % chunk) DataCopyPad(gm[off], ub, DataCopyExtParams(1, (count % chunk) * sizeof(T), 0, 0, 0));
+```
+
+Evidence:
+- gitcode.com/cann/catlass e215fac9acc8a4dce0dab9339076d849154ada17 (2025-08-22; https://gitcode.com/cann/catlass/commit/e215fac9acc8a4dce0dab9339076d849154ada17)
+- gitcode.com/cann/catlass d23e9bd49a073fe70f24b73cf48b75d56283cd79 (2026-03-25; https://gitcode.com/cann/catlass/commit/d23e9bd49a073fe70f24b73cf48b75d56283cd79)
+- gitcode.com/cann/catlass .agents/skills/catlass-ascend950-migration/references/09-hazards.md:sec.5 (2026-08-07; https://gitcode.com/cann/catlass/blob/master/.agents/skills/catlass-ascend950-migration/references/09-hazards.md)
+
+Distilled from: api-and-templates:catlass-zero-k-output-must-be-written

@@ -1,0 +1,12 @@
+Pattern:
+
+```cpp
+AscendC::SetAtomicAdd<float>();
+AscendC::DataCopyPad(yGm[off], partial, {1, n * sizeof(float), 0, 0, 0});   // accumulates
+AscendC::DisableDmaAtomic();   // before any plain GM write
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-api-best-practices/references/api-atomic.md@aa55f948 (2026-08-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-api-best-practices/references/api-atomic.md)
+
+Distilled from: cannbot-skills:cbs-atomic-add-kernel-global-scope

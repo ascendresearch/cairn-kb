@@ -1,0 +1,7 @@
+Why: Releasing the slot on the producer's event lets the next Fixpipe overwrite data the vector pipe is still reading.
+
+Evidence:
+- gitcode.com/cann/catlass .agents/skills/catlass-ascend950-migration/references/08-l0c-to-ub-rewrite.md (2026-08-07; https://gitcode.com/cann/catlass/blob/59754de8679d5562a9645ff779811cd96af33cc7/.agents/skills/catlass-ascend950-migration/references/08-l0c-to-ub-rewrite.md)
+- gitcode.com/cann/catlass .agents/skills/catlass-ascend950-migration/references/07-optimize.md (2026-08-07; https://gitcode.com/cann/catlass/blob/59754de8679d5562a9645ff779811cd96af33cc7/.agents/skills/catlass-ascend950-migration/references/07-optimize.md)
+
+Distilled from: vendor-agent-skills:vas-cv-fused-direct-path-roles-and-events

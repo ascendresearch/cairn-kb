@@ -1,0 +1,7 @@
+Evidence:
+- gitcode.com/cann/asc-tools cpudebug/src/api_check/kernel_check_util.cpp (2026-07-15; https://gitcode.com/cann/asc-tools/blob/master/cpudebug/src/api_check/kernel_check_util.cpp)
+- gitcode.com/cann/asc-tools cpudebug/src/api_check/kernel_data_copy_pad_check.cpp (2026-06-26; https://gitcode.com/cann/asc-tools/blob/master/cpudebug/src/api_check/kernel_data_copy_pad_check.cpp)
+- gitcode.com/cann/asc-tools da82fb771e03 (2026-07-25; https://gitcode.com/cann/asc-tools/commit/da82fb771e0339c6d348ef8f8ea2b2f069a0e09b)
+- gitcode.com/cann/asc-tools cpudebug/src/regfwk/stub_backtrace.cpp:255-275 (2026-07-15; https://gitcode.com/cann/asc-tools/blob/master/cpudebug/src/regfwk/stub_backtrace.cpp)
+
+Distilled from: tools-and-tests:tt-asctools-cpu-twin-api-check-messages

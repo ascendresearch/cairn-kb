@@ -1,0 +1,6 @@
+Evidence:
+- gitcode.com/cann/ops-transformer attention/flash_attention_score/docs/FA算子设计介绍.md (2026-09-11; https://gitcode.com/cann/ops-transformer/blob/master/attention/flash_attention_score/docs/FA算子设计介绍.md)
+- gitcode.com/cann/ops-transformer attention/flash_attn/op_host/arch35/flash_attn_tiling.cpp (2026-09-11; https://gitcode.com/cann/ops-transformer/blob/master/attention/flash_attn/op_host/arch35/flash_attn_tiling.cpp)
+- gitcode.com/cann/ops-transformer f3eaf184ce (2026-08-28; https://gitcode.com/cann/ops-transformer/commit/f3eaf184ce41f293bb6cbe93772a396a0f821a32)
+
+Distilled from: ops-transformer:ot-attn-fa-tiling-templates-a2-vs-950

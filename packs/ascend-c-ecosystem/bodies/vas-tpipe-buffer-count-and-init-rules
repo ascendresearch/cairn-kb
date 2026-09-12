@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+uint32_t perBuf = budget / (queues * bufNum);
+perBuf = perBuf / 32 * 32;   // round down to 32 B
+// check: perBuf * queues * bufNum <= budget
+```
+
+Why: The allocator aligns each buffer to 32 bytes, so a non-multiple length silently grows every buffer.
+
+Evidence:
+- gitcode.com/cann/asc-devkit .agent/skills/asc-api-ut-gen/references/foundations/local-tensor-memory.md (2026-05-16; https://gitcode.com/cann/asc-devkit/blob/639b2b5c1031188107d23d785d52b935f1b4f13b/.agent/skills/asc-api-ut-gen/references/foundations/local-tensor-memory.md)
+- gitcode.com/cann/asc-devkit .agent/skills/asc-api-ut-gen/references/troubleshooting/faq.md (2026-05-16; https://gitcode.com/cann/asc-devkit/blob/639b2b5c1031188107d23d785d52b935f1b4f13b/.agent/skills/asc-api-ut-gen/references/troubleshooting/faq.md)
+- gitcode.com/cann/cann-samples Samples/1_Features/hardware_features/mem_bandwidth/README.md@5aec096edb (2026-07-27; https://gitcode.com/cann/cann-samples/blob/master/Samples/1_Features/hardware_features/mem_bandwidth/README.md)
+
+Distilled from: vendor-agent-skills:vas-tpipe-buffer-count-and-init-rules, samples-and-community:cannsamples-ub-budget-248kb-and-32b-granularity

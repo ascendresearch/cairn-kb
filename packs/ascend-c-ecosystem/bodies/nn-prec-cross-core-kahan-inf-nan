@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+// per lane: y = p - c; t = s + y; c = (t - s) - y; s = t;
+Reg::Sub(y, p, c, m); Reg::Add(t, s, y, m);
+Reg::Sub(c, t, s, m); Reg::Sub(c, c, y, m);
+Reg::Compare<float, CMPMODE::EQ>(notNan, c, c, m);   // false only on NaN lanes
+Reg::Select(c, c, zero, notNan);                     // clear compensation, keep sum
+Reg::Copy(s, t, m);
+```
+
+Why: The compensation term is algebraically zero for infinite operands but evaluates to NaN; clearing it restores IEEE semantics for the sum itself.
+
+Evidence:
+- gitcode.com/cann/ops-nn 64b082dafaf6dc107088323378de708cbb1c15f0 (2026-09-02; https://gitcode.com/cann/ops-nn/commit/64b082dafaf6dc107088323378de708cbb1c15f0)
+
+Distilled from: ops-nn:nn-prec-cross-core-kahan-inf-nan

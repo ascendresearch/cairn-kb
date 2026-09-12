@@ -1,0 +1,11 @@
+Why: IEEE rounding happens at every step, so agreement with a golden, including on overflow, needs the same operation order.
+
+Evidence:
+- gitcode.com/cann/ops-nn 8e30ab6330 (2026-06-25; https://gitcode.com/cann/ops-nn/commit/8e30ab6330)
+- gitcode.com/cann/ops-nn 5f7e952ab1 (2026-07-14; https://gitcode.com/cann/ops-nn/commit/5f7e952ab1)
+- gitcode.com/cann/ops-nn 70d80b1a19 (2026-07-08; https://gitcode.com/cann/ops-nn/commit/70d80b1a19)
+- gitcode.com/cann/ops-nn 7bbbae3ab9 (2026-07-20; https://gitcode.com/cann/ops-nn/commit/7bbbae3ab9)
+- gitcode.com/cann/ops-cv debf190b90 (2026-06-27; https://gitcode.com/cann/ops-cv/commit/debf190b90)
+- gitcode.com/cann/ops-cv ecb2b9c8b7 (2026-09-09; https://gitcode.com/cann/ops-cv/commit/ecb2b9c8b7)
+
+Distilled from: cannbot:cannbot-copy-reference-expression-tree

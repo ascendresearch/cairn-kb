@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+RunInfo ri[4];
+for (task = 0; ; ++task) {
+  if (taskValid)  cube.IterateBmm1(ri[task & 3]);        // C1
+  if (task > 0)   vec.ProcessVec1(ri[(task + 3) & 3]);   // V1: softmax, P -> L1
+  if (task > 1)   cube.IterateBmm2(ri[(task + 2) & 3]);  // C2: P*V
+  if (task > 2)   vec.ProcessVec2(ri[(task + 1) & 3]);   // V2: rescale + accumulate
+}  // drain until the last task has passed V2
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer attention/flash_attention_score/op_kernel/arch35/flash_attention_score_kernel_train.h (2026-09-11; https://gitcode.com/cann/ops-transformer/blob/master/attention/flash_attention_score/op_kernel/arch35/flash_attention_score_kernel_train.h)
+- gitcode.com/cann/ops-transformer attention/flash_attn/op_kernel/arch35/flash_attn_kernel_nd.h (2026-09-11; https://gitcode.com/cann/ops-transformer/blob/master/attention/flash_attn/op_kernel/arch35/flash_attn_kernel_nd.h)
+- gitcode.com/cann/ops-transformer attention/flash_attention_score/docs/FA算子设计介绍.md (2026-09-11; https://gitcode.com/cann/ops-transformer/blob/master/attention/flash_attention_score/docs/FA算子设计介绍.md)
+
+Distilled from: ops-transformer:ot-attn-fa-arch35-four-stage-preload-pipeline

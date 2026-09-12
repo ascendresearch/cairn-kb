@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+Adds(k, x, 12582912.0f, m); Adds(k, k, -12582912.0f, m);   // round-to-nearest
+Muls(t, k, PI, m); Sub(r, z, t, m);                          // r = pi*x - k*pi
+// parity of k -> sign = 1 - 2*|k - 2*round(k/2)|
+// Horner: p = ((c9 t + c7) t + c5) t ... ; p *= r * sign
+Div(out, p, z, m);
+Select<float>(out, smallPoly, out, smallMask);   // |z| < 0.5
+Select<float>(out, zero, out, infMask); Select<float>(out, x, out, nanMask);
+```
+
+Why: The magic-add rounding works only while |x| < 2^22 and in round-to-nearest mode; it is the cheapest range reduction available in registers.
+
+Evidence:
+- gitcode.com/cann/ops-multimodal-fusion applications/llm/sinc/arch35/sinc.asc:70-160 (2026-06-29; https://gitcode.com/cann/ops-multimodal-fusion/blob/master/applications/llm/sinc/arch35/sinc.asc)
+- gitcode.com/cann/ops-multimodal-fusion 9b72edf (2026-06-29; https://gitcode.com/cann/ops-multimodal-fusion/commit/9b72edfd0b1edf7302599d5fe73cbc9486990445)
+
+Distilled from: more-operator-libraries:mmf-sinc-round-magic-range-reduction

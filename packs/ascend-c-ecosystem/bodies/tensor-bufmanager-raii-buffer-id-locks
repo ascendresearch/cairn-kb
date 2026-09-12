@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+{ auto aLock = aSlot.LockMte2(); CopyL1FromGM(aSlot.Addr(), gmA); }         // MTE2 owns the A slot
+{ auto aLock = aSlot.LockMte1(); auto l0Lock = l0Slot.LockMte1(); CopyL0FromL1(l0Slot, aSlot); }
+{ auto l0Lock = l0Slot.LockM(); Mmad(...); }
+// ids: L1A[0..3] L1B[4..7] BT[8..9] L0[10..11] L0C[12..13] SCALE[14]
+```
+
+Evidence:
+- gitcode.com/cann/ops-tensor 2de22b2 (2026-07-21; https://gitcode.com/cann/ops-tensor/commit/2de22b293b38d7624a184d62219c30033b8bd22e)
+- gitcode.com/cann/ops-tensor include/blaze/gemm/utils/buffer_manager.h:60-175 (2026-09-09; https://gitcode.com/cann/ops-tensor/blob/master/include/blaze/gemm/utils/buffer_manager.h)
+
+Distilled from: more-operator-libraries:tensor-bufmanager-raii-buffer-id-locks

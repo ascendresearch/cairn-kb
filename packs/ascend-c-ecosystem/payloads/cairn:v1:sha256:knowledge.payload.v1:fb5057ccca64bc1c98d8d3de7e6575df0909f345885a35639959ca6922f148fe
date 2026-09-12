@@ -1,0 +1,22 @@
+Pattern:
+
+```cpp
+add_ops_compile_options(ALL OPTIONS -sanitizer -g)   # or --cce-enable-sanitizer -g
+export PYTORCH_NO_NPU_MEMORY_CACHING=1                 # only under PyTorch
+mssanitizer --tool=memcheck ./run_case
+mssanitizer --tool=memcheck --leak-check=yes --check-unused-memory=yes ./run_case
+mssanitizer --tool=synccheck --kernel-name=<k> ./run_case
+mssanitizer --tool=racecheck --block-id=0 ./run_case
+mssanitizer --tool=initcheck ./run_case
+```
+
+Why: Each tool covers one fault class; a quiet run of the wrong tool, or of an uninstrumented build, reads as a clean result.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-crash-debug/references/memcheck/mssanitizer_guide.md@d3cd2edc (2026-05-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-crash-debug/references/memcheck/mssanitizer_guide.md)
+- gitcode.com/cann/cannbot-skills plugins-community/collaborative-agent-kernel-evolution/skills/ascendc-op-debug/protocols/run_tools.md@3f9bcb4f (2026-07-21; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/collaborative-agent-kernel-evolution/skills/ascendc-op-debug/protocols/run_tools.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-crash-debug/SKILL.md@48c7bf26 (2026-05-12; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-crash-debug/SKILL.md)
+- gitcode.com/cann/catlass issue 508 (2026-08-31; https://gitcode.com/cann/catlass/issues/508)
+- gitcode.com/cann/catlass examples/28_matmul_silu (2026-08-31; https://gitcode.com/cann/catlass/tree/master/examples/28_matmul_silu)
+
+Distilled from: cannbot-skills:cbs-skill-mssanitizer-order-and-reports, discussions-math-catlass:catlass-disc-mssanitizer-unused-memory-flag

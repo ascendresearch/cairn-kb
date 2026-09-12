@@ -1,0 +1,7 @@
+Evidence:
+- ascend-factory docs/IO_PERF_MODEL_950PR.md#4.5 (2026-07-11; file:///data/projects/ascend-factory/docs/IO_PERF_MODEL_950PR.md)
+- ascend-factory kb/VENDOR_SKILLS.md#2 (2026-07-12; file:///data/projects/ascend-factory/kb/VENDOR_SKILLS.md)
+- ascend-factory kb/vendor_audit.jsonl#ascendc-runtime-debug (2026-07-12; file:///data/projects/ascend-factory/kb/vendor_audit.jsonl)
+- ascend-factory kb/NAVIGATION.md#3 (2026-07-11; file:///data/projects/ascend-factory/kb/NAVIGATION.md)
+
+Distilled from: ascend-factory:error-code-507xxx-symptom-index, ascend-factory:mix-launch-caps-blocks-507015

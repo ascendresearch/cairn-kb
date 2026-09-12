@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+constexpr uint32_t TOKEN_READY_FLAG_INDEX = 0, TOKEN_RESERVED_FLAG_INDEX = 1;
+static_assert(TOKEN_RESERVED_FLAG_INDEX == TOKEN_READY_FLAG_INDEX + 1);
+if (flagLocal.GetValue(TOKEN_READY_FLAG_INDEX) == tokenFlag) { /* consume */ }
+SetValueAndFlush<int32_t>(tokFlagGm, TOKEN_READY_FLAG_INDEX, 0);   // reset the slot you poll
+```
+
+Why: A flag left set by the previous launch satisfies the next launch's wait before the producer has written anything.
+
+Evidence:
+- github.com/sgl-project/sgl-kernel-npu issue #721 (2026-08-18; https://github.com/sgl-project/sgl-kernel-npu/issues/721)
+- github.com/sgl-project/sgl-kernel-npu PR #720 (2026-08-18; https://github.com/sgl-project/sgl-kernel-npu/pull/720)
+- github.com/sgl-project/sgl-kernel-npu 0990a9bd08 (2026-08-18; https://github.com/sgl-project/sgl-kernel-npu/commit/0990a9bd083320176526340ca42e510f23a8c45c)
+
+Distilled from: discussions-model-and-community:gm-ready-flag-cleared-at-wrong-slot-fails-only-on-repeated-runs

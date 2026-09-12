@@ -1,0 +1,8 @@
+Evidence:
+- gitcode.com/cann/asc-tools docs/02_npu_check.md:1-70 (2026-07-27; https://gitcode.com/cann/asc-tools/blob/master/docs/02_npu_check.md)
+- gitcode.com/cann/asc-tools npuchk/ascendc_npuchk_report.py:100-145 (2026-07-20; https://gitcode.com/cann/asc-tools/blob/master/npuchk/ascendc_npuchk_report.py)
+- gitcode.com/cann/asc-tools cpudebug/CMakeLists.txt:33 (2026-07-10; https://gitcode.com/cann/asc-tools/blob/master/cpudebug/CMakeLists.txt)
+- gitcode.com/cann/asc-tools cpudebug/CMakeLists.txt:81 (2026-07-10; https://gitcode.com/cann/asc-tools/blob/master/cpudebug/CMakeLists.txt)
+- gitcode.com/cann/asc-tools cpudebug/CMakeLists.txt:246-268 (2026-07-10; https://gitcode.com/cann/asc-tools/blob/master/cpudebug/CMakeLists.txt)
+
+Distilled from: tools-and-tests:tt-asctools-npuchk-sync-error-codes

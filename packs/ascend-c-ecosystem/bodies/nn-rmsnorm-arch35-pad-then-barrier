@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+DataCopyPad(xLocal, xGm[off], ext, pad); inQ.EnQue(xLocal);
+xLocal = inQ.DeQue<T>();
+if (colAlign > curCols)
+  for (r = 0; r < rows; r++) Duplicate(xLocal[r*colAlign + curCols], (T)0, colAlign - curCols);
+ComputeSquareSumVF(...);
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn norm/rms_norm/op_kernel/arch35/rms_norm_regbase.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/norm/rms_norm/op_kernel/arch35/rms_norm_regbase.h)
+- gitcode.com/cann/ops-nn norm/rms_norm/op_kernel/arch35/rms_norm_regbase_common.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/norm/rms_norm/op_kernel/arch35/rms_norm_regbase_common.h)
+
+Distilled from: ops-nn:nn-rmsnorm-arch35-pad-then-barrier

@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+// 1) sort indices (with original positions), 2) segment-sum duplicates in UB/registers
+for (seg : uniqueIndices) {
+  Duplicate(acc, 0, mask);
+  for (p = 0; p < seg.count; p++) { DataCopyGather(g, updUb, idsReg(seg, p), mask); Add(acc, acc, g, mask); }
+  // 3) one write (or one atomic) per unique destination row
+  DataCopy(resUb, acc, addrReg, mask);
+}
+SetAtomicAdd<T>(); DataCopyPad(outGm[row * cols], resUb, params); SetAtomicNone();
+```
+
+Why: Atomic read-modify-write to one address serialises in the memory system; reducing duplicates on chip turns N conflicting writes into one.
+
+Evidence:
+- gitcode.com/cann/ops-nn 18cdb8b716d9c0bf6f7aec2d19c5ba169888d859 (2026-04-29; https://gitcode.com/cann/ops-nn/commit/18cdb8b716d9c0bf6f7aec2d19c5ba169888d859)
+- gitcode.com/cann/ops-nn b92c9e6ff3243c2b0ba0ea9a3c02fe2ecc195ea5 (2026-04-02; https://gitcode.com/cann/ops-nn/commit/b92c9e6ff3243c2b0ba0ea9a3c02fe2ecc195ea5)
+- gitcode.com/cann/ops-nn 795cfe019bab1520efa58bf567151e365f2d3531 (2026-04-03; https://gitcode.com/cann/ops-nn/commit/795cfe019bab1520efa58bf567151e365f2d3531)
+
+Distilled from: ops-nn:nn-perf-avoid-same-address-gm-writes

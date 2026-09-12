@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+Duplicate(outLocal, 0.0f, n);        // instead of: for (i) outLocal.SetValue(i, 0.0f)
+// scattered writes on 950: SIMT threads (hybrid kernel), not a Main Scalar loop
+// scalar access only for O(1) values, bracketed by S_V / V_S flags
+```
+
+Why: The scalar unit issues one element per instruction and its UB accesses are not vectorised; vector instructions process 256 bytes per repeat and SIMT hides latency across threads.
+
+Evidence:
+- gitcode.com/cann/asc-devkit examples/05_simd_simt_hybrid/02_best_practices/simd_simt_adaptive_max_pool3d_grad/README.md (2026-09-11; https://gitcode.com/cann/asc-devkit/blob/master/examples/05_simd_simt_hybrid/02_best_practices/simd_simt_adaptive_max_pool3d_grad/README.md)
+- gitcode.com/cann/asc-devkit 4ad1b6275343f43ad74a299e7b0b3961a08f9fbe (2026-08-12; https://gitcode.com/cann/asc-devkit/commit/4ad1b6275343f43ad74a299e7b0b3961a08f9fbe)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/data_structures/LocalTensor/SetValue.md (2026-08-31; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/data_structures/LocalTensor/SetValue.md)
+
+Distilled from: api-and-templates:devkit-commits-scalar-loops-scale-linearly

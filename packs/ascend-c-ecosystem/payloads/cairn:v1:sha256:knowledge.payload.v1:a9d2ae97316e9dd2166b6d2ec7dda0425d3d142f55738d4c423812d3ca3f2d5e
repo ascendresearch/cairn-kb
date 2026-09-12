@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+for s in [15, 16, 17, 31, 32, 33, 63, 64, 65, 128, 129, 255, 256]:
+    print(s, err(run(shape(s)), golden(shape(s))))   # find the sharp edge
+# probe inputs a=2, b=3, c=5: a*b+c=11, a+b*c=17, (a-b)*c=-5 all differ
+# fix log: hypothesis -> expected error -> measured; two misses -> A/B, not patch three
+```
+
+Why: A probe that cannot fail and a patch without a predicted outcome both verify nothing.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/cannbot-dsl/core-skills/cannbotdsl-probe-debug/SKILL.md@2efc7166 (2026-08-06; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/cannbot-dsl/core-skills/cannbotdsl-probe-debug/SKILL.md)
+- gitcode.com/cann/cannbot-skills plugins-community/cannbot-dsl/debug-skills/cannbotdsl-precision-debug/SKILL.md@2efc7166 (2026-08-06; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/cannbot-dsl/debug-skills/cannbotdsl-precision-debug/SKILL.md)
+- gitcode.com/cann/cannbot-skills plugins-community/cannbot-dsl/core-skills/cannbotdsl-probe-debug/references/silent-failure-catalog.md@2efc7166 (2026-08-06; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/cannbot-dsl/core-skills/cannbotdsl-probe-debug/references/silent-failure-catalog.md)
+
+Distilled from: cannbot-skills:cbs-skill-probe-sweep-and-fix-discipline

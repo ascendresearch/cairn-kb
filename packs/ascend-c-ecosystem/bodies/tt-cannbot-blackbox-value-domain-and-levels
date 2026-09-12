@@ -1,0 +1,6 @@
+Why: The unaligned last dimension and the [1] shape reach the tail and padded-copy paths where candidates break.
+
+Evidence:
+- gitcode.com/cann/cannbot plugins/ops-direct-invoke/skills/repo-test-develop/references/blackbox-design.md:14-60 (2026-09-03; https://gitcode.com/cann/cannbot/blob/master/plugins/ops-direct-invoke/skills/repo-test-develop/references/blackbox-design.md)
+
+Distilled from: tools-and-tests:tt-cannbot-blackbox-value-domain-and-levels

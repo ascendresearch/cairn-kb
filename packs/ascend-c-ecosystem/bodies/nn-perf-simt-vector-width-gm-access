@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+bool a16 = (reinterpret_cast<uintptr_t>(src) & 15) == 0;
+if (dim % 4 == 0 && a16 && dim > 4)  CopyMerged<4>(dst, src, dim);   // float4
+else if (dim % 2 == 0 && dim > 4)    CopyMerged<2>(dst, src, dim);   // float2
+else                                 CopyMerged<1>(dst, src, dim);   // scalar
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn e4976ce14fb1357563fac8b75a66d05313cc28aa (2026-09-07; https://gitcode.com/cann/ops-nn/commit/e4976ce14fb1357563fac8b75a66d05313cc28aa)
+
+Distilled from: ops-nn:nn-perf-simt-vector-width-gm-access

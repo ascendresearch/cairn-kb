@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+# comparator: fail closed and report through the exit status
+if not os.path.exists(output_file):
+    print(f"[FAIL] {case}: output file not found"); return False   # was: [SKIP], True
+ok = process(sys.argv[1])
+sys.exit(0 if ok else 1)
+// caller
+ASSERT_EQ(std::system(cmp_cmd.c_str()), 0);
+```
+
+Why: A gate whose success mode and whose did-not-run mode both exit zero verifies nothing, and a printed failure text is not read by CI.
+
+Evidence:
+- gitcode.com/cann/ops-cv issue 880 (2026-09-07; https://gitcode.com/cann/ops-cv/issues/880)
+- gitcode.com/cann/ops-cv image/upsample_bicubic2d/tests/ut/op_kernel/upsample_bicubic2d_data/compare_data.py (2026-09-07; https://gitcode.com/cann/ops-cv/blob/master/image/upsample_bicubic2d/tests/ut/op_kernel/upsample_bicubic2d_data/compare_data.py)
+- gitcode.com/cann/ops-fft 72470a6 (2026-09-01; https://gitcode.com/cann/ops-fft/commit/72470a6)
+- gitcode.com/cann/ops-fft src/common/host/test_helper.py (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/src/common/host/test_helper.py)
+
+Distilled from: discussions-math-catlass:cv-disc-verification-chain-break-family, more-operator-libraries:fft-test-harness-missing-output-counted-as-pass

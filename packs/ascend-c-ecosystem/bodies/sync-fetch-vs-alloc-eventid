@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+auto id = GetTPipePtr()->AllocEventID<HardEvent::V_MTE2>();
+for (i = 0; i < n; ++i) {
+  if (i > 0) WaitFlag<HardEvent::V_MTE2>(id);
+  /* copy in, compute */
+  if (i + 1 < n) SetFlag<HardEvent::V_MTE2>(id);
+}
+GetTPipePtr()->ReleaseEventID<HardEvent::V_MTE2>(id);
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/resource_management/TPipe/FetchEventID.md (2026-08-31; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/resource_management/TPipe/FetchEventID.md)
+- gitcode.com/cann/asc-devkit impl/basic_api/kernel_tpipe_impl.h:502-550 (2026-08-26; https://gitcode.com/cann/asc-devkit/blob/master/impl/basic_api/kernel_tpipe_impl.h)
+
+Distilled from: api-and-templates:sync-fetch-vs-alloc-eventid

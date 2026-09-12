@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+// slot 0 = accumulator, partials cached from a 32B-aligned offset
+for (uint64_t i = 0; i < copyTimes; i++) {
+    if (!hasAcc) { SquareReduce(0, n, tmp); hasAcc = true; continue; }
+    SquareReduce(off + cached++, n, tmp);
+    if (cached == cachedMax || i == copyTimes - 1) {
+    }
+}
+// (order the vector steps per the target's rules; omitted here)
+```
+
+Why: Any UB structure whose size scales with the input length must be bounded by the tiling or folded incrementally.
+
+Evidence:
+- gitcode.com/cann/ops-nn 65def5e308671e7d8df158448b0500d6a45f2fe6 (2026-06-26; https://gitcode.com/cann/ops-nn/commit/65def5e308671e7d8df158448b0500d6a45f2fe6)
+- gitcode.com/cann/ops-nn 8ba5c519e76d868571a4c27f288f5c81f5cd3f72 (2026-08-22; https://gitcode.com/cann/ops-nn/commit/8ba5c519e76d868571a4c27f288f5c81f5cd3f72)
+
+Distilled from: ops-nn:nn-mem-fixed-slot-partial-buffer-overflows-for-large-inputs

@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+#pragma no_simd_vf_fusion
+__VEC_SCOPE__ { UpdateCache(cacheBuf, sumReg); }   // VEC store
+#pragma no_simd_vf_fusion
+__VEC_SCOPE__ { CalculateVOut(cacheBuf, ...); }    // VEC load
+// or declare the VF function with __no_simd_vf_fusion__
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer !9545 (2026-08-03; https://gitcode.com/cann/ops-transformer/merge_requests/9545)
+- gitcode.com/cann/ops-transformer !9465 (2026-08-01; https://gitcode.com/cann/ops-transformer/merge_requests/9465)
+- gitcode.com/cann/ops-transformer !9466 (2026-08-01; https://gitcode.com/cann/ops-transformer/merge_requests/9466)
+- gitcode.com/cann/ops-transformer attention/common/op_kernel/arch35/vf/vf_basic_block_unaligned512_update.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/attention/common/op_kernel/arch35/vf/vf_basic_block_unaligned512_update.h)
+- gitcode.com/cann/ops-transformer ac5b88d979cb (2026-01-22; https://gitcode.com/cann/ops-transformer/commit/ac5b88d979cb592962ad7882c16e17281062e35b)
+
+Distilled from: discussions-ops-transformer:dot-a35-vf-fusion-store-load-hazard-and-workarounds

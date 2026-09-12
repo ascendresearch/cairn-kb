@@ -1,0 +1,12 @@
+Pattern:
+
+```cpp
+if constexpr (DispatchPolicy::fullLoadMode != 0) {
+  offsetAL1 = l1BufferAOffset_[0] + iter0 * kL1 * CeilAlign(curML1, transA ? C0_SIZE : BLOCK_CUBE);
+}
+```
+
+Evidence:
+- gitcode.com/cann/ops-tensor 29df472 (2026-07-10; https://gitcode.com/cann/ops-tensor/commit/29df472ebb65fb5d60e22e97189c825d6cd96557)
+
+Distilled from: more-operator-libraries:tensor-a-fullload-reuse-verify-by-transfer-count

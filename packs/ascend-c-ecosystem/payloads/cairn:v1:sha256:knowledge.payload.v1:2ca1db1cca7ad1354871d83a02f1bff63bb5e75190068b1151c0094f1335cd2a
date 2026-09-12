@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit examples/01_simd_cpp_api/00_introduction/03_fusion_operation/matmul_leakyrelu_advanced_api/README.md (the claim: reported in issues 923 and 940)
+- grep-across-repos four operator repositories (the build option is set outside the kernel in every production use)
+
+Distilled from: central:refuted-claims:l0c-fixpipe-ub-path-available-by-following-the-sample

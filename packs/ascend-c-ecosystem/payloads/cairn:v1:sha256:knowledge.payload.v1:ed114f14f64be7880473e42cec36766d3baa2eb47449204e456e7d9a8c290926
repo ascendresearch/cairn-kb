@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+// rows were copied with pitch colInner_ (aligned), so iterate over that width
+uint16_t vfInnerLoops = CeilDiv(static_cast<uint32_t>(colInner_), regCount_);   // not colActual
+for (uint16_t r = 0; r < rows; r++)
+  for (uint16_t j = 0; j < vfInnerLoops; j++) { /* masked compare/select per register */ }
+```
+
+Evidence:
+- cann/ops-math 2d741d0babfea41855f778f46432f37831f32f2d (2026-05-14; https://gitcode.com/cann/ops-math/commit/2d741d0babfea41855f778f46432f37831f32f2d)
+
+Distilled from: ops-math-cv:vector-loop-count-from-aligned-not-actual-cols

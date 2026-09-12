@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+Reg::Compare<T, CMPMODE::NE>(nonzero, r, zero, preg);
+Reg::And(rSign, (Reg::RegTensor<uint32_t>&)r, signMask, preg);   // 0x80000000
+Reg::And(bSign, (Reg::RegTensor<uint32_t>&)b, signMask, preg);
+Reg::Compare<uint32_t, CMPMODE::NE>(differ, rSign, bSign, preg);
+Reg::And(fix, differ, nonzero, preg);
+Reg::Add(rb, r, b, preg);
+Reg::Select(res, rb, r, fix);
+```
+
+Evidence:
+- cann/ops-math math/floor_mod/op_kernel/arch35/floor_mod_dag.h (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/math/floor_mod/op_kernel/arch35/floor_mod_dag.h)
+- cann/ops-math math/div/op_kernel/arch35/div_dag.h (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/math/div/op_kernel/arch35/div_dag.h)
+
+Distilled from: ops-math-cv:floor-mod-sign-fix-in-registers

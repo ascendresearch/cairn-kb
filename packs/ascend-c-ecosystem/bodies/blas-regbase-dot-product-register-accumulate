@@ -1,0 +1,30 @@
+Pattern:
+
+```cpp
+__VEC_SCOPE__ {
+  MicroAPI::RegTensor<float> va, vx, vm, vs;
+  auto all = MicroAPI::CreateMask<float, MicroAPI::MaskPattern::ALL>();
+  for (uint16_t r = 0; r < rows; r++) {
+    MicroAPI::Duplicate<float>(vs, 0.0f, all);
+    for (uint16_t i = 0; i < loops; i++) {
+      auto mk = (i == loops - 1 && tail) ? MicroAPI::UpdateMask<float>(tail) : all;
+      MicroAPI::DataCopy(va, a + r * ld + i * VL); MicroAPI::DataCopy(vx, x + i * VL);   // DIST_NORM
+      MicroAPI::Mul<float, MicroAPI::MaskMergeMode::ZEROING>(vm, va, vx, mk);
+      MicroAPI::Add<float, MicroAPI::MaskMergeMode::ZEROING>(vs, vs, vm, all);
+    }
+    MicroAPI::ReduceSum(vs, vs, all);
+    MicroAPI::DataCopy<float, MicroAPI::PostLiteral::POST_MODE_UPDATE, MicroAPI::StoreDist::DIST_FIRST_ELEMENT_B32>(d + r, vs, 1, all);
+  }
+}
+```
+
+Why: Register-resident partials remove the UB write, read and barrier between steps; Softmax UB traffic drops from about 6 passes to 3 per element.
+
+Evidence:
+- gitcode.com/cann/ops-blas blas/gemv_batched/arch35/gemv_batched_kernel.cpp:395-431 (2026-07-03; https://gitcode.com/cann/ops-blas/blob/master/blas/gemv_batched/arch35/gemv_batched_kernel.cpp)
+- gitcode.com/cann/ops-blas agent/skills/repo-op-templates/SKILL.md (2026-08-06; https://gitcode.com/cann/ops-blas/blob/master/agent/skills/repo-op-templates/SKILL.md)
+- gitcode.com/cann/asc-devkit impl/adv_api/detail/activation/softmax/regbase/3510/softmax_impl.h:339-443 (2026-08-28; https://gitcode.com/cann/asc-devkit/blob/master/impl/adv_api/detail/activation/softmax/regbase/3510/softmax_impl.h)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/reg_vector_compute/sync_control/LocalMemBar.md (2026-08-31; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/reg_vector_compute/sync_control/LocalMemBar.md)
+- gitcode.com/cann/asc-devkit tags v9.1.0, v9.1.1 (git ls-tree) (2026-09-11; https://gitcode.com/cann/asc-devkit/tags/v9.1.0)
+
+Distilled from: more-operator-libraries:blas-regbase-dot-product-register-accumulate, api-and-templates:advapi-3510-softmax-single-vf-register-chain

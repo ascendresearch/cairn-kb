@@ -1,0 +1,26 @@
+Pattern:
+
+```cpp
+Duplicate(xFp32, 1.0f, alignedCount);                 // neutral value for 1/x and log
+SetFlag<HardEvent::V_MTE2>(0); WaitFlag<HardEvent::V_MTE2>(0);
+DataCopyPad(xFp32, inputGM[off], {1, n * sizeof(float), 0, 0, 0}, {false, 0, 0, 0});
+SetFlag<HardEvent::MTE2_V>(0); WaitFlag<HardEvent::MTE2_V>(0);
+// or: DataCopyPadExtParams<float> pad{true, 0, uint8_t(calcLen - curLen), 0.0f};
+```
+
+Why: Padding exists to satisfy UB's 32-byte addressing; nothing gives the pad lanes semantic values unless the kernel does.
+
+Evidence:
+- gitcode.com/cann/ops-math b26f728ad4 (2026-07-10; https://gitcode.com/cann/ops-math/commit/b26f728ad4)
+- gitcode.com/cann/ops-math ec36d1828f (2026-08-03; https://gitcode.com/cann/ops-math/commit/ec36d1828f)
+- gitcode.com/cann/cannbot-skills ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-math.jsonl@1f6b39bf (2026-09-03; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-math.jsonl)
+- gitcode.com/cann/cannbot-skills ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/clean/ops-math.jsonl@1f6b39bf (2026-09-03; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/clean/ops-math.jsonl)
+- gitcode.com/cann/asc-devkit docs/zh/guide/operator_practice/simd_operator_impl/vector_programming/unaligned_scenario.md (2026-08-18; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/operator_practice/simd_operator_impl/vector_programming/unaligned_scenario.md)
+- gitcode.com/cann/ops-nn 92d64bd022 (2026-05-29; https://gitcode.com/cann/ops-nn/commit/92d64bd022)
+- gitcode.com/cann/ops-nn fd654c8bc9 (2026-07-07; https://gitcode.com/cann/ops-nn/commit/fd654c8bc9)
+- gitcode.com/cann/asc-devkit c7f5d1567756052241832e3e024c2d56e8613b93 (2026-07-21; https://gitcode.com/cann/asc-devkit/commit/c7f5d1567756052241832e3e024c2d56e8613b93)
+- gitcode.com/cann/ops-nn 64b082dafaf6dc107088323378de708cbb1c15f0 (2026-09-02; https://gitcode.com/cann/ops-nn/commit/64b082dafaf6dc107088323378de708cbb1c15f0)
+- gitcode.com/cann/ops-transformer 043818b443c013f2fa3ff8011cf3a78b5681e172 (2026-05-25; https://gitcode.com/cann/ops-transformer/commit/043818b443c013f2fa3ff8011cf3a78b5681e172)
+- sgl-project/sgl-kernel-npu bacee3f (2026-01-07; https://github.com/sgl-project/sgl-kernel-npu/commit/bacee3f)
+
+Distilled from: api-and-templates:datacopy-unaligned-redundant-data-handling, api-and-templates:devkit-commits-uninitialised-ub-tail, cannbot-skills:cbs-ispad-false-tail-read-by-rounded-vector-count, cannbot:cannbot-formula-from-document-typo, cannbot:cannbot-uninitialised-pad-lanes-poison-results, model-adaptation:duplicate-must-cover-the-32b-aligned-length-that-is-later-read, ops-nn:nn-mem-vector-reads-unfilled-ub-lanes, ops-transformer:ot-moe-uninitialized-ub-in-reduce

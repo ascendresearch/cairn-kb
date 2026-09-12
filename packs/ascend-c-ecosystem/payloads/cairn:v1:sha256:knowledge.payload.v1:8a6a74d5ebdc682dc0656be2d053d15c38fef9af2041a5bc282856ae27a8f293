@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+if (handle == nullptr) return ACLBLAS_STATUS_NOT_INITIALIZED;
+if (n <= 0 || incx <= 0) {                       // cuBLAS / Netlib quick return
+    if (result == nullptr) return ACLBLAS_STATUS_INVALID_VALUE;
+    aclrtMemsetAsync(result, sizeof(float), 0, sizeof(float), stream);   // device write, never *result = 0
+    return ACLBLAS_STATUS_SUCCESS;
+}
+```
+
+Why: Edge semantics are part of the cuBLAS contract a migrated caller is judged against, and a test that does not preset the output cannot tell a correct zero from an output that was never written.
+
+Evidence:
+- gitcode.com/cann/ops-blas 35101c8 (2026-07-23; https://gitcode.com/cann/ops-blas/commit/35101c89511ec94cc2d9a359b611f1995d873b8d)
+- gitcode.com/cann/ops-blas 610c885 (2026-07-31; https://gitcode.com/cann/ops-blas/commit/610c88536382f2a9a5ddd5f2ade69ec00992ec72)
+- gitcode.com/cann/ops-blas 858aed0 (2026-06-26; https://gitcode.com/cann/ops-blas/commit/858aed0b071858ba8214b86b958f2ba5db72e55f)
+
+Distilled from: more-operator-libraries:blas-quick-return-semantics-match-cublas

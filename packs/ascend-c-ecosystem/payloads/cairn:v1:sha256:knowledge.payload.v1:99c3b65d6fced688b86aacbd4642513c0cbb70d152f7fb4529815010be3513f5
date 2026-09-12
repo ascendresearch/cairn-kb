@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+// CUDA: __global__ void k(Params p) { ... p.n ... }
+__global__ void k(int64_t n, float alpha, __gm__ float* x) {
+  Params p{n, alpha};           // rebuild locally
+  ...
+}
+// __shared__ float s[1024];  ->  __ubuf__ float s[1024];
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/cuda2ascend/cuda2ascend-simt/reference/constraints.md@91c02ecc (2026-07-13; https://gitcode.com/cann/cannbot-skills/commit/55e5d5bb)
+- gitcode.com/cann/cannbot-skills plugins-community/cuda2ascend/cuda2ascend-simt/reference/grammar.md@91c02ecc (2026-07-13; https://gitcode.com/cann/cannbot-skills/commit/55e5d5bb)
+
+Distilled from: cannbot-skills:cbs-cuda-simt-port-unsupported-and-rewrites

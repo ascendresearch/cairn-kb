@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+// |x| > 0.99: build the small quantity directly
+// acos(x) = 2 * asin(sqrt((1 - x) / 2))
+```
+
+Why: It is the standard numerical hazard of an inverse trigonometric function and it appears exactly where a uniform [-1,1] test sampler puts a few points. The suggested regression is worth copying: 18 points at +/-0.999x, requiring relative error below 1e-5.
+
+Evidence:
+- gitcode.com/cann/ops-math issue 2727 (2026-08-19; https://gitcode.com/cann/ops-math/issues/2727)
+- gitcode.com/cann/ops-math math/acos (2026-08-19; https://gitcode.com/cann/ops-math/tree/master/math/acos)
+
+Distilled from: discussions-math-catlass:math-disc-acos-near-one-cancellation

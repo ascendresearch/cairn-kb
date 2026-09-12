@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+| API | doc page | declaration | selected overload | target (SoC, core, dtype, TPosition) | key constraints |
+| AscendC::<Api> | .../<Api>.md | include/.../*_intf.h | <exact prototype> | dav-3510, AIV, float, VECCALC | 32B align, repeat<=255 |
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit .agent/skills/asc-ar-dev/SKILL.md (2026-07-13; https://gitcode.com/cann/asc-devkit/blob/639b2b5c1031188107d23d785d52b935f1b4f13b/.agent/skills/asc-ar-dev/SKILL.md)
+- gitcode.com/cann/asc-devkit .agent/skills/asc-ar-dev/references/08_api_lookup.md (2026-07-13; https://gitcode.com/cann/asc-devkit/blob/639b2b5c1031188107d23d785d52b935f1b4f13b/.agent/skills/asc-ar-dev/references/08_api_lookup.md)
+- gitcode.com/cann/asc-devkit 462de996d7bc4d63275ec1afc22f2bd6beccd89f (2026-07-13; https://gitcode.com/cann/asc-devkit/commit/462de996d7bc4d63275ec1afc22f2bd6beccd89f)
+
+Distilled from: vendor-agent-skills:vas-api-lookup-gate-before-new-api

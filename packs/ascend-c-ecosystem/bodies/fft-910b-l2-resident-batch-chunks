@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+int64_t L2_MAX = 1LL << 21;   // floats per pass
+int64_t part = max<int64_t>(1, (L2_MAX + N - 1) / N);
+for (int64_t l = 0; l < CeilDiv(batch, part); ++l) RunAllStages(batchSlice(l, part));
+```
+
+Why: Keeping the working set in L2 turns GM round trips into L2 hits.
+
+Evidence:
+- gitcode.com/cann/ops-fft src/common/kernel/fft/fft_all_common.h:95-125 (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/src/common/kernel/fft/fft_all_common.h)
+- gitcode.com/cann/ops-fft src/common/kernel/fft/fft_all_common.h:196-220 (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/src/common/kernel/fft/fft_all_common.h)
+- gitcode.com/cann/ops-fft src/common/host/fft_common_core.h:72-73 (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/src/common/host/fft_common_core.h)
+
+Distilled from: more-operator-libraries:fft-910b-l2-resident-batch-chunks

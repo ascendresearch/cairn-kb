@@ -1,0 +1,7 @@
+Evidence:
+- gitcode.com/cann/asc-devkit .agent/skills/asc-api-ut-gen/SKILL.md (2026-05-16; https://gitcode.com/cann/asc-devkit/blob/639b2b5c1031188107d23d785d52b935f1b4f13b/.agent/skills/asc-api-ut-gen/SKILL.md)
+- gitcode.com/cann/asc-devkit .agent/skills/asc-api-ut-gen/references/troubleshooting/faq.md (2026-05-16; https://gitcode.com/cann/asc-devkit/blob/639b2b5c1031188107d23d785d52b935f1b4f13b/.agent/skills/asc-api-ut-gen/references/troubleshooting/faq.md)
+- gitcode.com/cann/asc-devkit .agent/skills/asc-api-ut-gen/references/foundations/generation-constraints.json (2026-05-16; https://gitcode.com/cann/asc-devkit/blob/639b2b5c1031188107d23d785d52b935f1b4f13b/.agent/skills/asc-api-ut-gen/references/foundations/generation-constraints.json)
+- gitcode.com/cann/asc-devkit .agent/skills/asc-api-ut-gen/references/api-guides/simt-api-ut-guide.md (2026-05-16; https://gitcode.com/cann/asc-devkit/blob/639b2b5c1031188107d23d785d52b935f1b4f13b/.agent/skills/asc-api-ut-gen/references/api-guides/simt-api-ut-guide.md)
+
+Distilled from: vendor-agent-skills:vas-api-family-by-header-directory-3510-only

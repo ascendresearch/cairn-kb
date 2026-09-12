@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+Cast(outHalf, oUb, RoundMode::CAST_RINT, count);
+// PipeBarrier<PIPE_V>();                  // V->V only: MTE3 may read stale outHalf
+SetFlag<HardEvent::V_MTE3>(vm); WaitFlag<HardEvent::V_MTE3>(vm);
+DataCopy(outGm[outBase], outHalf, count);
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/target/ascendc/OPERATIONAL_KNOWLEDGE.md@662d5364 (2026-08-05; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/target/ascendc/OPERATIONAL_KNOWLEDGE.md)
+- gitcode.com/cann/ops-nn 36d0dbc180 (2026-07-29; https://gitcode.com/cann/ops-nn/commit/36d0dbc180)
+- gitcode.com/cann/ops-nn 260136131a (2026-08-12; https://gitcode.com/cann/ops-nn/commit/260136131a)
+- gitcode.com/cann/ops-nn a0bc12f0ac53ff4e53b3dbe68f0e9e8b182bf1b4 (2026-07-01; https://gitcode.com/cann/ops-nn/commit/a0bc12f0ac53ff4e53b3dbe68f0e9e8b182bf1b4)
+- gitcode.com/cann/ops-nn 36faeabd0fe5981e147a4d6cf3cf6e9724919288 (2026-03-13; https://gitcode.com/cann/ops-nn/commit/36faeabd0fe5981e147a4d6cf3cf6e9724919288)
+
+Distilled from: cannbot-skills:cbs-950-missing-v-mte3-first-chunk-stale, cannbot:cannbot-pipebarrier-v-before-mte3-writeout, ops-nn:nn-sync-v-mte3-before-copyout-of-computed-ub

@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+assert cu_seqlens[-1].item() == q.shape[1]      # validate the input contract
+torch.npu.synchronize()                          # surface async device errors inside the test
+torch.testing.assert_close(out.float(), ref.float(), rtol=..., atol=...)   # values, not shapes
+```
+
+Why: An assertion that also holds when the kernel is broken verifies nothing.
+
+Evidence:
+- vllm-project/vllm-ascend issue #10572 (2026-06-16; https://github.com/vllm-project/vllm-ascend/issues/10572)
+
+Distilled from: model-adaptation:shape-only-assertions-hid-an-mpu-out-of-bounds-crash

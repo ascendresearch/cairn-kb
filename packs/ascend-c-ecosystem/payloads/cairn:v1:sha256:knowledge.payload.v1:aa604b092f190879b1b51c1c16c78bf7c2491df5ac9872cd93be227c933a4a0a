@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+// before: Cast(h, f, CAST_ROUND, n); Cast(i8, h, CAST_ROUND, n);   // two roundings
+AscendC::Round(f, f, n);                                    // one rounding, in fp32
+AscendC::Cast(h, f, AscendC::RoundMode::CAST_NONE, n);      // exact for integers
+AscendC::Cast(i8, h, AscendC::RoundMode::CAST_NONE, n);
+```
+
+Why: An off-by-one at half-way points is the fingerprint of double rounding; without that knowledge an agent loosens the tolerance or blames the reference.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/collaborative-agent-kernel-evolution/skills/ascendc-op-debug/hypotheses/H26_double_rounding_cast_path.md@3f9bcb4f (2026-07-21; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/collaborative-agent-kernel-evolution/skills/ascendc-op-debug/hypotheses/H26_double_rounding_cast_path.md)
+- gitcode.com/cann/ops-nn e2b10c88caafdc9ea0a885595fe77c68f5d18445 (2026-03-11; https://gitcode.com/cann/ops-nn/commit/e2b10c88caafdc9ea0a885595fe77c68f5d18445)
+
+Distilled from: cannbot-skills:cbs-double-rounding-two-stage-cast, ops-nn:nn-prec-double-rounding-quant-cast-chain

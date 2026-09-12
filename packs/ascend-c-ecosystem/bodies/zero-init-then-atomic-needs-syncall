@@ -1,0 +1,26 @@
+Pattern:
+
+```cpp
+if (blockId_ < tiling->clearGradXCoreNum) {
+  Simt::VF_CALL<ClearGradX<T, T1>>(Simt::Dim3{256, 1, 1}, gradX, clearNum, clearStart);
+}
+SyncAll();                                       // every core's clear must finish first
+if (blockId_ < tiling->realCoreNum) {
+  Simt::VF_CALL<AccumulateGrad<T, T1>>(Simt::Dim3{256, 1, 1}, ...);   // atomic adds into gradX
+}
+```
+
+Why: Cores run independently; a GM region written by one core and read-modify-written by another needs a cross-core ordering point.
+
+Evidence:
+- cann/ops-cv 42725864854be18a091246c96872107a856367ae (2026-02-13; https://gitcode.com/cann/ops-cv/commit/42725864854be18a091246c96872107a856367ae)
+- gitcode.com/cann/ops-blas blas/asum/arch35/sasum_kernel.cpp:118-131 (2026-06-25; https://gitcode.com/cann/ops-blas/blob/master/blas/asum/arch35/sasum_kernel.cpp)
+- gitcode.com/cann/ops-blas blas/asum/arch22/sasum_kernel.cpp:100-112 (2026-06-17; https://gitcode.com/cann/ops-blas/blob/master/blas/asum/arch22/sasum_kernel.cpp)
+- gitcode.com/cann/ops-blas 9b552f1 (2026-06-05; https://gitcode.com/cann/ops-blas/commit/9b552f184113ac476e63ee8f5801c20c66c33920)
+- gitcode.com/cann/ops-transformer c5d66fbf83 (2026-05-25; https://gitcode.com/cann/ops-transformer/commit/c5d66fbf8373e53c4fc05cd42e376b7796b9af5a)
+- gitee.com/ascend/cann-ops src/math/sasum/op_kernel/sasum_aiv.h (2025-06-03; https://gitee.com/ascend/cann-ops/blob/master/src/math/sasum/op_kernel/sasum_aiv.h)
+- gitee.com/ascend/cann-ops src/math/sasum/CMakeLists.txt (2025-04-03; https://gitee.com/ascend/cann-ops/blob/master/src/math/sasum/CMakeLists.txt)
+- gitee.com/ascend/cann-ops b6d9fc4a001e8f3c7fec66cfe7c60ccb83c3a775 (2025-07-05; https://gitee.com/ascend/cann-ops/commit/b6d9fc4a001e8f3c7fec66cfe7c60ccb83c3a775)
+- gitee.com/ascend/cann-ops d7a6d8bf41b13c907e7401b4dca5210c07bb7177 (2025-07-07; https://gitee.com/ascend/cann-ops/commit/d7a6d8bf41b13c907e7401b4dca5210c07bb7177)
+
+Distilled from: more-operator-libraries:blas-sasum-a35-zeroes-output-then-atomics-without-barrier, ops-math-cv:zero-init-then-atomic-needs-syncall, ops-transformer:ot-attn-case-syncall-after-vector-zero-init, samples-and-community:cannops-balanced-output-clear-across-cores-before-atomic-scatter, samples-and-community:cannops-cross-core-scalar-reduction-with-atomic-add

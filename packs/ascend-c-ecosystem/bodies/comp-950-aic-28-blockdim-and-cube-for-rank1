@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+uint32_t aic = GetAicCoreCount();   // host helper; never a literal
+kernel<<<min(tiles, aic), nullptr, stream>>>(...);
+```
+
+Why: Blocks beyond the physical core count wait for a free core, so the launch runs in waves and the last wave sets the time.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 0cb52650de515c49fd3c09172b8946fc9128171b (2026-09-08; https://gitcode.com/cann/cann-ops-competitions/commit/0cb52650de515c49fd3c09172b8946fc9128171b)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/09-aclblasCgemmEx-950/zyt201323/docs/design.md (2026-09-07; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/09-aclblasCgemmEx-950/zyt201323/docs/design.md)
+
+Distilled from: competitions:comp-950-aic-28-blockdim-and-cube-for-rank1

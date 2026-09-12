@@ -1,0 +1,9 @@
+Why: Register networks win for tiny axes, UB-resident hardware merge sort wins while data fits, radix sort scales to long axes and many cores.
+
+Evidence:
+- cann/ops-math math/sort/op_host/arch35/sort_tiling_common.h (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/math/sort/op_host/arch35/sort_tiling_common.h)
+- cann/ops-math math/sort/op_host/arch35/sort_tiling_arch35.cpp (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/math/sort/op_host/arch35/sort_tiling_arch35.cpp)
+- gitcode.com/cann/ops-math issue 2898 (2026-08-27; https://gitcode.com/cann/ops-math/issues/2898)
+- gitcode.com/cann/ops-math math/top_k_v2 (2026-08-27; https://gitcode.com/cann/ops-math/tree/master/math/top_k_v2)
+
+Distilled from: ops-math-cv:sort-route-thresholds-arch35, discussions-math-catlass:math-disc-bitonic-32-for-small-k-topk

@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+uint32_t l0Stages = CeilDiv(l0Bytes, stageBytes);   // plain division gave 0
+// place concurrently accessed UB tiles in different banks
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer 48a55f29fcca (2026-09-07; https://gitcode.com/cann/ops-transformer/commit/48a55f29fccaa70006e7c8fe902434e7ab64f234)
+- gitcode.com/cann/ops-transformer !11369 (2026-09-07; https://gitcode.com/cann/ops-transformer/merge_requests/11369)
+- gitcode.com/cann/ops-transformer 036e61114f72 (2026-04-09; https://gitcode.com/cann/ops-transformer/commit/036e61114f72a66444d95cf19b46a60938eb5703)
+- gitcode.com/cann/ops-transformer issue #1780 (2026-04-09; https://gitcode.com/cann/ops-transformer/issues/1780)
+
+Distilled from: discussions-ops-transformer:dot-a35-ub-bank-conflicts-in-online-softmax

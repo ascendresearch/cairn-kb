@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+Reg::RegTensor<float> carry;  Reg::Duplicate(carry, 0.0f, full);
+for (uint16_t i = 0; i < nVec; ++i) {
+  Reg::LoadAlign(x, src + i * VL);        // src != dst
+  // in-register scan of x, then add carry
+  Reg::Add(y, xScanned, carry, mask);
+  Reg::StoreAlign(dst + i * VL, y, mask);
+  // carry = broadcast of last lane of y, kept in a register
+}
+```
+
+Why: The barrier orders the load and store streams but does not give the aliased accesses scalar program order.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/ops-easyasc-dsl/agent/references/constraints/a5.md@2c9e9a42 (2026-08-13; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ops-easyasc-dsl/agent/references/constraints/a5.md)
+
+Distilled from: cannbot-skills:cbs-a5-reg-scan-inplace-ub-alias-fails

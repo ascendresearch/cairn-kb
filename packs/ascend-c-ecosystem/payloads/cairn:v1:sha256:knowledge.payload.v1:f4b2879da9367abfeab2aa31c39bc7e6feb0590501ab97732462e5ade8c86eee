@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+DataCopyPadExtParams<T> pad(true, 0, (uint8_t)(alignBlockLen - blockLen), minValue_); // was 0
+DataCopyPad(xUb, xGm[off], copyParams, pad);
+ComputeMax(xUb, idx, alignDHW /* not curkDHW */, off);
+```
+
+Why: Padding lanes are real data to the vector unit: a wrong identity changes max, min and product results, and a wrong stride misplaces rows.
+
+Evidence:
+- gitcode.com/cann/ops-nn 20d7389d1a90c7a08a4189750633c38e20ad9ef3 (2026-05-21; https://gitcode.com/cann/ops-nn/commit/20d7389d1a90c7a08a4189750633c38e20ad9ef3)
+- gitcode.com/cann/ops-nn 4763f8e54b287804cbb20d18860b8cc1cbeeca4c (2026-05-14; https://gitcode.com/cann/ops-nn/commit/4763f8e54b287804cbb20d18860b8cc1cbeeca4c)
+
+Distilled from: ops-nn:nn-mem-pad-value-must-be-reduction-identity

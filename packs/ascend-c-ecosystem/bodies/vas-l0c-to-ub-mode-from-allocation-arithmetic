@@ -1,0 +1,22 @@
+Pattern:
+
+```cpp
+FixpipeParamsC310<CO2Layout::ROW_MAJOR> fp;
+fp.mSize = m; fp.nSize = n;
+fp.dualDstCtl = 1;   // 1: N split across AIV0/AIV1 UB; 2: M split, M even
+Fixpipe<float, float, FixpipeConfig{CO2Layout::ROW_MAJOR, true}>(ubTensor, l0cTensor, fp);
+// budget: c_stage_bytes = (tile_M / split) * tile_N * sizeof(ElementC);
+//         c_stage_bytes * UB_STAGES + epilogue_bytes + other_live_bytes <= UB budget
+```
+
+Evidence:
+- gitcode.com/cann/catlass .agents/skills/catlass-ascend950-migration/references/08-l0c-to-ub-rewrite.md (2026-08-07; https://gitcode.com/cann/catlass/blob/59754de8679d5562a9645ff779811cd96af33cc7/.agents/skills/catlass-ascend950-migration/references/08-l0c-to-ub-rewrite.md)
+- gitcode.com/cann/catlass .agents/skills/catlass-ascend950-migration/references/07-optimize.md (2026-08-07; https://gitcode.com/cann/catlass/blob/59754de8679d5562a9645ff779811cd96af33cc7/.agents/skills/catlass-ascend950-migration/references/07-optimize.md)
+- gitcode.com/cann/ops-transformer attention/flash_attention_score/op_kernel/arch35/flash_attention_noquant_block_cube.h (2026-09-11; https://gitcode.com/cann/ops-transformer/blob/master/attention/flash_attention_score/op_kernel/arch35/flash_attention_noquant_block_cube.h)
+- gitcode.com/cann/ops-transformer attention/flash_attn/op_kernel/arch35/flash_attn_block_vec_nd.h (2026-09-11; https://gitcode.com/cann/ops-transformer/blob/master/attention/flash_attn/op_kernel/arch35/flash_attn_block_vec_nd.h)
+- gitcode.com/cann/ops-transformer attention/flash_attention_score/op_kernel/arch35/flash_attention_noquant_kernel_base.h (2026-09-11; https://gitcode.com/cann/ops-transformer/blob/master/attention/flash_attention_score/op_kernel/arch35/flash_attention_noquant_kernel_base.h)
+- gitcode.com/cann/ops-transformer attention/flash_attention_score/op_kernel/arch22/flash_attention_score_s1s2_bn2gs1.h (2026-09-11; https://gitcode.com/cann/ops-transformer/blob/master/attention/flash_attention_score/op_kernel/arch22/flash_attention_score_s1s2_bn2gs1.h)
+- gitcode.com/cann/ops-transformer attention/flash_attention_score/docs/FA算子设计介绍.md (2026-09-11; https://gitcode.com/cann/ops-transformer/blob/master/attention/flash_attention_score/docs/FA算子设计介绍.md)
+- gitcode.com/cann/ops-transformer docs/zh/develop/cross_platform_migration_guide.md (2026-09-11; https://gitcode.com/cann/ops-transformer/blob/master/docs/zh/develop/cross_platform_migration_guide.md)
+
+Distilled from: vendor-agent-skills:vas-l0c-to-ub-mode-from-allocation-arithmetic, ops-transformer:ot-attn-fa-arch35-direct-l0c-ub-l1-paths

@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+template <bool HAS_FEATURE>
+__aicore__ void Kernel(...) {
+  if constexpr (HAS_FEATURE) { FeaturePath(); }   // only in its own tiling key
+  CommonPath();
+}
+```
+
+Why: A runtime branch keeps every feature's code in the hot kernel; a compile-time parameter removes it.
+
+Evidence:
+- gitcode.com/cann/ops-transformer 090f4167047c (2026-05-27; https://gitcode.com/cann/ops-transformer/commit/090f4167047c4a02bac169dc984f85c54d9b4525)
+- gitcode.com/cann/ops-transformer issue #2699 (2026-05-26; https://gitcode.com/cann/ops-transformer/issues/2699)
+
+Distilled from: discussions-ops-transformer:dot-template-bloat-icache-regression

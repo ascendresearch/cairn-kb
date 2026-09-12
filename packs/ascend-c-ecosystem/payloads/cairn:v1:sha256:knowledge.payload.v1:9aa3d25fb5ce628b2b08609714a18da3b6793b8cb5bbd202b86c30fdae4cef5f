@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+-this->shape = new int64_t[128];
++for (int i = 0; i < 2; ++i)
++    for (int j = 0; j < 64; ++j)
++        this->shape[i][j] = ss[i * 64 + j];   // int64_t shape[2][64] member
+```
+
+Evidence:
+- gitee.com/ascend/cann-ops a5fc84f325b9017a6b7b781925c29ca4336e7dd8 (2025-03-31; https://gitee.com/ascend/cann-ops/commit/a5fc84f325b9017a6b7b781925c29ca4336e7dd8)
+- gitee.com/ascend/cann-ops fb6c1b61efffadd8b96a94d4193deb4d8bf5798b (2025-03-31; https://gitee.com/ascend/cann-ops/commit/fb6c1b61efffadd8b96a94d4193deb4d8bf5798b)
+
+Distilled from: samples-and-community:cannops-no-heap-allocation-in-kernel-code

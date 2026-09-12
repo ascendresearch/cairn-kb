@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+// host: route by size
+if (sizeof(Slot) <= 8 && cap > aivCoreNum * 32 * sizeof(Slot)) ClearSimd(...); else storage.Initialize(emptyValue, stream);
+// device (SIMD): fill one UB tile, stream it out many times
+LocalTensor<K> t = q.AllocTensor<K>(); Duplicate<K>(t, emptyKey, tileNum);
+q.EnQue(t); t = q.DeQue<K>();
+for (i = 0; i < tiles; ++i) DataCopy(gm[i*tileNum], t, i==tiles-1 ? tail : tileNum);
+```
+
+Why: One UB tile filled once can be streamed out many times at MTE3 bandwidth.
+
+Evidence:
+- gitcode.com/cann/ops-collections include/detail/open_addressing/open_addressing_impl.h:297-360 (2026-07-01; https://gitcode.com/cann/ops-collections/blob/master/include/detail/open_addressing/open_addressing_impl.h)
+- gitcode.com/cann/ops-collections include/detail/open_addressing/kernels.h:453-500 (2026-07-01; https://gitcode.com/cann/ops-collections/blob/master/include/detail/open_addressing/kernels.h)
+
+Distilled from: more-operator-libraries:coll-simd-bulk-fill-vs-simt-random-access

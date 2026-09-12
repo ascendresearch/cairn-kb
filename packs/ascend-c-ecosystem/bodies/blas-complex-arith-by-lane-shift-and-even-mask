@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+// xj = x * j for interleaved (re, im) pairs
+DataCopyPad(dst, xGm, {1, len*4, 0, 0}, {true, 1, 0, 0.f});      // shifted right by 1
+DataCopyPad(tmp, xGm[1], {1, (len-1)*4, 0, 0}, {false, 0, 0, 0.f}); // shifted left by 1
+Muls(dst, tmp, -1.0f, evenLaneMask, repeats, params);             // write -im into re slots only
+Axpy(col, x,  alpha * re_i, len2);                                 // column update: two real Axpy
+Axpy(col, xj, -alpha * im_i, len2);
+```
+
+Why: Lane masks plus offset copies avoid a scalar loop over complex pairs.
+
+Evidence:
+- gitcode.com/cann/ops-blas 041f847 (2026-09-10; https://gitcode.com/cann/ops-blas/commit/041f847affc0d882f1025d8a1eb9ecc18e8770a9)
+- gitcode.com/cann/ops-blas blas/hpr/arch22/chpr_kernel.cpp (2026-09-10; https://gitcode.com/cann/ops-blas/blob/master/blas/hpr/arch22/chpr_kernel.cpp)
+
+Distilled from: more-operator-libraries:blas-complex-arith-by-lane-shift-and-even-mask

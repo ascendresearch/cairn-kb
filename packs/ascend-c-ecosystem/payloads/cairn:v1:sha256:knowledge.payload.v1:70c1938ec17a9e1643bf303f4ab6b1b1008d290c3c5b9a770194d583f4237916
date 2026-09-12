@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/ops-transformer issue #635 (2026-01-29; https://gitcode.com/cann/ops-transformer/issues/635)
+- gitcode.com/cann/ops-transformer attention/fused_infer_attention_score/op_kernel (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/attention/fused_infer_attention_score/op_kernel)
+
+Distilled from: discussions-ops-transformer:dot-O0-g-multi-tilingkey-weak-symbol-collision

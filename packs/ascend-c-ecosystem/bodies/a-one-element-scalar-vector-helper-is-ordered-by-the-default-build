@@ -1,0 +1,4 @@
+Evidence:
+- cairn probe ascend-distill/probes/syncprobe scalarvec.asc (SV arms), 950PR card 2 (2026-09-12; SetValue loop into a TBuf, Abs, GetValue loop, no events: 0 wrong in 15 runs with the default build; with --cce-auto-sync=off wrong (up to 769 of 98,304); with S_V and V_S events and auto-sync off 0 wrong; one-element helper shape 0 wrong in 15 runs with and without events)
+
+Distilled from: central:probe

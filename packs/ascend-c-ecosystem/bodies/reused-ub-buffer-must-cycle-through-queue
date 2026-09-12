@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+if (tileId != startTileId) {
+  inQueueX_.FreeTensor(xLocal);            // release: records that V is done
+  xLocal = inQueueX_.AllocTensor<T>();     // re-acquire: waits for consumers
+}
+CopyDataInWithReuseBuffer(inputGm[off], xLocal, tileOffset, n);
+inQueueX_.EnQue(xLocal); xLocal = inQueueX_.DeQue<T>();
+...
+antiqScaleInputQue.FreeTensor(s);          // after the last consumer of s
+```
+
+Why: FreeTensor is where the queue records the vector read as done; skipping it removes the V-to-MTE2 edge, and the hazard appears only when two copies are issued back to back.
+
+Evidence:
+- cann/ops-math 1a303c365914f85b94f7e113866b5e1014824e4b (2026-08-21; https://gitcode.com/cann/ops-math/commit/1a303c365914f85b94f7e113866b5e1014824e4b)
+- gitcode.com/cann/ops-transformer 063deda468 (2026-05-28; https://gitcode.com/cann/ops-transformer/commit/063deda468d92a43bf8269769b5a9ffcc507b33b)
+
+Distilled from: ops-math-cv:reused-ub-buffer-must-cycle-through-queue, ops-transformer:ot-attn-case-missing-freetensor-mte2-overwrite

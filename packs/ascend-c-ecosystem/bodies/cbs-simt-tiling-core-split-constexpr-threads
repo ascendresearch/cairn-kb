@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+constexpr uint32_t THREAD_NUM = 512;          // compile-time only
+__simt_vf__ __aicore__ LAUNCH_BOUND(THREAD_NUM) inline void Body(...);
+asc_vf_call<Body>(dim3{THREAD_NUM}, ...);    // same constant
+// host tiling
+blockDim = CeilDiv(total, AlignUp(1024u, 32u));
+context->SetLocalMemorySize(ubSize - 128 * 1024);   // >= 32 KB left as DCache
+```
+
+Why: More resident threads hide GM latency in memory-bound loops, while the declared maximum sets registers per thread (16/32/64/127 for >1024/>512/>256/<=256 threads).
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-simt-tiling-design/references/guide.md@737e53a2 (2026-06-02; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-simt-tiling-design/references/guide.md)
+- gitcode.com/cann/cannbot-skills ops/npu-arch/references/simt-arch-guide.md@737e53a2 (2026-06-02; https://gitcode.com/cann/cannbot-skills/blob/master/ops/npu-arch/references/simt-arch-guide.md)
+- gitcode.com/cann/ops-nn b5e8f27eb3c6868fec3b4e4379d0a9f2ffcfa936 (2026-06-11; https://gitcode.com/cann/ops-nn/commit/b5e8f27eb3c6868fec3b4e4379d0a9f2ffcfa936)
+- gitcode.com/cann/ops-nn 8645fb66bb83ab6ce825d35907cf31f84ec1add7 (2026-06-29; https://gitcode.com/cann/ops-nn/commit/8645fb66bb83ab6ce825d35907cf31f84ec1add7)
+
+Distilled from: cannbot-skills:cbs-simt-tiling-core-split-constexpr-threads, ops-nn:nn-perf-simt-launch-bound-thread-count

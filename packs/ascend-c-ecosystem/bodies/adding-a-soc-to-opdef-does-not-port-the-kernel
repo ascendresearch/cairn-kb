@@ -1,0 +1,7 @@
+Evidence:
+- gitee.com/ascend/cann-ops issue IC8IR8 (2025-05-17; https://gitee.com/ascend/cann-ops/issues/IC8IR8)
+- gitee.com/ascend/cann-ops issue IC8IUT (2025-05-17; https://gitee.com/ascend/cann-ops/issues/IC8IUT)
+- gitee.com/ascend/cann-ops issue ICK1JP (2025-07-04; https://gitee.com/ascend/cann-ops/issues/ICK1JP)
+- gitee.com/ascend/cann-ops issue IC8BFR (2025-05-16; https://gitee.com/ascend/cann-ops/issues/IC8BFR)
+
+Distilled from: discussions-model-and-community:adding-a-soc-to-opdef-does-not-port-the-kernel

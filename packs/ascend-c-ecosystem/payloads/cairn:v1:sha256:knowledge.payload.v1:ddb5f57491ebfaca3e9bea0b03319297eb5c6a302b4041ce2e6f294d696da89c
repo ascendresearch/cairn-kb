@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+-        DoSoftmaxGrad(tmpBufYGrad, tmpBufYGrad, tmpBufY);
++        DoSoftmaxGrad(tmpBufY, tmpBufYGrad, tmpBufY);
++        DoScaleAndMask(tmpBufY);
++        Cast(xGradLocal, tmpBufY, RoundMode::CAST_RINT, this->calcNum);
+```
+
+Why: A multi-pass API that writes dst while still reading an aliased source computes from partly overwritten input.
+
+Evidence:
+- gitee.com/ascend/cann-ops-adv 888d214aee (2025-06-28; https://gitee.com/ascend/cann-ops-adv/commit/888d214aee4a461d58dc1d040d2e3517d76bd55c)
+
+Distilled from: samples-and-community:opsadv-highlevel-api-alias-validation

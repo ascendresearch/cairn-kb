@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+int64_t perLoopMax = (ubSize / DOUBLE_BUFFER - inputXSize - inputScaleSize) / sizeof(int32_t);
+while (perLoopMax > perCoreIndices && bufferNum < MAX_BUFFER_NUM) {
+  bufferNum++;
+  perLoopMax = (ubSize / bufferNum - inputXSize - inputScaleSize) / sizeof(int32_t);
+}
+pipe_->InitBuffer(idxQueue_, bufferNum, ...);
+```
+
+Why: Irregular row gathers defeat contiguous SIMD layouts; SIMT threads address rows independently while the inner dimension stays contiguous across the second thread axis.
+
+Evidence:
+- gitcode.com/cann/cann-samples Samples/2_Performance/moe_init_routing_story/README.md@84d1dfa3ab (2026-04-27; https://gitcode.com/cann/cann-samples/blob/master/Samples/2_Performance/moe_init_routing_story/README.md)
+
+Distilled from: samples-and-community:cannsamples-moe-init-routing-ladder

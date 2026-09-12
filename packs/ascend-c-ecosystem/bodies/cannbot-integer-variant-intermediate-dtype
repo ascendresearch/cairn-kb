@@ -1,0 +1,24 @@
+Pattern:
+
+```cpp
+// new int8-only path (ComputeInt8)
+Cast(xh, x_i8, CAST_NONE);                                   // int8 -> half
+posF = Muls(Maxs(Cast<float>(xh), 0), 1.05078125f /*fp16(SCALE)*/);
+pos  = Cast<half>(posF, CAST_TRUNC);                          // fp16 product rounded toward zero
+neg  = Muls(Adds(Exp(Mins(xh, 0)), -1), half(SCALE*ALPHA));  // in half
+neg  = Cast<half>(Cast<int8>(neg, CAST_CEIL));               // ceil via int8 round trip
+r    = neg + pos;
+t    = Cast<int32>(r, CAST_TRUNC); t += -256 * (t >= 128);    // manual wrap: hw cast saturates
+y    = Cast<int8>(Cast<half>(t), CAST_TRUNC);
+// tiling: INT8 gets a 3rd fp32 tmp buffer (ubDivisor 10 -> 14)
+```
+
+Why: For integer dtypes the reference's result depends on its intermediate dtype and per-step rounding, not only on the math. Per the kernel comment, the arch35 fp16 Muls rounds to nearest even and hardware fp16->int8 Cast saturates, so matching needs explicit round modes.
+
+Evidence:
+- gitcode.com/cann/ops-nn a9ee8cd6fd (2026-06-03; https://gitcode.com/cann/ops-nn/commit/a9ee8cd6fd)
+- gitcode.com/cann/ops-nn 7e484a64b6 (2026-07-06; https://gitcode.com/cann/ops-nn/commit/7e484a64b6)
+- gitcode.com/cann/ops-nn 10e1ae2dc0 (2026-06-18; https://gitcode.com/cann/ops-nn/commit/10e1ae2dc0)
+- gitcode.com/cann/ops-nn 693692d40b (2026-07-25; https://gitcode.com/cann/ops-nn/commit/693692d40b)
+
+Distilled from: cannbot:cannbot-integer-variant-intermediate-dtype

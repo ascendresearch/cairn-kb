@@ -1,0 +1,22 @@
+Pattern:
+
+```cpp
+uint32_t blk = 32 / sizeof(T);
+uint32_t stride = CeilDiv(inner, blk) * blk;
+if ((stride / blk) % 2 == 0) stride += blk;   // odd number of 32 B blocks between parallel row buffers
+```
+
+Why: The bank is a function of address bits, and the bit layout changed with the new UB geometry.
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/guide/operator_practice/simd_operator_optimization/memory_access/avoid_ub_bank_conflict/overview.md (2026-08-20; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/operator_practice/simd_operator_optimization/memory_access/avoid_ub_bank_conflict/overview.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/operator_practice/simd_operator_optimization/memory_access/avoid_ub_bank_conflict/avoid_bank_conflict_npu_arch_3510.md (2026-08-20; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/operator_practice/simd_operator_optimization/memory_access/avoid_ub_bank_conflict/avoid_bank_conflict_npu_arch_3510.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/cross_gen_migration_guide/3510_arch_migration/2201_to_3510_arch_changes.md (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/cross_gen_migration_guide/3510_arch_migration/2201_to_3510_arch_changes.md)
+- gitcode.com/cann/asc-devkit examples/01_simd_cpp_api/05_best_practices/04_memory_access/bank_conflict_3510/README.md (2026-07-15; https://gitcode.com/cann/asc-devkit/blob/master/examples/01_simd_cpp_api/05_best_practices/04_memory_access/bank_conflict_3510/README.md)
+- gitcode.com/cann/asc-devkit examples/01_simd_cpp_api/05_best_practices/04_memory_access/bank_conflict_ub/README.md (2026-07-14; https://gitcode.com/cann/asc-devkit/blob/master/examples/01_simd_cpp_api/05_best_practices/04_memory_access/bank_conflict_ub/README.md)
+- gitcode.com/cann/ops-nn issue #5413 (2026-08-31; https://gitcode.com/cann/ops-nn/issues/5413)
+- gitcode.com/cann/ops-nn 75bab168b412 (2026-09-01; https://gitcode.com/cann/ops-nn/commit/75bab168b41287c4a703f8c4cd9da8d0ace80593)
+- gitcode.com/cann/ops-nn issue #5636 (2026-09-07; https://gitcode.com/cann/ops-nn/issues/5636)
+- gitcode.com/cann/ops-nn e52c1bd32e9b (2026-09-08; https://gitcode.com/cann/ops-nn/commit/e52c1bd32e9b32abbf256179fcef428fb407b173)
+
+Distilled from: api-and-templates:apitpl-arch35-ub-bank-layout-changed, discussions-ops-nn:nnd-perf-simt-bank-conflict-parallel-rows

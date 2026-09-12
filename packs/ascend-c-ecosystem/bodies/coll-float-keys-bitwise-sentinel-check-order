@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+for (i = 0; i < bucketSize; ++i) {
+  auto k = ExtractKey(slot[i]);
+  if (EqualTo(k, emptyKey)) return {emptyValue, false};   // empty test first
+  if (EqualTo(k, key))      return {ExtractValue(slot[i]), true};
+}
+// EqualTo for float/half compares UintBySizeT<sizeof(T)> bits
+```
+
+Why: Floating-point equality is not identity (-0.0 == +0.0, NaN != NaN), so a numeric compare cannot recognise a NaN sentinel and can alias keys.
+
+Evidence:
+- gitcode.com/cann/ops-collections 70ded40 (2026-06-08; https://gitcode.com/cann/ops-collections/commit/70ded40689fc312f89b4d0483414e9377a0835f9)
+- gitcode.com/cann/ops-collections include/detail/bitwise_compare.h (2026-05-07; https://gitcode.com/cann/ops-collections/blob/master/include/detail/bitwise_compare.h)
+- gitcode.com/cann/ops-collections include/detail/open_addressing/kernels.h (2026-07-01; https://gitcode.com/cann/ops-collections/blob/master/include/detail/open_addressing/kernels.h)
+- gitcode.com/cann/ops-collections include/detail/open_addressing/open_addressing_ref_impl.h:529-548 (2026-08-26; https://gitcode.com/cann/ops-collections/blob/master/include/detail/open_addressing/open_addressing_ref_impl.h)
+
+Distilled from: more-operator-libraries:coll-float-keys-bitwise-sentinel-check-order

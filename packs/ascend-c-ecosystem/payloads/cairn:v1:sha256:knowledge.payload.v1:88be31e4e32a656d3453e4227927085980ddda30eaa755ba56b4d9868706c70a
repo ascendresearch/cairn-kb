@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+export LD_LIBRARY_PATH=$ASCEND_HOME_PATH/tools/simulator/<soc>/lib:$LD_LIBRARY_PATH
+export LD_PRELOAD=$ASCEND_HOME_PATH/tools/simulator/<soc>/lib/libruntime_camodel.so  # before python imports torch
+# own wrappers: ctypes.CDLL(path, ctypes.RTLD_LOCAL); cache key includes is_model
+```
+
+Why: With RTLD_GLOBAL the first-loaded library's symbols win for every later caller.
+
+Evidence:
+- gitcode.com/cann/pyasc dba3b09 (2026-03-09; https://gitcode.com/cann/pyasc/commit/dba3b09)
+- gitcode.com/cann/pyasc 5dfe5b4 (2026-04-27; https://gitcode.com/cann/pyasc/commit/5dfe5b4)
+- gitcode.com/cann/pyasc b97b34e (2026-03-31; https://gitcode.com/cann/pyasc/commit/b97b34e)
+- gitcode.com/cann/pyasc python/asc/runtime/config.py#119-126 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/python/asc/runtime/config.py#L119)
+
+Distilled from: tools-and-tests:tt-pyasc-simulator-libruntime-symbol-clash

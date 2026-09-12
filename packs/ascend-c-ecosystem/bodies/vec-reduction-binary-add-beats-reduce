@@ -1,0 +1,22 @@
+Pattern:
+
+```cpp
+AscendC::SetMaskCount();
+while (len > 64) {                  // 64 fp32 = 256 B
+  uint32_t half = AscendC::DivCeil(len, 16) * 8;
+  AscendC::SetVectorMask<float>(0, len - half);
+  AscendC::Add<float, false>(buf, buf, buf[half], AscendC::MASK_PLACEHOLDER, 1, rp);
+  len = half;
+}
+// then one WholeReduceSum/ReduceRepeat over <= 256 B
+// row-wise variant: Max(tmp, tmp, src[64*c], 64, M, {1,1,1,8,8,(uint8_t)(K/8)}) per chunk,
+// then WholeReduceMax(red, tmp, 64, M, 1, 1, 8, ReduceOrder::ORDER_ONLY_VALUE)
+```
+
+Why: Add pipelines at full vector throughput; the long-latency cross-lane step is paid once, on at most one repeat.
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/guide/operator_practice/simd_operator_optimization/vector_compute/low_latency_instruction.md (2026-08-17; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/operator_practice/simd_operator_optimization/vector_compute/low_latency_instruction.md)
+- gitee.com/ascend/ascendc-api-adv impl/activation/softmax/regbase/v300/softmax_common_impl.h:20-120 (2025-02-15; https://gitee.com/ascend/ascendc-api-adv/blob/master/impl/activation/softmax/regbase/v300/softmax_common_impl.h)
+
+Distilled from: api-and-templates:vec-reduction-binary-add-beats-reduce, api-and-templates:advapi-row-max-fold-chunks-then-wholereduce

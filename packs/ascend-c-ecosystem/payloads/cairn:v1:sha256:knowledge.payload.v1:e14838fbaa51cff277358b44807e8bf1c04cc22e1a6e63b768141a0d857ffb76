@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+// before
+fn = roundf(x * TWO_OVER_PI); k = (int)fn;
+r = ((x - fn*PIO2_1) - fn*PIO2_2 - fn*PIO2_3);
+result = (k & 1) ? -1.0f / tan_r : tan_r;
+// after
+result = tanf(x);   // SIMT math library: precise reduction + odd-quadrant compensation
+```
+
+Why: Near a pole any absolute error in r becomes a large relative error after the reciprocal.
+
+Evidence:
+- gitcode.com/cann/ops-math d383b613ac (2026-05-25; https://gitcode.com/cann/ops-math/commit/d383b613ac)
+- gitcode.com/cann/ops-math fb7fd5371e (2026-08-28; https://gitcode.com/cann/ops-math/commit/fb7fd5371e)
+- cann/ops-math fb7fd5371e5036478acda056b1946677c7863701 (2026-08-28; https://gitcode.com/cann/ops-math/commit/fb7fd5371e5036478acda056b1946677c7863701)
+
+Distilled from: cannbot:cannbot-hand-rolled-range-reduction-near-poles, ops-math-cv:tan-pole-use-simt-libm

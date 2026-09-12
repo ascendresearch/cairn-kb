@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+npu-smi info | grep -i aicore          # before a verification run
+# AICore > 50% on the target chip -> rerun on an idle chip before debugging the kernel
+```
+
+Why: A fault caused by the environment is indistinguishable in the plog from a kernel address fault; only a rerun on an idle device separates them.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/target/ascendc/OPERATIONAL_KNOWLEDGE.md@de7e2941 (2026-09-04; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/target/ascendc/OPERATIONAL_KNOWLEDGE.md)
+
+Distilled from: cannbot-skills:cbs-507015-from-npu-contention

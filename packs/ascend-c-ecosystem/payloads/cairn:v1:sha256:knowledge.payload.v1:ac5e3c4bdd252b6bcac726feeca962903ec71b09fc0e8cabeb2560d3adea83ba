@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+units = N / UNIT; per = units / cores; more = units % cores;
+off = (idx < more) ? idx * (per + 1) * UNIT : (per * idx + more) * UNIT;
+cnt = (per + (idx < more)) * UNIT + (idx == cores - 1 ? N % UNIT : 0);
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn quant/dynamic_quant/op_kernel/arch35/dynamic_quant_regbase_full_load.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/quant/dynamic_quant/op_kernel/arch35/dynamic_quant_regbase_full_load.h)
+- gitcode.com/cann/ops-nn activation/sigmoid/op_kernel/arch35/sigmoid_f32.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/activation/sigmoid/op_kernel/arch35/sigmoid_f32.h)
+- gitcode.com/cann/ops-nn a5e21d3245309538fe1c5bf1b8b646b2aa81e5ee (2026-07-02; https://gitcode.com/cann/ops-nn/commit/a5e21d3245309538fe1c5bf1b8b646b2aa81e5ee)
+
+Distilled from: ops-nn:nn-multicore-split-head-tail

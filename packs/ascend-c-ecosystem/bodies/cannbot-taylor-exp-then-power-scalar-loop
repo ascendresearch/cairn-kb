@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+// before: 9-term Taylor for exp(-q), q=|x|/4, then e=e^4
+e = C0 - q*(C1 - q*(... - q*C8));
+// after: 13 terms, split Horner to keep the compiler happy
+e_lo = Horner(EXP_COEFF[0..6], q); e_hi = Horner(EXP_COEFF[7..12], q);
+e = e_lo - q^7 * e_hi;  e = e*e; e = e*e;
+// itrBefore/itrAfter replaced with refitted higher-precision coefficients
+```
+
+Why: Raising an approximation to the n-th power multiplies its relative error by n; textbook coefficient tables are accurate only to their published tolerance, at the FP32 limit.
+
+Evidence:
+- gitcode.com/cann/ops-math 42762e876f (2026-07-13; https://gitcode.com/cann/ops-math/commit/42762e876f)
+- gitcode.com/cann/ops-math 967a6d4ad4 (2026-07-21; https://gitcode.com/cann/ops-math/commit/967a6d4ad4)
+
+Distilled from: cannbot:cannbot-taylor-exp-then-power-scalar-loop

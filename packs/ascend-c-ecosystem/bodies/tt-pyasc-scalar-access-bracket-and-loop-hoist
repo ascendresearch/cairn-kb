@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+event_t e = GetTPipePtr()->FetchEventID(HardEvent::V_S);
+SetFlag<HardEvent::V_S>(e); WaitFlag<HardEvent::V_S>(e);     // vector writes done
+for (int i = 0; i < n; ++i) buf.SetValue(i, v[i]);          // whole fill loop in one bracket
+event_t e2 = GetTPipePtr()->FetchEventID(HardEvent::S_V);
+SetFlag<HardEvent::S_V>(e2); WaitFlag<HardEvent::S_V>(e2);  // scalar writes visible to V
+Adds(dst, buf, 1.0f, n);
+```
+
+Evidence:
+- gitcode.com/cann/pyasc lib/Dialect/Asc/Transforms/InsertQueSync.cpp#61-105 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/lib/Dialect/Asc/Transforms/InsertQueSync.cpp#L61)
+- gitcode.com/cann/pyasc 4ea6d0a (2025-12-09; https://gitcode.com/cann/pyasc/commit/4ea6d0a)
+- gitcode.com/cann/pyasc test/Dialect/AscendC/Transforms/insert-que-sync.mlir#11-60 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/test/Dialect/AscendC/Transforms/insert-que-sync.mlir#L11)
+- gitcode.com/cann/pyasc python/asc/runtime/compiler.py#61 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/python/asc/runtime/compiler.py#L61)
+
+Distilled from: tools-and-tests:tt-pyasc-scalar-access-bracket-and-loop-hoist

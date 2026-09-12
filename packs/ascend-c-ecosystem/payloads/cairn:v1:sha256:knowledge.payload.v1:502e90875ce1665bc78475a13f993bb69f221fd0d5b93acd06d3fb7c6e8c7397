@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+InitGlobalMemory(wsIdxGm, n, (int32_t)-1);
+auto e = (event_t)GetTPipePtr()->FetchEventID(HardEvent::MTE3_V);
+SetFlag<HardEvent::MTE3_V>(e); WaitFlag<HardEvent::MTE3_V>(e);
+InitGlobalMemory(yGm, m, (T)0);
+SyncAll();   // before any core consumes the initialised GM
+```
+
+Why: Both calls share one scratch UB buffer, written by the vector pipe and drained by MTE3.
+
+Evidence:
+- gitcode.com/cann/ops-nn 13a343de69b00ce37db63614353fe2b4f0a0c83c (2026-03-19; https://gitcode.com/cann/ops-nn/commit/13a343de69b00ce37db63614353fe2b4f0a0c83c)
+- gitcode.com/cann/ops-nn e85c3d0157faba110deda38952948c297229402f (2025-11-25; https://gitcode.com/cann/ops-nn/commit/e85c3d0157faba110deda38952948c297229402f)
+
+Distilled from: ops-nn:nn-sync-initglobalmemory-back-to-back-needs-mte3-v

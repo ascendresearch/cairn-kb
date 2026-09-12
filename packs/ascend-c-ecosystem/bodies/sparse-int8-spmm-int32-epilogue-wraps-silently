@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+int64_t w = (int64_t)alpha * acc[j];
+if (!betaZero) w += (int64_t)beta * C[idx];
+w = w > INT32_MAX ? INT32_MAX : (w < INT32_MIN ? INT32_MIN : w);
+C[idx] = (int32_t)w;
+```
+
+Evidence:
+- gitcode.com/cann/ops-sparse 77527c9 (2026-07-08; https://gitcode.com/cann/ops-sparse/commit/77527c9)
+
+Distilled from: more-operator-libraries:sparse-int8-spmm-int32-epilogue-wraps-silently

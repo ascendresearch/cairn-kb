@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+bash build.sh --pkg --soc=ascend950 --ops=<op> --mssanitizer    # effective only after the fix
+bash build.sh -u --opkernel --ut_mode=fast --ut_timeout=60        # per-case timeout
+```
+
+Why: A quiet sanitizer or profiler run is evidence only if the build was instrumented.
+
+Evidence:
+- gitcode.com/cann/ops-nn issue #2515 (2026-05-06; https://gitcode.com/cann/ops-nn/issues/2515)
+- gitcode.com/cann/ops-nn c2a1aba00b38 (2026-05-06; https://gitcode.com/cann/ops-nn/commit/c2a1aba00b3878612d97ebf6bf8fd1d6cd2237a7)
+- gitcode.com/cann/ops-nn issue #2528 (2026-05-06; https://gitcode.com/cann/ops-nn/issues/2528)
+- gitcode.com/cann/ops-nn fa8b73f75f9d (2026-05-15; https://gitcode.com/cann/ops-nn/commit/fa8b73f75f9dada49c83d22bbd6e52fd2a5a08ac)
+- gitcode.com/cann/ops-nn issue #4606 (2026-08-06; https://gitcode.com/cann/ops-nn/issues/4606)
+- gitcode.com/cann/ops-nn cdaf9d42ea4b (2026-08-07; https://gitcode.com/cann/ops-nn/commit/cdaf9d42ea4b15287a1b0a9395c5adf25e8a057d)
+
+Distilled from: discussions-ops-nn:nnd-case-build-switches-that-did-nothing

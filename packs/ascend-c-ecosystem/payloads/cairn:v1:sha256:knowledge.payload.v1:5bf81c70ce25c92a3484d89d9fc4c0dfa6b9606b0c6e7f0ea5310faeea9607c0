@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+__ubuf__ uint32_t h[256];
+for (uint32_t b = threadIdx.x; b < 256; b += blockDim.x) h[b] = 0;
+asc_syncthreads();
+for (uint32_t i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += gridDim.x * blockDim.x)
+    asc_atomic_add(&h[in[i]], 1U);
+asc_syncthreads();
+for (uint32_t b = threadIdx.x; b < 256; b += blockDim.x) asc_atomic_add(&hist[b], h[b]);
+```
+
+Why: UB is block-private and on-core; contention drops from all threads to one block's threads.
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/guide/operator_practice/simt_operator_optimization/instruction_optimization/atomic_instruction_optimization.md (2026-08-18; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/operator_practice/simt_operator_optimization/instruction_optimization/atomic_instruction_optimization.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/programming_model/ai_core_simt_programming/atomic_operations.md (2026-08-18; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/programming_model/ai_core_simt_programming/atomic_operations.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/key_features.md (2026-08-21; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/key_features.md)
+- gitcode.com/cann/asc-devkit examples/03_simt_api/03_best_practices/03_instruction_optimizations/atomic_histogram/histogram.asc:51-90 (2026-08-14; https://gitcode.com/cann/asc-devkit/blob/master/examples/03_simt_api/03_best_practices/03_instruction_optimizations/atomic_histogram/histogram.asc)
+
+Distilled from: api-and-templates:apitpl-arch35-simt-atomics-hierarchical

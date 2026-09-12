@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+float2 c = xf2[(start + i) * stride];
+partial += (c.x >= 0 ? c.x : -c.x) + (c.y >= 0 ? c.y : -c.y);
+partial = asc_reduce_add(partial);            // 32-lane warp reduction
+if (lane == 0) ubPartial[warp] = partial;
+asc_syncthreads();  /* warp 0 reduces ubPartial -> workspace[blockIdx] */
+CrossCoreSetFlag<0, PIPE_MTE3>(0); CrossCoreWaitFlag<0, PIPE_MTE3>(0);  // block 0 sums workspace
+// 1024 threads below 2M elements, 2048 above
+```
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-48-aclblasScasum/anning-2026/docs/design.md (2026-09-02; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-48-aclblasScasum/anning-2026/docs/design.md)
+
+Distilled from: competitions:comp-950-scasum-simt-warp-reduce-vs-aiv-reducesum

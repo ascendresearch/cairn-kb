@@ -1,0 +1,22 @@
+Pattern:
+
+```cpp
+def safe_div(num, den, err):
+    if isnan(num) or isnan(den): return inf      # fail closed
+    if isinf(num) and isinf(den): return 1.0      # both overflow
+    if isinf(num): return inf
+    if num == 0 and den == 0: return 1.0
+    return num / max(den, err)                    # finite/inf -> 0
+rmse = sqrt(mean(d**2)); rmse = sqrt(mean(d.astype(float64)**2)) if isinf(rmse) else rmse
+```
+
+Why: Oracle bugs concentrate where the metric itself overflows or the reference is non-finite; compute error metrics in float64 and state what happens when the reference contains Inf or NaN.
+
+Evidence:
+- gitcode.com/cann/ops-test-kit f4197099dafda3d5f9abd63532d0dca87e9c725f (2026-08-17; https://gitcode.com/cann/ops-test-kit/commit/f4197099dafda3d5f9abd63532d0dca87e9c725f)
+- gitcode.com/cann/ops-test-kit 1d360ca62a5919cedce5cfed26c11b4fe1f720ed (2026-09-01; https://gitcode.com/cann/ops-test-kit/commit/1d360ca62a5919cedce5cfed26c11b4fe1f720ed)
+- gitcode.com/cann/ops-test-kit 842c5354c02a752285d57ca7473c76a7b31cb695 (2026-09-10; https://gitcode.com/cann/ops-test-kit/commit/842c5354c02a752285d57ca7473c76a7b31cb695)
+- gitcode.com/cann/ops-test-kit ttk/core_modules/comparison/cross_check.py:L17-32 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/core_modules/comparison/cross_check.py)
+- gitcode.com/cann/ops-test-kit ttk/core_modules/comparison/cross_check.py:L88-139 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/core_modules/comparison/cross_check.py)
+
+Distilled from: tools-and-tests:tt-ttk-cross-check-comparator-overflow-bugs

@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+if ASCEND_IS_AIC {
+  if (blockIdx >= coreNums) { SetFlag2(); return; }   // idle AIC still signals
+  for (b = blockIdx; b < total; b += used) { mmad(..., isSk ? ws : C); if (last) SetFlag2(); }
+}
+if ASCEND_IS_AIV {
+  CrossCoreWaitFlag<4, PIPE_MTE3>(AIC_SYNC_AIV_FLAG); SyncAll();
+  DataCopyPad(ub, ws[...]); for (k = 1; k < skBlocks; ++k) Add(ub, ub, ub[k * len], len);
+  Cast(out, ub, RoundMode::CAST_RINT, len); DataCopyPad(C[...], out, ...);
+}
+```
+
+Evidence:
+- gitcode.com/cann/ops-tensor include/blaze/gemm/kernel/kernel_matmul_streamk.h:80-210 (2026-09-09; https://gitcode.com/cann/ops-tensor/blob/master/include/blaze/gemm/kernel/kernel_matmul_streamk.h)
+- gitcode.com/cann/ops-tensor include/blaze/epilogue/block/block_epilogue_matmul_streamk.h (2026-09-09; https://gitcode.com/cann/ops-tensor/blob/master/include/blaze/epilogue/block/block_epilogue_matmul_streamk.h)
+- gitcode.com/cann/ops-tensor 8b2a032 (2026-07-03; https://gitcode.com/cann/ops-tensor/commit/8b2a03245cfc188104ebe27e90a4dff8fd75dff0)
+- gitcode.com/cann/ops-tensor f8cc8fb (2026-08-06; https://gitcode.com/cann/ops-tensor/commit/f8cc8fb8c06f102f12389cf2d36a2135f29a73fa)
+
+Distilled from: more-operator-libraries:tensor-streamk-950-mix-structure

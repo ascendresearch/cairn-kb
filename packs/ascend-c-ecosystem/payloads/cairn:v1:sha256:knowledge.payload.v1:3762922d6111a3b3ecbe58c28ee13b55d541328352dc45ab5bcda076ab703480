@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+__aicore__ inline void Init(GM_ADDR lr, ...) {
+  lrGm.SetGlobalBuffer((__gm__ float*)lr, 1);
+  lr_ = lrGm.GetValue(0);   // once, not per tile
+}
+```
+
+Why: A tiling cache keyed by shape cannot see a value that lives in tensor data.
+
+Evidence:
+- gitcode.com/cann/ops-nn 05793d1ade13fc0280709727d138eda1c6ca22df (2026-07-06; https://gitcode.com/cann/ops-nn/commit/05793d1ade13fc0280709727d138eda1c6ca22df)
+- gitcode.com/cann/ops-nn a5e21d3245309538fe1c5bf1b8b646b2aa81e5ee (2026-07-02; https://gitcode.com/cann/ops-nn/commit/a5e21d3245309538fe1c5bf1b8b646b2aa81e5ee)
+
+Distilled from: ops-nn:nn-scalar-params-not-in-tilingdata

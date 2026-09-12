@@ -1,0 +1,7 @@
+Why: Platform constants such as core counts and memory sizes differ per SKU, and every tiling decision derived from them inherits the wrong file.
+
+Evidence:
+- ascend-factory 6882680 (2026-07-11; git:/data/projects/ascend-factory@6882680)
+- ascend-factory kb/scrape_t0.py (2026-07-11; file:///data/projects/ascend-factory/kb/scrape_t0.py)
+
+Distilled from: ascend-factory:platform-ini-multi-sku-selection

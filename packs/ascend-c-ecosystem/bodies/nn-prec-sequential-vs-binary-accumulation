@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+int64_t GetCacheID(int64_t i) { return __builtin_popcountll(i ^ (i + 1)) - 1; }
+// after computing block partial p_i:
+// for (lvl = 0; lvl < GetCacheID(i); ++lvl) p_i += cache[lvl];
+// cache[GetCacheID(i)] = p_i;
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn 6f0a03e1e55a99a50d468b57c727928ca6a5f162 (2026-02-06; https://gitcode.com/cann/ops-nn/commit/6f0a03e1e55a99a50d468b57c727928ca6a5f162)
+- gitcode.com/cann/ops-nn norm/layer_norm_v4/docs/ParallelWelford_and_BinaryAccumulation_LayerNormV4.md (2026-05-04; https://gitcode.com/cann/ops-nn/blob/master/norm/layer_norm_v4/docs/ParallelWelford_and_BinaryAccumulation_LayerNormV4.md)
+
+Distilled from: ops-nn:nn-prec-sequential-vs-binary-accumulation

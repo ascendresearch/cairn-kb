@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+// before
+int32_t xInt = static_cast<int32_t>(xFloat);  float xLerp = xFloat - (float)xInt;
+float top = tl + (tr - tl) * xLerp;
+// after
+float xLerp = xFloat - floorf(xFloat);
+float topDelta = tr - tl; float topProduct = topDelta * xLerp; float top = tl + topProduct;  // TBE sub->mul->add
+# golden: lerp = x - np.floor(x)  (was x - x.astype(np.int32))
+```
+
+Why: floor and truncation differ for negative numbers; float floorf avoids integer narrowing of non-finite values. A golden derived from the kernel's own implementation cannot find the kernel's bug.
+
+Evidence:
+- gitcode.com/cann/ops-cv 27f4653e0c (2026-07-30; https://gitcode.com/cann/ops-cv/commit/27f4653e0c)
+- gitcode.com/cann/ops-cv 60f11cc404 (2026-08-19; https://gitcode.com/cann/ops-cv/commit/60f11cc404)
+
+Distilled from: cannbot:cannbot-floor-is-not-int-cast

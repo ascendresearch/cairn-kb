@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+static constexpr uint32_t BIAS_BUF_SIZE = L0TileShape::N * sizeof(ElementAccumulator);
+static_assert(BIAS_BUF_SIZE <= ArchTag::BIAS_SIZE,
+    "BIAS_BUF_SIZE exceeding the BT space! Reduce L0TileShape::N");
+```
+
+Why: The bias is staged L1 -> BT for the Mmad-with-bias instruction; an oversized copy into BT is not caught at compile time unless the block asserts it, and the device raises an AI Core exception.
+
+Evidence:
+- gitee.com/ascend/catlass issue ICTXHQ (2025-08-20; https://gitee.com/ascend/catlass/issues/ICTXHQ)
+- gitee.com/ascend/catlass PR !250 (2025-09-01; https://gitee.com/ascend/catlass/pulls/250)
+- gitcode.com/cann/catlass 4ee771958f8ab180c3866db87bb6b2277672cec3 (2025-09-01; https://gitcode.com/cann/catlass/commit/4ee771958f8ab180c3866db87bb6b2277672cec3)
+- gitcode.com/cann/catlass include/catlass/gemm/block/block_mmad_pingpong_bias.hpp:68-99 (2026-07-16; https://gitcode.com/cann/catlass/blob/master/include/catlass/gemm/block/block_mmad_pingpong_bias.hpp)
+- gitcode.com/cann/catlass include/catlass/arch/arch.hpp:17-37 (2026-07-16; https://gitcode.com/cann/catlass/blob/master/include/catlass/arch/arch.hpp)
+
+Distilled from: api-and-templates:catlass-case-507015-bias-table-overflow

@@ -1,0 +1,12 @@
+Why: Dual issue needs independent instructions in the VF queue; a single dependent chain per iteration starves it, and unrolling interleaves iterations.
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/guide/operator_practice/typical_operator_cases/simd_operator_impl/gelu_reg_vector_operator/getting_started.md (2026-08-18; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/operator_practice/typical_operator_cases/simd_operator_impl/gelu_reg_vector_operator/getting_started.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/operator_practice/typical_operator_cases/simd_operator_impl/gelu_reg_vector_operator/intermediate_optimization.md (2026-08-18; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/operator_practice/typical_operator_cases/simd_operator_impl/gelu_reg_vector_operator/intermediate_optimization.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/operator_practice/typical_operator_cases/simd_operator_impl/gelu_reg_vector_operator/extreme_optimization.md (2026-08-17; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/operator_practice/typical_operator_cases/simd_operator_impl/gelu_reg_vector_operator/extreme_optimization.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/operator_practice/simd_operator_optimization/vector_compute/vf_optimization/dual_issue_optimization.md (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/operator_practice/simd_operator_optimization/vector_compute/vf_optimization/dual_issue_optimization.md)
+- gitcode.com/cann/asc-devkit examples/01_simd_cpp_api/05_best_practices/02_reg_compute/gelu_high_performance/README.md:231-330 (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/examples/01_simd_cpp_api/05_best_practices/02_reg_compute/gelu_high_performance/README.md)
+- gitcode.com/cann/asc-devkit examples/01_simd_cpp_api/05_best_practices/02_reg_compute/gelu_high_performance/README.md (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/examples/01_simd_cpp_api/05_best_practices/02_reg_compute/gelu_high_performance/README.md)
+- gitcode.com/cann/asc-devkit 74a523980bb2a3c383d64d82dd6a6095c29c2647 (2026-05-11; https://gitcode.com/cann/asc-devkit/commit/74a523980bb2a3c383d64d82dd6a6095c29c2647)
+
+Distilled from: api-and-templates:apitpl-arch35-reg-rewrite-pays-only-when-vector-bound

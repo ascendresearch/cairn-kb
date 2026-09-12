@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+uint32_t MaxTileKByL1(uint32_t tm, uint32_t tn) {
+  for (uint32_t tk : {128u, 64u, 32u, 16u, 8u})
+    if (2ull * (tm + tn) * tk * sizeof(float) <= 512 * 1024 * 9 / 10) return tk;
+  return 0;                                  // shape not admissible
+}
+// choose (tm, tn) maximising tm*tn subject to 16 <= tiles <= aicCores && MaxTileKByL1(tm, tn) > 0
+```
+
+Evidence:
+- gitcode.com/cann/ops-blas 73fba6e (2026-08-28; https://gitcode.com/cann/ops-blas/commit/73fba6e942c0d12761f8f7e00bd181fa8096b9a2)
+- gitcode.com/cann/ops-blas 003629e (2026-08-25; https://gitcode.com/cann/ops-blas/commit/003629ee096691d32a95d73e9e218c0c6976152e)
+- gitcode.com/cann/ops-blas blas/trsm/arch35/strsm_host.cpp:108-125 (2026-08-28; https://gitcode.com/cann/ops-blas/blob/master/blas/trsm/arch35/strsm_host.cpp)
+
+Distilled from: more-operator-libraries:blas-cube-tile-overfill-and-l1-capacity

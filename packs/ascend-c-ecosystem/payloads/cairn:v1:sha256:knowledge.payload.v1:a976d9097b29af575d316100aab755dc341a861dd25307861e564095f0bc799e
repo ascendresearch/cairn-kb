@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+using namespace AscendC::Reg;
+RegTensor<float> x; MaskReg m = UpdateMask<float>(remain);
+LoadAlign<half, LoadDist::DIST_UNPACK_B16>(h, (__ubuf__ half*)src + off);
+Cast<float, half, castTraitB16ToB32>(x, h, m);
+Compares<float, CMPMODE::GT>(cmp, x, 0.0f, m);
+Reduce<AscendC::Reg::ReduceType::SUM>(s, x, m);
+StoreAlign<half, StoreDist::DIST_PACK_B32>((__ubuf__ half*)dst + off, h, m);
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn 6a826002bca1f213d4949b375463169f96891718 (2026-08-18; https://gitcode.com/cann/ops-nn/commit/6a826002bca1f213d4949b375463169f96891718)
+- gitcode.com/cann/ops-nn ae7387f81e4b570132731ca8237363f098bd518e (2026-08-27; https://gitcode.com/cann/ops-nn/commit/ae7387f81e4b570132731ca8237363f098bd518e)
+- gitcode.com/cann/ops-nn c81e63e5b6e3c901b9331324a25089ed251bbdb1 (2026-08-27; https://gitcode.com/cann/ops-nn/commit/c81e63e5b6e3c901b9331324a25089ed251bbdb1)
+- gitcode.com/cann/ops-nn f163966d465b2fe332dcc48c2fdd994fa5fd181b (2026-08-26; https://gitcode.com/cann/ops-nn/commit/f163966d465b2fe332dcc48c2fdd994fa5fd181b)
+
+Distilled from: ops-nn:nn-a35-microapi-renamed-to-reg

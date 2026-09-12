@@ -1,0 +1,25 @@
+Pattern:
+
+```cpp
+static constexpr DivConfig  DIV_PRECISE  = {DivAlgo::PRECISION_0ULP_FTZ_TRUE};
+static constexpr SqrtConfig SQRT_PRECISE = {SqrtAlgo::PRECISION_0ULP_FTZ_FALSE};
+Div<float, DIV_PRECISE>(dst, a, b, n);
+Sqrt<float, SQRT_PRECISE>(d, g, n);
+// regbase form
+constexpr AscendC::Reg::DivSpecificMode kDiv{AscendC::Reg::MaskMergeMode::ZEROING, false,
+    AscendC::DivAlgo::PRECISION_0ULP_FTZ_TRUE};
+AscendC::Reg::Div<float, &kDiv>(vd, va, vb, mask);
+```
+
+Why: The hardware reciprocal-based divide and square root are not correctly rounded; the 0ULP algorithms add a correction step.
+
+Evidence:
+- gitcode.com/cann/ops-nn b8c49e8b3e1871ce81b5baadef8a64509f9fee18 (2026-09-08; https://gitcode.com/cann/ops-nn/commit/b8c49e8b3e1871ce81b5baadef8a64509f9fee18)
+- gitcode.com/cann/ops-nn 964d55acf0dd9442a12ea814acd4746aa04963ef (2026-09-10; https://gitcode.com/cann/ops-nn/commit/964d55acf0dd9442a12ea814acd4746aa04963ef)
+- gitcode.com/cann/ops-nn 79bcbcf85f6d04c258329b28d0d955526189a62d (2026-06-23; https://gitcode.com/cann/ops-nn/commit/79bcbcf85f6d04c258329b28d0d955526189a62d)
+- gitcode.com/cann/ops-nn 2595ef52187bfb8e5ba9256556bd6814c780b687 (2026-08-12; https://gitcode.com/cann/ops-nn/commit/2595ef52187bfb8e5ba9256556bd6814c780b687)
+- gitcode.com/cann/ops-nn 0076da1663a30df183ce9990d2153ee2bbc38b91 (2026-06-02; https://gitcode.com/cann/ops-nn/commit/0076da1663a30df183ce9990d2153ee2bbc38b91)
+- gitcode.com/cann/ops-nn be4ddaf564 (2026-07-20; https://gitcode.com/cann/ops-nn/commit/be4ddaf564)
+- gitcode.com/cann/ops-nn 2595ef5218 (2026-08-12; https://gitcode.com/cann/ops-nn/commit/2595ef5218)
+
+Distilled from: ops-nn:nn-prec-div-default-is-1ulp-on-3510, ops-nn:nn-prec-fp16-output-cast-rint-and-sqrt-0ulp, cannbot:cannbot-narrowing-cast-round-vs-rint

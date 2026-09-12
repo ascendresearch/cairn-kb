@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+AscendC::DataCopyExtParams p{rows, rowBytes, 0, 0, 0};
+AscendC::DataCopyPadExtParams<T> pad{true, 0, 0, static_cast<T>(0)};
+AscendC::DataCopyPad<T, AscendC::PaddingMode::Compact>(ub, gm, p, pad);
+// ub holds rows * cols contiguous elements, padded only at the end
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/memory_vector_compute/data_move/DataCopyPad_GMToUB.md:64-92 (2026-09-09; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/memory_vector_compute/data_move/DataCopyPad_GMToUB.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/memory_vector_compute/data_move/DataCopyPad_GMToUB.md:203-302 (2026-09-09; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/memory_vector_compute/data_move/DataCopyPad_GMToUB.md)
+- gitcode.com/cann/asc-devkit examples/01_simd_cpp_api/03_basic_api/00_data_movement/data_copy_pad_gm2ub_ub2gm/data_copy_pad.asc:60-140 (2026-07-02; https://gitcode.com/cann/asc-devkit/blob/master/examples/01_simd_cpp_api/03_basic_api/00_data_movement/data_copy_pad_gm2ub_ub2gm/data_copy_pad.asc)
+
+Distilled from: api-and-templates:datacopypad-3510-compact-mode

@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+TQue<QuePosition::VECIN, 1> rowQ;   // one tensor alive for a whole row
+TQue<QuePosition::VECIN, 1> kvQ;    // one tensor per inner iteration
+auto q = rowQ.AllocTensor<float>();
+for (int k = 0; k < n; ++k) {
+  auto kt = kvQ.AllocTensor<float>();   // not rowQ
+  kvQ.FreeTensor(kt);
+}
+rowQ.FreeTensor(q);
+```
+
+Why: A depth-1 queue has one slot; a second AllocTensor blocks until the first tensor is freed.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/collaborative-agent-kernel-evolution/skills/ascendc-op-debug/hypotheses/H17_tque_depth1_deadlock.md@3f9bcb4f (2026-07-21; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/collaborative-agent-kernel-evolution/skills/ascendc-op-debug/hypotheses/H17_tque_depth1_deadlock.md)
+
+Distilled from: cannbot-skills:cbs-depth1-queue-nested-lifetime-hang

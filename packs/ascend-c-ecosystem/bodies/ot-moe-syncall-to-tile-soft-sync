@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+// AIC producer
+SetFlag<HardEvent::FIX_S>(0); WaitFlag<HardEvent::FIX_S>(0);
+WriteGmByPassDCache(flag + blockIdx*INT_CACHELINE, ++gmTileSequence);
+// AIV consumer
+while (ReadGmByPassDCache(flag + aicIdx*INT_CACHELINE) < expectedSeq) {
+    delay(100);   // avoid saturating the bus
+}
+++expectedSeq;
+```
+
+Why: A global barrier makes every core wait for the slowest core of either type; a counter lets each consumer wait only for the data it needs, with no acknowledgement round trip.
+
+Evidence:
+- gitcode.com/cann/ops-transformer 531761524496156dd1035dbb5a93e6fe9f89bf24 (2026-07-29; https://gitcode.com/cann/ops-transformer/commit/531761524496156dd1035dbb5a93e6fe9f89bf24)
+- gitcode.com/cann/ops-transformer fd6d70042a9cdb53b6c33c8796e60dbce57a4850 (2026-07-29; https://gitcode.com/cann/ops-transformer/commit/fd6d70042a9cdb53b6c33c8796e60dbce57a4850)
+
+Distilled from: ops-transformer:ot-moe-syncall-to-tile-soft-sync, ops-transformer:ot-moe-mega-moe-gm-sequence-counter

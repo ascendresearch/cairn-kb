@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+Reg::Abs(ax, x, m); Reg::Muls(t, ax, 2.0f, m); Reg::Exp(t, t, m);
+Reg::Adds(t, t, 1.0f, m); Reg::Div(t, one, t, m);          // 1/(e^{2|x|}+1)
+Reg::Muls(t, t, -2.0f, m); Reg::Adds(t, t, 1.0f, m);      // 1 - 2/(...)
+Reg::Compares<float, CMPMODE::GE>(sat, ax, 9.010913848876953125f, m);
+Reg::Select(t, one, t, sat);                               // exact saturation
+Reg::And(sign, signMask, (RegTensor<uint32_t>&)x, m);      // restore sign bit
+Reg::Or((RegTensor<uint32_t>&)t, (RegTensor<uint32_t>&)t, sign, m);
+Reg::Compares<float, CMPMODE::GE>(big, ax, 0.6f, m);
+Reg::Select(y, t, poly, big);                              // poly for |x|<0.6
+```
+
+Why: (e^2x-1)/(e^2x+1) cancels catastrophically near 0 and overflows for large x; 1-2/(e^{2|x|}+1) is monotone and bounded.
+
+Evidence:
+- cann/ops-math 8cb9e1ef856d2581b6df9add52e0427e9a22ef54 (2026-06-17; https://gitcode.com/cann/ops-math/commit/8cb9e1ef856d2581b6df9add52e0427e9a22ef54)
+- cann/ops-math math/tanh/op_kernel/arch35/tanh_dag.h (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/math/tanh/op_kernel/arch35/tanh_dag.h)
+
+Distilled from: ops-math-cv:tanh-arch35-algorithm-saturation

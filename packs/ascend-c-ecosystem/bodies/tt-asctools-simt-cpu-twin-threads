@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-tools cpudebug/include/kernel_simt_cpu.h:25-70 (2026-08-04; https://gitcode.com/cann/asc-tools/blob/master/cpudebug/include/kernel_simt_cpu.h)
+- gitcode.com/cann/asc-tools 06ff279a1c5d (2026-01-30; https://gitcode.com/cann/asc-tools/commit/06ff279a1c5d762fb8b4824dec92597362abaa6f)
+
+Distilled from: tools-and-tests:tt-asctools-simt-cpu-twin-threads

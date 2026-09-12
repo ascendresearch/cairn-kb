@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+# test matrix for a stateful kernel: K != V, B > 1, H > 1, non-zero initial state
+for K, V in [(64, 128), (128, 64)]:
+    run_and_compare(B=3, H=4, K=K, V=V, h0=randn)
+```
+
+Why: Equal extents make two index formulas address the same memory range; only unequal sizes or a non-zero initial state expose the permutation.
+
+Evidence:
+- github.com/sgl-project/sgl-kernel-npu issue #640 (2026-07-30; https://github.com/sgl-project/sgl-kernel-npu/issues/640)
+- github.com/sgl-project/sgl-kernel-npu issue #709 (2026-08-16; https://github.com/sgl-project/sgl-kernel-npu/issues/709)
+
+Distilled from: discussions-model-and-community:equal-dims-hide-transposed-state-indexing

@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+ws[blockIdx] = partial;
+SyncAll();
+if (blockIdx == 0) { for (i = 0; i < usedCores; ++i) total += ws[i]; }
+```
+
+Evidence:
+- gitcode.com/cann/ops-math issue 2754 (2026-08-20; https://gitcode.com/cann/ops-math/issues/2754)
+- gitcode.com/cann/ops-math math/square_sum_all (2026-08-20; https://gitcode.com/cann/ops-math/tree/master/math/square_sum_all)
+
+Distilled from: discussions-math-catlass:math-disc-deterministic-cross-core-reduction

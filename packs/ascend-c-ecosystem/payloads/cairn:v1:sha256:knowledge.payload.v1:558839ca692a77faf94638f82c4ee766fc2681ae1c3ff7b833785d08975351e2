@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+ReduceMax(work, work, work, len, true);   // value and index
+SetFlag<HardEvent::V_S>(ev); WaitFlag<HardEvent::V_S>(ev);
+T maxIndex = work.GetValue(1);
+workQueue.FreeTensor(work);               // free only after the last read
+```
+
+Evidence:
+- gitcode.com/cann/ops-solver 8ce6083 (2026-08-26; https://gitcode.com/cann/ops-solver/commit/8ce6083)
+- gitcode.com/cann/ops-solver src/utils/kernel/c32/getf2.hpp:240-256 (2026-09-11; https://gitcode.com/cann/ops-solver/blob/master/src/utils/kernel/c32/getf2.hpp)
+
+Distilled from: more-operator-libraries:solver-getvalue-after-freetensor-use-after-free

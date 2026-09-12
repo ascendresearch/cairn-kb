@@ -1,0 +1,34 @@
+Pattern:
+
+```cpp
+# op_host/CMakeLists.txt (ops-transformer)
+if(CONDITION_UNIT STREQUAL "ascend950")
+  add_ops_compile_options(OP_NAME X OPTIONS --cce-auto-sync=on)
+else()
+  add_ops_compile_options(OP_NAME X OPTIONS --cce-auto-sync=off)
+endif()
+# ops-nn ascendc_config.json
+{"name":"ClippedSwiglu","auto_sync":{"ascend910b":true,"ascend950":false}}
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer 1d9e5a54846774aec97d1467b0705a66116d253a (2026-08-07; https://gitcode.com/cann/ops-transformer/commit/1d9e5a54846774aec97d1467b0705a66116d253a)
+- gitcode.com/cann/ops-transformer 503d3eaf75b6478706ee5d72152e890c402fcd36 (2026-07-16; https://gitcode.com/cann/ops-transformer/commit/503d3eaf75b6478706ee5d72152e890c402fcd36)
+- gitcode.com/cann/ops-transformer ffdd25724239173bbd762130d3272105c4cc8324 (2026-08-18; https://gitcode.com/cann/ops-transformer/commit/ffdd25724239173bbd762130d3272105c4cc8324)
+- gitcode.com/cann/ops-transformer moe/moe_init_routing_quant_v2/op_host/CMakeLists.txt (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/moe/moe_init_routing_quant_v2/op_host/CMakeLists.txt)
+- gitcode.com/cann/ops-transformer mhc/mhc_pre_sinkhorn/op_host/CMakeLists.txt (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/mhc/mhc_pre_sinkhorn/op_host/CMakeLists.txt)
+- gitcode.com/cann/ops-transformer 74cf0788d178b3c2068849e533b7dff82689bd46 (2026-07-28; https://gitcode.com/cann/ops-transformer/commit/74cf0788d178b3c2068849e533b7dff82689bd46)
+- gitcode.com/cann/ops-transformer 2a25a2a12a430b9f901b9290234b96aaf25b5b14 (2026-09-07; https://gitcode.com/cann/ops-transformer/commit/2a25a2a12a430b9f901b9290234b96aaf25b5b14)
+- gitcode.com/cann/ops-transformer moe/moe_gating_top_k/op_host/CMakeLists.txt (2026-09-11; https://gitcode.com/cann/ops-transformer/blob/master/moe/moe_gating_top_k/op_host/CMakeLists.txt)
+- gitcode.com/cann/ops-nn scripts/kernel/binary_config/ascendc_config.json (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/scripts/kernel/binary_config/ascendc_config.json)
+- gitcode.com/cann/ops-nn scripts/util/gen_compile_option.sh (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/scripts/util/gen_compile_option.sh)
+- gitcode.com/cann/ops-nn 8483bcdd0296868f492b5cb241c469c32e3eb3a4 (2026-06-02; https://gitcode.com/cann/ops-nn/commit/8483bcdd0296868f492b5cb241c469c32e3eb3a4)
+- gitcode.com/cann/ops-nn fcb92fb6ef9754b0a20433e82e84426332d734d4 (2026-06-01; https://gitcode.com/cann/ops-nn/commit/fcb92fb6ef9754b0a20433e82e84426332d734d4)
+- gitcode.com/cann/ops-nn 38bb9260f2ba231724bb2963c4eb2ffe933a539f (2026-01-26; https://gitcode.com/cann/ops-nn/commit/38bb9260f2ba231724bb2963c4eb2ffe933a539f)
+- gitcode.com/cann/ops-nn conv/conv2d_v2/op_kernel/CMakeLists.txt (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/conv/conv2d_v2/op_kernel/CMakeLists.txt)
+- gitee.com/ascend/cann-ops-adv 5a2a35cccf (2025-08-20; https://gitee.com/ascend/cann-ops-adv/commit/5a2a35cccfeb2fa0fc11a7582ed8d283d9e93e08)
+- gitee.com/ascend/cann-ops-adv a848f9af47 (2025-06-28; https://gitee.com/ascend/cann-ops-adv/commit/a848f9af4771f6ac4137aac73216b380a0621f56)
+- gitee.com/ascend/cann-ops-adv src/transformer/moe_token_permute/moe_index_copy_split_d.h@785d93e2ca (2025-04-22; https://gitee.com/ascend/cann-ops-adv/blob/master/src/transformer/moe_token_permute/moe_index_copy_split_d.h)
+- gitcode.com/cann/ops-transformer 503d3eaf75b6 (2026-07-16; https://gitcode.com/cann/ops-transformer/commit/503d3eaf75b6478706ee5d72152e890c402fcd36)
+
+Distilled from: ops-nn:nn-auto-sync-build-flag, ops-transformer:ot-a35-cce-auto-sync-is-a-per-op-per-soc-choice, ops-transformer:ot-mc2-compile-with-cce-auto-sync-off, ops-transformer:ot-moe-auto-sync-off-explicit-events, samples-and-community:opsadv-cce-auto-sync-flag-semantics

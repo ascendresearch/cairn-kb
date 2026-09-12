@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+grep -r "Vm fault failed" <msnpureport_out>/*/slog/dev-os-*/debug/device-os/device-os_*.log
+# absent -> atomic precision overflow: accumulate in fp32
+# present -> memory out of bounds: debug addresses
+```
+
+Why: New. Relevant to CUDA atomicAdd ports that use SetAtomicAdd with half accumulation.
+
+Evidence:
+- gitcode.com/cann-agent/skills skills/cann-log-analysis/eval-skill/references/ai-core-error.md (2026-08-11; https://gitcode.com/cann-agent/skills/blob/cf0b40e2d10d55933c37bdc6b5f01298bc9e0134/skills/cann-log-analysis/eval-skill/references/ai-core-error.md)
+- gitcode.com/cann-agent/skills skills/cann-log-analysis/eval-skill/references/fault-handling.md (2026-04-29; https://gitcode.com/cann-agent/skills/blob/cf0b40e2d10d55933c37bdc6b5f01298bc9e0134/skills/cann-log-analysis/eval-skill/references/fault-handling.md)
+- gitcode.com/cann/docs docs/zh/troubleshooting/atomic_add_precision_overflow.md:5-29 @0eadb61 (2026-08-13; https://gitcode.com/cann/docs/blob/master/docs/zh/troubleshooting/atomic_add_precision_overflow.md#L5)
+
+Distilled from: tools-and-tests:tt-docs-atomic-add-overflow-vs-oob-discriminator, vendor-agent-skills:vas-atomic-add-overflow-vs-vm-fault

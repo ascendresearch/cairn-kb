@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+res = verify_result(n=args.n if args.n else 32)   # always call the check
+assert collected_cases > 0
+assert stage_fails_on(broken_output)               # red run before trusting green
+```
+
+Why: A check whose success path and did-not-run path exit the same way protects nothing.
+
+Evidence:
+- gitcode.com/cann/ops-solver e34ea9a (2026-09-11; https://gitcode.com/cann/ops-solver/commit/e34ea9a)
+- gitcode.com/cann/ops-math issue 2759 (2026-08-21; https://gitcode.com/cann/ops-math/issues/2759)
+- gitcode.com/cann/ops-cv issue 881 (2026-09-07; https://gitcode.com/cann/ops-cv/issues/881)
+- gitcode.com/cann/ops-cv objdetect/roi_pooling_with_arg_max (2026-09-07; https://gitcode.com/cann/ops-cv/tree/master/objdetect/roi_pooling_with_arg_max)
+
+Distilled from: more-operator-libraries:solver-verification-script-silently-passed-without-running, discussions-math-catlass:math-disc-zero-tests-reported-as-passed, discussions-math-catlass:cv-disc-ut-argument-order-and-zero-assertions

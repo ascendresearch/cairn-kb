@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+auto plat = platform_ascendc::PlatformAscendC(context->GetPlatformInfo());
+size_t sys = static_cast<size_t>(plat.GetLibApiWorkSpaceSize());
+size_t* ws = context->GetWorkspaceSizes(1);
+ws[0] = userWorkspaceSize + sys;   // not 0, not a constant
+```
+
+Why: A zero workspace leaves the library facilities nowhere to write, which the runtime reports as an execution error.
+
+Evidence:
+- gitee.com/ascend/cann-ops f60b9191efa70d36596468a08f2a4b7fcbcafd8f (2025-05-07; https://gitee.com/ascend/cann-ops/commit/f60b9191efa70d36596468a08f2a4b7fcbcafd8f)
+- gitee.com/ascend/cann-ops src/math/sasum/op_kernel/sasum.cpp (2025-04-03; https://gitee.com/ascend/cann-ops/blob/master/src/math/sasum/op_kernel/sasum.cpp)
+- gitee.com/ascend/samples 6c9405ef03 (2025-01-20; https://gitee.com/ascend/samples/commit/6c9405ef031b76274d0c5ead5879e6a136343e2b)
+
+Distilled from: samples-and-community:cannops-error-507035-zero-workspace-for-lib-api, samples-and-community:samples-lib-workspace-from-platform

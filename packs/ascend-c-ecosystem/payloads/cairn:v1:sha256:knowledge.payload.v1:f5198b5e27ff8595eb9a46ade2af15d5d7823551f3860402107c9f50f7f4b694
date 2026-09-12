@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+AscendC::Reg::LoadUnAlignPre(ureg0, srcAddr);                       // once
+for (uint16_t i = 0; i < repeatTimes; ++i) {
+    AscendC::Reg::LoadUnAlign(srcReg, ureg0, srcAddr + i * stride);
+    // ... compute on srcReg ...
+    AscendC::Reg::StoreUnAlign(dstAddr, srcReg, ureg1, stride);
+}
+AscendC::Reg::StoreUnAlignPost(dstAddr, ureg1, 0);                   // once
+```
+
+Why: Aligned-load hardware rejects a misaligned address; an unaligned access otherwise needs two aligned transactions.
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/guide/operator_practice/simd_operator_optimization/vector_compute/vf_optimization/continuous_unaligned_optimization.md (2026-08-18; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/operator_practice/simd_operator_optimization/vector_compute/vf_optimization/continuous_unaligned_optimization.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/programming_model/ai_core_simd_programming/c_pointer_programming/reg_vector_computation.md (2026-08-27; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/programming_model/ai_core_simd_programming/c_pointer_programming/reg_vector_computation.md)
+- gitcode.com/cann/cann-samples Samples/1_Features/memory_optimization/reg_data_movement/Reg数据搬运场景选型指南.md@4a720bfc69 (2026-06-15; https://gitcode.com/cann/cann-samples/blob/master/Samples/1_Features/memory_optimization/reg_data_movement/Reg数据搬运场景选型指南.md)
+
+Distilled from: api-and-templates:apitpl-arch35-reg-unaligned-stream-registers, samples-and-community:cannsamples-reg-movement-silent-pitfalls

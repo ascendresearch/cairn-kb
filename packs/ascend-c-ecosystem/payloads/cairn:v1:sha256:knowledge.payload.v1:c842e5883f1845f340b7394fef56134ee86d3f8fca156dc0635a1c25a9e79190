@@ -1,0 +1,10 @@
+Evidence:
+- gitcode.com/cann/ops-transformer cc968f30d129 (2026-03-27; https://gitcode.com/cann/ops-transformer/commit/cc968f30d1298f54c9218b2fe97907742f01365c)
+- gitcode.com/cann/ops-transformer issue #1490 (2026-03-27; https://gitcode.com/cann/ops-transformer/issues/1490)
+- gitcode.com/cann/ops-transformer ee6f77a53ea8 (2026-06-29; https://gitcode.com/cann/ops-transformer/commit/ee6f77a53ea815a2998ce91354604e778e51fe28)
+- gitcode.com/cann/ops-transformer issue #3351 (2026-06-27; https://gitcode.com/cann/ops-transformer/issues/3351)
+- gitcode.com/cann/ops-transformer issue #2581 (2026-05-21; https://gitcode.com/cann/ops-transformer/issues/2581)
+- gitcode.com/cann/ops-transformer !8511 (2026-07-09; https://gitcode.com/cann/ops-transformer/merge_requests/8511)
+- gitcode.com/cann/ops-transformer issue #3597 (2026-07-06; https://gitcode.com/cann/ops-transformer/issues/3597)
+
+Distilled from: discussions-ops-transformer:dot-sym-vec-ub-out-of-bounds

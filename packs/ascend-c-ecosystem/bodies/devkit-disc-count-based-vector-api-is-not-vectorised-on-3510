@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit issue 1223 (2026-07-15; https://gitcode.com/cann/asc-devkit/issues/1223)
+- gitcode.com/cann/asc-devkit examples/01_simd_cpp_api/03_basic_api/02_reg_vector_compute (2026-07-15; https://gitcode.com/cann/asc-devkit/tree/master/examples/01_simd_cpp_api/03_basic_api/02_reg_vector_compute)
+
+Distilled from: discussions-math-catlass:devkit-disc-count-based-vector-api-is-not-vectorised-on-3510

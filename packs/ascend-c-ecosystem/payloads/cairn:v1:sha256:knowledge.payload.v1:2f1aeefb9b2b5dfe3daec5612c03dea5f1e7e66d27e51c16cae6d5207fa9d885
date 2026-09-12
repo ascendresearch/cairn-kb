@@ -1,0 +1,16 @@
+Why: The hardware data paths were rebuilt around UB<->L1 and L0C->UB links.
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/guide/cross_gen_migration_guide/3510_arch_migration/2201_to_3510_arch_changes.md (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/cross_gen_migration_guide/3510_arch_migration/2201_to_3510_arch_changes.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/cross_gen_migration_guide/3510_arch_migration/2201_to_3510_guide/basic_api_migration.md (2026-09-07; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/cross_gen_migration_guide/3510_arch_migration/2201_to_3510_guide/basic_api_migration.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/cross_gen_migration_guide/instructions_for_new_features/3510_new_features.md (2026-09-02; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/cross_gen_migration_guide/instructions_for_new_features/3510_new_features.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/advanced_programming/hardware_implementation/architecture_spec/npu_arch_3510.md (2026-09-02; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/advanced_programming/hardware_implementation/architecture_spec/npu_arch_3510.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/compilation_and_execution/operator_compilation/ai_core_operator_compilation.md (2026-09-08; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/compilation_and_execution/operator_compilation/ai_core_operator_compilation.md)
+- gitcode.com/cann/catlass .agents/skills/catlass-ascend950-migration/references/09-hazards.md:sec.2 (2026-08-07; https://gitcode.com/cann/catlass/blob/master/.agents/skills/catlass-ascend950-migration/references/09-hazards.md)
+- gitcode.com/cann/catlass docs/zh/0x_new_versions/catlass_v1.6.md (2026-07-31; https://gitcode.com/cann/catlass/blob/master/docs/zh/0x_new_versions/catlass_v1.6.md)
+- gitcode.com/cann/ops-nn docs/zh/develop/cross_platform_migration_guide.md (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/docs/zh/develop/cross_platform_migration_guide.md)
+- cann/ops-math docs/zh/develop/cross_platform_migration_guide.md (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/docs/zh/develop/cross_platform_migration_guide.md)
+- gitcode.com/cann/ops-transformer docs/zh/develop/cross_platform_migration_guide.md (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/docs/zh/develop/cross_platform_migration_guide.md)
+- gitcode.com/cann/ops-transformer mhc/mhc_pre/op_kernel/arch35/mhc_pre_cube_compute.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/mhc/mhc_pre/op_kernel/arch35/mhc_pre_cube_compute.h)
+
+Distilled from: api-and-templates:apitpl-arch35-datapath-changes-l1-gm-l0-ub, api-and-templates:catlass-950-removed-datapaths-and-types, ops-math-cv:a2-to-950-hardware-deltas, ops-nn:nn-950-datapath-changes, ops-transformer:ot-a35-950-hardware-deltas-that-change-kernels

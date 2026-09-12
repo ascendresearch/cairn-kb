@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+# one row per (case, output tensor), written by the acceptor
+case_id | output | dtype | metric | measured | threshold | threshold_source | verdict
+gate: n_generated == n_in_case_table == n_executed   # else FAIL (lost cases)
+gate: every row PASS under the authoritative metric
+report: lenient rtol/atol verdict as cross_check only
+```
+
+Why: Separating the acceptor from the author, checking case-count parity and writing a source for every threshold each remove one way a green result can be produced without the kernel being right.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-official/ops-direct-invoke/skills/workflow-cp3/SKILL.md@fc2d21aa (2026-09-01; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-official/ops-direct-invoke/skills/workflow-cp3/SKILL.md)
+- gitcode.com/cann/cannbot-skills plugins-official/ops-direct-invoke/skills/workflow-cp2-1/SKILL.md@fc2d21aa (2026-09-01; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-official/ops-direct-invoke/skills/workflow-cp2-1/SKILL.md)
+- gitcode.com/cann/cannbot-skills plugins-official/ops-direct-invoke/skills/repo-test-develop/references/precision-and-perf.md@fc2d21aa (2026-09-01; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-official/ops-direct-invoke/skills/repo-test-develop/references/precision-and-perf.md)
+- gitcode.com/cann/cannbot-skills plugins-official/ops-direct-invoke/skills/repo-knowledge/references/evaluation-contract.md@fc2d21aa (2026-09-01; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-official/ops-direct-invoke/skills/repo-knowledge/references/evaluation-contract.md)
+- gitcode.com/cann/cannbot-skills 4de0f18d (2026-06-26; https://gitcode.com/cann/cannbot-skills/commit/4de0f18d)
+
+Distilled from: cannbot-skills:cbs-skill-independent-authoritative-precision-probe

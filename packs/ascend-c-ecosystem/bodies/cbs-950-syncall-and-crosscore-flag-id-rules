@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+constexpr uint16_t FLAG_C2V = 8, FLAG_V2C = 9;    // fixed ids outside [11,14] and Matmul's [0,2N-1]
+// never: CrossCoreSetFlag<0x2, PIPE_MTE3>(tileIdx);   // truncated to tileIdx & 0xF
+SyncAll<true>();                                   // pure vector kernel: isAIVOnly = true
+```
+
+Why: A flag id is a hardware register index; truncation and library-internal ids make two unrelated hand-offs share one counter without any compile error.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-api-best-practices/references/api-crosscore-sync.md@aa55f948 (2026-08-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-api-best-practices/references/api-crosscore-sync.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-api-best-practices/references/api-crosscore-sync.md@d0009837 (2026-09-08; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-api-best-practices/references/api-crosscore-sync.md)
+
+Distilled from: cannbot-skills:cbs-950-syncall-and-crosscore-flag-id-rules

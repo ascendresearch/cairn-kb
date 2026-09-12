@@ -1,0 +1,32 @@
+Pattern:
+
+```cpp
+DataCopyParams p{1, static_cast<uint16_t>(n * sizeof(T)), 0, 0};        // only below 64 KiB
+DataCopyExtParams q{1, static_cast<uint32_t>(n * sizeof(T)), 0, 0, 0};    // 32-bit blockLen
+DataCopyPad(dstLocal, srcGm[off], q, DataCopyPadExtParams<T>{false, 0, 0, 0});
+if (srcOuterStride / ELE_NUM_PER_C0 > STRIDE_LIMIT)   // stride would overflow
+  for (i = 0; i < blockCount; ++i) DataCopy(dst[i * dOuter], src[i * sOuter], DataCopyParams{1, blockLen, 0, 0});
+```
+
+Why: The parameter struct mirrors the DMA instruction's field widths, and a narrowing cast hides the truncation.
+
+Evidence:
+- gitee.com/ascend/cann-ops src/math/sasum/op_kernel/sasum_aiv.h (2025-06-03; https://gitee.com/ascend/cann-ops/blob/master/src/math/sasum/op_kernel/sasum_aiv.h)
+- gitee.com/ascend/cann-ops src/math/gcd/op_kernel/gcd.cpp (2025-07-19; https://gitee.com/ascend/cann-ops/blob/master/src/math/gcd/op_kernel/gcd.cpp)
+- gitee.com/ascend/cann-ops src/conversion/coalesce_sparse/op_kernel/coalesce_sparse.h (2025-07-07; https://gitee.com/ascend/cann-ops/blob/master/src/conversion/coalesce_sparse/op_kernel/coalesce_sparse.h)
+- gitcode.com/cann/catlass 46ad044877584bc5acc42d5363e16b779cb18e09 (2026-04-13; https://gitcode.com/cann/catlass/commit/46ad044877584bc5acc42d5363e16b779cb18e09)
+- gitcode.com/cann/catlass b31c4fe724e3b2045fe456cbe832901ed37b60e6 (2026-03-27; https://gitcode.com/cann/catlass/commit/b31c4fe724e3b2045fe456cbe832901ed37b60e6)
+- gitcode.com/cann/ops-blas cd498f8 (2026-06-25; https://gitcode.com/cann/ops-blas/commit/cd498f8a33a58694b12896c8d0bcd222eab52b7a)
+- gitcode.com/cann/ops-blas blas/asum/arch35/sasum_kernel.cpp:215-245 (2026-06-25; https://gitcode.com/cann/ops-blas/blob/master/blas/asum/arch35/sasum_kernel.cpp)
+- gitcode.com/cann/ops-blas blas/asum/arch35/sasum_kernel.cpp:135 (2026-06-25; https://gitcode.com/cann/ops-blas/blob/master/blas/asum/arch35/sasum_kernel.cpp)
+- gitcode.com/cann/ops-blas blas/common/helper/kernel_utils.h:54-75 (2026-08-25; https://gitcode.com/cann/ops-blas/blob/master/blas/common/helper/kernel_utils.h)
+- gitcode.com/cann/ops-nn af133fa1928ce07cc38628ebde34760a1dd920bb (2026-02-06; https://gitcode.com/cann/ops-nn/commit/af133fa1928ce07cc38628ebde34760a1dd920bb)
+- gitcode.com/cann/ops-nn 0dc868494ce719589e130ed266445d30b651e6f2 (2026-06-30; https://gitcode.com/cann/ops-nn/commit/0dc868494ce719589e130ed266445d30b651e6f2)
+- gitcode.com/cann/ops-nn 3c3dd72f31693118b96c47b89323cff62535fd11 (2026-07-15; https://gitcode.com/cann/ops-nn/commit/3c3dd72f31693118b96c47b89323cff62535fd11)
+- gitcode.com/cann/ops-nn cf9ea8c9ea16b6582705daa73f0ad7bcb60f4dc5 (2026-01-28; https://gitcode.com/cann/ops-nn/commit/cf9ea8c9ea16b6582705daa73f0ad7bcb60f4dc5)
+- gitcode.com/cann/ops-nn 2b47f6a015ca1de7ffbc8c6fa8bc98ee8c48f942 (2026-04-03; https://gitcode.com/cann/ops-nn/commit/2b47f6a015ca1de7ffbc8c6fa8bc98ee8c48f942)
+- gitcode.com/cann/ops-transformer 7a67facea6 (2026-03-25; https://gitcode.com/cann/ops-transformer/commit/7a67facea6cc8d4d26104db0757643e43e3b9f2c)
+- gitcode.com/cann/ops-transformer attention/recurrent_gated_delta_rule/op_kernel/arch35/recurrent_gated_delta_rule_arch35.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/attention/recurrent_gated_delta_rule/op_kernel/arch35/recurrent_gated_delta_rule_arch35.h)
+- gitcode.com/cann/ops-transformer attention/common/op_kernel/memcopy/attn_copy_gm_to_ub.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/attention/common/op_kernel/memcopy/attn_copy_gm_to_ub.h)
+
+Distilled from: api-and-templates:catlass-case-datacopy-stride-uint16-overflow, more-operator-libraries:blas-simt-tree-reduction-non-power-of-two-and-copypad-u16, ops-nn:nn-mem-datacopyparams-blocklen-uint16-wraps, ops-transformer:ot-case-datacopy-stride-field-limits, samples-and-community:cannops-datacopyparams-blocklen-is-16-bit

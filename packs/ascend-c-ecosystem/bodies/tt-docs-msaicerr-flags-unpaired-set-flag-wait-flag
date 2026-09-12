@@ -1,0 +1,11 @@
+Pattern:
+
+```cpp
+python3 ${ASCEND_TOOLKIT_HOME}/tools/msaicerr/msaicerr.py -p $HOME/aic_err_info_ts -out $HOME/result
+grep -A2 'Root cause conclusion' $HOME/result/info_*/info.txt
+```
+
+Evidence:
+- gitcode.com/cann/docs docs/zh/troubleshooting/use_msaicerr_ai_core_err.md:33 @3eee588 (2026-08-28; https://gitcode.com/cann/docs/blob/master/docs/zh/troubleshooting/use_msaicerr_ai_core_err.md#L33)
+
+Distilled from: tools-and-tests:tt-docs-msaicerr-flags-unpaired-set-flag-wait-flag

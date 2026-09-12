@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+int32_t rowStart = 0, rowEnd = 0;                 // do NOT return early
+if (blockIdx < rowBinNum) { rowStart = binEdge[blockIdx]; rowEnd = binEdge[blockIdx + 1]; }
+asc_vf_call<Compute>(dim3{threads}, /*...*/ rowStart, rowEnd);
+// inside Compute: if (rowEnd - rowStart <= 0) return;
+```
+
+Evidence:
+- gitcode.com/cann/ops-sparse sparse/spmm/arch35/spmm_kernel.cpp:325-365 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/spmm/arch35/spmm_kernel.cpp)
+- gitcode.com/cann/ops-sparse sparse/sddmm/arch35/sddmm_kernel.cpp:195-200 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/sddmm/arch35/sddmm_kernel.cpp)
+- gitcode.com/cann/ops-sparse 5d9f15f (2026-06-10; https://gitcode.com/cann/ops-sparse/commit/5d9f15f)
+
+Distilled from: more-operator-libraries:sparse-arch35-asc-vf-call-must-be-reached-by-every-core

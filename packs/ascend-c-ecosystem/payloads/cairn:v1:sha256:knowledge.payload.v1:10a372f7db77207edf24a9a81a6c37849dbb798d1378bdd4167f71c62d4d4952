@@ -1,0 +1,9 @@
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/memory_vector_compute/SIMD_compute/high_dim_split.md (2026-08-18; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/memory_vector_compute/SIMD_compute/high_dim_split.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/memory_vector_compute/SIMD_compute/mask.md:27-36 (2026-08-25; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/memory_vector_compute/SIMD_compute/mask.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/operator_practice/simd_operator_impl/vector_programming/unaligned_scenario.md (2026-08-18; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/operator_practice/simd_operator_impl/vector_programming/unaligned_scenario.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/operator_practice/typical_operator_cases/simd_operator_impl/add_vector_operator/intermediate_optimization.md:21-45 (2026-08-18; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/operator_practice/typical_operator_cases/simd_operator_impl/add_vector_operator/intermediate_optimization.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/operator_practice/simd_operator_optimization/vector_compute/vector_counter_mode.md (2026-08-17; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/operator_practice/simd_operator_optimization/vector_compute/vector_counter_mode.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/operator_practice/simd_operator_optimization/vector_compute/mask_reuse_optimization.md (2026-08-17; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/operator_practice/simd_operator_optimization/vector_compute/mask_reuse_optimization.md)
+
+Distilled from: api-and-templates:vec-when-to-use-level0, api-and-templates:vec-counter-mode-and-mask-reuse-perf

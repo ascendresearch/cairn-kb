@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+numBlocks = aivCoreNum;                          // not CeilDiv(n, 128)
+cols per block = ceil(n / numBlocks); threads walk rows of their columns (coalesced)
+```
+
+Why: Extra blocks queue for a core with fixed scheduling overhead, too few leave cores idle, and streaming data evicts hot lines from the shared data cache.
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/guide/operator_practice/simt_operator_optimization/memory_access/dcache_access.md (2026-08-17; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/operator_practice/simt_operator_optimization/memory_access/dcache_access.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/operator_practice/simd_simt_hybrid_optimization/execution_control/thread_block_config.md (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/operator_practice/simd_simt_hybrid_optimization/execution_control/thread_block_config.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-37-aclblasCgeru/CiptmiX/docs/design.md (2026-09-02; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-37-aclblasCgeru/CiptmiX/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-36-aclblasCgerc/wsnidie1/docs/design.md (2026-09-11; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-36-aclblasCgerc/wsnidie1/docs/design.md)
+
+Distilled from: api-and-templates:apitpl-arch35-simt-cache-hints-and-grid-sizing, competitions:comp-950-simt-too-few-blocks-rank1

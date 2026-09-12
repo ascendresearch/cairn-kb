@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+if (realM == 0) {
+    return;   // no rows produced: skip the epilogue's waits entirely, on every core alike
+}
+```
+
+Evidence:
+- gitcode.com/cann/catlass .agents/skills/catlass-ascend950-migration/references/09-hazards.md (2026-08-07; https://gitcode.com/cann/catlass/blob/59754de8679d5562a9645ff779811cd96af33cc7/.agents/skills/catlass-ascend950-migration/references/09-hazards.md)
+- gitcode.com/cann/catlass .agents/skills/catlass-ascend950-migration/references/08-l0c-to-ub-rewrite.md (2026-08-07; https://gitcode.com/cann/catlass/blob/59754de8679d5562a9645ff779811cd96af33cc7/.agents/skills/catlass-ascend950-migration/references/08-l0c-to-ub-rewrite.md)
+- gitcode.com/cann/ops-transformer 8be8a65d80debbe00c5b726cba9f54440f068670 (2026-04-28; https://gitcode.com/cann/ops-transformer/commit/8be8a65d80debbe00c5b726cba9f54440f068670)
+- gitcode.com/cann/ops-transformer 41620dda9922d82d26938309edca8f1fc6e7de28 (2026-08-25; https://gitcode.com/cann/ops-transformer/commit/41620dda9922d82d26938309edca8f1fc6e7de28)
+- gitcode.com/cann/ops-transformer 171ef6977726e599dd030e38fdd3fe2b765375eb (2026-06-16; https://gitcode.com/cann/ops-transformer/commit/171ef6977726e599dd030e38fdd3fe2b765375eb)
+
+Distilled from: vendor-agent-skills:vas-zero-work-five-questions, ops-transformer:ot-moe-empty-workload-hang

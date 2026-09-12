@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+for case in cases:
+    time.sleep(0.3)                  # let clocks recover
+    t = time_kernel(case, window_ms=(20, 40))
+```
+
+Why: Later points of a sweep run at a lower clock than earlier ones.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-10-矩阵乘系列算子开发/Euler_teng/docs/design.md (2026-08-28; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-10-矩阵乘系列算子开发/Euler_teng/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions a02c4da (2026-08-28; https://gitcode.com/cann/cann-ops-competitions/commit/a02c4da)
+
+Distilled from: competitions:comp-fact-sustained-load-dvfs-downclock-timing-protocol

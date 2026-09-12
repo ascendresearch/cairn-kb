@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+float amax = rowMax.GetValue(0);
+dynamicScale = 127.0f / (amax + 1e-12f);      // or: amax == 0 ? 0 scale, write zeros
+```
+
+Evidence:
+- github.com/sgl-project/sgl-kernel-npu PR #34 review comment on csrc/deepep/ops/op_kernel/cam_moe_dispatch_normal.h (2025-08-18; https://github.com/sgl-project/sgl-kernel-npu/pull/34#discussion_r2281796724)
+- github.com/sgl-project/sgl-kernel-npu csrc/deepep/ops/op_kernel/cam_moe_dispatch_normal.h (https://github.com/sgl-project/sgl-kernel-npu/blob/HEAD/csrc/deepep/ops/op_kernel/cam_moe_dispatch_normal.h)
+- github.com/sgl-project/sgl-kernel-npu csrc/deepep/ops/op_kernel/moe_distribute_dispatch_v2.h (https://github.com/sgl-project/sgl-kernel-npu/blob/HEAD/csrc/deepep/ops/op_kernel/moe_distribute_dispatch_v2.h)
+
+Distilled from: discussions-model-and-community:dynamic-quant-scale-divides-by-row-absmax-fix-applied-to-one-of-five-kernels

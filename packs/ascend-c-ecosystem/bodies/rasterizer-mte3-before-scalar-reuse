@@ -1,0 +1,4 @@
+Evidence:
+- cann/ops-cv 9fc5f1565e134b0e4ebb3cff9c9e60a170ba485e (2026-03-26; https://gitcode.com/cann/ops-cv/commit/9fc5f1565e134b0e4ebb3cff9c9e60a170ba485e)
+
+Distilled from: ops-math-cv:rasterizer-mte3-before-scalar-reuse

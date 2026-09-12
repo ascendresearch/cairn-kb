@@ -1,0 +1,12 @@
+Pattern:
+
+```cpp
+__ubuf__ float* in = (__ubuf__ float*)xLocal.GetPhyAddr();   // keep the address space
+uint32_t rem = n;
+Reg::MaskReg m = Reg::UpdateMask<float>(rem);                  // mutable, not const
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-blaze-best-practice/references/troubleshooting/compile-troubleshooting.md@a22f1523 (2026-08-04; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-blaze-best-practice/references/troubleshooting/compile-troubleshooting.md)
+
+Distilled from: cannbot-skills:cbs-a5-reg-compile-boundaries-mask-and-address-space

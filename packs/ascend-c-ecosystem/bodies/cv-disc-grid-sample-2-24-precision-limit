@@ -1,0 +1,7 @@
+Why: It is an architectural precision ceiling, not a kernel bug, and it is the right answer to 'why does my resampling operator lose accuracy on large images'. The second half is equally useful: on this platform a narrow shape whitelist can mean the general case silently goes to the AI CPU.
+
+Evidence:
+- gitcode.com/cann/ops-cv issue 571 (2026-06-27; https://gitcode.com/cann/ops-cv/issues/571)
+- gitcode.com/cann/ops-cv image/grid_sampler2_d (2026-06-27; https://gitcode.com/cann/ops-cv/tree/master/image/grid_sampler2_d)
+
+Distilled from: discussions-math-catlass:cv-disc-grid-sample-2-24-precision-limit

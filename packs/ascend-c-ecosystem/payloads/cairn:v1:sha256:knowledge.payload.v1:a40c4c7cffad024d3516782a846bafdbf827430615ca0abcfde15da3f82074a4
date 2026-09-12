@@ -1,0 +1,7 @@
+Why: The fusion removes one GM write and one GM read of the matmul result; the scalar fallback keeps unaligned segments correct at some cost.
+
+Evidence:
+- gitcode.com/cann/catlass merge_requests 836 (2026-07-08; https://gitcode.com/cann/catlass/merge_requests/836)
+- gitcode.com/cann/catlass issue 390 (2026-08-02; https://gitcode.com/cann/catlass/issues/390)
+
+Distilled from: discussions-math-catlass:catlass-disc-fused-epilogue-permute-measured

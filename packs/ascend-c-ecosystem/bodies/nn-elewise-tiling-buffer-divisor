@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+int64_t bytesPerElem = inBytes * 2 /*DB*/ + outBytes * 2 /*DB*/ + tmpCount * sizeof(float);
+int64_t tile = (ubBudget / bytesPerElem) / (32 / minBytes) * (32 / minBytes);   // 32 B multiple
+```
+
+Why: Expressing the budget over all live buffers makes the split one division and shrinks the tile automatically when a dtype needs more buffers.
+
+Evidence:
+- gitcode.com/cann/ops-nn activation/sigmoid/op_host/arch35/sigmoid_tiling_arch35.cpp (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/activation/sigmoid/op_host/arch35/sigmoid_tiling_arch35.cpp)
+- gitcode.com/cann/ops-nn activation/sigmoid/op_kernel/arch35/sigmoid_f32.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/activation/sigmoid/op_kernel/arch35/sigmoid_f32.h)
+- gitee.com/ascend/cann-ops src/math/cos/op_host/cos.cpp (2025-06-27; https://gitee.com/ascend/cann-ops/blob/master/src/math/cos/op_host/cos.cpp)
+- gitee.com/ascend/cann-ops src/math/cos/op_kernel/cos.cpp (2025-06-27; https://gitee.com/ascend/cann-ops/blob/master/src/math/cos/op_kernel/cos.cpp)
+- gitcode.com/cann/ops-transformer gmm/grouped_matmul/docs/GroupedMatmul算子设计介绍.md (2026-09-11; https://gitcode.com/cann/ops-transformer/blob/master/gmm/grouped_matmul/docs/GroupedMatmul算子设计介绍.md)
+
+Distilled from: ops-nn:nn-elewise-tiling-buffer-divisor, samples-and-community:cannops-ub-split-by-count-of-live-buffers, ops-transformer:ot-moe-gmm-quant-ub-budget

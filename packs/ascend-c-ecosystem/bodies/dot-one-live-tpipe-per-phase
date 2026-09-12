@@ -1,0 +1,12 @@
+Pattern:
+
+```cpp
+{ TPipe sortPipe; SortPhase(sortPipe); }        // destroyed here
+{ TPipe copyPipe; IndexCopyPhase(copyPipe); }
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer 3fd01bc25536 (2026-06-15; https://gitcode.com/cann/ops-transformer/commit/3fd01bc25536cb9fa61211b7b3ad2fac01959f20)
+- gitcode.com/cann/ops-transformer issue #3127 (2026-06-15; https://gitcode.com/cann/ops-transformer/issues/3127)
+
+Distilled from: discussions-ops-transformer:dot-one-live-tpipe-per-phase

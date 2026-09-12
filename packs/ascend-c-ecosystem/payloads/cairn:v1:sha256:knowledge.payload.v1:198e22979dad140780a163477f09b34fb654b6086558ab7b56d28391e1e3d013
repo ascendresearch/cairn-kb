@@ -1,0 +1,14 @@
+Why: The compiler can see scalar accesses to a local tensor and insert the flags around them; it does not reason about the asynchronous copy and vector queues the same way.
+
+Evidence:
+- cairn probe ascend-distill/probes/syncprobe scalarvec.asc (SV arms), 950PR card 2 (2026-09-12; SetValue loop into a TBuf, Abs, GetValue loop, no events: 0 wrong in 15 runs with the default build; with --cce-auto-sync=off wrong (up to 769 of 98,304); with S_V and V_S events and auto-sync off 0 wrong; one-element helper shape 0 wrong in 15 runs with and without events)
+- cairn probe ascend-distill/probes/syncprobe scalarmte.asc (SM arms), 950PR card 2 (2026-09-12; DataCopy in, GetValue, SetValue into a second buffer, DataCopy out, no events: 0 wrong in 15 runs with the default build; with --cce-auto-sync=off wrong (up to 7,546 of 98,304); with MTE2_S, S_MTE3, S_MTE2 and MTE3_S events 0 wrong)
+- cairn probe ascend-distill/probes/syncprobe probe.asc arms A-E, 950PR card 2, CANN 9.1.0-beta.1 build image (2026-09-12; A no sync, B auto-sync off, C auto-sync on, D PipeBarrier<PIPE_MTE2> only: wrong on nearly every element at n=4,096 and 98,304 and in 2 of 5 runs at n=256; E SetFlag/WaitFlag MTE2_V, V_MTE3, V_MTE2, MTE3_V: 0 wrong in 15 runs)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/key_features.md, automatic synchronisation table 3 (cce-auto-sync inserts S<->V, S<->MTE2, S<->MTE3 and V<->V, never MTE2->V or V->MTE3)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/key_features.md:5-10 (2026-08-21; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/key_features.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/key_features.md:73-80 (2026-08-21; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/key_features.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/key_features.md:129-176 (2026-08-21; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/key_features.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/key_features.md:97-109 (2026-08-21; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/key_features.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/key_features.md (2026-08-21; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/key_features.md)
+
+Distilled from: api-and-templates:sync-cce-auto-sync-coverage-gap, central:probe

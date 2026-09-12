@@ -1,0 +1,25 @@
+Pattern:
+
+```cpp
+export ASCEND_WORK_PATH=$HOME/aic_err_info                # plog + atrace
+export ASCEND_PROCESS_LOG_PATH=$HOME/aic_err_info/plog
+export NPU_COLLECT_PATH=$HOME/aic_err_info/                # exception dump + .o/.json
+./run_candidate                                            # reproduce once
+msnpureport -f && mv $HOME/ascend/report $HOME/aic_err_info/
+mv $HOME/aic_err_info $HOME/aic_err_info_ts
+cd $ASCEND_TOOLKIT_HOME/tools/msaicerr                     # never inside the -p dir
+python3 msaicerr.py -p $HOME/aic_err_info_ts -out $HOME/result
+python3 msaicerr.py -d <exception_info_file> -out ~/parsed  # dump -> .bin/.npy
+```
+
+Why: An incomplete fault directory, a second error in the logs or a wrong -out location each cost a wasted or hung run.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills tools/msaicerr-toolkit/SKILL.md@e3fdd2f4 (2026-08-21; https://gitcode.com/cann/cannbot-skills/blob/master/tools/msaicerr-toolkit/SKILL.md)
+- gitcode.com/cann/cannbot-skills tools/msaicerr-toolkit/references/dump-dtype-conversion.md@e3fdd2f4 (2026-08-21; https://gitcode.com/cann/cannbot-skills/blob/master/tools/msaicerr-toolkit/references/dump-dtype-conversion.md)
+- gitcode.com/cann/cannbot-skills tools/asys-toolkit/references/analyze-files.md@e3fdd2f4 (2026-08-21; https://gitcode.com/cann/cannbot-skills/blob/master/tools/asys-toolkit/references/analyze-files.md)
+- gitcode.com/cann/docs docs/zh/troubleshooting/use_msaicerr_ai_core_err.md:11-20 @3eee588 (2026-08-28; https://gitcode.com/cann/docs/blob/master/docs/zh/troubleshooting/use_msaicerr_ai_core_err.md#L11)
+- gitcode.com/cann/docs docs/zh/troubleshooting/collect_ai_core_error_info.md:29-120 @c083323 (2026-09-02; https://gitcode.com/cann/docs/blob/master/docs/zh/troubleshooting/collect_ai_core_error_info.md#L29)
+- gitcode.com/cann/docs docs/zh/troubleshooting/single_operator_run_error.md:84-91 @3eee588 (2026-08-28; https://gitcode.com/cann/docs/blob/master/docs/zh/troubleshooting/single_operator_run_error.md#L84)
+
+Distilled from: cannbot-skills:cbs-msaicerr-and-asys-usage-limits, tools-and-tests:tt-docs-msaicerr-invocation-and-inputs

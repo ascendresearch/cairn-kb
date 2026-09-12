@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+if (ShouldEnableCountingSortByShape() && EstimateCountingSortFullLoadUB() <= ubSize) key = COUNTSORT_FULLLOAD;
+else if (countingSortApplicable)  key = COUNTSORT_CHUNKED;
+else                              key = SORT_ONECORE_OR_MULTICORE;
+// kernel: count -> SyncAll -> prefix offsets -> gather
+```
+
+Why: A histogram over E keys needs one pass and E counters per core; a comparison sort pays log N passes however few distinct keys exist.
+
+Evidence:
+- gitcode.com/cann/ops-transformer 42809920736b9228570f685f1185141b236ff5fd (2026-06-25; https://gitcode.com/cann/ops-transformer/commit/42809920736b9228570f685f1185141b236ff5fd)
+- gitcode.com/cann/ops-transformer moe/moe_init_routing_v3/op_kernel/arch35/moe_v3_counting_sort_full_load_unquantized.h (2026-09-11; https://gitcode.com/cann/ops-transformer/blob/master/moe/moe_init_routing_v3/op_kernel/arch35/moe_v3_counting_sort_full_load_unquantized.h)
+
+Distilled from: ops-transformer:ot-moe-counting-sort-route

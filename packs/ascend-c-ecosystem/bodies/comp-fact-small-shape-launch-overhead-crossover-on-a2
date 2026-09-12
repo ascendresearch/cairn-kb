@@ -1,0 +1,7 @@
+Why: A constant overhead independent of kernel efficiency dominates small shapes.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/05-15-Arange/forge/docs/design.md (2026-06-04; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/05-15-Arange/forge/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/05-7-SyncBatchNormGatherStats/xiao--hai/docs/design_docs_SyncBatchNormGatherStats.md (2026-08-19; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/05-7-SyncBatchNormGatherStats/xiao--hai/docs/design_docs_SyncBatchNormGatherStats.md)
+
+Distilled from: competitions:comp-fact-small-shape-launch-overhead-crossover-on-a2

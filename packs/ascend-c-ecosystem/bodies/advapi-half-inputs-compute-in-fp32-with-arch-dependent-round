@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+Cast(tmpF32, srcHalf, RoundMode::CAST_NONE, n);   // widen
+/* reduce / exp / normalise in float */
+Cast(dstHalf, tmpF32, RoundMode::CAST_ROUND, n);  // narrow (the dav-c220 softmax choice)
+```
+
+Why: fp16 has 10 mantissa bits; row sums of thousands of terms or a variance need fp32 accumulation.
+
+Evidence:
+- gitee.com/ascend/ascendc-api-adv impl/activation/softmax/membase/v220/softmax_common_impl.h:23 (2025-02-25; https://gitee.com/ascend/ascendc-api-adv/blob/master/impl/activation/softmax/membase/v220/softmax_common_impl.h)
+- gitee.com/ascend/ascendc-api-adv impl/activation/softmax/membase/v200/softmax_common_impl.h:21 (2025-02-25; https://gitee.com/ascend/ascendc-api-adv/blob/master/impl/activation/softmax/membase/v200/softmax_common_impl.h)
+- gitee.com/ascend/ascendc-api-adv impl/normalization/layernorm/layernorm_common_impl.h:33-60 (2025-10-16; https://gitee.com/ascend/ascendc-api-adv/blob/master/impl/normalization/layernorm/layernorm_common_impl.h)
+- gitcode.com/cann/asc-devkit impl/adv_api/detail/activation/softmax/regbase/3510/softmax_impl.h:339-420 (2026-08-28; https://gitcode.com/cann/asc-devkit/blob/master/impl/adv_api/detail/activation/softmax/regbase/3510/softmax_impl.h)
+
+Distilled from: api-and-templates:advapi-half-inputs-compute-in-fp32-with-arch-dependent-round

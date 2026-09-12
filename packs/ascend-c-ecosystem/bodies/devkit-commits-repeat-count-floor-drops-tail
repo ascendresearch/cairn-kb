@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+constexpr uint32_t PER_BLK = 32 / sizeof(T), PER_REP = 8 * PER_BLK;
+uint32_t reps = (count + PER_REP - 1) / PER_REP;   // ceil, not count / PER_REP
+// the mask (or counter mode) trims the partial last repeat
+```
+
+Why: Integer division discards the partial repeat, and aligned test shapes never have one.
+
+Evidence:
+- gitcode.com/cann/asc-devkit 14640e7e26e3b09c9772659fd2604baa8db444a1 (2026-08-18; https://gitcode.com/cann/asc-devkit/commit/14640e7e26e3b09c9772659fd2604baa8db444a1)
+- gitee.com/ascend/ascendc-api-adv c3bf98b1a6ed4f7a94d96845fa454c056a0fba56 (2024-10-10; https://gitee.com/ascend/ascendc-api-adv/commit/c3bf98b1a6ed4f7a94d96845fa454c056a0fba56)
+- gitee.com/ascend/ascendc-api-adv 4bf20f05690e997c79d3a23b8e45a51b9a5bbe30 (2024-11-11; https://gitee.com/ascend/ascendc-api-adv/commit/4bf20f05690e997c79d3a23b8e45a51b9a5bbe30)
+- gitee.com/ascend/ascendc-api-adv e17afe4f584358132390a013c200021f9d37c37e (2025-10-27; https://gitee.com/ascend/ascendc-api-adv/commit/e17afe4f584358132390a013c200021f9d37c37e)
+
+Distilled from: api-and-templates:devkit-commits-repeat-count-floor-drops-tail

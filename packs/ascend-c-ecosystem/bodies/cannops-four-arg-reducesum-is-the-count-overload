@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+// wrong: 4th argument is an element COUNT, not a repeat count
+AscendCUtils::SetMask<float>(elementNumPerRep);
+ReduceSum(src, src, src, repeatTimes);
+uint64_t acc = GetAccVal();
+// kept
+ReduceSum(src, src, src, count);
+value = src.GetValue(0);                  // needs a V_S event unless auto-sync covers it
+```
+
+Why: The meaning of the fourth argument depends on which overload resolves, and both compile.
+
+Evidence:
+- gitee.com/ascend/cann-ops c8fc233a21930ea5fad04d4e0f1ad15314519015 (2025-09-01; https://gitee.com/ascend/cann-ops/commit/c8fc233a21930ea5fad04d4e0f1ad15314519015)
+- gitee.com/ascend/cann-ops fbf47325554283912b5febe16d133f58db127bfd (2025-09-05; https://gitee.com/ascend/cann-ops/commit/fbf47325554283912b5febe16d133f58db127bfd)
+- gitcode.com/cann/asc-devkit include/basic_api/kernel_operator_vec_reduce_intf.h@639b2b5c1031 (2026-09-12; https://gitcode.com/cann/asc-devkit/blob/639b2b5c1031188107d23d785d52b935f1b4f13b/include/basic_api/kernel_operator_vec_reduce_intf.h)
+
+Distilled from: samples-and-community:cannops-four-arg-reducesum-is-the-count-overload

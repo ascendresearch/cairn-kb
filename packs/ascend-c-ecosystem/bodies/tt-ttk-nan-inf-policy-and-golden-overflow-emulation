@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+dr = dtype_range(out_dtype)
+if overflow_mode == 0: clip(golden, dr[0], dr[1], out=golden)   # saturation
+else: golden[golden < dr[0]] = -inf; golden[golden > dr[1]] = inf  # INF/NAN mode
+```
+
+Evidence:
+- gitcode.com/cann/ops-test-kit ttk/core_modules/comparison/mix_tolerance.py:L44-64 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/core_modules/comparison/mix_tolerance.py)
+- gitcode.com/cann/ops-test-kit ttk/core_modules/comparison/binary_equal.py:L96-110 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/core_modules/comparison/binary_equal.py)
+- gitcode.com/cann/ops-test-kit ttk/core_modules/npu/op/output_generation.py:L408-413 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/core_modules/npu/op/output_generation.py)
+- gitcode.com/cann/ops-test-kit ttk/utilities/classes.py:L205-213 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/utilities/classes.py)
+
+Distilled from: tools-and-tests:tt-ttk-nan-inf-policy-and-golden-overflow-emulation

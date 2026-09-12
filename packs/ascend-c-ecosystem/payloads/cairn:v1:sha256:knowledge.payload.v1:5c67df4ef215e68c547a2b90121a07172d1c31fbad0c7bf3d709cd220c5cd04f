@@ -1,0 +1,15 @@
+Why: It is the frame in which the vendor's engineers call a kernel fast: relative to a baseline or a roofline, under a fixed protocol.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/docs/202607/AsinGrad_task_doc.md (2026-07-21; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/docs/202607/AsinGrad_task_doc.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/docs/202608/aclblasCsyrk_Atlas950PR_task_doc.md (2026-08-04; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/docs/202608/aclblasCsyrk_Atlas950PR_task_doc.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-13-aclsparseSpMM-950/Gaomuer/docs/design.md (2026-08-26; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-13-aclsparseSpMM-950/Gaomuer/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-5-huber_loss/2403_87936996/docs/design.md (2026-08-19; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-5-huber_loss/2403_87936996/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 0cb5265 (2026-09-08; https://gitcode.com/cann/cann-ops-competitions/commit/0cb5265)
+- gitcode.com/cann/ops-gnn 4fbfabd (2026-08-22; https://gitcode.com/cann/ops-gnn/commit/4fbfabd)
+- gitcode.com/cann/ops-gnn 3729711 (2026-08-17; https://gitcode.com/cann/ops-gnn/commit/3729711)
+- gitcode.com/cann/ops-gnn 0152d80 (2026-08-17; https://gitcode.com/cann/ops-gnn/commit/0152d80)
+- gitcode.com/cann/ops-sparse dabad36 (2026-09-08; https://gitcode.com/cann/ops-sparse/commit/dabad36)
+- gitcode.com/cann/ops-solver 53970be (2026-09-08; https://gitcode.com/cann/ops-solver/commit/53970be)
+
+Distilled from: competitions:comp-judging-community-task-performance-gates, more-operator-libraries:mol-community-operator-acceptance-gates-vs-a100

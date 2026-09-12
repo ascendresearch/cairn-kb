@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+set_ctrl(sbitset0(get_ctrl(), 60));   // global saturation override off
+__VEC_SCOPE__ {
+  Cast<int16_t, int32_t, castTraitNoSat>(v16, v32, mask);   // SatMode::NO_SAT truncation
+}
+set_ctrl(sbitset1(get_ctrl(), 60));   // kernel assumes the default was 1
+```
+
+Why: A global control bit can silently override an instruction-level option that the source appears to set.
+
+Evidence:
+- gitcode.com/cann/ops-rand src/stateless_random_uniform_v2/arch35/stateless_random_uniform_v2.h:262-376 (2026-08-18; https://gitcode.com/cann/ops-rand/blob/master/src/stateless_random_uniform_v2/arch35/stateless_random_uniform_v2.h)
+- gitcode.com/cann/asc-devkit examples/01_simd_cpp_api/03_basic_api/09_utils/ctrl_spr/README.md:5-40 (2026-09-12; https://gitcode.com/cann/asc-devkit/blob/master/examples/01_simd_cpp_api/03_basic_api/09_utils/ctrl_spr/README.md)
+
+Distilled from: more-operator-libraries:rand-ctrl60-bracket-for-per-instruction-nosat-cast

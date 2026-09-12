@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+#if __NPU_ARCH__ == 3510
+  if constexpr (IsSplitVectorPipe<pipe>() || pipe == PIPE_ALL) { if ASCEND_IS_AIV { pipe_barrier(pipe); } }
+  if constexpr (IsSplitCubePipe<pipe>()  || pipe == PIPE_ALL) { if ASCEND_IS_AIC { pipe_barrier(pipe); } }
+#endif
+// IsSplitCubePipe on 3510: S, MTE1, MTE2, FIX, M (no MTE3)
+```
+
+Evidence:
+- gitcode.com/cann/asc-tools cpudebug/utils/kernel_event.h:150-240 (2026-06-26; https://gitcode.com/cann/asc-tools/blob/master/cpudebug/utils/kernel_event.h)
+
+Distilled from: tools-and-tests:tt-asctools-3510-pipes-split-by-core-type

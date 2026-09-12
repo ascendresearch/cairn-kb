@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+extern "C" __global__ __aicore__ void k(GM_ADDR x, GM_ADDR y, GM_ADDR ws, GM_ADDR tiling) {
+  KERNEL_TASK_TYPE_DEFAULT(KERNEL_TYPE_AIV_ONLY);   // or wrap the body:
+  if ASCEND_IS_AIV {                               // macro form, no parentheses
+    Op op; op.Init(x, y, tiling); op.Process();
+  }
+}
+```
+
+Why: A mixed kernel is scheduled on both core types, so unguarded code runs twice per block.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/collaborative-agent-kernel-evolution/skills/ascendc-op-debug/hypotheses/H20_aicore_aiv_guard_missing.md@3f9bcb4f (2026-07-21; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/collaborative-agent-kernel-evolution/skills/ascendc-op-debug/hypotheses/H20_aicore_aiv_guard_missing.md)
+- gitee.com/ascend/ascendc-api-adv atvc/docs/02_developer_guide.md:219-231 (2025-10-17; https://gitee.com/ascend/ascendc-api-adv/blob/master/atvc/docs/02_developer_guide.md)
+- gitee.com/ascend/ascendc-api-adv examples/normalization/layernorm/kernel_launch_method_by_direct/layernorm_custom.cpp (2025-02-13; https://gitee.com/ascend/ascendc-api-adv/blob/master/examples/normalization/layernorm/kernel_launch_method_by_direct/layernorm_custom.cpp)
+- gitee.com/ascend/ascendc-api-adv impl/index/arithprogression/arithprogression_common_impl.h:50-55 (2025-08-25; https://gitee.com/ascend/ascendc-api-adv/blob/master/impl/index/arithprogression/arithprogression_common_impl.h)
+
+Distilled from: cannbot-skills:cbs-duplicated-rows-missing-aiv-guard, api-and-templates:advapi-vector-kernel-guard-against-aic

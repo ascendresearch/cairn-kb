@@ -1,0 +1,7 @@
+Why: Fusion saves launches and GM round trips but can fix a poor internal schedule or an incompatible workspace layout in place.
+
+Evidence:
+- gitcode.com/cann/ops-transformer 554d07d88e (2026-09-07; https://gitcode.com/cann/ops-transformer/commit/554d07d88e3cca8740ba77dba4331ec6852f5278)
+- gitcode.com/cann/ops-transformer f6048ae036 (2026-09-08; https://gitcode.com/cann/ops-transformer/commit/f6048ae0365d88cb6d35a34ee78bb125b7c9be40)
+
+Distilled from: ops-transformer:ot-case-fusion-vs-decomposition-shape-dependent

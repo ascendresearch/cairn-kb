@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+if ASCEND_IS_AIC {
+    CrossCoreWaitFlag<4, PIPE_S>(15);
+    auto src = reinterpret_cast<__ssbuf__ uint32_t *>(0);
+    auto dst = reinterpret_cast<uint32_t *>(&sharedParams);
+    for (int i = 0; i < sizeof(sharedParams) / 4; ++i) dst[i] = src[i];
+}
+// AIV sub-block 0: write sharedParams to ssbuf, then CrossCoreSetFlag<4, PIPE_S>(15)
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer attention/flash_attention_score/op_kernel/arch35/flash_attention_noquant_kernel_base.h (2026-09-11; https://gitcode.com/cann/ops-transformer/blob/master/attention/flash_attention_score/op_kernel/arch35/flash_attention_noquant_kernel_base.h)
+- gitcode.com/cann/ops-transformer c5d66fbf83 (2026-05-25; https://gitcode.com/cann/ops-transformer/commit/c5d66fbf8373e53c4fc05cd42e376b7796b9af5a)
+
+Distilled from: ops-transformer:ot-attn-case-aic-thread-hand-off-ssbuf

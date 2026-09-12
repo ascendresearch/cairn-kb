@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+if (length == 0) return;
+uint64_t begin = AlignDown(src, CACHE_LINE);
+uint64_t end   = AlignDown(src + length - 1, CACHE_LINE);
+for (uint64_t a = begin; a <= end; a += CACHE_LINE) dcci((__gm__ void*)a, SINGLE_CACHE_LINE);
+```
+
+Evidence:
+- sgl-project/sgl-kernel-npu aa95bb9 (2026-08-28; https://github.com/sgl-project/sgl-kernel-npu/commit/aa95bb9)
+
+Distilled from: model-adaptation:cache-line-writeback-end-address-off-by-one

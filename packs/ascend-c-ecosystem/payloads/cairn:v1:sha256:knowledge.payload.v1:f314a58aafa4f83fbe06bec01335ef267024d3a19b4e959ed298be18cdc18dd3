@@ -1,0 +1,6 @@
+Evidence:
+- gitcode.com/cann/ops-cv merge_requests 1197 (2026-07-29; https://gitcode.com/cann/ops-cv/merge_requests/1197)
+- gitcode.com/cann/ops-cv objdetect/iou3d/op_kernel/arch35/iou3d.h (2026-07-29; https://gitcode.com/cann/ops-cv/blob/master/objdetect/iou3d/op_kernel/arch35/iou3d.h)
+- cann/ops-cv bf86c5dab8bdae898883ae70c1f23840fd2767c1 (2026-08-05; https://gitcode.com/cann/ops-cv/commit/bf86c5dab8bdae898883ae70c1f23840fd2767c1)
+
+Distilled from: discussions-math-catlass:cv-disc-float-operation-order-is-part-of-the-reference, ops-math-cv:match-reference-operation-order-for-geometry

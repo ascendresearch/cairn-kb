@@ -1,0 +1,12 @@
+Pattern:
+
+```cpp
+// before: Interleave(buf, buf, ...);   // in place: unsupported
+Reg::LoadAlign(r0, src0); Reg::LoadAlign(r1, src1);
+Reg::StoreAlign<uint8_t, Reg::StoreDist::DIST_INTLV_B8>(dst, r0, r1, mask);   // dst != src
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn cb4499dd74ec3ec5fe65b292cca5a31fe8d9c243 (2026-06-27; https://gitcode.com/cann/ops-nn/commit/cb4499dd74ec3ec5fe65b292cca5a31fe8d9c243)
+
+Distilled from: ops-nn:nn-a35-interleave-src-dst-same-address

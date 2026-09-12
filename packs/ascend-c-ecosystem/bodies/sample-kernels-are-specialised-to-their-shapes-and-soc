@@ -1,0 +1,11 @@
+Why: The kernel's generality ends where its tiling's does.
+
+Evidence:
+- gitee.com/ascend/samples issue ICJNRO (2025-07-03; https://gitee.com/ascend/samples/issues/ICJNRO)
+- gitee.com/ascend/samples issue I94UHB (2024-02-29; https://gitee.com/ascend/samples/issues/I94UHB)
+- gitee.com/ascend/samples issue ICG72E (2025-06-18; https://gitee.com/ascend/samples/issues/ICG72E)
+- gitee.com/ascend/samples issue IADF5W (2024-07-16; https://gitee.com/ascend/samples/issues/IADF5W)
+- gitee.com/ascend/samples issue I9FPPV (2024-04-11; https://gitee.com/ascend/samples/issues/I9FPPV)
+- gitee.com/ascend/samples operator/ascendc/0_introduction/12_matmulleakyrelu_frameworklaunch/MatmulLeakyReluCustom/op_kernel/matmul_leakyrelu_custom.cpp (https://gitee.com/ascend/samples/blob/HEAD/operator/ascendc/0_introduction/12_matmulleakyrelu_frameworklaunch/MatmulLeakyReluCustom/op_kernel/matmul_leakyrelu_custom.cpp)
+
+Distilled from: discussions-model-and-community:sample-kernels-are-specialised-to-their-shapes-and-soc

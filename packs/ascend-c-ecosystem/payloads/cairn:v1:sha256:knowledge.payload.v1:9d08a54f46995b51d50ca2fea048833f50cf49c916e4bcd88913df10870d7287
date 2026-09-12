@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+CopyGM2L1Concat(bL1, gmB_left, gmB_right);   // [K, N/2] | [K, N/2] -> [K, N] in L1
+CopyGM2L1Concat(scaleBL1, sB_left, sB_right);
+Mmad(l0c, aL0, bL0);                          // one pass over A
+Fixpipe(ubTile, l0c);                         // one L0C -> UB
+swiglu(ubTile[0:N/2], ubTile[N/2:N]) -> quant -> GM
+```
+
+Why: A single MMAD reads A from L0 once and halves the Fixpipe round trips.
+
+Evidence:
+- gitcode.com/cann/ops-tensor 6184ed7 (2026-08-05; https://gitcode.com/cann/ops-tensor/commit/6184ed7c6149cb064801ce6ed6cfd87b7eaf3e94)
+
+Distilled from: more-operator-libraries:tensor-swiglu-concat-n-one-mmad

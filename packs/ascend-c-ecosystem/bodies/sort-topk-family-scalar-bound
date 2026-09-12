@@ -1,0 +1,6 @@
+Evidence:
+- ascend-factory kb/t3/cases.jsonl#vendor-skill-review-101 (2026-07-12; file:///data/projects/ascend-factory/kb/t3/cases.jsonl)
+- ascend-factory skills/profile-and-attribute.md (2026-07-12; file:///data/projects/ascend-factory/skills/profile-and-attribute.md)
+- ascend-factory kb/vendor_audit.jsonl#ascendc-performance-best-practices (2026-07-12; file:///data/projects/ascend-factory/kb/vendor_audit.jsonl)
+
+Distilled from: ascend-factory:sort-topk-family-scalar-bound

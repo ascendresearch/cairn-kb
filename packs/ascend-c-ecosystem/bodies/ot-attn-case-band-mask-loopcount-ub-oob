@@ -1,0 +1,12 @@
+Pattern:
+
+```cpp
+uint16_t loopCount = (half + rowsPerLoop - 1) / rowsPerLoop * timesPerLoop;   // not (half + 1) / rowsPerLoop
+```
+
+Why: Adding one approximates a ceiling only when the count is not a multiple.
+
+Evidence:
+- gitcode.com/cann/ops-transformer 9d430d28be (2026-07-25; https://gitcode.com/cann/ops-transformer/commit/9d430d28be90bf785b0c67862a102e9028e332aa)
+
+Distilled from: ops-transformer:ot-attn-case-band-mask-loopcount-ub-oob

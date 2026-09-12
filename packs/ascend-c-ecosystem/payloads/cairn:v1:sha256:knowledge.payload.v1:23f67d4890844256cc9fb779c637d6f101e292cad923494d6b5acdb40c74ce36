@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+n = int(count_out[0])
+assert n == golden_count          # the count is compared exactly
+compare(out[:n], golden[:n])       # the undefined tail is excluded
+```
+
+Why: The tail beyond the count is never written, so any value there is noise; the valid length is itself an output.
+
+Evidence:
+- gitcode.com/cann/ops-test-kit ttk/core_modules/comparison/custom.py:L53-91 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/core_modules/comparison/custom.py)
+- gitcode.com/cann/ops-test-kit 66c6491081d213edcb75220f57535ee652e7cc95 (2026-09-01; https://gitcode.com/cann/ops-test-kit/commit/66c6491081d213edcb75220f57535ee652e7cc95)
+- gitcode.com/cann/ops-test-kit 9495b51a1f99b3330a829f1de71290f6cc138804 (2026-07-28; https://gitcode.com/cann/ops-test-kit/commit/9495b51a1f99b3330a829f1de71290f6cc138804)
+
+Distilled from: tools-and-tests:tt-ttk-data-dependent-output-length-needs-valid-prefix

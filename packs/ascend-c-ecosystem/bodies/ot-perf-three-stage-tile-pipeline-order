@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+CopyIn(cur);
+while (cur.Valid()) {
+  Tile next = NextTile(cur);
+  Compute(cur);                    // DeQue in, issue VF, EnQue out; do not wait
+  if (next.Valid()) CopyIn(next);  // overlaps the running VF
+  if (pend.Valid()) CopyOut(pend); // its VF finished long ago
+  pend = cur; cur = next;
+}
+if (pend.Valid()) CopyOut(pend);
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer a2ee2d9280 (2026-08-18; https://gitcode.com/cann/ops-transformer/commit/a2ee2d92804d6d04fcc64e748628000539ab1464)
+- gitcode.com/cann/ops-transformer posembedding/und_gen_qkv_rms_norm_rope_cache/op_kernel/arch35/und_gen_qkv_rms_norm_rope_cache_regbase.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/posembedding/und_gen_qkv_rms_norm_rope_cache/op_kernel/arch35/und_gen_qkv_rms_norm_rope_cache_regbase.h)
+- gitcode.com/cann/ops-transformer 7a67facea6 (2026-03-25; https://gitcode.com/cann/ops-transformer/commit/7a67facea6cc8d4d26104db0757643e43e3b9f2c)
+
+Distilled from: ops-transformer:ot-perf-three-stage-tile-pipeline-order, ops-transformer:ot-perf-algebra-and-copy-order-in-main-loop

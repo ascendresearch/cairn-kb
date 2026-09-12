@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+// count in int8 units: two int4 per byte, so the int4 count must be even
+DataCopy<int8_t>(dstInt8, srcInt8, int4Count / 2);
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer 74ec079f8a63 (2026-05-27; https://gitcode.com/cann/ops-transformer/commit/74ec079f8a639db28a48672b6160739b82abfbfa)
+- gitcode.com/cann/ops-transformer issue #2179 (2026-04-29; https://gitcode.com/cann/ops-transformer/issues/2179)
+- gitcode.com/cann/ops-transformer attention/incre_flash_attention/op_kernel/arch22/incre_flash_attention_preload_dd.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/attention/incre_flash_attention/op_kernel/arch22/incre_flash_attention_preload_dd.h)
+
+Distilled from: discussions-ops-transformer:dot-int4-copied-as-int8-needs-even-count

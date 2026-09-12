@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+bw_read : TQue<VECIN,1>               -> CopyIn, DeQue, FreeTensor   (bytes / t)
+bw_rw   : TQueBind<VECIN,VECOUT,1>    -> CopyIn, CopyOut             (2*bytes / t)
+bw_rcw  : TQue<VECIN,1>+TQue<VECOUT,1> -> CopyIn, Abs, CopyOut        (2*bytes / t)
+```
+
+Why: Each rule exists because breaking it produces a plausible wrong ceiling.
+
+Evidence:
+- gitcode.com/cann/cann-samples merge_requests 359 (2026-07-27; https://gitcode.com/cann/cann-samples/merge_requests/359)
+- gitcode.com/cann/cann-samples issue 230 (2026-07-27; https://gitcode.com/cann/cann-samples/issues/230)
+- gitcode.com/cann/cann-samples Samples/1_Features/hardware_features/mem_bandwidth (2026-07-27; https://gitcode.com/cann/cann-samples/tree/master/Samples/1_Features/hardware_features/mem_bandwidth)
+- gitcode.com/cann/cann-samples Samples/1_Features/hardware_features/mem_bandwidth/README.md@5aec096edb (2026-07-27; https://gitcode.com/cann/cann-samples/blob/master/Samples/1_Features/hardware_features/mem_bandwidth/README.md)
+- ascend-factory docs/IO_PERF_MODEL_950PR.md#4.5 (2026-07-11; file:///data/projects/ascend-factory/docs/IO_PERF_MODEL_950PR.md)
+
+Distilled from: ascend-factory:l2-residency-fakes-hbm-bandwidth, discussions-math-catlass:samples-disc-memory-bandwidth-benchmark-method, samples-and-community:cannsamples-bandwidth-measurement-method

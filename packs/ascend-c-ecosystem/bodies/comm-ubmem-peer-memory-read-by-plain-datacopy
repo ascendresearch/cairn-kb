@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+for (off = 0; off < n; off += TILE) {
+    DataCopy(ub, peerGm[off], cnt);
+    SetFlag<HardEvent::MTE2_MTE3>(EVENT_ID0); WaitFlag<HardEvent::MTE2_MTE3>(EVENT_ID0);
+    DataCopy(localGm[off], ub, cnt);
+    SetFlag<HardEvent::MTE3_MTE2>(EVENT_ID0); WaitFlag<HardEvent::MTE3_MTE2>(EVENT_ID0);
+}
+```
+
+Evidence:
+- gitcode.com/cann/asc-comm examples/one_multi_path/ubmem_data_copy.asc:20-46 (2026-08-07; https://gitcode.com/cann/asc-comm/blob/master/examples/one_multi_path/ubmem_data_copy.asc)
+- gitcode.com/cann/asc-comm examples/one_multi_path/README.md (2026-08-29; https://gitcode.com/cann/asc-comm/blob/master/examples/one_multi_path/README.md)
+- gitcode.com/cann/asc-comm 56a3b6d (2026-09-06; https://gitcode.com/cann/asc-comm/commit/56a3b6df32f09681bfbbc17df0ad902554448615)
+
+Distilled from: more-operator-libraries:comm-ubmem-peer-memory-read-by-plain-datacopy

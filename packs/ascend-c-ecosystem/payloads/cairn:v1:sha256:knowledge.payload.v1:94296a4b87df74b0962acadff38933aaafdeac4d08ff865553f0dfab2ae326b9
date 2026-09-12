@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+rowsPerPass = min(rows, UB_BUDGET / bytesPerRowOfAllLiveBuffers);
+for (int64_t r0 = 0; r0 < myRows; r0 += rowsPerPass) {
+  int64_t n = min(rowsPerPass, myRows - r0);
+  CopyIn(r0, n); Compute(n); CopyOut(r0, n);
+}
+```
+
+Why: UB is fixed-size, so per-core work that scales with the input must be chunked by a UB-derived bound and the kernel must loop.
+
+Evidence:
+- gitcode.com/cann/ops-transformer 820dc7ed17c4fc53bf931bf6ee59405cd6009cdf (2026-07-07; https://gitcode.com/cann/ops-transformer/commit/820dc7ed17c4fc53bf931bf6ee59405cd6009cdf)
+- sgl-project/sgl-kernel-npu 4dfbd4c (2026-04-09; https://github.com/sgl-project/sgl-kernel-npu/commit/4dfbd4c)
+- gitee.com/ascend/samples issue IAI2LW (2024-08-06; https://gitee.com/ascend/samples/issues/IAI2LW)
+- gitee.com/ascend/samples issue IADF5W (2024-07-16; https://gitee.com/ascend/samples/issues/IADF5W)
+- gitee.com/ascend/samples issue IAEPM2 (2024-07-22; https://gitee.com/ascend/samples/issues/IAEPM2)
+- gitee.com/ascend/samples operator_contrib/LayerNormCustomSample/FrameworkLaunch/LayerNormCustom/op_host/layer_norm_custom.cpp (https://gitee.com/ascend/samples/blob/HEAD/operator_contrib/LayerNormCustomSample/FrameworkLaunch/LayerNormCustom/op_host/layer_norm_custom.cpp)
+
+Distilled from: ops-transformer:ot-moe-tiling-must-cap-rows-by-ub, model-adaptation:per-core-ub-grows-with-hidden-dim-tile-along-dim-on-host, discussions-model-and-community:initbuffer-exceed-limits-message-names-ub-overflow

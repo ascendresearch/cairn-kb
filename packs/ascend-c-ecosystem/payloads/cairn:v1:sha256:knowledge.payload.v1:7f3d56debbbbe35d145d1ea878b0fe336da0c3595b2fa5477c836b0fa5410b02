@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+#if defined(__NPU_ARCH__) && (__NPU_ARCH__ == 3510)
+    // CV ratio 1:2 -> only vector sub-block 0 clears the workspace
+    if (GetSubBlockIdx() > 0) {
+        return;
+    }
+#endif
+    ClearWorkspace(...);
+```
+
+Why: Code written for one AIV per cube silently duplicates its side effects when the launch pairs two.
+
+Evidence:
+- gitcode.com/cann/ops-nn 29567232beaa05d2d4a9dae25ea3e832d6e9ce4c (2026-09-07; https://gitcode.com/cann/ops-nn/commit/29567232beaa05d2d4a9dae25ea3e832d6e9ce4c)
+- gitcode.com/cann/ops-nn d24400dbf1ba8ed98c7f9fe37fd50ce98ca14913 (2026-09-10; https://gitcode.com/cann/ops-nn/commit/d24400dbf1ba8ed98c7f9fe37fd50ce98ca14913)
+
+Distilled from: ops-nn:nn-sync-arch35-two-aiv-per-core-single-writer

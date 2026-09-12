@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+uint64_t per = CeilDiv(CeilDiv(total, GetBlockNum()), 32 / sizeof(T)) * (32 / sizeof(T));
+uint64_t used = CeilDiv(total, per);
+if (GetBlockIdx() < used) {
+  uint64_t len = (GetBlockIdx() == used - 1) ? total - (used - 1) * per : per;
+  g.SetGlobalBuffer((__gm__ T*)ws + GetBlockIdx() * per);
+  InitGlobalMemory(g, len, (T)0);
+}
+SyncAll();   // before any core reads it or starts atomic adds
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn 2659efc82ae2cba7ea3650c193fec4f35906d6aa (2026-09-07; https://gitcode.com/cann/ops-nn/commit/2659efc82ae2cba7ea3650c193fec4f35906d6aa)
+- gitee.com/ascend/cann-ops d8aa6104dac7e28cd0955375963e90d1a52e95c2 (2025-07-07; https://gitee.com/ascend/cann-ops/commit/d8aa6104dac7e28cd0955375963e90d1a52e95c2)
+- gitee.com/ascend/cann-ops 1becb31a5944817df0098858cf11dbcf88a3941f (2025-07-08; https://gitee.com/ascend/cann-ops/commit/1becb31a5944817df0098858cf11dbcf88a3941f)
+
+Distilled from: ops-nn:nn-mem-workspace-not-zeroed-initialise-before-use, samples-and-community:cannops-atomic-scatter-needs-zeroed-output-and-syncall

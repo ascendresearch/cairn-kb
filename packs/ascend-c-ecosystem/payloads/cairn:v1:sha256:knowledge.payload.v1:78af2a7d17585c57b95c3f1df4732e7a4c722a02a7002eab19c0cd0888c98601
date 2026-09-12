@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+// AIC, per chunk
+uint16_t slot = (ubDB > 1) ? (cvPingPong_ & 1) : 0;
+CrossCoreWaitFlag<MODE4, PIPE_FIX>(AIV_SYNC_AIC_FLAG + slot);   // slot free
+Fixpipe(L0C -> ub[slot]);
+CrossCoreSetFlag<MODE4, PIPE_FIX>(AIC_SYNC_AIV_FLAG + slot);    // slot full
+++cvPingPong_;
+// AIV, per chunk
+CrossCoreWaitFlag<MODE4, PIPE_V>(AIC_SYNC_AIV_FLAG + slot); ... DataCopyPad(gm, ub[slot]);
+CrossCoreSetFlag<MODE4, PIPE_MTE3>(AIV_SYNC_AIC_FLAG + slot);
+```
+
+Evidence:
+- gitcode.com/cann/ops-tensor 8badbc6 (2026-07-28; https://gitcode.com/cann/ops-tensor/commit/8badbc6e5b4b1f9f91d177568abe4e27d4acabfa)
+- gitcode.com/cann/ops-tensor b093792 (2026-09-03; https://gitcode.com/cann/ops-tensor/commit/b093792feb7022e54111141e23f8228cadee0674)
+- gitcode.com/cann/ops-tensor docs/API/gemm/kernel/kernel_matmul_fixpipe_opti.md (2026-09-03; https://gitcode.com/cann/ops-tensor/blob/master/docs/API/gemm/kernel/kernel_matmul_fixpipe_opti.md)
+- gitcode.com/cann/ops-tensor docs/API/epilogue/epilogue_developer_guide.md:44-53 (2026-09-09; https://gitcode.com/cann/ops-tensor/blob/master/docs/API/epilogue/epilogue_developer_guide.md)
+
+Distilled from: more-operator-libraries:tensor-fixpipe-to-ub-chunk-handshake

@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+rowBytes = C * sizeof(T);
+if (noCrop && contiguous)      flatCopy();
+else if (rowBytes >= WIDE)     stridedDmaOnly();              // DataCopyPad with srcStride/dstStride
+else                           denseLoadThenGather(idxTable); // UB Gather, one big store
+// roll, per batch of n rows: two strided loads, two stores
+DataCopyExtParams g{uint16_t(n), uint32_t(mainLen * sizeof(T)), uint32_t((rowLen - mainLen) * sizeof(T)), 0, 0};
+```
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions d913c00 (2026-06-06; https://gitcode.com/cann/cann-ops-competitions/commit/d913c00)
+- gitcode.com/cann/cann-ops-competitions 03_university/CANN-ops-challenge-2026-jiangshan/final/submissions/nuaa_CuiPingShanDiYiShenQing/code/batch_to_space/op_kernel/batch_to_space.cpp (2026-07-01; https://gitcode.com/cann/cann-ops-competitions/blob/master/03_university/CANN-ops-challenge-2026-jiangshan/final/submissions/nuaa_CuiPingShanDiYiShenQing/code/batch_to_space/op_kernel/batch_to_space.cpp)
+- gitcode.com/cann/cann-ops-competitions 03_university/CANN-ops-challenge-2026-jiangshan/final/submissions/njust_JacsonPile/code/batch_to_space/op_kernel/batch_to_space.cpp (2026-07-01; https://gitcode.com/cann/cann-ops-competitions/blob/master/03_university/CANN-ops-challenge-2026-jiangshan/final/submissions/njust_JacsonPile/code/batch_to_space/op_kernel/batch_to_space.cpp)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/03-1-Roll/2-16勇闯CANN/code/op_kernel/roll.h (2026-07-07; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/03-1-Roll/2-16%E5%8B%87%E9%97%AFCANN/code/op_kernel/roll.h)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/03-1-Roll/boxw987/op_kernel/roll.h (2026-06-01; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/03-1-Roll/boxw987/op_kernel/roll.h)
+
+Distilled from: competitions:comp-case-rearrangement-route-by-row-bytes, competitions:comp-fact-roll-as-strided-dma-with-queue-overlap

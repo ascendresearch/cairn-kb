@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+int64_t divisor = bufferNum * elemBytes + K * sizeof(float);
+int64_t ubFormer = (ubSize - extra) / divisor / (256 / minElemBytes) * (256 / minElemBytes);
+int64_t cores = min((total * elemBytes + 4095) / 4096, aiv);
+int64_t blockFormer = ((total + cores - 1) / cores + 511) / 512 * 512;
+int64_t blockNum = (total + blockFormer - 1) / blockFormer;
+int64_t blockTail = total - (blockNum - 1) * blockFormer;
+```
+
+Why: One derivation replaces per-task rediscovery of the same numbers.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-tiling-design/references/elewise/tiling.md@fec02a91 (2026-04-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-tiling-design/references/elewise/tiling.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-tiling-design/references/broadcast/onedim.md@fec02a91 (2026-04-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-tiling-design/references/broadcast/onedim.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-tiling-design/SKILL.md@fec02a91 (2026-04-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-tiling-design/SKILL.md)
+
+Distilled from: cannbot-skills:cbs-elementwise-ub-tiling-skill

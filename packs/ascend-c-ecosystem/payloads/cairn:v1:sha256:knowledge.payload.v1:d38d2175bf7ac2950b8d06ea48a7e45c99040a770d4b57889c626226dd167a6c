@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+CopyL0C2UBTrait{DEFAULT, false, false, DUAL_DST_SPLIT_M}
+// L0C M aligned to 2; ubC is NDLayoutPtn(CeilAlign(curM,2), CeilAlign(curN,8))
+// pitch uses the current tile's curN, not baseN
+```
+
+Why: Two API families address the same on-chip buffer with different maps and nothing checks the mix at compile time.
+
+Evidence:
+- gitcode.com/cann/cann-samples merge_requests 399 (2026-08-18; https://gitcode.com/cann/cann-samples/merge_requests/399)
+- gitcode.com/cann/cann-samples Samples/2_Performance/matmul_story/matmul_recipes/examples/quant_matmul_hifp8 (2026-08-18; https://gitcode.com/cann/cann-samples/tree/master/Samples/2_Performance/matmul_story/matmul_recipes/examples/quant_matmul_hifp8)
+
+Distilled from: discussions-math-catlass:samples-disc-tensor-api-and-reg-api-l0c-layouts-differ

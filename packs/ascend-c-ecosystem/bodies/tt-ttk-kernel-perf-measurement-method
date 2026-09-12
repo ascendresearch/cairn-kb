@@ -1,0 +1,11 @@
+Why: Comparing against vendor numbers requires knowing that their statistic is a median of two after a hardware warm-up.
+
+Evidence:
+- gitcode.com/cann/ops-test-kit ttk/core_modules/npu/op/rts_sequence.py:L38-47 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/core_modules/npu/op/rts_sequence.py)
+- gitcode.com/cann/ops-test-kit ttk/core_modules/npu/op/rts_sequence.py:L176-240 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/core_modules/npu/op/rts_sequence.py)
+- gitcode.com/cann/ops-test-kit ttk/core_modules/npu/op/rts_sequence.py:L570-619 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/core_modules/npu/op/rts_sequence.py)
+- gitcode.com/cann/ops-test-kit docs/Performance_Testing.md:L29-68 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/docs/Performance_Testing.md)
+- gitcode.com/cann/ops-test-kit 97c9dc21bdbc5c94a6c25b508d756ec03d42b138 (2026-06-20; https://gitcode.com/cann/ops-test-kit/commit/97c9dc21bdbc5c94a6c25b508d756ec03d42b138)
+- gitcode.com/cann/ops-test-kit docs/Operator_Test_Guides/msopprof_guide.md:L1-110 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/docs/Operator_Test_Guides/msopprof_guide.md)
+
+Distilled from: tools-and-tests:tt-ttk-kernel-perf-measurement-method

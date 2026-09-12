@@ -1,0 +1,11 @@
+Why: Relative error is undefined at zero; a floor of 1e-7 in the denominator turns every tiny absolute difference on a zero golden into a large relative one.
+
+Evidence:
+- gitcode.com/cann/ops-test-kit ttk/core_modules/comparison/stat_rel_err.py:L19-24 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/core_modules/comparison/stat_rel_err.py)
+- gitcode.com/cann/ops-test-kit ttk/core_modules/comparison/stat_rel_err.py:L93 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/core_modules/comparison/stat_rel_err.py)
+- gitcode.com/cann/ops-test-kit ttk/core_modules/comparison/resolve.py:L20-28 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/core_modules/comparison/resolve.py)
+- gitcode.com/cann/ops-test-kit c9db6d4fc28cc7b0f460e38b3b20eb32db9650df (2026-09-11; https://gitcode.com/cann/ops-test-kit/commit/c9db6d4fc28cc7b0f460e38b3b20eb32db9650df)
+- gitcode.com/cann/ops-test-kit 367509326971c56f08cf313a3a5f1ccc4508960c (2026-09-07; https://gitcode.com/cann/ops-test-kit/commit/367509326971c56f08cf313a3a5f1ccc4508960c)
+- gitcode.com/cann/ops-test-kit docs/Precision_Comparison.md:L68-114 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/docs/Precision_Comparison.md)
+
+Distilled from: tools-and-tests:tt-ttk-stat-rel-err-no-small-value-regime

@@ -1,0 +1,22 @@
+Pattern:
+
+```cpp
+// mask before scaling: dropped lanes stay 0 even if x*scale would overflow
+out = x * fMask * scale;              // not x * scale * fMask
+// mask before the division that can explode
+DiffAbsM = Mul(DiffAbs, MaskCdistNonZero); Ratio = Div(DiffAbsM, SafeCdist);
+// sanitise the lanes Select will discard before Exp
+Compare(mask, bx, thr, CMPMODE::GT, n);
+Select(bx, mask, zero, bx, SELMODE::VSEL_TENSOR_TENSOR_MODE, n);
+Exp(t, bx, n); Adds(t, t, 1.0f, n); Ln(t, t, n); Muls(t, t, invBeta, n);
+Select(y, mask, x, t, SELMODE::VSEL_TENSOR_TENSOR_MODE, n);
+```
+
+Why: Floating-point multiplication is not associative with respect to overflow; applying a 0/1 mask as early as possible keeps masked lanes finite.
+
+Evidence:
+- cann/ops-math 4c2fb00b8f05fa86ca0b1a92a14ff1ee5613f442 (2026-03-11; https://gitcode.com/cann/ops-math/commit/4c2fb00b8f05fa86ca0b1a92a14ff1ee5613f442)
+- cann/ops-math 79483492714e53e5046fb8923469d353d386f5c8 (2026-07-01; https://gitcode.com/cann/ops-math/commit/79483492714e53e5046fb8923469d353d386f5c8)
+- gitcode.com/cann/ops-nn 45e1b8c375e97a49f3969a27bce07fb528721c01 (2026-06-17; https://gitcode.com/cann/ops-nn/commit/45e1b8c375e97a49f3969a27bce07fb528721c01)
+
+Distilled from: ops-math-cv:mask-multiply-order-inf-times-zero, ops-math-cv:mask-before-divide-to-avoid-inf-times-zero, ops-nn:nn-prec-mask-before-exp

@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+blockElems = min(blockElems, (uint64_t)std::numeric_limits<uint16_t>::max());
+maxFoldRows = 2 * vlFp32 * vlFp32;   // derived, never a literal 16384
+OP_CHECK_IF(r > maxFoldRows && !multiLevelFold, ..., return GRAPH_FAILED);
+```
+
+Why: The failure is a wrapped index or skipped partials, not an error, so a larger-UB part exposes it later.
+
+Evidence:
+- gitcode.com/cann/ops-nn !8763 (2026-08-17; https://gitcode.com/cann/ops-nn/merge_requests/8763)
+- gitcode.com/cann/ops-nn 7a42700cf9ed (2026-09-02; https://gitcode.com/cann/ops-nn/commit/7a42700cf9ed2a7564088a6d2cdc9b67f172fc1f)
+- gitcode.com/cann/ops-nn !6596 (2026-06-26; https://gitcode.com/cann/ops-nn/merge_requests/6596)
+- gitcode.com/cann/ops-nn !7610 (2026-07-17; https://gitcode.com/cann/ops-nn/merge_requests/7610)
+
+Distilled from: discussions-ops-nn:nnd-mr-assumptions-break-with-larger-ub

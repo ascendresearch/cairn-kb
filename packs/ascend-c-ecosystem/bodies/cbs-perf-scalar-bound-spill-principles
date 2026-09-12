@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+event_t ids_[2]; SetFlag<HardEvent::V_MTE2>(ids_[pp]);        // avoid: dynamic index into a member array
+event_t id_ = EVENT_ID0; id_ = (id_ == EVENT_ID0) ? EVENT_ID1 : EVENT_ID0;   // prefer
+LocalTensor<half> t = buf.Get<half>();                          // hoisted out of the loop
+for (uint32_t i = 0; i < N; ++i) Compute(t, i);
+template <uint32_t TILE_M> class Kernel;                        // constants as template parameters
+```
+
+Why: Alias analysis gives up on a struct once any member is addressed with a runtime index, so its members live in memory instead of registers.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-performance-best-practices/references/scalar/guide.md@d5e0d44b (2026-09-03; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-performance-best-practices/references/scalar/guide.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-performance-best-practices/references/scalar/coding_principles.md@cd0d092b (2026-07-27; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-performance-best-practices/references/scalar/coding_principles.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-performance-best-practices/references/scalar/conv_scalar.md@cd0d092b (2026-07-27; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-performance-best-practices/references/scalar/conv_scalar.md)
+
+Distilled from: cannbot-skills:cbs-perf-scalar-bound-spill-principles

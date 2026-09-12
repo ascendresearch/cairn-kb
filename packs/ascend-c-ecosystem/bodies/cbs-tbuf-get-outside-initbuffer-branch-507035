@@ -1,0 +1,22 @@
+Pattern:
+
+```cpp
+if constexpr (!std::is_same_v<T, float>) {
+    pipe.InitBuffer(castBuf, tile * sizeof(float));
+}
+if constexpr (!std::is_same_v<T, float>) {
+    LocalTensor<float> xf = castBuf.Get<float>();   // same guard as InitBuffer
+    Cast(xf, x, RoundMode::CAST_NONE, n);
+} else {
+    LocalTensor<float> xf = x.template ReinterpretCast<float>();
+}
+```
+
+Why: An uninitialised TBuf has no assigned UB range, so the tensor it returns aliases other buffers or lies outside the allocation.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/references/common-failure-modes.md@103867eb (2026-06-04; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/references/common-failure-modes.md)
+- gitcode.com/cann/cannbot-skills plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/references/implementation-patterns.md@103867eb (2026-06-04; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/references/implementation-patterns.md)
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/target/ascendc/ERROR_CORRECTIONS.md@662d5364 (2026-08-05; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/target/ascendc/ERROR_CORRECTIONS.md)
+
+Distilled from: cannbot-skills:cbs-tbuf-get-outside-initbuffer-branch-507035

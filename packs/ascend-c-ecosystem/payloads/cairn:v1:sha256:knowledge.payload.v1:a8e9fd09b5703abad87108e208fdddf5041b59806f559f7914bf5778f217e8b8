@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+for (uint32_t t = 0; t < tiles; ++t) {
+  if (t > 0) WaitFlag<HardEvent::V_MTE2>(evVM);   // previous compute done reading xBuf
+  DataCopy(xBuf, xGm[t * TILE], TILE);
+  SetFlag<HardEvent::MTE2_V>(evMV); WaitFlag<HardEvent::MTE2_V>(evMV);
+  Exp(yBuf, xBuf, TILE);
+  SetFlag<HardEvent::V_MTE2>(evVM);               // release xBuf
+}
+if (tiles > 0) WaitFlag<HardEvent::V_MTE2>(evVM);
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/target/ascendc/PLATFORM_BUGS.md@662d5364 (2026-08-05; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/target/ascendc/PLATFORM_BUGS.md)
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/target/ascendc/OPERATIONAL_KNOWLEDGE.md@662d5364 (2026-08-05; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/target/ascendc/OPERATIONAL_KNOWLEDGE.md)
+
+Distilled from: cannbot-skills:cbs-950-tbuf-copy-in-loop-stale-from-second-tile

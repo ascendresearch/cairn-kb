@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+// wrong: two roundings, lands 1 ULP low
+constexpr float RAD2DEG = 180.0f / 3.14159265358979323846f;   // 0x42652ee0
+// right: the correctly rounded fp32 value, written once
+constexpr float RAD2DEG = 0x1.ca5dc2p+5f;                      // 0x42652ee1
+// and fold consecutive constant adds into one constant (pi/8 + pi/4 -> 3pi/8)
+```
+
+Why: A systematic one-ULP bias that survives every algorithm change is usually blamed on the algorithm or the hardware; the constant is the cheapest cause to rule out.
+
+Evidence:
+- gitcode.com/cann/ops-cv merge_requests 1429 (2026-08-29; https://gitcode.com/cann/ops-cv/merge_requests/1429)
+- gitcode.com/cann/ops-cv objdetect/rotated_box_decode/op_kernel/arch35 (2026-08-29; https://gitcode.com/cann/ops-cv/tree/master/objdetect/rotated_box_decode/op_kernel/arch35)
+
+Distilled from: discussions-math-catlass:cv-disc-compile-time-constant-rounds-twice

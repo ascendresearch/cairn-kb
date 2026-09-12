@@ -1,0 +1,11 @@
+Pattern:
+
+```cpp
+struct L0BBuffSel { using Type = BuffersPolicyDB<BufferType::L0B>; };
+struct L0CBuffSel { using Type = BuffersPolicyDB<BufferType::L0C>; };
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer b710aefa8c (2026-08-27; https://gitcode.com/cann/ops-transformer/commit/b710aefa8c9c2ef33966d19d523fb8ae2db7b717)
+
+Distilled from: ops-transformer:ot-attn-perf-l0-double-buffer-mfu

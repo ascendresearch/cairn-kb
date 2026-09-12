@@ -1,0 +1,26 @@
+Pattern:
+
+```cpp
+// AIC
+for (i = GetBlockIdx(); i < loops; i += GetBlockNum()) {
+  blockMmad(..., gmWorkspace[off(i)], ...);            // Fixpipe to GM
+  CrossCoreSetFlagWithReverse<0x2, PIPE_FIX>(aicDone);
+}
+// AIV
+uint32_t aic = GetBlockIdx() / GetSubBlockNum();
+for (i = aic; i < loops; i += GetBlockNum()) {
+  CrossCoreWaitFlagWithReverse<0x2, PIPE_MTE3>(aicDone);
+  blockEpilogue(..., gmWorkspace[off(i)], ...);        // GM->UB, V ops, UB->GM
+}
+PipeBarrier<PIPE_ALL>();
+```
+
+Why: AIC and AIV have separate local memories; on A2 the only path from L0C to UB is Fixpipe to GM, then MTE2.
+
+Evidence:
+- gitcode.com/cann/catlass include/catlass/gemm/kernel/matmul_epilogue.hpp:120-200 (2026-07-16; https://gitcode.com/cann/catlass/blob/master/include/catlass/gemm/kernel/matmul_epilogue.hpp)
+- gitcode.com/cann/catlass docs/zh/1_Practice/others/fused_kernel_optimization.md (2026-07-31; https://gitcode.com/cann/catlass/blob/master/docs/zh/1_Practice/others/fused_kernel_optimization.md)
+- gitee.com/ascend/samples operator/ascendc/0_introduction/22_baremix_kernellaunch/BareMixInvocation/baremix_custom.cpp@112d1a1158 (2025-07-28; https://gitee.com/ascend/samples/blob/master/operator/ascendc/0_introduction/22_baremix_kernellaunch/BareMixInvocation/baremix_custom.cpp)
+- gitee.com/ascend/samples 0d5d195f4a (2025-07-26; https://gitee.com/ascend/samples/commit/0d5d195f4a330d5997cb9ba9e818298487daf6ee)
+
+Distilled from: api-and-templates:catlass-cv-fusion-gm-workspace-protocol, samples-and-community:samples-baremix-cube-to-vector-handoff

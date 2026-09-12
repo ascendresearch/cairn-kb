@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+SetFlag<HardEvent::V_MTE3>(ev[s]); WaitFlag<HardEvent::V_MTE3>(ev[s]);
+SetAtomicAdd<float>();
+DataCopy(accGm[dst], wide, len);            // 32-byte-aligned rows
+DisableDmaAtomic();
+SetFlag<HardEvent::MTE3_MTE2>(done[s]);     // WaitFlag before reusing slot s
+```
+
+Evidence:
+- gitcode.com/cann/ops-gnn csrc/npu/scatter/op_kernel/arch35/scatter_kernel_atomic.h:140-160 (2026-09-11; https://gitcode.com/cann/ops-gnn/blob/master/csrc/npu/scatter/op_kernel/arch35/scatter_kernel_atomic.h)
+- gitcode.com/cann/ops-gnn csrc/npu/scatter/op_kernel/arch35/scatter_kernel_atomic.h:338-356 (2026-09-11; https://gitcode.com/cann/ops-gnn/blob/master/csrc/npu/scatter/op_kernel/arch35/scatter_kernel_atomic.h)
+- gitcode.com/cann/ops-gnn csrc/npu/scatter/op_kernel/arch35/scatter_kernel_hot.h:35-110 (2026-09-11; https://gitcode.com/cann/ops-gnn/blob/master/csrc/npu/scatter/op_kernel/arch35/scatter_kernel_hot.h)
+- gitcode.com/cann/ops-sparse sparse/spmv/arch22/kernels/spmv_kernel.h:600-655 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/spmv/arch22/kernels/spmv_kernel.h)
+
+Distilled from: more-operator-libraries:gnn-dma-atomic-add-accumulate-rows-into-gm

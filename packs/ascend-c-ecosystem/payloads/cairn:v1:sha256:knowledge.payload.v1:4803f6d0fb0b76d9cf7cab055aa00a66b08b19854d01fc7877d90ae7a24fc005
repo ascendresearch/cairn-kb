@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+printf '#!/bin/sh\nexec ./op_test --gtest_filter=*CASE*\n' > w.sh; chmod +x w.sh
+for t in memcheck racecheck synccheck initcheck; do
+  timeout 550 mssanitizer --tool=$t --log-level=warn ./w.sh > $t.log 2>&1
+done
+```
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-36-aclblasCgerc/wsnidie1/docs/design.md (2026-09-11; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-36-aclblasCgerc/wsnidie1/docs/design.md)
+- gitcode.com/cann/ops-transformer 6d0acef373 (2026-07-09; https://gitcode.com/cann/ops-transformer/commit/6d0acef37394b51c5405dbdd35cb7a00fba8fe29)
+- gitcode.com/cann/ops-transformer docs/zh/debug/op_debug_prof.md (2026-09-11; https://gitcode.com/cann/ops-transformer/blob/master/docs/zh/debug/op_debug_prof.md)
+
+Distilled from: competitions:comp-mssanitizer-four-tools-usage, ops-transformer:ot-attn-case-race-found-by-mssanitizer

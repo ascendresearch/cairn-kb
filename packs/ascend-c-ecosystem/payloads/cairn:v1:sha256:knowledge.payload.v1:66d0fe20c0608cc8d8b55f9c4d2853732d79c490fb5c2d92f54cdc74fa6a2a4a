@@ -1,0 +1,22 @@
+Pattern:
+
+```cpp
+for shape in declared_range_samples + unseen_edge_shapes:
+    assert matches_reference(run(kernel, shape), reference(shape))
+# reject tiling code that switches on literal test dims
+```
+
+Why: An optimiser shown a fixed set of runs overfits to it; admission that replays only those shapes accepts the overfit.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 03_university/CANN-ops-challenge-2026-jiangshan/final/submissions/nuaa_CuiPingShanDiYiShenQing/code/batch_to_space/op_host/batch_to_space.cpp (2026-07-01; https://gitcode.com/cann/cann-ops-competitions/blob/master/03_university/CANN-ops-challenge-2026-jiangshan/final/submissions/nuaa_CuiPingShanDiYiShenQing/code/batch_to_space/op_host/batch_to_space.cpp)
+- gitcode.com/cann/cann-ops-competitions 03_university/CANN-ops-challenge-2026-jiangshan/final/submissions/njust_CANN/code/batch_to_space/op_kernel/batch_to_space.cpp (2026-07-01; https://gitcode.com/cann/cann-ops-competitions/blob/master/03_university/CANN-ops-challenge-2026-jiangshan/final/submissions/njust_CANN/code/batch_to_space/op_kernel/batch_to_space.cpp)
+- gitcode.com/cann/cann-ops-competitions 03_university/CANN-ops-challenge-2026-jiangshan/final/submissions/njust_NJUST/code/batch_to_space/op_kernel/batch_to_space.cpp (2026-07-01; https://gitcode.com/cann/cann-ops-competitions/blob/master/03_university/CANN-ops-challenge-2026-jiangshan/final/submissions/njust_NJUST/code/batch_to_space/op_kernel/batch_to_space.cpp)
+- gitcode.com/cann/cann-ops-competitions 03_university/CANN-ops-challenge-2026-jiangshan/preliminary/submissions/nju_NJU-and-IT/code/Erf/op_host/erf.cpp (2026-07-01; https://gitcode.com/cann/cann-ops-competitions/blob/master/03_university/CANN-ops-challenge-2026-jiangshan/preliminary/submissions/nju_NJU-and-IT/code/Erf/op_host/erf.cpp)
+- gitcode.com/cann/cann-ops-competitions 05_honor/competitions/CANN-ops-challenge-2026-jiangshan-honor-list.md (2026-07-07; https://gitcode.com/cann/cann-ops-competitions/blob/master/05_honor/competitions/CANN-ops-challenge-2026-jiangshan-honor-list.md)
+- gitcode.com/cann/cann-ops-competitions 01_official/cann-ops-ladder-2026/June/Selu/submissions/sohnkee/op_kernel/selu.cpp (2026-07-15; https://gitcode.com/cann/cann-ops-competitions/blob/master/01_official/cann-ops-ladder-2026/June/Selu/submissions/sohnkee/op_kernel/selu.cpp)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/09-29-aclblasCsyr-950/2401_85860193/docs/design.md (2026-09-11; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/09-29-aclblasCsyr-950/2401_85860193/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-22-aclblasCtrsm-950/Qianqiuer/docs/design.md (2026-08-28; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-22-aclblasCtrsm-950/Qianqiuer/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 293119f1431d215b50e30728c7f736c63ccc2be6 (2026-09-07; https://gitcode.com/cann/cann-ops-competitions/commit/293119f1431d215b50e30728c7f736c63ccc2be6)
+
+Distilled from: competitions:comp-case-latency-scored-winners-hardcode-test-shapes

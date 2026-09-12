@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+constexpr uint32_t C0 = 32 / sizeof(T);
+LocalTensor<T> s = buf.Get<T>();                              // L * C0 elements
+DataCopyExtParams p{(uint16_t)L, sizeof(T), srcGap, 0, 0};    // L bursts of one element
+DataCopyPad(s, scaleGm[base], p, pad);                        // each burst lands on a 32B boundary
+T v = s.GetValue(row * C0);                                   // after an MTE2->S event
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/ops-easyasc-dsl/agent/references/constraints/a5.md@2c9e9a42 (2026-08-13; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ops-easyasc-dsl/agent/references/constraints/a5.md)
+
+Distilled from: cannbot-skills:cbs-a5-per-token-scalar-burst-needs-32b-row

@@ -1,0 +1,22 @@
+Pattern:
+
+```cpp
+Select(res, seg2Result, res, maskSeg2);
+Select(res, seg3Result, res, maskSeg3);    // clobbers the Seg2 band (masks overlap)
++ // re-select Seg2 so its band's last writer is its own formula
++ HORNER_BN(invX2,p); HORNER_BD(invX2,q); SEG23_FORMULA(...,seg);
++ Select(res, seg, res, maskSeg2);
+Select(res, seg4Result, res, maskSeg4);
+Select(res, seg1Result, res, maskSeg1);    // existing Seg1 re-select
+// Process():
++ if (blockLength_ <= 0) return;
+```
+
+Why: In branchless piecewise evaluation, each lane takes the value of the last Select whose mask covers it. Overlapping masks make evaluation order decide the formula, so every band's last writer must be its own formula, or the masks must be disjoint.
+
+Evidence:
+- gitcode.com/cann/ops-math 8ca36520c1 (2026-06-26; https://gitcode.com/cann/ops-math/commit/8ca36520c1)
+- gitcode.com/cann/ops-math 3ac99bf174 (2026-09-10; https://gitcode.com/cann/ops-math/commit/3ac99bf174)
+- cann/ops-math 3ac99bf1747fb7eac337f054af37d3c1bd840f96 (2026-09-10; https://gitcode.com/cann/ops-math/commit/3ac99bf1747fb7eac337f054af37d3c1bd840f96)
+
+Distilled from: cannbot:cannbot-overlapping-select-cascade, ops-math-cv:piecewise-select-cascade-overwrite

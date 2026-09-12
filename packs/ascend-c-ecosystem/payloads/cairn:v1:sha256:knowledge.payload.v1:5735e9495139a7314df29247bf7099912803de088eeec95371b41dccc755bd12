@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+DataCopy(stateUb, stateGm[src], n);                                    // MTE2
+SetFlag<HardEvent::MTE2_MTE3>(e); WaitFlag<HardEvent::MTE2_MTE3>(e);   // was PipeBarrier<PIPE_MTE2>
+DataCopy(stateGm[dst], stateUb, n);                                    // MTE3
+SetFlag<HardEvent::MTE3_MTE2>(e2); WaitFlag<HardEvent::MTE3_MTE2>(e2); // before the tile is reloaded
+```
+
+Evidence:
+- vllm-project/vllm-ascend 663df86a9 (2026-06-02; https://github.com/vllm-project/vllm-ascend/commit/663df86a9)
+- vllm-project/vllm-ascend PR #9720 (2026-06-02; https://github.com/vllm-project/vllm-ascend/pull/9720)
+- gitcode.com/cann/cann-ops-competitions 03_university/CANN-ops-challenge-2026-jiangshan/final/submissions/nuaa_CuiPingShanDiYiShenQing/code/batch_to_space/op_kernel/batch_to_space.cpp (2026-07-01; https://gitcode.com/cann/cann-ops-competitions/blob/master/03_university/CANN-ops-challenge-2026-jiangshan/final/submissions/nuaa_CuiPingShanDiYiShenQing/code/batch_to_space/op_kernel/batch_to_space.cpp)
+
+Distilled from: model-adaptation:pipebarrier-orders-one-pipe-only-use-hardevent-flags-across-pipes, competitions:comp-case-passing-a-contest-is-not-sync-evidence

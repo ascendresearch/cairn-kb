@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+for T in supported_dtypes:
+    for c in block_and_transfer_counts: assert c * sizeof(T) >= 32
+assert sum(live_bytes_per_elem[b] * tile for b in live_buffers) <= UB_BYTES
+for step in cast_chain: assert step in CAST_SUPPORT[arch]
+grep -nE 'ceil_div|align_up|align_down' kernel.asc && fail
+```
+
+Why: Each check encodes a failure the vendor paid for repeatedly, and none needs the device.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/SKILL.md@28cf703e (2026-08-27; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/SKILL.md)
+- gitcode.com/cann/cannbot-skills plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/references/common-failure-modes.md@a7d486b1 (2026-06-17; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/references/common-failure-modes.md)
+- gitcode.com/cann/cannbot-skills plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/hooks/pre-build-check.sh@a7d486b1 (2026-06-17; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/hooks/pre-build-check.sh)
+- gitcode.com/cann/cannbot-skills plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/SKILL.md@103867eb (2026-06-04; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/SKILL.md)
+- gitcode.com/cann/cannbot-skills plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/references/implementation-patterns.md@103867eb (2026-06-04; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/references/implementation-patterns.md)
+
+Distilled from: cannbot-skills:cbs-predesign-deterministic-checks, cannbot-skills:cbs-skill-deterministic-checks-before-build

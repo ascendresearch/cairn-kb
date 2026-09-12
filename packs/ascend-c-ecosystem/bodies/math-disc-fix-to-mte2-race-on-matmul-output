@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+StftMatmul(...);                          // Cube: result leaves through FIX to the GM workspace
+if ASCEND_IS_AIC {                        // AIV has no FIX pipe: waiting there hangs
+  event_t e = static_cast<event_t>(GetTPipePtr()->FetchEventID(HardEvent::FIX_MTE2));
+  SetFlag<HardEvent::FIX_MTE2>(e);
+  WaitFlag<HardEvent::FIX_MTE2>(e);
+}
+GatherRealAndImag(...);                   // MTE2 reads the same workspace
+```
+
+Evidence:
+- gitcode.com/cann/ops-math ab558bacb (2026-08-31; https://gitcode.com/cann/ops-math/merge_requests/5236)
+- gitcode.com/cann/ops-math issue 2868 (2026-08-25; https://gitcode.com/cann/ops-math/issues/2868)
+- gitcode.com/cann/ops-math math/stft/op_kernel/stft_generalized.h (2026-08-31; https://gitcode.com/cann/ops-math/blob/master/math/stft/op_kernel/stft_generalized.h)
+- cann/ops-math ab558bacb131b16baf611d1752ce44d6149bcb32 (2026-09-04; https://gitcode.com/cann/ops-math/commit/ab558bacb131b16baf611d1752ce44d6149bcb32)
+
+Distilled from: discussions-math-catlass:math-disc-fix-to-mte2-race-on-matmul-output, ops-math-cv:stft-fix-to-mte2-race-on-workspace

@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+template <typename T>
+__aicore__ inline void NarrowOut(LocalTensor<T>& y, LocalTensor<float>& x, int32_t n) {
+    if constexpr (std::is_same_v<T, bfloat16_t>) Cast(y, x, RoundMode::CAST_RINT, n);
+    else if constexpr (std::is_same_v<T, half>)  Cast(y, x, RoundMode::CAST_RINT, n);
+}
+```
+
+Why: 950-level2-cast-roundmode-constraints records the 950 rule from vendor kernels; this adds a measured failure caused by vendor guidance that is still in the skill (precision-patterns.md's FinalizeOutputTensorHelper uses CAST_NONE), and the float->int8 gap.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/tilelang2ascendc-ops-generator/skills/tilelang2ascend-translator/references/pooling-patterns/references/grad-v2-lessons.md@359f3e52 (2026-08-26; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/tilelang2ascendc-ops-generator/skills/tilelang2ascend-translator/references/pooling-patterns/references/grad-v2-lessons.md)
+- gitcode.com/cann/cannbot-skills plugins-community/tilelang2ascendc-ops-generator/skills/tilelang2ascend-translator/references/pooling-patterns/references/precision-patterns.md@359f3e52 (2026-08-26; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/tilelang2ascendc-ops-generator/skills/tilelang2ascend-translator/references/pooling-patterns/references/precision-patterns.md)
+- gitcode.com/cann/cannbot-skills plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/references/common-failure-modes.md@103867eb (2026-06-04; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/references/common-failure-modes.md)
+
+Distilled from: cannbot-skills:cbs-cast-narrowing-bf16-and-int8-chains

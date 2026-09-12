@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+# validate on the caller side (or behind a debug flag), not in the kernel hot path
+assert 0 <= row_index.min() and row_index.max() < tokens
+assert (seq_lens > 0).all() and (seq_lens <= 8).all()
+```
+
+Why: A kernel writer who relies on the operator to reject bad indices will get silent writes or device faults instead.
+
+Evidence:
+- gitcode.com/cann/ops-transformer issue #4294 (2026-08-13; https://gitcode.com/cann/ops-transformer/issues/4294)
+- gitcode.com/cann/ops-transformer issue #2581 (2026-05-21; https://gitcode.com/cann/ops-transformer/issues/2581)
+- gitcode.com/cann/ops-transformer issue #399 (2026-01-06; https://gitcode.com/cann/ops-transformer/issues/399)
+- gitcode.com/cann/ops-transformer issue #4093 (2026-08-03; https://gitcode.com/cann/ops-transformer/issues/4093)
+- gitcode.com/cann/ops-transformer attention/recurrent_gated_delta_rule (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/attention/recurrent_gated_delta_rule)
+
+Distilled from: discussions-ops-transformer:dot-caller-index-tensor-values-unchecked

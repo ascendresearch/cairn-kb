@@ -1,0 +1,24 @@
+Pattern:
+
+```cpp
+1. dump inputs, raw device output bytes and golden for the failing case
+2. recompute the golden offline in fp64 from the dumped inputs
+3. device bytes == golden under another decoding -> readback or protocol bug
+4. check readback length, dtype (packed sub-byte), stride and element order
+5. check state carried between runs or cases (in-place inputs, promoted dtypes)
+6. only then debug the kernel
+```
+
+Why: Harness defects never announce themselves; they produce a conclusion that looks like an operator defect.
+
+Evidence:
+- gitcode.com/cann/ops-test-kit ce8b508568b23370cdf9603c0f1b08b106f195f9 (2026-08-22; https://gitcode.com/cann/ops-test-kit/commit/ce8b508568b23370cdf9603c0f1b08b106f195f9)
+- gitcode.com/cann/ops-test-kit 5bc3ffe3ec3469230ee4c69651b717fc5ca7b62c (2026-08-31; https://gitcode.com/cann/ops-test-kit/commit/5bc3ffe3ec3469230ee4c69651b717fc5ca7b62c)
+- gitcode.com/cann/ops-test-kit 72b443e1561631a99b5acce1ecfae31e12bc9ff6 (2026-08-25; https://gitcode.com/cann/ops-test-kit/commit/72b443e1561631a99b5acce1ecfae31e12bc9ff6)
+- gitcode.com/cann/ops-test-kit 2999d1eff9002dfe4a1137c17306cabd49b51d46 (2026-09-11; https://gitcode.com/cann/ops-test-kit/commit/2999d1eff9002dfe4a1137c17306cabd49b51d46)
+- gitcode.com/cann/ops-test-kit 55d82ac1264fa788fcb7b76c14e709659facacbf (2026-07-30; https://gitcode.com/cann/ops-test-kit/commit/55d82ac1264fa788fcb7b76c14e709659facacbf)
+- gitcode.com/cann/ops-test-kit 0a8bc93049c11104a1ecc4180e571998e69c61c9 (2026-08-04; https://gitcode.com/cann/ops-test-kit/commit/0a8bc93049c11104a1ecc4180e571998e69c61c9)
+- gitcode.com/cann/catlass .agents/skills/catlass-ascend950-migration/references/06-prove.md (2026-08-07; https://gitcode.com/cann/catlass/blob/59754de8679d5562a9645ff779811cd96af33cc7/.agents/skills/catlass-ascend950-migration/references/06-prove.md)
+- gitcode.com/cann/catlass .agents/skills/catlass-ascend950-migration/references/05-implement.md (2026-08-07; https://gitcode.com/cann/catlass/blob/59754de8679d5562a9645ff779811cd96af33cc7/.agents/skills/catlass-ascend950-migration/references/05-implement.md)
+
+Distilled from: tools-and-tests:tt-ttk-verify-the-oracle-before-the-kernel, vendor-agent-skills:vas-numeric-failure-verify-golden-first

@@ -1,0 +1,32 @@
+Pattern:
+
+```cpp
+auto x = inQ.AllocTensor<float>();   // WaitFlag<V_MTE2>: previous reader done
+DataCopy(x, xGm[off], n);
+inQ.EnQue(x);                        // SetFlag<MTE2_V>
+x = inQ.DeQue<float>();              // WaitFlag<MTE2_V>
+auto y = outQ.AllocTensor<float>();  // WaitFlag<MTE3_V>
+Compute(y, x, n);
+outQ.EnQue(y); inQ.FreeTensor(x);    // SetFlag<V_MTE3>, SetFlag<V_MTE2>
+y = outQ.DeQue<float>();             // WaitFlag<V_MTE3>
+DataCopy(yGm[off], y, n);
+outQ.FreeTensor(y);                  // SetFlag<MTE3_V>
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit impl/basic_api/kernel_tquebind_impl.h:250-316 (2026-08-26; https://gitcode.com/cann/asc-devkit/blob/master/impl/basic_api/kernel_tquebind_impl.h)
+- gitcode.com/cann/asc-devkit impl/basic_api/kernel_tquebind_impl.h:519-660 (2026-08-26; https://gitcode.com/cann/asc-devkit/blob/master/impl/basic_api/kernel_tquebind_impl.h)
+- gitcode.com/cann/asc-devkit impl/basic_api/kernel_event.h:587-630 (2026-09-11; https://gitcode.com/cann/asc-devkit/blob/master/impl/basic_api/kernel_event.h)
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/programming_model/ai_core_simd_programming/tpipe_tque_programming/tpipe_tque_principles.md:38-66 (2026-08-20; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/programming_model/ai_core_simd_programming/tpipe_tque_programming/tpipe_tque_principles.md)
+- gitcode.com/cann/asc-devkit impl/basic_api/dav_3510/kernel_tpipe_impl_c310_vec.h:318-520 (2026-07-25; https://gitcode.com/cann/asc-devkit/blob/master/impl/basic_api/dav_3510/kernel_tpipe_impl_c310_vec.h)
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/programming_model/ai_core_simd_programming/tpipe_tque_programming/tpipe_tque_principles.md (2026-08-20; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/programming_model/ai_core_simd_programming/tpipe_tque_programming/tpipe_tque_principles.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/key_features.md (2026-08-21; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/key_features.md)
+- gitee.com/ascend/cann-ops ab37aaa16aa8c78dcd1e0d20cd7b640c53894c1e (2025-03-26; https://gitee.com/ascend/cann-ops/commit/ab37aaa16aa8c78dcd1e0d20cd7b640c53894c1e)
+- gitee.com/ascend/cann-ops src/math/inplace_attn_softmax/op_kernel/inplace_attn_softmax_bigshape.h (2025-03-26; https://gitee.com/ascend/cann-ops/blob/master/src/math/inplace_attn_softmax/op_kernel/inplace_attn_softmax_bigshape.h)
+- gitcode.com/cann/asc-devkit impl/basic_api/kernel_event.h@639b2b5c1031 (2026-09-12; https://gitcode.com/cann/asc-devkit/blob/639b2b5c1031188107d23d785d52b935f1b4f13b/impl/basic_api/kernel_event.h)
+- gitcode.com/cann/ops-nn 05793d1ade13fc0280709727d138eda1c6ca22df (2026-07-06; https://gitcode.com/cann/ops-nn/commit/05793d1ade13fc0280709727d138eda1c6ca22df)
+- gitcode.com/cann/ops-nn a5e21d3245309538fe1c5bf1b8b646b2aa81e5ee (2026-07-02; https://gitcode.com/cann/ops-nn/commit/a5e21d3245309538fe1c5bf1b8b646b2aa81e5ee)
+- gitee.com/ascend/samples operator/ascendc/0_introduction/9_leakyrelu_frameworklaunch/LeakyReluCustom/op_kernel/leaky_relu_custom.cpp@a4104b52e4 (2025-01-18; https://gitee.com/ascend/samples/blob/master/operator/ascendc/0_introduction/9_leakyrelu_frameworklaunch/LeakyReluCustom/op_kernel/leaky_relu_custom.cpp)
+- gitee.com/ascend/samples operator/ascendc/0_introduction/9_leakyrelu_frameworklaunch/LeakyReluCustom/op_host/leaky_relu_custom.cpp@9ebe5c2ae7 (2024-11-05; https://gitee.com/ascend/samples/blob/master/operator/ascendc/0_introduction/9_leakyrelu_frameworklaunch/LeakyReluCustom/op_host/leaky_relu_custom.cpp)
+
+Distilled from: api-and-templates:sync-tque-enque-deque-emit-flags, ops-nn:nn-tque-enque-deque-is-the-sync, samples-and-community:cannops-tque-enque-deque-is-the-cross-pipe-sync, samples-and-community:samples-canonical-vector-pipeline-skeleton

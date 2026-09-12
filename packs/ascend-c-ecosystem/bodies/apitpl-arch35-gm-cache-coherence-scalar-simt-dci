@@ -1,0 +1,13 @@
+Why: Scalar and SIMT GM traffic is cached per core; MTE traffic is not.
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/advanced_programming/advanced_ai_core_programming_model/simd_simt_hybrid_programming/memory_hierarchy.md (2026-08-18; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/advanced_programming/advanced_ai_core_programming_model/simd_simt_hybrid_programming/memory_hierarchy.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/cross_gen_migration_guide/instructions_for_new_features/3510_new_features.md (2026-09-02; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/cross_gen_migration_guide/instructions_for_new_features/3510_new_features.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/advanced_programming/hardware_implementation/architecture_spec/npu_arch_3510.md (2026-09-02; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/advanced_programming/hardware_implementation/architecture_spec/npu_arch_3510.md)
+- gitcode.com/cann/asc-devkit 0ee18ffc848714b4c8a9c0e98f587d631e0bb179 (2026-07-27; https://gitcode.com/cann/asc-devkit/commit/0ee18ffc848714b4c8a9c0e98f587d631e0bb179)
+- gitcode.com/cann/asc-devkit docs/zh/guide/technical_appendix/concepts_and_terms/memory_access/scalar_read_write.md:5-39 (2026-08-18; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/technical_appendix/concepts_and_terms/memory_access/scalar_read_write.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/operator_practice/simd_operator_optimization/overhead_optimization/dci_compile_option.md:13-18 (2026-08-17; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/operator_practice/simd_operator_optimization/overhead_optimization/dci_compile_option.md)
+- cann/ops-math math/tensor_equal/op_kernel/arch35/tensor_equal.h (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/math/tensor_equal/op_kernel/arch35/tensor_equal.h)
+- cann/ops-math 8a6e5e2e29d2c413e2ba413578677bec5ea95b54 (2026-09-12; https://gitcode.com/cann/ops-math/commit/8a6e5e2e29d2c413e2ba413578677bec5ea95b54)
+
+Distilled from: api-and-templates:apitpl-arch35-gm-cache-coherence-scalar-simt-dci, ops-math-cv:scalar-gm-write-needs-dcci

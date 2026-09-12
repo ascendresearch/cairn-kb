@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+uint32_t scale = ((a + b) * 2U) / 4U;          // outside the VF
+asc_vf_call<MyVF>(xUb, yUb, elemNum, vfLoopNum, scale);
+// inside: address = xUb + i * VL; no '/' or '%' on i, no float scalars
+```
+
+Why: VF throughput assumes the scalar side is idle; loop-carried scalar math becomes the bottleneck or breaks hardware-loop generation.
+
+Evidence:
+- gitcode.com/cann/cann-samples Samples/1_Features/hardware_features/simd_vf_constraints/README.md@55f9724bd5 (2026-06-17; https://gitcode.com/cann/cann-samples/blob/master/Samples/1_Features/hardware_features/simd_vf_constraints/README.md)
+
+Distilled from: samples-and-community:cannsamples-vf-scalar-and-address-limits

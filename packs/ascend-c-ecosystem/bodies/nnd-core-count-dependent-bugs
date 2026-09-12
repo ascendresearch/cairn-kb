@@ -1,0 +1,23 @@
+Pattern:
+
+```cpp
+for cores in (1, 2, 3, max_cores - 1, max_cores):
+    run_case(shape, dtype, forced_block_dim=cores)
+    assert matches_reference(out, golden)
+```
+
+Why: A test fleet with one core count leaves a whole axis of the tiling space unexercised.
+
+Evidence:
+- gitcode.com/cann/ops-nn issue #4589 (2026-08-05; https://gitcode.com/cann/ops-nn/issues/4589)
+- gitcode.com/cann/ops-nn d2ea91ecc11b (2026-08-06; https://gitcode.com/cann/ops-nn/commit/d2ea91ecc11b5df2290bd00ea64a55e5c37836fb)
+- gitcode.com/cann/ops-nn issue #1027 (2026-02-12; https://gitcode.com/cann/ops-nn/issues/1027)
+- gitcode.com/cann/ops-nn ca565c0c747a (2026-02-12; https://gitcode.com/cann/ops-nn/commit/ca565c0c747ad1cf2fb50ad6ea874d5ee43bcf5b)
+- gitcode.com/cann/ops-nn issue #3708 (2026-06-30; https://gitcode.com/cann/ops-nn/issues/3708)
+- gitcode.com/cann/ops-nn 052664a15cad (2026-06-30; https://gitcode.com/cann/ops-nn/commit/052664a15cadb054304609d556554cf336abe8fc)
+- gitcode.com/cann/ops-nn issue #5484 (2026-09-02; https://gitcode.com/cann/ops-nn/issues/5484)
+- gitcode.com/cann/ops-nn 64b082dafaf6 (2026-09-02; https://gitcode.com/cann/ops-nn/commit/64b082dafaf6dc107088323378de708cbb1c15f0)
+- gitcode.com/cann/ops-nn issue #3982 (2026-07-09; https://gitcode.com/cann/ops-nn/issues/3982)
+- gitcode.com/cann/ops-nn 8039fcfe5e5d (2026-07-09; https://gitcode.com/cann/ops-nn/commit/8039fcfe5e5d5526165ccd843a229877aac75a9f)
+
+Distilled from: discussions-ops-nn:nnd-core-count-dependent-bugs

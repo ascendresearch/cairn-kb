@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+// before: indicesGm_.SetGlobalBuffer((__gm__ int64_t*)indices);
+indicesGm_.SetGlobalBuffer((__gm__ int64_t*)indices, indicesSize);
+for (uint32_t i = 0; i < indicesGm_.GetSize(); ++i) { ... }   // now well-defined
+```
+
+Why: GetSize() reports only what SetGlobalBuffer was told; without it the field is never set.
+
+Evidence:
+- vllm-project/vllm-ascend 9f1e054fe (2025-09-02; https://github.com/vllm-project/vllm-ascend/commit/9f1e054fe)
+- vllm-project/vllm-ascend PR #2672 (2025-09-02; https://github.com/vllm-project/vllm-ascend/pull/2672)
+
+Distilled from: model-adaptation:globaltensor-getsize-returns-garbage-without-buffer-size

@@ -1,0 +1,23 @@
+Pattern:
+
+```cpp
+Abs(in, in, cnt);
+ReduceMax(out, in, work, cnt, true);                       // calIndex = true
+float v = out.GetValue(0);
+float idxBits = out.GetValue(1);
+uint32_t global = tileStart + *reinterpret_cast<uint32_t*>(&idxBits);   // bit cast
+if (!(v != v) && (!has || v > best || (v == best && global < bestIdx))) {
+    best = v; bestIdx = global; has = true;
+}
+// result = bestIdx + 1   (BLAS is 1-based)
+```
+
+Why: The index shares the value's storage type; only a bit cast recovers it.
+
+Evidence:
+- gitcode.com/cann/ops-blas blas/iamax/arch35/isamax_kernel.cpp:74-100 (2026-06-27; https://gitcode.com/cann/ops-blas/blob/master/blas/iamax/arch35/isamax_kernel.cpp)
+- gitcode.com/cann/ops-blas blas/iamax/arch35/isamax_kernel.cpp:330-350 (2026-06-27; https://gitcode.com/cann/ops-blas/blob/master/blas/iamax/arch35/isamax_kernel.cpp)
+- gitcode.com/cann/ops-blas blas/iamax/arch35/isamax_tiling_data.h:15-16 (2026-06-27; https://gitcode.com/cann/ops-blas/blob/master/blas/iamax/arch35/isamax_tiling_data.h)
+- gitcode.com/cann/ops-blas 038db6e (2026-06-27; https://gitcode.com/cann/ops-blas/commit/038db6e1b93f142351647ba73de3777236f060ba)
+
+Distilled from: more-operator-libraries:blas-reducemax-calindex-returns-index-bits

@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+asc_syncthreads();
+asc_threadfence_block();                    // publish other threads' GM stores
+volatile __gm__ float* buf = ...;           // do not let the compiler cache GM loads
+int64_t off = (int64_t)b * symbols * len + (int64_t)t * symbols + c;
+op.Init(..., usrWorkspace);                 // never the raw workspace base
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn !8754 (2026-08-17; https://gitcode.com/cann/ops-nn/merge_requests/8754)
+- gitcode.com/cann/ops-nn !8880 (2026-08-18; https://gitcode.com/cann/ops-nn/merge_requests/8880)
+- gitcode.com/cann/ops-nn a3f2df58b8f7 (2026-08-25; https://gitcode.com/cann/ops-nn/commit/a3f2df58b8f798c9a95c99e9d3b4e7022af43113)
+- gitcode.com/cann/ops-nn loss/ctc_loss_v2_grad/op_kernel/arch35/ctc_loss_v2_grad.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/loss/ctc_loss_v2_grad/op_kernel/arch35/ctc_loss_v2_grad.h)
+
+Distilled from: discussions-ops-nn:nnd-mr-simt-gm-cross-thread-visibility

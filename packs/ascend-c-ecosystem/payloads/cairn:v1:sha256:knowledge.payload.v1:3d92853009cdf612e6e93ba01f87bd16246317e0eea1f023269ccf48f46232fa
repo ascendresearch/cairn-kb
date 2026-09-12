@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+uint64_t rows = loopN * numHeadsMax;
+uint32_t dstShape[2] = {(uint32_t)(rows - 1), rotaryDim};  // row 0 is the source
+if (rows > 1) {
+  Broadcast<float, 2, 0, false>(negOne[rotaryDim], negOne, dstShape, srcShape);
+}
+```
+
+Why: A view that starts inside the buffer has less room than the buffer.
+
+Evidence:
+- gitcode.com/cann/ops-transformer c9ac6ef797a4f67844b63f5b761672ce2c89f377 (2026-07-01; https://gitcode.com/cann/ops-transformer/commit/c9ac6ef797a4f67844b63f5b761672ce2c89f377)
+- gitcode.com/cann/ops-transformer posembedding/rope_with_sin_cos_cache/op_kernel/rope_with_sin_cos_cache_fp32.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/posembedding/rope_with_sin_cos_cache/op_kernel/rope_with_sin_cos_cache_fp32.h)
+
+Distilled from: ops-transformer:ot-misc-broadcast-self-extend-rows-minus-one

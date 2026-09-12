@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+for (round ...) {
+    Adds(buf, ...);                      // V writes buf
+    buf.SetValue(k, sentinel);           // S writes buf
+    DataCopyPad(gm, buf, ...);           // MTE3 reads buf
+    SetFlag<HardEvent::MTE3_MTE2>(e0); WaitFlag<HardEvent::MTE3_MTE2>(e0);
+    SetFlag<HardEvent::MTE3_V>(e1);    WaitFlag<HardEvent::MTE3_V>(e1);   // added
+    SetFlag<HardEvent::MTE3_S>(e2);    WaitFlag<HardEvent::MTE3_S>(e2);   // added
+}
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn 59b10ad56beaeeab656ca0de6cab2fb52893ac44 (2026-03-18; https://gitcode.com/cann/ops-nn/commit/59b10ad56beaeeab656ca0de6cab2fb52893ac44)
+- gitcode.com/cann/ops-nn b8c49e8b3e1871ce81b5baadef8a64509f9fee18 (2026-09-08; https://gitcode.com/cann/ops-nn/commit/b8c49e8b3e1871ce81b5baadef8a64509f9fee18)
+
+Distilled from: ops-nn:nn-sync-mte3-v-before-next-iteration-overwrites-ub

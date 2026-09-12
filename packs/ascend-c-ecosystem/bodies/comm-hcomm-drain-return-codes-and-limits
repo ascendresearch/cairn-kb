@@ -1,0 +1,7 @@
+Evidence:
+- gitcode.com/cann/asc-comm docs/zh/api/aicore/hcomm/Drain.md (2026-09-11; https://gitcode.com/cann/asc-comm/blob/master/docs/zh/api/aicore/hcomm/Drain.md)
+- gitcode.com/cann/asc-comm docs/zh/api/aicore/hcomm/WriteNbi.md (2026-09-11; https://gitcode.com/cann/asc-comm/blob/master/docs/zh/api/aicore/hcomm/WriteNbi.md)
+- gitcode.com/cann/asc-comm docs/zh/guide/hcomm_usage.md (2026-09-11; https://gitcode.com/cann/asc-comm/blob/master/docs/zh/guide/hcomm_usage.md)
+- gitcode.com/cann/asc-comm 823662c (2026-08-13; https://gitcode.com/cann/asc-comm/commit/823662c58068ec0f588923630774a184403322dc)
+
+Distilled from: more-operator-libraries:comm-hcomm-drain-return-codes-and-limits

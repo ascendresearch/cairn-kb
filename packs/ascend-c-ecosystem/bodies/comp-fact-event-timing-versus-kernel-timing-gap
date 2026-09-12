@@ -1,0 +1,9 @@
+Why: Host-inclusive timing adds launch and dispatch overhead that the kernel does not control.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 7ef8af3 (2026-09-10; https://gitcode.com/cann/cann-ops-competitions/commit/7ef8af3)
+- gitcode.com/cann/cann-ops-competitions 0cb52650de515c49fd3c09172b8946fc9128171b (2026-09-08; https://gitcode.com/cann/cann-ops-competitions/commit/0cb52650de515c49fd3c09172b8946fc9128171b)
+- gitcode.com/cann/cann-ops-competitions 1fcd3c85dddbbaff46988704de7a1bfbbafbfded (2026-09-11; https://gitcode.com/cann/cann-ops-competitions/commit/1fcd3c85dddbbaff46988704de7a1bfbbafbfded)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-36-aclblasCgerc/wsnidie1/docs/design.md (2026-09-11; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-36-aclblasCgerc/wsnidie1/docs/design.md)
+
+Distilled from: competitions:comp-fact-event-timing-versus-kernel-timing-gap, competitions:comp-950-cgerc-unreachable-claim-refuted

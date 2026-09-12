@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+ge::graphStatus SegmentSumSimtTiling::GetWorkspaceSize() {
+    auto ws = context_->GetWorkspaceSizes(1);
+    ws[0] = 0;               // must be written explicitly
+    return ge::GRAPH_SUCCESS;
+}
+```
+
+Why: The launch path apparently reads the workspace size slot, and an unset slot leaves an undefined value.
+
+Evidence:
+- gitcode.com/cann/ops-nn 5baade56f1f0288a028674797930e67cbdc4f9d3 (2026-02-02; https://gitcode.com/cann/ops-nn/commit/5baade56f1f0288a028674797930e67cbdc4f9d3)
+
+Distilled from: ops-nn:nn-a35-simt-tiling-must-set-workspace

@@ -1,0 +1,24 @@
+Pattern:
+
+```cpp
+// before
+__gm__ const TD* tilingGM = reinterpret_cast<__gm__ const TD*>(tiling);
+VF_CALL<K<T>>(Dim3(N), tilingGM->totalElements, tilingGM->tensorCount, tilingGM->cumulativeOffsets, x, y);
+//   VF: per element, linear search cumOffsets[] in GM to find its tensor
+// after
+GET_TILING_DATA_WITH_STRUCT(TD, tilingData, tiling);
+for (t = 0; t < tilingData.tensorCount; ++t) {
+  n = tilingData.cumulativeOffsets[t] - prev; prev += n; if (n <= 0) continue;
+  VF_CALL<K<T, n<=INT32_MAX ? int32_t : int64_t>>(Dim3(N), n, t, x, y);
+}
+```
+
+Why: Only the macro-produced tiling copy is valid in all tiling modes; moving list iteration to the scalar side also removes a per-element GM search over offsets inside the VF.
+
+Evidence:
+- gitcode.com/cann/ops-nn 6f016bb982 (2026-05-21; https://gitcode.com/cann/ops-nn/commit/6f016bb982)
+- gitcode.com/cann/ops-nn 3c622e48ca (2026-09-09; https://gitcode.com/cann/ops-nn/commit/3c622e48ca)
+- gitcode.com/cann/ops-nn ef26015338 (2026-08-31; https://gitcode.com/cann/ops-nn/commit/ef26015338)
+- gitcode.com/cann/ops-nn 3c622e48ca604eb9f768a3e5c155a644e472985e (2026-09-09; https://gitcode.com/cann/ops-nn/commit/3c622e48ca604eb9f768a3e5c155a644e472985e)
+
+Distilled from: cannbot:cannbot-raw-tiling-pointer-const-mode, ops-nn:nn-mem-const-tiling-pointer-invalid-in-simt-vf

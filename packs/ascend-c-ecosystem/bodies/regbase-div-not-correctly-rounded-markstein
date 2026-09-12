@@ -1,0 +1,25 @@
+Pattern:
+
+```cpp
+__simd_callee__ inline void DivIeee(Reg::RegTensor<float>& q, Reg::RegTensor<float>& d,
+                                    Reg::RegTensor<float>& w, Reg::MaskReg& m) {
+  Reg::RegTensor<float> q0, r, e, negW; Reg::MaskReg nan;
+  Reg::Div(q0, d, w, m);
+  Reg::Muls(negW, w, -1.0f, m);
+  r = d; Reg::MulAddDst(r, q0, negW, m);          // r = d - q0*w, exact via FMA
+  Reg::Div(e, r, w, m);
+  Reg::Add(q, q0, e, m);
+  Reg::Compare<float, CMPMODE::NE>(nan, q, q, m);  // inf inputs -> NaN residual
+  Reg::Select<float>(q, q0, q, nan);               // fall back to q0
+}
+```
+
+Why: One Newton-style step with an exact FMA residual turns a faithfully rounded quotient into a correctly rounded one.
+
+Evidence:
+- cann/ops-cv c4ceedf720fa60f56cb937c4bed54ebc506fef58 (2026-09-02; https://gitcode.com/cann/ops-cv/commit/c4ceedf720fa60f56cb937c4bed54ebc506fef58)
+- gitcode.com/cann/ops-cv merge_requests 1429 (2026-08-29; https://gitcode.com/cann/ops-cv/merge_requests/1429)
+- gitcode.com/cann/ops-cv issue 841 (2026-08-29; https://gitcode.com/cann/ops-cv/issues/841)
+- gitcode.com/cann/ops-cv objdetect/rotated_box_decode/op_kernel/arch35 (2026-08-29; https://gitcode.com/cann/ops-cv/tree/master/objdetect/rotated_box_decode/op_kernel/arch35)
+
+Distilled from: ops-math-cv:regbase-div-not-correctly-rounded-markstein, discussions-math-catlass:cv-disc-vdiv-is-not-correctly-rounded

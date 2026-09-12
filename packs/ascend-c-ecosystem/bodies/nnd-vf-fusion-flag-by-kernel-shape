@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+// ops-nn scripts/kernel/binary_config/ascendc_config.json
+{"name": "LayerNormV4", "compile_options": {"ascend950": ["--cce-no-dcache-flush", "--cce-simd-vf-fusion=false"]}}
+// op_kernel/CMakeLists.txt
+OPTIONS "--cce-no-dcache-flush" "--cce-simd-vf-fusion=false"
+```
+
+Why: Fusion reorders or overlaps the store of one VF with the load of the next, which only the absence of fusion or a full barrier keeps in order.
+
+Evidence:
+- gitcode.com/cann/ops-nn issue #2817 (2026-05-21; https://gitcode.com/cann/ops-nn/issues/2817)
+- gitcode.com/cann/ops-nn scripts/kernel/binary_config/ascendc_config.json (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/scripts/kernel/binary_config/ascendc_config.json)
+- gitcode.com/cann/ops-nn norm/add_layer_norm/op_kernel/CMakeLists.txt (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/norm/add_layer_norm/op_kernel/CMakeLists.txt)
+- gitcode.com/cann/ops-nn norm/layer_norm_v4/op_kernel/arch35/layer_norm_v4_two_pass_perf.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/norm/layer_norm_v4/op_kernel/arch35/layer_norm_v4_two_pass_perf.h)
+
+Distilled from: discussions-ops-nn:nnd-vf-fusion-flag-by-kernel-shape

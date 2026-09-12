@@ -1,0 +1,26 @@
+Pattern:
+
+```cpp
+uint8_t id = AscendC::AllocMutexID();
+AscendC::Mutex::Lock<PIPE_MTE2>(id); AscendC::DataCopy(xLocal, xGm[off], n); AscendC::Mutex::Unlock<PIPE_MTE2>(id);
+AscendC::Mutex::Lock<PIPE_V>(id);    AscendC::Exp(yLocal, xLocal, n);        AscendC::Mutex::Unlock<PIPE_V>(id);
+AscendC::Mutex::Lock<PIPE_MTE3>(id); AscendC::DataCopy(yGm[off], yLocal, n); AscendC::Mutex::Unlock<PIPE_MTE3>(id);
+AscendC::ReleaseMutexID(id);
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/guide/cross_gen_migration_guide/instructions_for_new_features/3510_new_features.md (2026-09-02; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/cross_gen_migration_guide/instructions_for_new_features/3510_new_features.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/intra_core_sync_overview.md (2026-09-08; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/intra_core_sync_overview.md)
+- gitcode.com/cann/asc-devkit examples/01_simd_cpp_api/03_basic_api/05_sync_control/mutex/mutex.asc:40-80 (2026-08-06; https://gitcode.com/cann/asc-devkit/blob/master/examples/01_simd_cpp_api/03_basic_api/05_sync_control/mutex/mutex.asc)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/intra_core_sync_overview.md:66-70 (2026-09-08; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/intra_core_sync_overview.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/programming_model/ai_core_simd_programming/cpp_tensor_programming/cpp_tensor_programming_overview.md:228-268 (2026-09-08; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/programming_model/ai_core_simd_programming/cpp_tensor_programming/cpp_tensor_programming_overview.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/cross_gen_migration_guide/3510_arch_migration/2201_to_3510_arch_changes.md:56-63 (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/cross_gen_migration_guide/3510_arch_migration/2201_to_3510_arch_changes.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/Mutex_ISASI.md (2026-09-07; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/Mutex_ISASI.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/c_api/sync/asc_lock.md (2026-09-07; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/c_api/sync/asc_lock.md)
+- gitcode.com/cann/asc-devkit 8a4530f2db8524838f0011a40b031e334c85a983 (2026-07-14; https://gitcode.com/cann/asc-devkit/commit/8a4530f2db8524838f0011a40b031e334c85a983)
+- gitcode.com/cann/asc-devkit bc968b5ffd4f0f9f0a30b2de314c2df83489b617 (2026-07-13; https://gitcode.com/cann/asc-devkit/commit/bc968b5ffd4f0f9f0a30b2de314c2df83489b617)
+- gitcode.com/cann/ops-transformer attention/flash_attn/op_kernel/arch35/flash_attn_block_vec_nd.h (2026-09-11; https://gitcode.com/cann/ops-transformer/blob/master/attention/flash_attn/op_kernel/arch35/flash_attn_block_vec_nd.h)
+- gitcode.com/cann/ops-transformer attention/common/op_kernel/arch35/arch_info_arch35.h (2026-09-11; https://gitcode.com/cann/ops-transformer/blob/master/attention/common/op_kernel/arch35/arch_info_arch35.h)
+- gitcode.com/cann/ops-transformer 18772d69e7 (2026-07-09; https://gitcode.com/cann/ops-transformer/commit/18772d69e77d3945d4ad8493f4919d9d5cec6270)
+
+Distilled from: api-and-templates:apitpl-arch35-mutex-intra-core-sync, ops-transformer:ot-attn-arch35-mutex-intra-core-sync

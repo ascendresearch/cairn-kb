@@ -1,0 +1,22 @@
+Pattern:
+
+```cpp
+bool blocked = (m > 128) || (n >= 256);             // host-side route
+if (!blocked) return strsm_simt(...);                  // thread per RHS column
+strsm_scale_kernel_do(B, alpha, ...);                   // B *= alpha
+for (step = 0; step < ceil(m / bs); ++step) {
+  strsm_panel_kernel_do(A, B, panel(step), ...);        // SIMT, triangle in UB
+  gemm_update(A_offdiag(step), B_panel(step), B_rest);  // cube GEMM on the rest
+}                                                       // all launches on one stream
+```
+
+Why: Once blocked, a triangular solve is mostly GEMM; only the diagonal panel needs the sequential solve, and the rest moves to the matrix unit.
+
+Evidence:
+- gitcode.com/cann/ops-blas blas/trsm/arch35/strsm_host.cpp:24-25 (2026-08-28; https://gitcode.com/cann/ops-blas/blob/master/blas/trsm/arch35/strsm_host.cpp)
+- gitcode.com/cann/ops-blas blas/trsm/arch35/strsm_host.cpp:399-500 (2026-08-28; https://gitcode.com/cann/ops-blas/blob/master/blas/trsm/arch35/strsm_host.cpp)
+- gitcode.com/cann/ops-blas blas/trsm/arch35/strsm_host.cpp:540-548 (2026-08-28; https://gitcode.com/cann/ops-blas/blob/master/blas/trsm/arch35/strsm_host.cpp)
+- gitcode.com/cann/ops-blas blas/trsm/arch35/strsm_kernel.cpp:331-385 (2026-08-28; https://gitcode.com/cann/ops-blas/blob/master/blas/trsm/arch35/strsm_kernel.cpp)
+- gitcode.com/cann/ops-blas 73fba6e (2026-08-28; https://gitcode.com/cann/ops-blas/commit/73fba6e942c0d12761f8f7e00bd181fa8096b9a2)
+
+Distilled from: more-operator-libraries:blas-trsm-blocked-panel-simt-plus-cube-gemm

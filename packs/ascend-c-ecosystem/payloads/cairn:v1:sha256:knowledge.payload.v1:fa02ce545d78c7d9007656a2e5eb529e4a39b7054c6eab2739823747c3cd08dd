@@ -1,0 +1,7 @@
+Why: Places the subnormal flush in the arithmetic instructions, not in the cast; see nn-prec-subnormal-ftz-logit for the arithmetic side.
+
+Evidence:
+- gitcode.com/cann/ops-multimodal-fusion docs/zh/operators/addmv.md (2026-07-25; https://gitcode.com/cann/ops-multimodal-fusion/blob/master/docs/zh/operators/addmv.md)
+- gitcode.com/cann/ops-multimodal-fusion applications/llm/addmv/arch35/addmv.asc:301-330 (2026-07-25; https://gitcode.com/cann/ops-multimodal-fusion/blob/master/applications/llm/addmv/arch35/addmv.asc)
+
+Distilled from: more-operator-libraries:mmf-bf16-narrowing-cast-keeps-subnormals

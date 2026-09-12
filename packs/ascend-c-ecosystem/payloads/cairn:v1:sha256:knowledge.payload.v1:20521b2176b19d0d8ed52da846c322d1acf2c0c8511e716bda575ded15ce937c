@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+// b16 -> fp32 compute -> b16
+static constexpr Reg::CastTrait up = {Reg::RegLayout::ZERO, Reg::SatMode::UNKNOWN, Reg::MaskMergeMode::ZEROING, RoundMode::UNKNOWN};
+static constexpr Reg::CastTrait dn = {Reg::RegLayout::ZERO, Reg::SatMode::NO_SAT, Reg::MaskMergeMode::ZEROING, RoundMode::CAST_RINT};
+Reg::LoadAlign<T, Reg::LoadDist::DIST_UNPACK_B16>(xh, src + off);
+Reg::Cast<float, T, up>(xf, xh, mask);
+/* fp32 math */
+Reg::Cast<T, float, dn>(yh, yf, mask);
+Reg::StoreAlign<T, Reg::StoreDist::DIST_PACK_B32>(dst + off, yh, mask);
+// row scalar: store at dst + row * (32 / sizeof(float)) with UpdateMask<float>(1)
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/references/reg-api-guide.md@103867eb (2026-06-04; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/references/reg-api-guide.md)
+- gitcode.com/cann/cannbot-skills plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/references/reg-api-patterns.yaml@103867eb (2026-06-04; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/references/reg-api-patterns.yaml)
+- gitcode.com/cann/cannbot-skills plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/references/common-failure-modes.md@103867eb (2026-06-04; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/references/common-failure-modes.md)
+
+Distilled from: cannbot-skills:cbs-a5-reg-kernel-review-checklist

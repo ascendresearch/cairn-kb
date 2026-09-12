@@ -1,0 +1,8 @@
+Why: The Memory APIs are software wrappers over vector functions and need scratch for mask and bit-mode conversion.
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/programming_model/ai_core_simd_programming/cpp_tensor_programming/static_tensor_programming.md:433-455 (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/programming_model/ai_core_simd_programming/cpp_tensor_programming/static_tensor_programming.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/compilation_and_execution/operator_compilation/ai_core_operator_compilation.md (2026-09-08; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/compilation_and_execution/operator_compilation/ai_core_operator_compilation.md)
+- gitcode.com/cann/asc-devkit 208a393ab63835b0d922ca3ac531bcb052bf2009 (2026-02-26; https://gitcode.com/cann/asc-devkit/commit/208a393ab63835b0d922ca3ac531bcb052bf2009)
+
+Distilled from: api-and-templates:apitpl-arch35-reserved-ubuf-api-scope-and-temp-buffers

@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+{
+  "dump": { "dump_kernel_data": "printf,tensor", "dump_path": "./kdump" }
+}
+# aclInit("acl.json") in the host program, run, then:
+show_kernel_debug_data ./kdump ./kdump_txt
+```
+
+Why: Terminal output from many cores interleaves and is lost with the process; a file dump can be decoded and kept.
+
+Evidence:
+- gitcode.com/cann/asc-tools docs/04_show_kernel_debug_data.md (2026-07-14; https://gitcode.com/cann/asc-tools/blob/master/docs/04_show_kernel_debug_data.md)
+- gitcode.com/cann/asc-tools examples/01_show_kernel_debug_data/acl.json (2026-07-15; https://gitcode.com/cann/asc-tools/blob/master/examples/01_show_kernel_debug_data/acl.json)
+
+Distilled from: tools-and-tests:tt-asctools-kernel-debug-dump-offline

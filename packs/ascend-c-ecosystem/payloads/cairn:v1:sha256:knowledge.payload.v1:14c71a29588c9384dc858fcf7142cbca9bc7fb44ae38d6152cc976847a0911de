@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+bisheng k.asc --npu-arch=dav-3510 --enable-simt \
+    --cce-ftz=false --cce-prec-div=true --cce-prec-sqrt=true   # CUDA-like IEEE behaviour
+```
+
+Why: Fast defaults trade IEEE behaviour for speed; subnormal handling needs extra instructions.
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/compilation_and_execution/operator_compilation/ai_core_operator_compilation.md (2026-09-08; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/compilation_and_execution/operator_compilation/ai_core_operator_compilation.md)
+- gitcode.com/cann/asc-devkit 850fcc09d60060ca06116d9b24358f88fa9005b2 (2026-08-20; https://gitcode.com/cann/asc-devkit/commit/850fcc09d60060ca06116d9b24358f88fa9005b2)
+- gitcode.com/cann/asc-devkit 375727ac30e284f0f2de0f32e2a06f919116a189 (2026-09-07; https://gitcode.com/cann/asc-devkit/commit/375727ac30e284f0f2de0f32e2a06f919116a189)
+- gitcode.com/cann/asc-devkit 16f51b9201add016cdf42dd587c0a23bf58fb14b (2026-09-07; https://gitcode.com/cann/asc-devkit/commit/16f51b9201add016cdf42dd587c0a23bf58fb14b)
+- gitcode.com/cann/asc-devkit fac54c7496980dc2b5059a30618f8d15e7c92d9b (2026-09-07; https://gitcode.com/cann/asc-devkit/commit/fac54c7496980dc2b5059a30618f8d15e7c92d9b)
+- gitcode.com/cann/asc-devkit 45066a51b170f5bca3dcb03fbe17797980509871 (2026-09-07; https://gitcode.com/cann/asc-devkit/commit/45066a51b170f5bca3dcb03fbe17797980509871)
+
+Distilled from: api-and-templates:apitpl-arch35-simt-fp-precision-flags-and-legacy-math

@@ -1,0 +1,23 @@
+Pattern:
+
+```cpp
+__simd_vf__ inline void XExpVF(__ubuf__ float* y, __ubuf__ float* x, uint32_t count, uint16_t loops) {
+    constexpr uint32_t VL = AscendC::GetVecLen() / sizeof(float);
+    AscendC::Reg::RegTensor<float> xr, er;  AscendC::Reg::MaskReg m;
+    for (uint16_t i = 0; i < loops; ++i) {
+        m = AscendC::Reg::UpdateMask<float>(count);
+        AscendC::Reg::LoadAlign(xr, x + i * VL);
+        AscendC::Reg::Exp(er, xr, m); AscendC::Reg::Mul(er, er, xr, m);
+        AscendC::Reg::StoreAlign(y + i * VL, er, m);
+    }
+}
+// __aicore__: DataCopy in; MTE2_V event; asc_vf_call<XExpVF>(y, x, n, loops); V_MTE3 event; copy out
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/programming_model/ai_core_simd_programming/c_pointer_programming/reg_vector_computation.md (2026-08-27; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/programming_model/ai_core_simd_programming/c_pointer_programming/reg_vector_computation.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/reg_vector_compute/vf_call/asc_vf_call.md (2026-08-31; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/reg_vector_compute/vf_call/asc_vf_call.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/reg_vector_compute/overview.md (2026-08-18; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/reg_vector_compute/overview.md)
+- gitcode.com/cann/asc-devkit examples/01_simd_cpp_api/00_introduction/04_reg_compute/gelu/gelu.asc (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/examples/01_simd_cpp_api/00_introduction/04_reg_compute/gelu/gelu.asc)
+
+Distilled from: api-and-templates:apitpl-arch35-reg-vf-programming-model

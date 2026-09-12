@@ -1,0 +1,6 @@
+Why: An elementwise kernel does O(1) flops per byte; with a constant 1.6 TB/s ceiling, vector-side speedups cannot help once MTE2/MTE3 saturate.
+
+Evidence:
+- gitcode.com/cann/ops-nn docs/zh/develop/cross_platform_migration_guide.md (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/docs/zh/develop/cross_platform_migration_guide.md)
+
+Distilled from: ops-nn:nn-950-vector-compute-vs-bandwidth

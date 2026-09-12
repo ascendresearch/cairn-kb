@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+Reg::Min(minX2, refX2, dstX2, p); Reg::Max(maxX1, refX1, dstX1, p);
+Reg::Min(minY2, refY2, dstY2, p); Reg::Max(maxY1, refY1, dstY1, p);
+Reg::Sub(w, minX2, maxX1, p);     Reg::Sub(h, minY2, maxY1, p);
+Reg::Max(w, w, zeros, p);         Reg::Max(h, h, zeros, p);
+Reg::Mul(inter, w, h, p);
+Reg::Compare<float, CMPMODE::GT>(suppress, inter, scaledAreaSum, p);   // no division
+Reg::Select<uint8_t>(keep, zeros8, keep, suppress);
+```
+
+Why: The rearrangement avoids a division per pair and the non-correctly-rounded vector Div.
+
+Evidence:
+- cann/ops-cv image/nms_with_mask/op_kernel/arch35/nms_with_mask_regbase_multiprocess.h (2026-09-11; https://gitcode.com/cann/ops-cv/blob/master/image/nms_with_mask/op_kernel/arch35/nms_with_mask_regbase_multiprocess.h)
+- cann/ops-cv image/nms_with_mask/op_kernel/arch35/nms_with_mask_regbase_base.h (2026-09-11; https://gitcode.com/cann/ops-cv/blob/master/image/nms_with_mask/op_kernel/arch35/nms_with_mask_regbase_base.h)
+
+Distilled from: ops-math-cv:nms-iou-compare-without-division

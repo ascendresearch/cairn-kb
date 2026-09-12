@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+// replace tanh-based GELU with the sigmoid identity
+// y = sqrt(2/pi) * (x + 0.044715 x^3)
+// out = x / (1 + exp(-2y))
+Muls(t, y, -2.0f, n); Exp(t, t, n); Adds(t, t, 1.0f, n); Div(out, x, t, n);
+```
+
+Why: CUDA reference kernels call tanhf freely; on dav-3510 the vector primitive fails exactly where a comparison against a CPU golden is strictest. Adds primitive-level numbers to nn-gelu-tanh-approx-as-exp-div and tanh-arch35-algorithm-saturation.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/target/ascendc/PLATFORM_BUGS.md@662d5364 (2026-08-05; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/target/ascendc/PLATFORM_BUGS.md)
+
+Distilled from: cannbot-skills:cbs-a5-tanh-primitive-small-x-ulp-blowup

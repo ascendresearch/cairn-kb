@@ -1,0 +1,6 @@
+Evidence:
+- gitcode.com/cann/asc-tools docs/01_cpu_debug.md:50-60 (2026-06-13; https://gitcode.com/cann/asc-tools/blob/master/docs/01_cpu_debug.md)
+- gitcode.com/cann/asc-tools cpudebug/include/kern_fwk.h:36-60 (2026-06-26; https://gitcode.com/cann/asc-tools/blob/master/cpudebug/include/kern_fwk.h)
+- gitcode.com/cann/asc-tools cpudebug/include/kernel_simt_cpu.h:33-70 (2026-08-04; https://gitcode.com/cann/asc-tools/blob/master/cpudebug/include/kernel_simt_cpu.h)
+
+Distilled from: tools-and-tests:tt-asctools-cpu-twin-output-hides-pipe-races

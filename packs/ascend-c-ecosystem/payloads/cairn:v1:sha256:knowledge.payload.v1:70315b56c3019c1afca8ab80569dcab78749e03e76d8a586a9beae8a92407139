@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+// ForBatch:   for b: DataCopy(A[b]); DataCopy(B[b]); Mmad; Fixpipe   -> tiny MTE2 bursts
+// IterBatch:  DataCopy(A[b0:b0+nb]) in one instruction; Mmad per batch in L0
+// MergeBatch: loop K outside, merge batch into M/N so each MTE2 moves nb batches
+```
+
+Why: For memory-bound shapes, the useful quantity is bytes per DMA instruction. Grouping batches raises it without changing the arithmetic.
+
+Evidence:
+- gitcode.com/cann/ops-nn issue #2587 (2026-05-08; https://gitcode.com/cann/ops-nn/issues/2587)
+- gitcode.com/cann/ops-nn issue #2785 (2026-05-20; https://gitcode.com/cann/ops-nn/issues/2785)
+- gitcode.com/cann/ops-nn issue #935 (2026-02-09; https://gitcode.com/cann/ops-nn/issues/935)
+- gitcode.com/cann/ops-nn 21189862f0bc (2026-03-13; https://gitcode.com/cann/ops-nn/commit/21189862f0bcb8d05d2e0929340eca79edc111b2)
+- gitcode.com/cann/ops-nn matmul/common/cmct/block/block_mmad_mergebatch.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/matmul/common/cmct/block/block_mmad_mergebatch.h)
+
+Distilled from: discussions-ops-nn:nnd-perf-multibatch-one-mte2

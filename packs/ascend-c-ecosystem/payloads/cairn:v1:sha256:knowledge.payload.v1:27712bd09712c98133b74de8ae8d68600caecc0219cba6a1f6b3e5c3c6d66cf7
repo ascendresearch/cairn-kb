@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+gen(seed, off, small.data(), 100);  gen(seed, off, large.data(), 100000);
+ASSERT_ARRAY_EQ(small, large, 100);          // tiling independence
+gen(seed, off, a, n); gen(seed, off, b, n);  ASSERT_ARRAY_EQ(a, b, n);
+gen(seed + 1, off, c, n);                    ASSERT(differs(a, c));
+for (x : a) ASSERT(0.0f <= x && x < 1.0f);
+```
+
+Why: Determinism, tiling independence and range are necessary properties of any correct generator, and the prefix test is the one that catches per-core counter bugs.
+
+Evidence:
+- gitcode.com/cann/ops-rand src/stateless_random_uniform_v2/tests/stateless_random_uniform_v2_test.cpp:30-321 (2026-08-18; https://gitcode.com/cann/ops-rand/blob/master/src/stateless_random_uniform_v2/tests/stateless_random_uniform_v2_test.cpp)
+- gitcode.com/cann/ops-rand 5a1f44c (2026-03-17; https://gitcode.com/cann/ops-rand/commit/5a1f44c)
+
+Distilled from: more-operator-libraries:rand-reproducibility-test-suite

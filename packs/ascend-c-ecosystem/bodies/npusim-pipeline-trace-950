@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+bash build.sh --pkg --soc=ascend950 --vendor_name=custom --ops=<op>
+./build_out/*.run                                  # install the custom operator package
+npusim record ./test_aclnn_<op> -s Ascend950 --gen-report -o ./sim
+# prints: ./sim/npusim_*/npusim.log
+# trace:  ./sim/npusim_*/report/results/kernel_*/core_0/trace_core0.json -> chrome://tracing
+```
+
+Evidence:
+- cann/ops-math docs/zh/debug/npu_sim.md (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/docs/zh/debug/npu_sim.md)
+- cann/ops-math docs/zh/debug/op_debug_prof.md (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/docs/zh/debug/op_debug_prof.md)
+- gitcode.com/cann/ops-transformer docs/zh/debug/npu_sim.md (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/docs/zh/debug/npu_sim.md)
+- gitcode.com/cann/ops-transformer bebe2ea2e29c4ba12f9981f0b7f1dbce3d4178f2 (2026-08-07; https://gitcode.com/cann/ops-transformer/commit/bebe2ea2e29c4ba12f9981f0b7f1dbce3d4178f2)
+- gitcode.com/cann/ops-transformer a2ee2d92804d6d04fcc64e748628000539ab1464 (2026-08-18; https://gitcode.com/cann/ops-transformer/commit/a2ee2d92804d6d04fcc64e748628000539ab1464)
+- gitcode.com/cann/ops-nn docs/zh/debug/npu_sim.md (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/docs/zh/debug/npu_sim.md)
+- gitcode.com/cann/ops-nn docs/zh/debug/op_debug_prof.md (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/docs/zh/debug/op_debug_prof.md)
+
+Distilled from: ops-math-cv:npusim-pipeline-trace-950, ops-nn:nn-skill-npusim-950, ops-transformer:ot-misc-skill-npusim-on-950

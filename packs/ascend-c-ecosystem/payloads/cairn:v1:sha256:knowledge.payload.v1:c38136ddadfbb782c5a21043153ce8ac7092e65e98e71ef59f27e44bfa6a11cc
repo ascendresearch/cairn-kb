@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+for (uint32_t i = 0; i < loops; ++i) {
+  int32_t e = (i % 2 == 0) ? EVENT_ID0 : EVENT_ID1;
+  auto& in = (i % 2 == 0) ? inPing : inPong;   // separate UB regions
+  // same four-edge pattern as the single-buffer loop, using event e
+}
+```
+
+Why: Rotation overlaps MTE and V only if each buffer's WAR handshake is independent.
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/guide/operator_practice/simd_operator_optimization/pipeline_scheduling/enable_double_buffer.md (2026-08-17; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/operator_practice/simd_operator_optimization/pipeline_scheduling/enable_double_buffer.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/resource_management/TPipe/InitBuffer.md (2026-08-31; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/resource_management/TPipe/InitBuffer.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/resource_management/TQue/TQue_intro.md:27-38 (2026-08-17; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/resource_management/TQue/TQue_intro.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/operator_practice/typical_operator_cases/simd_operator_impl/add_vector_operator/intermediate_optimization.md:68-102 (2026-08-18; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/operator_practice/typical_operator_cases/simd_operator_impl/add_vector_operator/intermediate_optimization.md)
+
+Distilled from: api-and-templates:sync-manual-double-buffer-event-ids

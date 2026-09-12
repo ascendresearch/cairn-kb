@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+// bounded inputs (angles): use the primitive
+// unbounded inputs: reduce x mod pi/2 in extended precision first (Cody-Waite
+// for moderate |x|, Payne-Hanek for |x| > ~1e5), then evaluate on [-pi/4, pi/4]
+```
+
+Why: Test generators that sample extreme magnitudes will hit this; the choice between documenting a domain limit and implementing reduction depends on the task's input contract. Complements default-cos-inaccurate-large-angle-radian-reduction.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/target/ascendc/PLATFORM_BUGS.md@662d5364 (2026-08-05; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/target/ascendc/PLATFORM_BUGS.md)
+
+Distilled from: cannbot-skills:cbs-a5-vector-sin-cos-large-argument

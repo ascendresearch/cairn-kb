@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+Exp(px, arg, n);                     // may be +inf
+Adds(t, px, 1.f, n); Duplicate(one, 1.f, n); Div(t, one, t, n);
+Mul(r, px, t, n);                    // inf * 0 = NaN where px overflowed
+uint32_t c = AlignUp(n, 64);
+Compare(m, r, r, CMPMODE::EQ, c);    // false only on NaN lanes
+Select(r, m, r, 0.f, SELMODE::VSEL_TENSOR_SCALAR_MODE, c);
+```
+
+Why: Related: mask-before-divide-to-avoid-inf-times-zero (arch35 cdist_grad) and comp-case-950-asc-exp-overflows-before-flt-max. This is the same failure in a common activation gradient, with a cheap repair.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/02-14-GeluGradV2/nanan/code/op_kernel/gelu_grad_v2.h (2026-07-07; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/02-14-GeluGradV2/nanan/code/op_kernel/gelu_grad_v2.h)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/02-19-Softplus/gcw_93rlw6ed/docs/design.md (2026-09-10; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/02-19-Softplus/gcw_93rlw6ed/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/02-18-Selu/gcw_93rlw6ed/docs/design.md (2026-09-10; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/02-18-Selu/gcw_93rlw6ed/docs/design.md)
+
+Distilled from: competitions:comp-case-inf-times-zero-nan-in-activation-gradients

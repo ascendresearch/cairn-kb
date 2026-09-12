@@ -1,0 +1,11 @@
+Pattern:
+
+```cpp
+# validate every index tensor against its axis before it reaches a device index op
+assert all(0 <= t < vocab_size for t in stop_token_ids)
+```
+
+Evidence:
+- github.com/vllm-project/vllm-ascend issue #15200 (2026-08-28; https://github.com/vllm-project/vllm-ascend/issues/15200)
+
+Distilled from: discussions-model-and-community:cann-9-1-inserts-indexcheck-oob-index-that-was-silent-now-aborts

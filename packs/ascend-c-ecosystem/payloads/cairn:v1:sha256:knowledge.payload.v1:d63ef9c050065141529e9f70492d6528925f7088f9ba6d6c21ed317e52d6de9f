@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+if constexpr (is_int8) { CopyVarToWs(); SyncAll(); }
+asc_vf_call<ScatterAddSimtCompute<...>>(dim3(1024), cols, nIdx, varRows, magic, shift,
+    varGm, idxGm, updGm, wsGm, blockIdx, blockNum);
+if constexpr (is_int8) { SyncAll(); CopyWsToVar(); }
+// in the VF:
+for (i = blockIdx*blockDim.x + threadIdx.x; i < total; i += blockNum*blockDim.x) {
+  uint32_t r = Simt::UintDiv(i, magic, shift); int64_t v = idx[r];
+  if (v < 0 || v >= varRows) continue;
+  asc_atomic_add(var + v*cols + (i - r*cols), upd[i]); }
+```
+
+Why: SyncAll is needed because other cores read and write the same workspace between the phases.
+
+Evidence:
+- gitcode.com/cann/ops-nn index/scatter_add/op_kernel/arch35/scatter_add_simt.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/index/scatter_add/op_kernel/arch35/scatter_add_simt.h)
+- gitcode.com/cann/ops-nn index/scatter_add/op_kernel/scatter_add_apt.cpp (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/index/scatter_add/op_kernel/scatter_add_apt.cpp)
+
+Distilled from: ops-nn:nn-simt-scatter-atomic-add

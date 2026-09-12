@@ -1,0 +1,25 @@
+Pattern:
+
+```cpp
+struct UbLayout { int64_t in, out, tmp, idx;
+  int64_t Total() const { return BUFFER_NUM * (in + out) + tmp + idx; } };   // mirrors InitBuffer
+int64_t lo = 0, hi = maxCols / vlMax;
+while (lo < hi) { int64_t mid = lo + (hi - lo + 1) / 2;
+  if (MakeUbLayout(mid * vlMax).Total() <= ubSize) lo = mid; else hi = mid - 1; }
+return lo * vlMax;   // 0: not even one register fits
+```
+
+Why: Two formulas for one layout drift on every edit, and the tile factor then overcommits UB.
+
+Evidence:
+- gitcode.com/cann/ops-nn 7e43214780045367fc9def4a19bd01ce84a3810e (2026-07-30; https://gitcode.com/cann/ops-nn/commit/7e43214780045367fc9def4a19bd01ce84a3810e)
+- gitcode.com/cann/ops-nn ef041fdfb73c832f03ca5fa392b435f05d9e34e8 (2026-07-23; https://gitcode.com/cann/ops-nn/commit/ef041fdfb73c832f03ca5fa392b435f05d9e34e8)
+- gitcode.com/cann/ops-nn e008b125e92414a1c82af0204ad0da31751c4c82 (2026-07-23; https://gitcode.com/cann/ops-nn/commit/e008b125e92414a1c82af0204ad0da31751c4c82)
+- vllm-project/vllm-ascend 2b0605fb4 (2026-07-06; https://github.com/vllm-project/vllm-ascend/commit/2b0605fb4)
+- vllm-project/vllm-ascend PR #11236 (2026-07-06; https://github.com/vllm-project/vllm-ascend/pull/11236)
+- gitcode.com/cann/ops-nn cc3f32e474ef2b6d2a25d8dfa9d15c8c2c8c1da2 (2026-09-01; https://gitcode.com/cann/ops-nn/commit/cc3f32e474ef2b6d2a25d8dfa9d15c8c2c8c1da2)
+- gitcode.com/cann/ops-nn 940a7534f9d0d6ef56f4e01c8012deb45207150f (2026-08-29; https://gitcode.com/cann/ops-nn/commit/940a7534f9d0d6ef56f4e01c8012deb45207150f)
+- gitcode.com/cann/ops-nn 162dd73b99443c6468dfdc4c856b49c5a681e467 (2026-07-28; https://gitcode.com/cann/ops-nn/commit/162dd73b99443c6468dfdc4c856b49c5a681e467)
+- gitcode.com/cann/ops-nn cfa80545e52294161b3cec8504613b33d9bb812b (2026-07-27; https://gitcode.com/cann/ops-nn/commit/cfa80545e52294161b3cec8504613b33d9bb812b)
+
+Distilled from: model-adaptation:host-ub-accounting-and-kernel-carveouts-must-share-one-formula, ops-nn:nn-mem-host-kernel-ub-budget-must-be-one-computation, ops-nn:nn-perf-host-ub-estimate-mirrors-kernel, ops-nn:nn-perf-ub-layout-solve-by-bisection

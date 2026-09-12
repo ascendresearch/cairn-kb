@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+if (blockFitsOneG) {
+  DataCopyPad(maskUb, maskGm[off], oneShot, pad);      // original fast path
+} else {
+  for (uint32_t r = 0; r < rows; ++r) CopyMaskRow(r);  // new generality only here
+}
+```
+
+Why: Each generality fix adds a slow fallback; if it replaces the fast path, old shapes pay for new ones.
+
+Evidence:
+- gitcode.com/cann/ops-transformer 0f2c544740d7 (2026-04-21; https://gitcode.com/cann/ops-transformer/commit/0f2c544740d71dbfae2a0ba1f6ba4e832a39190b)
+- gitcode.com/cann/ops-transformer issue #1980 (2026-04-21; https://gitcode.com/cann/ops-transformer/issues/1980)
+- gitcode.com/cann/ops-transformer 95d8dd0bb4e9 (2026-03-30; https://gitcode.com/cann/ops-transformer/commit/95d8dd0bb4e9a405be008d40c6d54e30e3546271)
+- gitcode.com/cann/ops-transformer issue #1527 (2026-03-28; https://gitcode.com/cann/ops-transformer/issues/1527)
+
+Distilled from: discussions-ops-transformer:dot-generalisation-turned-copy-into-loop

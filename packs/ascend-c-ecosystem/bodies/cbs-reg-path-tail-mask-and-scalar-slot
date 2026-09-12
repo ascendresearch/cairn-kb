@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+for (uint32_t c = 0; c < chunks; ++c) {
+  AscendC::Reg::MaskReg m = AscendC::Reg::UpdateMask<float>(n - c * VL);   // elements
+  AscendC::Reg::LoadAlign<float, AscendC::Reg::LoadDist::DIST_NORM>(r, s + c * VL);
+  AscendC::Reg::Muls(r, r, 2.0f, m);
+  AscendC::Reg::StoreAlign<float, AscendC::Reg::StoreDist::DIST_NORM_B32>(d + c * VL, r, m);   // same mask
+}
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/references/reg-api-guide.md@103867eb (2026-06-04; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/references/reg-api-guide.md)
+- gitcode.com/cann/cannbot-skills plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/references/common-failure-modes.md@103867eb (2026-06-04; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/references/common-failure-modes.md)
+- gitcode.com/cann/cannbot-skills plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/references/reg-api-patterns.yaml@103867eb (2026-06-04; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-official/ops-direct-invoke-flash/skills/ops-direct-invoke-flash/references/reg-api-patterns.yaml)
+
+Distilled from: cannbot-skills:cbs-reg-path-tail-mask-and-scalar-slot

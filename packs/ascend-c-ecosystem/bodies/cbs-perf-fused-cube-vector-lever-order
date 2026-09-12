@@ -1,0 +1,6 @@
+Why: Launch ratio and workspace depth moved time an order of magnitude more than double buffering in these cases.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ops-profiling/references/optimization_quickref.md@fec02a91 (2026-04-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ops-profiling/references/optimization_quickref.md)
+
+Distilled from: cannbot-skills:cbs-perf-fused-cube-vector-lever-order

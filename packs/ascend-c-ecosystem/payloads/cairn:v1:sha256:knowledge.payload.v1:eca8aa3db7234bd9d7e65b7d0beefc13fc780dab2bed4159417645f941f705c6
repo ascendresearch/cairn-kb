@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+Cast(dstHalf, srcFloat, RoundMode::CAST_RINT, count);   // ties to even, like torch
+```
+
+Evidence:
+- cairn probe ascend-distill/probes/syncprobe castmode.asc, 950PR card 2 (2026-09-12; 4,096 exact fp32 ties between two fp16 values (2,050 discriminating): CAST_NONE and CAST_RINT 4096/4096 round-to-nearest-even, CAST_ROUND 4096/4096 ties away from zero; input passthrough 4096/4096)
+- gitcode.com/cann/ops-math operator designs (Pdist, KLDivV2) (the claim: issues 1360 and 2276 (side A))
+- distilled corpus candidate cannbot-narrowing-cast-round-vs-rint (the claim: side B: 22 test failures of exactly one fp16 ULP at midpoint ties from using CAST_ROUND)
+- cairn-probe ascend-distill/probes/syncprobe castmode.asc, 950PR card 2, 2026-09-12 (4,096 exact fp16 ties (2,050 of them discriminating): CAST_NONE 4096/4096 match RNE, CAST_RINT 4096/4096 match RNE, CAST_ROUND 4096/4096 match ties-away-from-zero; input passthrough 4096/4096)
+
+Distilled from: central:refuted-claims:cast-none-fp32-to-fp16-is-round-to-nearest-even

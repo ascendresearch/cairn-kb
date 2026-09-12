@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+if ub_traffic >= 1.0 or ldst_ipc / exec_ipc >= 0.7: whole chain -> one __simd_vf__ (load once, store once)
+elif exec_ipc < 1.2: interleave independent ops (2x unroll) or keep the chain in registers
+if rvecsu_overhead > 0.15 or vf_calls_per_core > 8: move the tile loop inside the VF
+if vf_stall > 0.20 and rvecsu_overhead < 0.15: multi-accumulator unroll (acc0..acc3, merge at end)
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ops-simulator/references/performance-issues-aiv.md@e3a2ee6d (2026-08-14; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ops-simulator/references/performance-issues-aiv.md)
+- gitcode.com/cann/cannbot-skills ops/ops-simulator/references/performance-metrics-reference.md@e3a2ee6d (2026-08-14; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ops-simulator/references/performance-metrics-reference.md)
+
+Distilled from: cannbot-skills:cbs-perf-vf-code-shape-triggers

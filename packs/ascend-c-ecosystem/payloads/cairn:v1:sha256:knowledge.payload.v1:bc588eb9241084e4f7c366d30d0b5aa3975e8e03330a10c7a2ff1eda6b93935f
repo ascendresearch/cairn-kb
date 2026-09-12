@@ -1,0 +1,12 @@
+Pattern:
+
+```cpp
+uint8_t dstRepStride = elemsPerRepeat * sizeof(DstT) / 32;   // per operand
+uint8_t srcRepStride = elemsPerRepeat * sizeof(SrcT) / 32;
+```
+
+Evidence:
+- gitee.com/ascend/ascendc-api-adv PR !104 (2024-10-09; https://gitee.com/ascend/ascendc-api-adv/pulls/104)
+- gitee.com/ascend/ascendc-api-adv bab1202de4 (2024-10-10; https://gitee.com/ascend/ascendc-api-adv/commit/bab1202de4a32ed8952447564025a0114a09491b)
+
+Distilled from: discussions-model-and-community:mixed-dtype-operands-need-their-own-repeat-stride

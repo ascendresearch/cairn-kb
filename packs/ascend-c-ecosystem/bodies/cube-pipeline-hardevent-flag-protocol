@@ -1,0 +1,24 @@
+Pattern:
+
+```cpp
+Init(){ SetFlag<HardEvent::FIX_MTE2>(0); }                 // prime: L1/L0C free
+Execute(){
+  WaitFlag<HardEvent::FIX_MTE2>(0);  DataCopy(l1A, aGm, nd2nz); DataCopy(l1B, bGm, nd2nz);
+  SetFlag<HardEvent::MTE2_MTE1>(0);  WaitFlag<HardEvent::MTE2_MTE1>(0);
+  LoadData(l0A, l1A, pA); LoadData(l0B, l1B, pB);
+  SetFlag<HardEvent::MTE1_M>(0);     WaitFlag<HardEvent::MTE1_M>(0);
+  Mmad(l0C, l0A, l0B, mmadParams);
+  SetFlag<HardEvent::M_FIX>(0);      WaitFlag<HardEvent::M_FIX>(0);
+  Fixpipe(cGm, l0C, fixParams);
+  SetFlag<HardEvent::FIX_MTE2>(0); }
+End(){ WaitFlag<HardEvent::FIX_MTE2>(0); }                 // drain
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer attention/chunk_gated_delta_rule/op_kernel/arch35/chunk_gated_delta_rule_matmul_basic.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/attention/chunk_gated_delta_rule/op_kernel/arch35/chunk_gated_delta_rule_matmul_basic.h)
+- gitcode.com/cann/ops-transformer 79bbba553f (2026-08-29; https://gitcode.com/cann/ops-transformer/commit/79bbba553fc138684eb2f2f1f0ebeee7b62c952c)
+- gitcode.com/cann/ops-transformer docs/zh/develop/cross_platform_migration_guide.md (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/docs/zh/develop/cross_platform_migration_guide.md)
+- ascend-factory reference/cuda-matmul-te/mm_te.PROVEN.asc (2026-07-24; file:///data/projects/ascend-factory/reference/cuda-matmul-te/mm_te.PROVEN.asc)
+- ascend-factory-work/ports/cuda-matmul 59d4f5b (2026-07-24; git:/data/projects/ascend-factory-work/ports/cuda-matmul@59d4f5b)
+
+Distilled from: ops-transformer:ot-skill-arch35-single-block-cube-pipeline, ascend-factory:cube-pipeline-hardevent-flag-protocol

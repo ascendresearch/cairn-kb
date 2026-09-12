@@ -1,0 +1,12 @@
+Why: Per-thread register allocation is fixed at compile time from the declared maximum thread count, and the data cache that serves thread-level GM access lives in UB.
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/programming_model/ai_core_simt_programming/thread_architecture.md (2026-08-18; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/programming_model/ai_core_simt_programming/thread_architecture.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/programming_model/ai_core_simt_programming/memory_hierarchy.md (2026-08-27; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/programming_model/ai_core_simt_programming/memory_hierarchy.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/programming_model/ai_core_simt_programming/synchronization.md (2026-08-18; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/programming_model/ai_core_simt_programming/synchronization.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/compilation_and_execution/operator_compilation/ai_core_operator_compilation.md (2026-09-08; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/compilation_and_execution/operator_compilation/ai_core_operator_compilation.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/operator_practice/simd_simt_hybrid_optimization/execution_control/thread_block_config.md (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/operator_practice/simd_simt_hybrid_optimization/execution_control/thread_block_config.md)
+- gitcode.com/cann/cann-samples Samples/1_Features/hardware_features/simt/README.md@4a05f44775 (2026-04-22; https://gitcode.com/cann/cann-samples/blob/master/Samples/1_Features/hardware_features/simt/README.md)
+- gitcode.com/cann/cann-samples Samples/2_Performance/simt_histogram_story/README.md@7307eb487b (2026-07-30; https://gitcode.com/cann/cann-samples/blob/master/Samples/2_Performance/simt_histogram_story/README.md)
+
+Distilled from: api-and-templates:apitpl-arch35-simt-model-limits, samples-and-community:cannsamples-simt-model-constraints

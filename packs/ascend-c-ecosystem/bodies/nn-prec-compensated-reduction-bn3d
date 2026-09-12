@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+// TwoSum (error-free transformation)
+// s = a + b; bb = s - a; err = (a - (s - bb)) + (b - bb);
+// host: checked arithmetic for extreme shapes
+inline bool CheckedMul(int64_t a, int64_t b, int64_t& o) { return !__builtin_mul_overflow(a, b, &o); }
+```
+
+Why: Compensated sums keep the rounding error of each addition and feed it back; fixed merge order makes the result deterministic across runs.
+
+Evidence:
+- gitcode.com/cann/ops-nn 346a3d55d2166baeba02f7a3a6e126809ec7b3cd (2026-08-25; https://gitcode.com/cann/ops-nn/commit/346a3d55d2166baeba02f7a3a6e126809ec7b3cd)
+
+Distilled from: ops-nn:nn-prec-compensated-reduction-bn3d

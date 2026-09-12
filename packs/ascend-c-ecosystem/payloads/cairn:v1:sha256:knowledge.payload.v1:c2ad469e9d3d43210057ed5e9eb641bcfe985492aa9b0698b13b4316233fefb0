@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+uint8_t unitFlag = ENABLE_UNIT_FLAG ? (lastSubTileOfBlock ? 0b11 : 0b10) : 0b00;
+tileMmad(l0C, l0A, l0B, m, n, k, initC, unitFlag);
+if constexpr (!ENABLE_UNIT_FLAG) {
+  SetFlag<M_FIX>(ev); WaitFlag<M_FIX>(ev);
+  copyL0CToGm(gmC, l0C, layoutBlock, layoutL0C);
+  SetFlag<FIX_M>(ev);                  // next block: WaitFlag<FIX_M> first
+} else { copyL0CToGm(gmC, l0C, layoutBlock, layoutL0C, 0b11); }
+```
+
+Evidence:
+- gitee.com/ascend/catlass issue ICSMNW (2025-08-12; https://gitee.com/ascend/catlass/issues/ICSMNW)
+- gitcode.com/cann/catlass include/catlass/gemm/block/block_mmad_pingpong.hpp:326-361 (2026-07-16; https://gitcode.com/cann/catlass/blob/master/include/catlass/gemm/block/block_mmad_pingpong.hpp)
+- gitcode.com/cann/catlass docs/zh/2_Design/01_kernel_design/03_dispatch_policies.md (2026-08-12; https://gitcode.com/cann/catlass/blob/master/docs/zh/2_Design/01_kernel_design/03_dispatch_policies.md)
+- gitcode.com/cann/catlass examples/43_ascend950_basic_matmul/README.md (2026-07-25; https://gitcode.com/cann/catlass/blob/master/examples/43_ascend950_basic_matmul/README.md)
+
+Distilled from: api-and-templates:catlass-unitflag-semantics

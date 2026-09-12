@@ -1,0 +1,12 @@
+Why: Most precision failures in that corpus were buffer overflows, pipeline-slot desyncs or sync hazards with a localised error pattern, not accumulated rounding error.
+
+Evidence:
+- gitcode.com/cann/ops-transformer 9d430d28be (2026-07-25; https://gitcode.com/cann/ops-transformer/commit/9d430d28be90bf785b0c67862a102e9028e332aa)
+- gitcode.com/cann/ops-transformer 98f55b599f (2026-07-24; https://gitcode.com/cann/ops-transformer/commit/98f55b599f89985250a7643b856658915b9fbec6)
+- gitcode.com/cann/ops-transformer c0cc4cd5d2 (2026-08-12; https://gitcode.com/cann/ops-transformer/commit/c0cc4cd5d2c6ec6dcaf1f6efe2ddff4771f4b30b)
+- gitcode.com/cann/ops-transformer 88b03e57ad (2026-06-15; https://gitcode.com/cann/ops-transformer/commit/88b03e57ad8f0080c0ad15c1f2a7abb35f1f7ca8)
+- gitcode.com/cann/ops-transformer 6d0acef373 (2026-07-09; https://gitcode.com/cann/ops-transformer/commit/6d0acef37394b51c5405dbdd35cb7a00fba8fe29)
+- gitcode.com/cann/ops-transformer f55dab9135 (2026-08-17; https://gitcode.com/cann/ops-transformer/commit/f55dab913510ffe4b36203b014c18ad7e6c32167)
+- gitcode.com/cann/ops-transformer docs/zh/debug/op_debug_prof.md (2026-09-11; https://gitcode.com/cann/ops-transformer/blob/master/docs/zh/debug/op_debug_prof.md)
+
+Distilled from: ops-transformer:ot-attn-skill-fused-attention-precision-triage

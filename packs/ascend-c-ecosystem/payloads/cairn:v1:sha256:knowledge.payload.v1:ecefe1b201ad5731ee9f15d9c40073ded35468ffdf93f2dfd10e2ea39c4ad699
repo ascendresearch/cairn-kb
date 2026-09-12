@@ -1,0 +1,26 @@
+Pattern:
+
+```cpp
+#if defined(__NPU_ARCH__) && (__NPU_ARCH__ == 3510)
+  static constexpr AscendC::LnConfig CFG = { AscendC::LnAlgo::PRECISION_1ULP_FTZ_FALSE };
+  AscendC::Ln<half, CFG>(dstLocal, srcLocal, count);   // software keeps subnormals
+#else
+  AscendC::Ln<half>(dstLocal, srcLocal, count);         // dav-c220: hardware subnormals
+#endif
+// APIs without a config parameter: compile with --cce-ftz=false
+```
+
+Why: Subnormal handling was removed from the dav-3510 vector hardware and is emulated in software only on request.
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/guide/cross_gen_migration_guide/3510_arch_migration/2201_to_3510_guide/basic_api_migration.md (2026-09-07; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/cross_gen_migration_guide/3510_arch_migration/2201_to_3510_guide/basic_api_migration.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/cross_gen_migration_guide/3510_arch_migration/2201_to_3510_arch_changes.md (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/cross_gen_migration_guide/3510_arch_migration/2201_to_3510_arch_changes.md)
+- gitcode.com/cann/asc-devkit examples/01_simd_cpp_api/06_compatibility_guide/subnormal/README.md (2026-09-07; https://gitcode.com/cann/asc-devkit/blob/master/examples/01_simd_cpp_api/06_compatibility_guide/subnormal/README.md)
+- gitcode.com/cann/asc-devkit examples/01_simd_cpp_api/06_compatibility_guide/subnormal/subnormal_custom.asc:39-53 (2026-09-07; https://gitcode.com/cann/asc-devkit/blob/master/examples/01_simd_cpp_api/06_compatibility_guide/subnormal/subnormal_custom.asc)
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/compilation_and_execution/operator_compilation/ai_core_operator_compilation.md (2026-09-08; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/compilation_and_execution/operator_compilation/ai_core_operator_compilation.md)
+- gitcode.com/cann/asc-devkit issue 1537 (2026-08-18; https://gitcode.com/cann/asc-devkit/issues/1537)
+- gitcode.com/cann/ops-nn 9b594837ccedde3a6f9671c513439d0b02441c10 (2026-09-10; https://gitcode.com/cann/ops-nn/commit/9b594837ccedde3a6f9671c513439d0b02441c10)
+- gitcode.com/cann/ops-cv 350346ad73 (2026-07-09; https://gitcode.com/cann/ops-cv/commit/350346ad73)
+- gitcode.com/cann/ops-cv 09534b4606 (2026-08-14; https://gitcode.com/cann/ops-cv/commit/09534b4606)
+
+Distilled from: api-and-templates:apitpl-arch35-subnormal-ftz-memory-api, cannbot:cannbot-vector-ln-returns-minus-inf-for-tiny, discussions-math-catlass:devkit-disc-ftz-on-by-default-3510, ops-nn:nn-prec-subnormal-ftz-logit

@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+// host: magic/shift for a runtime divisor d
+GetUintDivMagicAndShift(magic, shift, d);
+// kernel (register or SIMT): q = FastDiv(x, magic, shift); r = x - q * d;
+if (ksize == 1 && stride == 1) { CopyInGrad(); IdentityCopyGradToOutput(); CopyOut(); return; }
+```
+
+Why: Integer vector division is a multi-instruction sequence; a lookup table costs UB and a DataCopy.
+
+Evidence:
+- gitcode.com/cann/ops-nn 96d17e7c8de89e115e6970ae04f2dda3959fb78b (2026-05-14; https://gitcode.com/cann/ops-nn/commit/96d17e7c8de89e115e6970ae04f2dda3959fb78b)
+- gitcode.com/cann/ops-nn 33d78e6c982c5f6eb30e29bc05911d928b51e8a8 (2026-07-01; https://gitcode.com/cann/ops-nn/commit/33d78e6c982c5f6eb30e29bc05911d928b51e8a8)
+
+Distilled from: ops-nn:nn-perf-fastdiv-register-indices

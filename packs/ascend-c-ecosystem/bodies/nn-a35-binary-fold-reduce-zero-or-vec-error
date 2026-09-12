@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+if (r1 * r0 <= VL_FP32) return false;   // fold point would be < 1 VL
+int64_t ubRemain = (int64_t)totalUB - (int64_t)smallUbSize - (int64_t)blockSize;
+int64_t ubAlign  = FloorAlign(ubRemain, alignUnit);
+if (ubAlign <= 0) return ge::GRAPH_FAILED;       // fail tiling, do not wrap
+```
+
+Why: uint16 loop counters and unsigned byte arithmetic wrap silently on device and host; a template's capability check must reject exactly the shapes its kernel cannot represent, because a permissive fallback takes whatever is left.
+
+Evidence:
+- gitcode.com/cann/ops-nn 9708049d43ed7a2fe42a01a4fce7539493829831 (2026-08-05; https://gitcode.com/cann/ops-nn/commit/9708049d43ed7a2fe42a01a4fce7539493829831)
+
+Distilled from: ops-nn:nn-a35-binary-fold-reduce-zero-or-vec-error

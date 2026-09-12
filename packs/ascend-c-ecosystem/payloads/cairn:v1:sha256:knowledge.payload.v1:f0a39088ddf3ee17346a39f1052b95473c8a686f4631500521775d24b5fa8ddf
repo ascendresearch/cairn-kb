@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+if constexpr (IsSameType<T, float>::value) { Muls(erfIn, x, ONE_OVER_SQRT_TWO, n); }
+else { Cast(xF32, x, RoundMode::CAST_NONE, n); Muls(erfIn, xF32, ONE_OVER_SQRT_TWO, n); }
+Vec::Erf(gelu, erfIn, n);
+```
+
+Why: Quantisation amplifies small activation errors into whole steps near rounding boundaries.
+
+Evidence:
+- gitcode.com/cann/ops-nn 4a27c89d22a0915c008f396097483ab91fdd72d5 (2026-04-25; https://gitcode.com/cann/ops-nn/commit/4a27c89d22a0915c008f396097483ab91fdd72d5)
+- gitcode.com/cann/ops-nn d65b368537c8ad73f8478e07eb75d0ea366fd881 (2026-05-14; https://gitcode.com/cann/ops-nn/commit/d65b368537c8ad73f8478e07eb75d0ea366fd881)
+
+Distilled from: ops-nn:nn-prec-gelu-quant-erf-fp32

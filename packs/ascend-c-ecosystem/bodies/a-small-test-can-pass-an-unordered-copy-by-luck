@@ -1,0 +1,6 @@
+Why: Whether the vector op overtakes the copy depends on timing, and one short tile gives the copy time to finish first.
+
+Evidence:
+- cairn probe ascend-distill/probes/syncprobe probe.asc arms A-E, 950PR card 2, CANN 9.1.0-beta.1 build image (2026-09-12; A no sync, B auto-sync off, C auto-sync on, D PipeBarrier<PIPE_MTE2> only: wrong on nearly every element at n=4,096 and 98,304 and in 2 of 5 runs at n=256; E SetFlag/WaitFlag MTE2_V, V_MTE3, V_MTE2, MTE3_V: 0 wrong in 15 runs)
+
+Distilled from: central:probe

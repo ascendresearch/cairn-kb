@@ -1,0 +1,15 @@
+Why: A custom kernel pays when the stock op cannot express the computation or cannot run without a host sync.
+
+Evidence:
+- vllm-project/vllm-ascend 3be8e33fe (2026-01-07; https://github.com/vllm-project/vllm-ascend/commit/3be8e33fe)
+- vllm-project/vllm-ascend 249465bee (2026-05-27; https://github.com/vllm-project/vllm-ascend/commit/249465bee)
+- vllm-project/vllm-ascend 554f16ae1 (2025-11-28; https://github.com/vllm-project/vllm-ascend/commit/554f16ae1)
+- vllm-project/vllm-ascend 66a083796 (2025-04-18; https://github.com/vllm-project/vllm-ascend/commit/66a083796)
+- vllm-project/vllm-ascend 96309e2b7 (2026-01-26; https://github.com/vllm-project/vllm-ascend/commit/96309e2b7)
+- vllm-project/vllm-ascend e90b14140 (2026-01-23; https://github.com/vllm-project/vllm-ascend/commit/e90b14140)
+- vllm-project/vllm-ascend 2fe29773b (2026-09-05; https://github.com/vllm-project/vllm-ascend/commit/2fe29773b)
+- vllm-project/vllm-ascend c68ddc11c (2025-12-01; https://github.com/vllm-project/vllm-ascend/commit/c68ddc11c)
+- vllm-project/vllm-ascend d1523852b (2026-08-25; https://github.com/vllm-project/vllm-ascend/commit/d1523852b)
+- vllm-project/vllm-ascend csrc/moe (2026-09-12; https://github.com/vllm-project/vllm-ascend/blob/main/csrc/moe)
+
+Distilled from: model-adaptation:why-custom-kernels-were-written-stock-op-lacked-a-mode-dtype-or-layout, model-adaptation:fusion-inventory-what-model-serving-fused-on-ascend

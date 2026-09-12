@@ -1,0 +1,23 @@
+Pattern:
+
+```cpp
+int v = localSum;
+for (int off = 1; off < 32; off *= 2) { int up = asc_shfl_up(v, off); if (lane >= off) v += up; }
+int running = (v - localSum) + idxBase;              // exclusive lane prefix
+for (j = chunkStart; j < chunkEnd; ++j) { running += count[j]; ptr[j+1] = running; }
+if (lane == 0) ptr[0] = idxBase;
+```
+
+Why: Warp shuffles exchange registers with no UB or GM traffic and no barrier; separate launches give every stage all cores without a cross-core protocol.
+
+Evidence:
+- gitcode.com/cann/ops-sparse sparse/densetosparse/arch35/densetosparse_kernel.cpp:100-140 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/densetosparse/arch35/densetosparse_kernel.cpp)
+- gitcode.com/cann/ops-sparse sparse/densetosparse/arch35/densetosparse_kernel.cpp:540-575 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/densetosparse/arch35/densetosparse_kernel.cpp)
+- gitcode.com/cann/ops-sparse sparse/spgemm/arch35/spgemm_kernel.cpp:177-260 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/spgemm/arch35/spgemm_kernel.cpp)
+- gitcode.com/cann/ops-sparse sparse/spgemm/arch35/spgemm_kernel.cpp:1400-1435 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/spgemm/arch35/spgemm_kernel.cpp)
+- gitcode.com/cann/ops-sparse 47f5709 (2026-07-31; https://gitcode.com/cann/ops-sparse/commit/47f5709)
+- gitcode.com/cann/ops-sparse sparse/gebsr2gebsc/arch35/gebsr2gebsc_kernel.cpp:222-265 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/gebsr2gebsc/arch35/gebsr2gebsc_kernel.cpp)
+- gitcode.com/cann/ops-sparse sparse/csr2csc_ex2/arch35/csr2csc_ex2_kernel.cpp:14-30 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/csr2csc_ex2/arch35/csr2csc_ex2_kernel.cpp)
+- gitcode.com/cann/ops-sparse 2f27546 (2026-08-14; https://gitcode.com/cann/ops-sparse/commit/2f27546)
+
+Distilled from: more-operator-libraries:sparse-multi-launch-scan-for-offsets, more-operator-libraries:sparse-single-warp-shuffle-scan

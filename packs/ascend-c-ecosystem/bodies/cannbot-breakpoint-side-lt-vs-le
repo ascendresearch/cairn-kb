@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+- CompareScalar(selMask, outFp32, 0.0f, CMPMODE::LT, n);
++ CompareScalar(selMask, outFp32, 0.0f, CMPMODE::LE, n);   // outputs <= 0 -> grad*(out+SAP)
+```
+
+Why: Which side of a piecewise derivative the breakpoint belongs to is a convention; float test data almost never lands on it.
+
+Evidence:
+- gitcode.com/cann/ops-nn c512b98325 (2026-06-27; https://gitcode.com/cann/ops-nn/commit/c512b98325)
+- gitcode.com/cann/ops-nn 52d86f03c4 (2026-07-14; https://gitcode.com/cann/ops-nn/commit/52d86f03c4)
+
+Distilled from: cannbot:cannbot-breakpoint-side-lt-vs-le

@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+using U     = Bind<Vec::Adds<CT>, X, One>;                 // u = 1 + x
+using Um1   = Bind<Vec::Adds<CT>, U, NegOne>;              // u - 1 (exact for rounding)
+using Ratio = Bind<Vec::Div<CT>, X, Um1>;
+using L     = Bind<Vec::Mul<CT>, Bind<Vec::Log<CT>, U>, Ratio>;
+using NotOne= Bind<Vec::Compare<uint8_t, CT, CMP_NE>, U, One>;
+using R     = Bind<Vec::Select<uint8_t, CT, SEL_TT>, NotOne, L, X>;   // u==1 -> x
+```
+
+Why: log(u) is accurate for the rounded u; multiplying by x/(u-1) corrects for the rounding error of 1+x (Goldberg's trick), giving nearly full precision for tiny x.
+
+Evidence:
+- cann/ops-math 3625af39550c7ae89a50b3c7fd48e18ed60f26f1 (2026-06-29; https://gitcode.com/cann/ops-math/commit/3625af39550c7ae89a50b3c7fd48e18ed60f26f1)
+
+Distilled from: ops-math-cv:stable-log1p-without-library

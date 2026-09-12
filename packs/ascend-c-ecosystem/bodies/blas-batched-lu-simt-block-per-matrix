@@ -1,0 +1,27 @@
+Pattern:
+
+```cpp
+for (col = 0; col < n; ++col) {
+  int p = FindPivotRow(A, lda, col, n, vals, idx);    // per-thread max + UB tree, asc_syncthreads
+  if (threadIdx.x == 0) { piv[col] = p + 1; if (A[p + col*lda] == 0.f) info = col + 1; }
+  asc_syncthreads();
+  SwapRows(A, lda, col, p, n);                        // threads split the columns
+  asc_syncthreads();
+  // scale column below the diagonal, then rank-1 update of the trailing block (threads split rows)
+  asc_syncthreads();
+}
+```
+
+Why: Each step depends on the previous one, so splitting across cores would need a grid barrier per step; the batch supplies cross-core parallelism instead, as in cuBLAS getrfBatched.
+
+Evidence:
+- gitcode.com/cann/ops-blas blas/getrf_batched/arch35/sgetrf_batched_kernel.cpp:24 (2026-06-17; https://gitcode.com/cann/ops-blas/blob/master/blas/getrf_batched/arch35/sgetrf_batched_kernel.cpp)
+- gitcode.com/cann/ops-blas blas/getrf_batched/arch35/sgetrf_batched_kernel.cpp:52-148 (2026-06-17; https://gitcode.com/cann/ops-blas/blob/master/blas/getrf_batched/arch35/sgetrf_batched_kernel.cpp)
+- gitcode.com/cann/ops-blas 9c9635a (2026-06-16; https://gitcode.com/cann/ops-blas/commit/9c9635ae388e5c1493a24d910c0613bd87a6fa6c)
+- gitcode.com/cann/ops-blas 8781b16 (2026-06-08; https://gitcode.com/cann/ops-blas/commit/8781b16e4931fa0d3375dddec667f73e0a95d9dc)
+- gitcode.com/cann/ops-blas blas/trsv/arch35/strsv_kernel.cpp:19-28 (2026-06-17; https://gitcode.com/cann/ops-blas/blob/master/blas/trsv/arch35/strsv_kernel.cpp)
+- gitcode.com/cann/ops-blas blas/trsv/arch35/strsv_kernel.cpp:86-145 (2026-06-17; https://gitcode.com/cann/ops-blas/blob/master/blas/trsv/arch35/strsv_kernel.cpp)
+- gitcode.com/cann/ops-blas blas/trsv/arch35/strsv_kernel.cpp:209 (2026-06-17; https://gitcode.com/cann/ops-blas/blob/master/blas/trsv/arch35/strsv_kernel.cpp)
+- gitcode.com/cann/ops-blas f0e5c91 (2026-06-02; https://gitcode.com/cann/ops-blas/commit/f0e5c91b8777320f149494b3eab4bd684ad7b50f)
+
+Distilled from: more-operator-libraries:blas-batched-lu-simt-block-per-matrix, more-operator-libraries:blas-trsv-single-block-simt-sequential-rows

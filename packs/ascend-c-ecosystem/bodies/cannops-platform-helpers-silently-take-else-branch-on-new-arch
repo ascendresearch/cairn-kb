@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+__aicore__ inline constexpr bool IsDataCopyPadSupport() {
+#if __CCE_AICORE__ == 220
+    return true;
+#else
+    return false;   // also taken on any new arch
+#endif
+}
+```
+
+Why: An #if/#else ladder written for known architectures turns every new architecture into the else branch.
+
+Evidence:
+- gitee.com/ascend/cann-ops src/math/diag_v2/op_kernel/platform.h (2025-04-11; https://gitee.com/ascend/cann-ops/blob/master/src/math/diag_v2/op_kernel/platform.h)
+- gitcode.com/cann/asc-devkit impl/basic_api/kernel_operator_vec_reduce_intf_impl.h@639b2b5c1031 (2026-09-12; https://gitcode.com/cann/asc-devkit/blob/639b2b5c1031188107d23d785d52b935f1b4f13b/impl/basic_api/kernel_operator_vec_reduce_intf_impl.h)
+
+Distilled from: samples-and-community:cannops-platform-helpers-silently-take-else-branch-on-new-arch

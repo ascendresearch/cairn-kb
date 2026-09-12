@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+kernel<<<blockNum, nullptr, stream>>>(devOut, tiling);
+if (stream != nullptr) { if (aclrtSynchronizeStream(stream) != ACL_SUCCESS) goto fail; }
+else                   { if (aclrtSynchronizeDevice() != ACL_SUCCESS) goto fail; }
+aclrtMemcpy(hostOut, bytes, devOut, bytes, ACL_MEMCPY_DEVICE_TO_HOST);
+```
+
+Evidence:
+- gitcode.com/cann/ops-rand ce384a2 (2026-08-15; https://gitcode.com/cann/ops-rand/commit/ce384a2)
+- gitcode.com/cann/ops-rand 34bcf05 (2026-03-26; https://gitcode.com/cann/ops-rand/commit/34bcf05)
+- gitcode.com/cann/ops-rand src/stateless_random_uniform_v2/stateless_random_uniform_v2.cpp:199-222 (2026-08-18; https://gitcode.com/cann/ops-rand/blob/master/src/stateless_random_uniform_v2/stateless_random_uniform_v2.cpp)
+- gitcode.com/cann/ops-fft src/fft1_d/arch35/fft/fft1_d_c2c.cpp:206-218 (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/src/fft1_d/arch35/fft/fft1_d_c2c.cpp)
+
+Distilled from: more-operator-libraries:rand-synchronize-stream-before-sync-memcpy

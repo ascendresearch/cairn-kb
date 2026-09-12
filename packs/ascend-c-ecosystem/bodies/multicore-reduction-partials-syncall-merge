@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+for (tile...) { CopyIn(); x = q.DeQue<float>();
+  __VEC_SCOPE__ { /* per-element op */ Reg::Add(acc, acc, v, all); } q.FreeTensor(x); }
+__VEC_SCOPE__ { Reg::Reduce<Reg::ReduceType::SUM, float>(red, acc, all); }
+DataCopyPad(partialGm[blockIdx_ * 8], resultLocal, cp);    // one 32 B slot per core
+SyncAll();                                                  // all partials visible
+if (blockIdx_ == 0) { MergeOneRegion(partialGm, finalLocal); CopyOut(finalLocal); }
+```
+
+Why: A fixed merge order on one core makes the result independent of core timing, which atomics do not.
+
+Evidence:
+- cann/ops-math math/square_sum_all/op_kernel/arch35/square_sum_all.h (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/math/square_sum_all/op_kernel/arch35/square_sum_all.h)
+
+Distilled from: ops-math-cv:multicore-reduction-partials-syncall-merge

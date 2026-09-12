@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+int64_t blockIdx_{0};
+__aicore__ inline BlockScheduler(...) {
+  blockIdx_ = AscendC::GetBlockIdx() / AscendC::GetTaskRation();
+}
+```
+
+Why: Member initializers compile wherever the class is instantiated, while __aicore__ bodies are skipped by the non-NPU pass.
+
+Evidence:
+- gitcode.com/cann/ops-tensor 0200e17 (2026-08-20; https://gitcode.com/cann/ops-tensor/commit/0200e17eadf4ecfe3d0f3dc0fca31f2224c9b199)
+- gitcode.com/cann/ops-tensor CODING_CONVENTIONS.md:246-270 (2026-09-09; https://gitcode.com/cann/ops-tensor/blob/master/CODING_CONVENTIONS.md)
+- gitcode.com/cann/ops-tensor b24535e (2026-06-11; https://gitcode.com/cann/ops-tensor/commit/b24535e30a6f7a3909c53c8b09713a9c0d08e54b)
+- gitcode.com/cann/ops-tensor b4339b6 (2026-07-23; https://gitcode.com/cann/ops-tensor/commit/b4339b671b5548b7e298a3583a535c7166286b1a)
+
+Distilled from: more-operator-libraries:tensor-no-arch-api-in-member-initializers

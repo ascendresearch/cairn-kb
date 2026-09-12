@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+if vec_ratio > .80 and transcendental_share > .30: reduce work (cheaper algorithm)
+elif cast_share > .20: compute the whole chain in one dtype, cast once per tile
+elif vec_ratio > .65: fuse multiply+add, remove redundant Casts
+else: double buffer and keep intermediates in UB or registers
+```
+
+Why: The bands tell when vector-level tuning is exhausted instead of iterating on it.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-perf-optimize/references/single-core-pipeline/vec.md@6e627c2a (2026-07-13; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-perf-optimize/references/single-core-pipeline/vec.md)
+- gitcode.com/cann/cannbot-skills ops/ops-profiling/references/optimization_quickref.md@fec02a91 (2026-04-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ops-profiling/references/optimization_quickref.md)
+
+Distilled from: cannbot-skills:cbs-perf-vec-bound-severity-and-instruction-mix

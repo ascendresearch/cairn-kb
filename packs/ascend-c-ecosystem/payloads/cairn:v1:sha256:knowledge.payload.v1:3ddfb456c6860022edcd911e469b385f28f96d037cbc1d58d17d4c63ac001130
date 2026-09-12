@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+x_bytes = read('data/input/x.bin'); s_bytes = read('data/input/scale.bin')
+x = decode_fp8(x_bytes)[:valid]; s = 2.0 ** (s_bytes.astype(int) - 127)
+golden = matmul_fp32_acc(x * s_row, w * s_col)   # frozen dtype order
+# not: golden = matmul(x_fp32_before_quant, w_fp32)
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-blaze-best-practice/SKILL.md@eef327fb (2026-05-22; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-blaze-best-practice/SKILL.md)
+
+Distilled from: cannbot-skills:cbs-blaze-golden-from-device-input-bytes

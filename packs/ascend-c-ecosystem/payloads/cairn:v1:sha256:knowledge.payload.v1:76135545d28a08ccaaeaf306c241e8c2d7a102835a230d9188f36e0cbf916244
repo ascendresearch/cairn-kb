@@ -1,0 +1,12 @@
+Pattern:
+
+```cpp
+axRe = xr - 0.0f * xi;  axIm = xi + 0.0f * xr;     // alpha = (1,0) still multiplies
+```
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-26-aclblasCgemm/gcw_gYpnrvNC/design.md (2026-09-10; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-26-aclblasCgemm/gcw_gYpnrvNC/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/09-29-aclblasCsyr-950/2401_85860193/docs/design.md (2026-09-11; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/09-29-aclblasCsyr-950/2401_85860193/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/09-30-aclblasCsyr2-950/wblxr408/docs/design.md (2026-09-10; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/09-30-aclblasCsyr2-950/wblxr408/docs/design.md)
+
+Distilled from: competitions:comp-zero-product-terms-carry-nan

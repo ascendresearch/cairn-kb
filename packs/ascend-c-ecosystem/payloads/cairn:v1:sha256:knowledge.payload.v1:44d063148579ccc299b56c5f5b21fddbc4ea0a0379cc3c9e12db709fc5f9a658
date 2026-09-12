@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+pass = abs(actual_f32 - golden_f32) <= rtol * max(1.0, abs(golden_f32))
+# golden: CPU, fp32 all the way through; compare against the up-cast device output
+```
+
+Why: A floored denominator switches to absolute error where the golden is near zero, which is where cancellation concentrates relative error.
+
+Evidence:
+- gitcode.com/cann/catlass issue 316 (2026-07-09; https://gitcode.com/cann/catlass/issues/316)
+
+Distilled from: discussions-math-catlass:catlass-disc-fusion-accuracy-criterion-near-zero

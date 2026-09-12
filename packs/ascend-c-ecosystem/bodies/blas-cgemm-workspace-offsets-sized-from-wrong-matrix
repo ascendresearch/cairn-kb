@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+size_t aB = (size_t)m * k * sizeof(float), bB = (size_t)k * n * sizeof(float), cB = (size_t)m * n * sizeof(float);
+uint8_t* p = ws;
+float* reA = (float*)p; p += aB;   float* imA = (float*)p; p += aB;
+float* reB = (float*)p; p += bB;   float* imB = (float*)p; p += bB;   // B sized by k*n, not m*k
+float* t1  = (float*)p; p += cB;   /* t2..t4 likewise */
+if ((size_t)(p - ws) > wsSize) return ACLBLAS_STATUS_ALLOC_FAILED;
+```
+
+Why: Square test shapes make every m/n or row/column swap numerically invisible, so layout bugs survive until a rectangular shape arrives.
+
+Evidence:
+- gitcode.com/cann/ops-blas 3e863b0 (2026-09-01; https://gitcode.com/cann/ops-blas/commit/3e863b06432b4c8d60d6f59f7111796457ff2f19)
+
+Distilled from: more-operator-libraries:blas-cgemm-workspace-offsets-sized-from-wrong-matrix

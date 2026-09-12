@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+auto a = tmpBuf.Get<float>(TILE);  auto b = a[TILE];   // 2 fp32 buffers
+Cast<float, half>(a, x0, RoundMode::CAST_NONE, n);
+Cast<float, half>(b, x1, RoundMode::CAST_NONE, n);
+Add<float>(a, a, b, n);                                // in place, aliasing allowed
+Cast<half, float>(y, a, RoundMode::CAST_RINT, n);
+// tiling: bufferDivisor = bufferNum * sizeof(half) + 2 * sizeof(float)
+```
+
+Why: advapi-half-inputs-compute-in-fp32-with-arch-dependent-round covers reductions and transcendentals; this extends the rule to plain Add/Sub with the thresholds and the UB cost (+3 instructions, +2 x count x 4 bytes), which is what a CUDA port with __hadd would otherwise skip.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-api-best-practices/references/api-arithmetic.md@fec02a91 (2026-04-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-api-best-practices/references/api-arithmetic.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-tiling-design/references/elewise/tiling.md@fec02a91 (2026-04-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-tiling-design/references/elewise/tiling.md)
+
+Distilled from: cannbot-skills:cbs-half-add-sub-upcast-by-magnitude-ratio

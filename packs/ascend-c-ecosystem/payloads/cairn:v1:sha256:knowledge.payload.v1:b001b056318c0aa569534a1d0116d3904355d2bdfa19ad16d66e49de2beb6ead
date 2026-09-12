@@ -1,0 +1,7 @@
+Why: For a migration oracle: reference BLAS semantics include early exits (alpha==0, beta==0, n<=0) that change the result on non-finite data. Either implement the same exits in the candidate, or keep inputs finite through the whole computation. Narrowing the data range hides the difference instead of testing it.
+
+Evidence:
+- gitcode.com/cann/ops-blas 1199eb0 (2026-06-13; https://gitcode.com/cann/ops-blas/commit/1199eb07c6ce1312a2873d5903c3f16cb21f1de3)
+- gitcode.com/cann/ops-blas 3b17c60 (2026-06-10; https://gitcode.com/cann/ops-blas/commit/3b17c6059ea54806cc8fb202be7431815b4a735e)
+
+Distilled from: more-operator-libraries:blas-wide-random-inputs-overflow-and-alpha-zero-nan

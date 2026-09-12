@@ -1,0 +1,9 @@
+Why: fp32 argument reduction past about 2^24 needs a Payne-Hanek style reduction; a simple reduction modulo 2*pi loses the phase.
+
+Evidence:
+- gitcode.com/cann/ops-math issue 3033 (2026-09-04; https://gitcode.com/cann/ops-math/issues/3033)
+- gitcode.com/cann/ops-math math/sin/docs/aclnnSin&aclnnInplaceSin.md (2026-09-04; https://gitcode.com/cann/ops-math/blob/master/math/sin/docs/aclnnSin&aclnnInplaceSin.md)
+- gitcode.com/cann/docs docs/zh/ops-lib/ascendir-ops-list/ascend950_ops_list/README.md:17-40 @96217e9 (2026-08-06; https://gitcode.com/cann/docs/blob/master/docs/zh/ops-lib/ascendir-ops-list/ascend950_ops_list/README.md#L17)
+- gitcode.com/cann/docs docs/zh/ops-lib/ascendir-ops-list/atlas_a2_ops_list/README.md:36-60 @96217e9 (2026-08-06; https://gitcode.com/cann/docs/blob/master/docs/zh/ops-lib/ascendir-ops-list/atlas_a2_ops_list/README.md#L36)
+
+Distilled from: discussions-math-catlass:math-disc-sin-large-argument-saturates-silently, tools-and-tests:tt-docs-tan-range-and-pow-int32-timeout

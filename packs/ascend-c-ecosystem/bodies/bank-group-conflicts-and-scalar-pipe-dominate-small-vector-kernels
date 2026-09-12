@@ -1,0 +1,11 @@
+Pattern:
+
+```cpp
+for (w = n / 2; w >= VL; w /= 2) { Add(dst, src, src[w], w); swap(src, dst); }  // out-of-place fold
+```
+
+Evidence:
+- vllm-project/vllm-ascend 928fa1d86 (2026-05-30; https://github.com/vllm-project/vllm-ascend/commit/928fa1d86)
+- vllm-project/vllm-ascend PR #9264 (2026-05-30; https://github.com/vllm-project/vllm-ascend/pull/9264)
+
+Distilled from: model-adaptation:bank-group-conflicts-and-scalar-pipe-dominate-small-vector-kernels

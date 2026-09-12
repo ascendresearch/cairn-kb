@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+if (blockIdx >= usedCores) {                 // no work in this phase
+  CrossCoreSetFlag<0x0, PIPE_MTE3>(0x6);        // still take part in both barriers
+  CrossCoreSetFlag<0x0, PIPE_MTE3>(0x6);
+  return;
+}
+/* phase 1 */ CrossCoreSetFlag<0x0, PIPE_MTE3>(0x6); CrossCoreWaitFlag(0x6);
+/* phase 2 */ CrossCoreSetFlag<0x0, PIPE_MTE3>(0x6); CrossCoreWaitFlag(0x6);
+```
+
+Evidence:
+- gitcode.com/cann/ops-solver src/sgetrf/sgetrf_kernel.cpp:136-200 (2026-09-11; https://gitcode.com/cann/ops-solver/blob/master/src/sgetrf/sgetrf_kernel.cpp)
+- gitcode.com/cann/ops-solver src/sgetrf/sgetrf_kernel.cpp:236-345 (2026-09-11; https://gitcode.com/cann/ops-solver/blob/master/src/sgetrf/sgetrf_kernel.cpp)
+- gitcode.com/cann/ops-solver src/sgetrf/kernel/getf2.hpp:110-140 (2026-09-11; https://gitcode.com/cann/ops-solver/blob/master/src/sgetrf/kernel/getf2.hpp)
+- gitcode.com/cann/ops-solver b3e13f5 (2026-04-02; https://gitcode.com/cann/ops-solver/commit/b3e13f5)
+
+Distilled from: more-operator-libraries:solver-blocked-lu-crosscore-barrier-and-single-core-swaps

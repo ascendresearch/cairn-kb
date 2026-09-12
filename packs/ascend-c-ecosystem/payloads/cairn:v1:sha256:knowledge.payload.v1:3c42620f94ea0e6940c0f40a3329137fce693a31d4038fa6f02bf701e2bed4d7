@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+// ARA full-load core
+uint32_t alignedCols = (tileA0 * sizeof(float) + 31) / 32 * 32 / sizeof(float);
+DataCopyExtParams cp{(uint16_t)R, tileA0 * sizeof(float), (A0 - tileA0) * sizeof(float), 0, 0};
+DataCopyPad(xLocal, xGm[a1 * R * A0 + a0Start], cp, {false, 0, 0, 0.0f});
+uint32_t shape[] = {R, alignedCols};
+ReduceMax<float, Pattern::Reduce::RA>(outLocal, xLocal, tmpLocal, shape, true);
+DataCopyPad(yGm[a1 * A0 + a0Start], outLocal, {1, tileA0 * sizeof(float), 0, 0, 0});
+```
+
+Why: The route turns a reduction over any axis into two cases with fixed API calls and makes the four length parameters (count, row offset, buffer size, source shape) unambiguous.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-tiling-design/references/reduction/patterns.md@fec02a91 (2026-04-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-tiling-design/references/reduction/patterns.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-tiling-design/references/reduction/ara-fullload.md@fec02a91 (2026-04-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-tiling-design/references/reduction/ara-fullload.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-tiling-design/references/reduction/ar-colsplit.md@fec02a91 (2026-04-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-tiling-design/references/reduction/ar-colsplit.md)
+- gitcode.com/cann/cannbot-skills plugins-community/tilelang2ascendc-ops-generator/skills/tilelang2ascend-translator/references/ascendc_reduce_patterns.md@b4794d0d (2026-08-20; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/tilelang2ascendc-ops-generator/skills/tilelang2ascend-translator/references/ascendc_reduce_patterns.md)
+
+Distilled from: cannbot-skills:cbs-reduction-route-ar-ara-no-transpose

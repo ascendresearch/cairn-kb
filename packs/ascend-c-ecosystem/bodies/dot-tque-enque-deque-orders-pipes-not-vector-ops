@@ -1,0 +1,22 @@
+Pattern:
+
+```cpp
+LocalTensor<half> t = mmOutQueue.DeQue<half>();    // queue gives MTE2 -> V
+Cast(f, t, RoundMode::CAST_NONE, n);
+PipeBarrier<PIPE_V>();                             // V -> V on A2/A3 with auto-sync off
+Muls(f, f, scale, n);
+// do not EnQue/DeQue the same tensor again to order vector ops
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer a5f8edd26370 (2026-02-05; https://gitcode.com/cann/ops-transformer/commit/a5f8edd2637010fdbaeecd953d5cd04a62ea022e)
+- gitcode.com/cann/ops-transformer issue #630 (2026-01-29; https://gitcode.com/cann/ops-transformer/issues/630)
+- gitcode.com/cann/ops-transformer issue #631 (2026-01-29; https://gitcode.com/cann/ops-transformer/issues/631)
+- gitcode.com/cann/ops-transformer 0cb217b9ff67 (2026-03-26; https://gitcode.com/cann/ops-transformer/commit/0cb217b9ff672695451a037d8fde7672072b88e4)
+- gitcode.com/cann/ops-transformer issue #1297 (2026-03-19; https://gitcode.com/cann/ops-transformer/issues/1297)
+- gitcode.com/cann/ops-transformer 2a25a2a12a43 (2026-09-07; https://gitcode.com/cann/ops-transformer/commit/2a25a2a12a430b9f901b9290234b96aaf25b5b14)
+- gitcode.com/cann/ops-transformer issue #4085 (2026-08-03; https://gitcode.com/cann/ops-transformer/issues/4085)
+- gitcode.com/cann/ops-transformer 4b8aa1779f89 (2026-04-14; https://gitcode.com/cann/ops-transformer/commit/4b8aa1779f895f98d00aa057501747bf07ca6da5)
+- gitcode.com/cann/ops-transformer issue #1841 (2026-04-14; https://gitcode.com/cann/ops-transformer/issues/1841)
+
+Distilled from: discussions-ops-transformer:dot-tque-enque-deque-orders-pipes-not-vector-ops

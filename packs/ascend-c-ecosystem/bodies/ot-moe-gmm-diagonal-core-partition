@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+order = diagonal(blockIdx) within groups of Tm x Tn blocks
+constraint: min(Tm, Tn) >= coreNum
+constraint: bytes(Tm*singleM*K + K*Tn*singleN + Tm*singleM*Tn*singleN) <= L2
+```
+
+Why: Unbounded diagonals evict L2 lines that later blocks need again.
+
+Evidence:
+- gitcode.com/cann/ops-transformer gmm/grouped_matmul/docs/GroupedMatmul算子设计介绍.md (2026-09-11; https://gitcode.com/cann/ops-transformer/blob/master/gmm/grouped_matmul/docs/GroupedMatmul算子设计介绍.md)
+- gitcode.com/cann/ops-transformer docs/zh/develop/cross_platform_migration_guide.md (2026-09-11; https://gitcode.com/cann/ops-transformer/blob/master/docs/zh/develop/cross_platform_migration_guide.md)
+
+Distilled from: ops-transformer:ot-moe-gmm-diagonal-core-partition

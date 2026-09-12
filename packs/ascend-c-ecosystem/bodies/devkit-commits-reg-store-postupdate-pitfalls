@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+for (uint16_t i = 0; i < rows; ++i) {
+    Reg::LoadAlign<T>(v, srcUb + i * srcStrideElems);
+    Reg::Muls(v, v, scale, mask);
+    Reg::StoreAlign<T>(dstUb + i * dstStrideElems, v, mask);   // explicit address, no post-update
+}
+```
+
+Why: Post-update modes return the advanced address through a reference and keep hidden state for unaligned stores; both were broken in wrappers.
+
+Evidence:
+- gitcode.com/cann/asc-devkit 14a51d9b60d6b82c6a6d54e2835d9c54bd27470c (2026-05-27; https://gitcode.com/cann/asc-devkit/commit/14a51d9b60d6b82c6a6d54e2835d9c54bd27470c)
+- gitcode.com/cann/asc-devkit 926f0759af1d064e19bfe467f9ad63b34000c850 (2026-07-29; https://gitcode.com/cann/asc-devkit/commit/926f0759af1d064e19bfe467f9ad63b34000c850)
+- gitcode.com/cann/asc-devkit c5ddb21fb4e9a73aafb136838165d37d9065456d (2026-08-28; https://gitcode.com/cann/asc-devkit/commit/c5ddb21fb4e9a73aafb136838165d37d9065456d)
+
+Distilled from: api-and-templates:devkit-commits-reg-store-postupdate-pitfalls

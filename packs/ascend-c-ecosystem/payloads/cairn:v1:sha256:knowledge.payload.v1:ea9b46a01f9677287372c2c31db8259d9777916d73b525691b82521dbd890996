@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+constexpr float FP8_E4M3_MAX_VALUE = 448.0f;
+constexpr float FP8_E5M2_MAX_VALUE = 57344.0f;
+// per-token scale = amax / FP8_E4M3_MAX_VALUE; clamp before cast
+// copy MX scales (e8m0) out as uint8 bytes, not through an fp8 view
+```
+
+Why: A swapped saturation constant compiles and runs; it only shows as wrong scales and clipped or overflowing values.
+
+Evidence:
+- sgl-project/sgl-kernel-npu 7c2b9e0 (2026-07-22; https://github.com/sgl-project/sgl-kernel-npu/commit/7c2b9e0)
+- sgl-project/sgl-kernel-npu eb44721 (2026-07-27; https://github.com/sgl-project/sgl-kernel-npu/commit/eb44721)
+- sgl-project/sgl-kernel-npu fe06848 (2026-07-29; https://github.com/sgl-project/sgl-kernel-npu/commit/fe06848)
+- sgl-project/sgl-kernel-npu 5677a5f (2026-06-23; https://github.com/sgl-project/sgl-kernel-npu/commit/5677a5f)
+- sgl-project/sgl-kernel-npu fd5f19d (2026-06-09; https://github.com/sgl-project/sgl-kernel-npu/commit/fd5f19d)
+
+Distilled from: model-adaptation:a5-fp8-mx-quant-pitfalls-swapped-max-constants-and-e5m2-disabled

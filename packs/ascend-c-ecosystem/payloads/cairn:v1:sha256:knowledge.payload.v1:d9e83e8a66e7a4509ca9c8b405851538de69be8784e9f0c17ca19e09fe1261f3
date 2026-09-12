@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+warmup_kernel<<<1, nullptr, stream>>>();
+pure_vf_kernel<<<1, nullptr, stream>>>();
+# bisheng main.asc -o p --npu-arch=dav-3510 -O3 --cce-simd-vf-fusion=false
+# cannsim record ./p -s Ascend950 --gen-report
+```
+
+Evidence:
+- gitcode.com/cann/cann-samples Samples/3_Utilities/simulation-based-vf-profiling/README.md@77e8549b49 (2026-06-02; https://gitcode.com/cann/cann-samples/blob/master/Samples/3_Utilities/simulation-based-vf-profiling/README.md)
+
+Distilled from: samples-and-community:cannsamples-cannsim-vf-profiling

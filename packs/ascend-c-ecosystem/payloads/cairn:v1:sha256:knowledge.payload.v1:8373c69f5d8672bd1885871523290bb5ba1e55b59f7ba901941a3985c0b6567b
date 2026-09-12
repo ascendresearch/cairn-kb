@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+Muls(t, z, 1.f/120); Adds(t, t, 1.f/24); Mul(t, t, z);
+Adds(t, t, 1.f/6); Mul(t, t, z); Adds(t, t, 0.5f); Mul(t, t, z);
+Adds(t, t, 1.f); Mul(poly, t, z);
+Exp(e, z, m); Adds(e, e, -1.f, m);
+Abs(az, z, m); Compares<float, CMPMODE::LT>(sel, az, 0.1f, m);
+Select<float>(r, poly, e, sel);
+```
+
+Why: exp(z) is about 1 for small z, so subtracting 1 cancels most significant bits; the series is accurate to fp32 there.
+
+Evidence:
+- gitcode.com/cann/ops-nn activation/elu/op_kernel/arch35/elu_dag.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/activation/elu/op_kernel/arch35/elu_dag.h)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-1-ELU/三寸人间/docs/design.md (2026-08-19; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-1-ELU/三寸人间/docs/design.md)
+
+Distilled from: ops-nn:nn-elu-expm1-small-x-polynomial, competitions:comp-case-expm1-cancellation-measured-1e-3

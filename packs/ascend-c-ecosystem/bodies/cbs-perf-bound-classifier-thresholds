@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+busy = per_pipe_busy / task_time               # single core, from msprof or npusim
+if MTE2 > .80 or (MTE2 == max and MTE2 > .70): MTE2 BOUND
+elif CUBE > .80 or (CUBE == max and CUBE > .70): CUBE BOUND
+elif VEC > .80: VEC BOUND
+elif FIXP > .80: FIXP BOUND
+elif MTE3 > .80: MTE3 BOUND
+elif SCALAR > .80 or SCALARLDST > .80: SCALAR BOUND
+else: NO BOUND -> look for bubbles (ping-pong, preload, sync points)
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ops-profiling/references/msprof-guide.md@92faf510 (2026-08-31; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ops-profiling/references/msprof-guide.md)
+- gitcode.com/cann/cannbot-skills ops/ops-profiling/references/csv_fields_reference.md@fec02a91 (2026-04-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ops-profiling/references/csv_fields_reference.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-perf-optimize/references/single-core-pipeline/index.md@bf127333 (2026-07-23; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-perf-optimize/references/single-core-pipeline/index.md)
+
+Distilled from: cannbot-skills:cbs-perf-bound-classifier-thresholds

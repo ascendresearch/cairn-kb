@@ -1,0 +1,5 @@
+Evidence:
+- ascend-factory docs/IO_PERF_MODEL_950PR.md#2 (2026-07-11; file:///data/projects/ascend-factory/docs/IO_PERF_MODEL_950PR.md)
+- ascend-factory docs/IO_PERF_MODEL_950PR.md#5 (2026-07-11; file:///data/projects/ascend-factory/docs/IO_PERF_MODEL_950PR.md)
+
+Distilled from: ascend-factory:ini-memory-rates-are-relative-units

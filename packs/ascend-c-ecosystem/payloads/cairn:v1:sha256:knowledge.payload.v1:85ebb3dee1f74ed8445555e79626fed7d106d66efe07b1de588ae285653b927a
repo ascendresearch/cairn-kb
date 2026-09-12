@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+HandlerPtr handlers[] = { AivMatmulB16Handler, SmallMatmulB16Handler, /* ... */ CommonMatmulB16Handler };
+for (auto handler : handlers) { if (handler(tilingParams, platformInfo)) break; }
+```
+
+Why: There is no cost model, only an order.
+
+Evidence:
+- gitcode.com/cann/catlass issue 544 (2026-09-08; https://gitcode.com/cann/catlass/issues/544)
+- gitcode.com/cann/catlass examples/102_dynamic_optimized_matmul/include/select_kernel_b16.h (2026-09-08; https://gitcode.com/cann/catlass/blob/master/examples/102_dynamic_optimized_matmul/include/select_kernel_b16.h)
+
+Distilled from: discussions-math-catlass:catlass-disc-dynamic-matmul-first-match-handler

@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+constexpr uint64_t HIFLOAT8_MMAD_CTRL_MASK = 0x200000000000ULL;   // bit 45
+if constexpr (std::is_same_v<AT, hifloat8_t> && std::is_same_v<BT, hifloat8_t>) {
+  uint64_t cfg = get_ctrl() | HIFLOAT8_MMAD_CTRL_MASK; set_ctrl(cfg);
+}
+Mmad(...);
+```
+
+Why: The cube needs the mode bit to interpret the operand bits as HiF8; a CTRL bit left set leaks into later cube work.
+
+Evidence:
+- gitcode.com/cann/ops-tensor 70a7322 (2026-05-15; https://gitcode.com/cann/ops-tensor/commit/70a732203b0a19fdeb1d8fb9161cc3fd1a8d24d4)
+
+Distilled from: more-operator-libraries:tensor-hifloat8-mmad-needs-ctrl-bit45

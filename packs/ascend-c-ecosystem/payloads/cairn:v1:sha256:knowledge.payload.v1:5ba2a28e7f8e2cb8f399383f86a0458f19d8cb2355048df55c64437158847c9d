@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+key = float((segMaxRow - row) << posBits | (len - 1 - pos));   // < 2^24, unique
+CreateVecIndex<int32_t>(idx, 0, n);
+if (len < 64) scalarMerge();
+```
+
+Why: A fixed per-call cost dominates short segments.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 2dc3335 (2026-09-07; https://gitcode.com/cann/cann-ops-competitions/commit/2dc3335)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/09-13-aclsparseXcscsort-A2A3/skytosky/docs/design.md (2026-09-07; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/09-13-aclsparseXcscsort-A2A3/skytosky/docs/design.md)
+
+Distilled from: competitions:comp-case-hardware-sort-fixed-cost-and-stable-ascending-key

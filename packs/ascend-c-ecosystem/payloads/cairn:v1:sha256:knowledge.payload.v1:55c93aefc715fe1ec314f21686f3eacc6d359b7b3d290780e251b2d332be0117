@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+msprof op --output=prof ./run_case     # Task Duration per kernel
+assert kernel_count == expected          # nothing else in the window
+# record {case, cand_us, ref_us, speedup}; same warm-up/repeats for every pass
+```
+
+Why: A timing that contains other kernels or host gaps compares something other than the candidate.
+
+Evidence:
+- gitcode.com/cann/ops-test-kit d6877be33fc5dbe543746c18b7f40e8a2c6ffdbe (2026-08-11; https://gitcode.com/cann/ops-test-kit/commit/d6877be33fc5dbe543746c18b7f40e8a2c6ffdbe)
+- gitcode.com/cann/ops-test-kit f91fa3e85976128d552e73bd86ac1fb1196d7681 (2026-08-25; https://gitcode.com/cann/ops-test-kit/commit/f91fa3e85976128d552e73bd86ac1fb1196d7681)
+- gitcode.com/cann/ops-test-kit 97c9dc21bdbc5c94a6c25b508d756ec03d42b138 (2026-06-20; https://gitcode.com/cann/ops-test-kit/commit/97c9dc21bdbc5c94a6c25b508d756ec03d42b138)
+- gitcode.com/cann/cannbot-skills plugins-community/tilelang2ascendc-ops-generator/skills/tilelang2ascend-translator/SKILL.md@b4794d0d (2026-08-20; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/tilelang2ascendc-ops-generator/skills/tilelang2ascend-translator/SKILL.md)
+- gitcode.com/cann/cannbot-skills plugins-community/tilelang2ascendc-ops-generator/skills/tilelang2ascend-translator/references/ascendc_reduce_patterns.md@b4794d0d (2026-08-20; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/tilelang2ascendc-ops-generator/skills/tilelang2ascend-translator/references/ascendc_reduce_patterns.md)
+- gitcode.com/cann/cannbot-skills plugins-community/tilelang2ascendc-ops-generator/skills/tilelang2ascend-translator/references/pooling-patterns/references/grad-v2-lessons.md@359f3e52 (2026-08-26; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/tilelang2ascendc-ops-generator/skills/tilelang2ascend-translator/references/pooling-patterns/references/grad-v2-lessons.md)
+
+Distilled from: tools-and-tests:tt-ttk-perf-counts-only-operator-kernels, cannbot-skills:cbs-perf-timing-device-kernel-only

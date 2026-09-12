@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+AscendC::SetMaskNorm();   // chunk = elements per iteration
+AscendC::ReduceMin<float>(dst, src, work, chunk, 1, 8, false);
+```
+
+Why: Counter mode reinterprets mask state as a total count, so an API that needs a per-repeat lane mask receives an illegal configuration.
+
+Evidence:
+- gitcode.com/cann/asc-devkit issue 795 (2026-06-02; https://gitcode.com/cann/asc-devkit/issues/795)
+
+Distilled from: discussions-math-catlass:devkit-disc-counter-mask-mode-has-no-per-iteration-mask

@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+// init per stage s: SetFlag<V_MTE2>(s); SetFlag<MTE3_V>(s);
+WaitFlag<V_MTE2>(s); DataCopyPad(ubIn[s], gmSrc[off], cpIn, pad);
+SetFlag<MTE2_V>(s); WaitFlag<MTE2_V>(s);
+WaitFlag<MTE3_V>(s); Cast(ubOut[s], ubIn[s], RoundMode::CAST_NONE, n);
+SetFlag<V_MTE2>(s);
+SetFlag<V_MTE3>(s); WaitFlag<V_MTE3>(s); DataCopyPad(gmDst[off], ubOut[s], cpOut);
+SetFlag<MTE3_V>(s);
+// after the loop: WaitFlag<V_MTE2>(s); WaitFlag<MTE3_V>(s) for every s
+```
+
+Evidence:
+- gitcode.com/cann/catlass 108c123335b08ba0dc1a72258bf764bce295935d (2026-01-13; https://gitcode.com/cann/catlass/commit/108c123335b08ba0dc1a72258bf764bce295935d)
+- gitcode.com/cann/catlass docs/zh/1_Practice/evaluation/precision_debug.md:371-385 (2026-08-28; https://gitcode.com/cann/catlass/blob/master/docs/zh/1_Practice/evaluation/precision_debug.md)
+
+Distilled from: api-and-templates:catlass-case-use-mte2-v-not-scalar-events

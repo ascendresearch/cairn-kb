@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+AscendC::TQue<AscendC::TPosition::VECIN, 1> inQ;   // depth 1
+pipe.InitBuffer(inQ, 2, tileBytes);                   // 2 buffers = double buffer
+```
+
+Why: The two numbers size different things: the handle ring and the buffer pool.
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/resource_management/TQue/TQue_intro.md:27-38 (2026-08-17; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/resource_management/TQue/TQue_intro.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/resource_management/TPipe/InitBuffer.md (2026-08-31; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/resource_management/TPipe/InitBuffer.md)
+- gitcode.com/cann/ops-nn 9708049d43ed7a2fe42a01a4fce7539493829831 (2026-08-05; https://gitcode.com/cann/ops-nn/commit/9708049d43ed7a2fe42a01a4fce7539493829831)
+
+Distilled from: api-and-templates:tque-depth-is-not-double-buffer, ops-nn:nn-perf-tque-depth-is-not-buffer-count

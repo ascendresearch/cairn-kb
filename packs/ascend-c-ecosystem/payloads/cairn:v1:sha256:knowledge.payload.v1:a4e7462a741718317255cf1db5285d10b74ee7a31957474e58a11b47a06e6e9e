@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+# classify from stdout/plog
+grep -E 'the error is (aivec|aicore) error|errorStr:|subErrType|fault kernel_name|retCode=0x' plog-*.log
+# offset of faulting instruction = current - pc start (hex)
+```
+
+Evidence:
+- gitcode.com/cann/docs docs/zh/troubleshooting/ai_core_error_description.md:5-16 @0eadb61 (2026-08-13; https://gitcode.com/cann/docs/blob/master/docs/zh/troubleshooting/ai_core_error_description.md#L5)
+- gitcode.com/cann/asc-devkit impl/basic_api/dav_3510/kernel_operator_sync_impl.h:162 @2e0db4c97 (2026-07-11; https://gitcode.com/cann/asc-devkit/blob/master/impl/basic_api/dav_3510/kernel_operator_sync_impl.h#L162)
+
+Distilled from: tools-and-tests:tt-docs-950-aicore-error-david-format-trap

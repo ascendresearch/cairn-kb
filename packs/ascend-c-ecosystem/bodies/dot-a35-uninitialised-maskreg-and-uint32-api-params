@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+MicroAPI::MaskReg maskPre = MicroAPI::CreateMask<P, MicroAPI::MaskPattern::ALL>();
+MicroAPI::Duplicate<P>(alphaPreReg, alphaPre, maskPre);
+// loop tail: reuse one declared mask
+MicroAPI::MaskReg mask = MicroAPI::CreateMask<P, MicroAPI::MaskPattern::ALL>();
+for (...) { mask = MicroAPI::UpdateMask<P>(curElemCnt); ... }
+```
+
+Why: An uninitialised mask register holds whatever the previous VF left there, which explains pass/fail alternation on the same input.
+
+Evidence:
+- gitcode.com/cann/ops-transformer 6f669b4702fb (2026-04-22; https://gitcode.com/cann/ops-transformer/commit/6f669b4702fbac1965ec245da7efc3a7f106f7d4)
+- gitcode.com/cann/ops-transformer issue #2000 (2026-04-21; https://gitcode.com/cann/ops-transformer/issues/2000)
+
+Distilled from: discussions-ops-transformer:dot-a35-uninitialised-maskreg-and-uint32-api-params

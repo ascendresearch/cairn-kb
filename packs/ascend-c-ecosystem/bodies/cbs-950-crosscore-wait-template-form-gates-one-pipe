@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+if ASCEND_IS_AIC { /* ... Fixpipe writes workspace ... */ CrossCoreSetFlag<0x2, PIPE_FIX>(id); }
+if ASCEND_IS_AIV {
+    CrossCoreWaitFlag(id);          // plain form: blocks the scalar stream on 950
+    /* scalar-issued consumers (GetValue, comm commit) are now safe */
+}
+```
+
+Why: The wait blocks only the named pipe; anything issued from another pipe, including the scalar stream that issues communication commits, can run ahead of the data it depends on.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-api-best-practices/references/api-crosscore-sync.md@d0009837 (2026-09-08; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-api-best-practices/references/api-crosscore-sync.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-api-best-practices/references/api-crosscore-sync.md@aa55f948 (2026-08-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-api-best-practices/references/api-crosscore-sync.md)
+- gitcode.com/cann/ops-transformer c2b782467385 (2026-07-10; https://gitcode.com/cann/ops-transformer/commit/c2b782467385936702b8b534e5c00f277c024be1)
+- gitcode.com/cann/ops-transformer 3f3b0d146d62 (2026-08-13; https://gitcode.com/cann/ops-transformer/commit/3f3b0d146d62bb657ea00d3ab5d8a2cf038a5e1c)
+
+Distilled from: cannbot-skills:cbs-950-crosscore-wait-template-form-gates-one-pipe, ops-transformer:ot-mc2-crosscore-wait-must-gate-scalar-pipe

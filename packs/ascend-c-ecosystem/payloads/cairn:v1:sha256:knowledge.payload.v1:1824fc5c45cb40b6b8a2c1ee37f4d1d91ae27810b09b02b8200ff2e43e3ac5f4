@@ -1,0 +1,24 @@
+Pattern:
+
+```cpp
+// host, A2 MIX kernel only
+uint64_t syncAddr = 0;
+ACL_CHECK(aclrtGetHardwareSyncAddr(reinterpret_cast<void**>(&syncAddr)));
+kernel<<<blockDim, nullptr, stream>>>(params, syncAddr);
+// device
+AscendC::SetSyncBaseAddr(syncAddr);  // before any CrossCore flag use
+// Ascend950: launch kernel<<<...>>>(params) with no sync address
+```
+
+Evidence:
+- gitee.com/ascend/catlass issue ICM025 (2025-07-14; https://gitee.com/ascend/catlass/issues/ICM025)
+- gitcode.com/cann/catlass include/catlass/detail/kernel_adapter.hpp (2026-07-16; https://gitcode.com/cann/catlass/blob/master/include/catlass/detail/kernel_adapter.hpp)
+- gitcode.com/cann/catlass include/catlass/gemm/device/device_gemm.hpp:74-86 (2026-07-16; https://gitcode.com/cann/catlass/blob/master/include/catlass/gemm/device/device_gemm.hpp)
+- gitcode.com/cann/catlass e544fb99c23d4458405b35d4619c4799bf934dc8 (2026-06-11; https://gitcode.com/cann/catlass/commit/e544fb99c23d4458405b35d4619c4799bf934dc8)
+- gitcode.com/cann/catlass docs/zh/1_Practice/others/migration_from_atlasA2_to_Ascend950_guideline.md (2026-07-18; https://gitcode.com/cann/catlass/blob/master/docs/zh/1_Practice/others/migration_from_atlasA2_to_Ascend950_guideline.md)
+- sgl-project/sgl-kernel-npu ff98478 (2026-05-20; https://github.com/sgl-project/sgl-kernel-npu/commit/ff98478)
+- gitcode.com/cann/pyasc lib/Dialect/Asc/Transforms/LegalizeKernelArgs.cpp#45-71 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/lib/Dialect/Asc/Transforms/LegalizeKernelArgs.cpp#L45)
+- gitcode.com/cann/pyasc python/asc/runtime/compiler.py#158-170 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/python/asc/runtime/compiler.py#L158)
+- gitcode.com/cann/pyasc include/ascir/Dialect/Asc/Transforms/Passes.td#49-60 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/include/ascir/Dialect/Asc/Transforms/Passes.td#L49)
+
+Distilled from: api-and-templates:catlass-hardware-sync-addr-a2-only, model-adaptation:mixed-kernel-do-not-set-ffts-base-address-manually, tools-and-tests:tt-pyasc-mix-matmul-ffts-entry-handshake

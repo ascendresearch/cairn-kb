@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+if (hcomm.Lock(ch) == 0) {
+  int32_t op = hcomm.WriteNbi(ch, dst, src, len);
+  int32_t ul = hcomm.Unlock(ch);   // always, even if op failed
+}
+```
+
+Why: Channel state lives in GM and is read-modify-written by the caller; without the lock two cores claim the same slot.
+
+Evidence:
+- gitcode.com/cann/asc-comm docs/zh/api/aicore/hcomm/Lock.md (2026-09-10; https://gitcode.com/cann/asc-comm/blob/master/docs/zh/api/aicore/hcomm/Lock.md)
+- gitcode.com/cann/asc-comm docs/zh/guide/hcomm_usage.md (2026-09-11; https://gitcode.com/cann/asc-comm/blob/master/docs/zh/guide/hcomm_usage.md)
+- gitcode.com/cann/asc-comm examples/simt_urma/README.md (2026-08-26; https://gitcode.com/cann/asc-comm/blob/master/examples/simt_urma/README.md)
+- gitcode.com/cann/asc-comm 98cf6d8 (2026-08-18; https://gitcode.com/cann/asc-comm/commit/98cf6d80117de2b7e7c9d99ff91f4cc83d1891cc)
+
+Distilled from: more-operator-libraries:comm-shared-channel-lock-and-single-lane-rule

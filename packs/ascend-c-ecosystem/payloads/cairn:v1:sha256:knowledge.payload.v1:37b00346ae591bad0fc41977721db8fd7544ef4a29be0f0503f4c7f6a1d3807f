@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+// capacity: b8 is widened to b16 inside the gather
+if (dims2 * repeats * (sizeof(T) == 1 ? sizeof(uint16_t) : sizeof(T)) <= VREG_SIZE) { gather path }
+// store: unaligned post-update instead of packed full-block store
+MicroAPI::DataCopyGather(vWide, (__local_mem__ T*)in, srcIdx, maskU16);
+MicroAPI::DeInterleave<uint8_t>(vEven, vOdd, (RegTensor<uint8_t>&)vWide, (RegTensor<uint8_t>&)vWide);
+MicroAPI::DataCopyUnAlign<uint8_t, MicroAPI::PostLiteral::POST_MODE_UPDATE>(outPtr, vEven, uOut, n);
+```
+
+Why: Register-level stores have block-granular widths independent of the mask; only the unaligned store advances by an arbitrary count.
+
+Evidence:
+- gitcode.com/cann/ops-nn 70dc2c8177e2efa80da18e5d336f15e6471f7ab1 (2026-08-22; https://gitcode.com/cann/ops-nn/commit/70dc2c8177e2efa80da18e5d336f15e6471f7ab1)
+- gitcode.com/cann/ops-nn bd9909b2f4f2b00d9291e4cc08e613ad5efa316f (2026-07-14; https://gitcode.com/cann/ops-nn/commit/bd9909b2f4f2b00d9291e4cc08e613ad5efa316f)
+
+Distilled from: ops-nn:nn-mem-regbase-widened-type-halves-register-capacity

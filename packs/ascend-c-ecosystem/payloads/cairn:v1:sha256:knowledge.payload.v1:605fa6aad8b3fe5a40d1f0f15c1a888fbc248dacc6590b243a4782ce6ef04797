@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+for (row = threadIdx.x; row < rangeLen; row += threadsPerCore) {
+  float hi=0, md=0, lo=0;
+  for (p = rs; p < re; ++p) {
+    float prod = val[p]*x[col[p]], pi = __fmaf_rn(val[p], x[col[p]], -prod);
+    float s1 = hi+prod, v1 = s1-hi, e1 = (hi-(s1-v1))+(prod-v1); hi = s1;
+    float ee = e1+pi, s2 = md+ee, v2 = s2-md; lo += (md-(s2-v2))+(ee-v2); md = s2;
+  }
+  z[row] = __fmaf_rn(alpha, hi, __fmaf_rn(alpha, md+lo, beta==0?0:beta*y[row]));
+}
+```
+
+Why: SIMT turns the irregular gather into plain loads that the SIMT data cache serves, removing the scalar loop of the arch22 version. The compensated sum makes the fp32 result nearly independent of row length and ordering, which is what lets the operator promise tight tolerances. Extends merged fp16-sum-in-fp32-and-twosum-for-fp32 (TwoSum) with the Priest three-accumulator variant.
+
+Evidence:
+- gitcode.com/cann/ops-sparse sparse/spmv_op/arch35/spmv_op_kernel.cpp:14-240 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/spmv_op/arch35/spmv_op_kernel.cpp)
+- gitcode.com/cann/ops-sparse d0c746d (2026-07-23; https://gitcode.com/cann/ops-sparse/commit/d0c746d)
+
+Distilled from: more-operator-libraries:sparse-arch35-spmv-simt-row-per-thread-priest

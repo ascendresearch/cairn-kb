@@ -1,0 +1,26 @@
+Pattern:
+
+```cpp
+if (gSize <= 1) return false;          // optimisation meaningless for gSize == 1
+if (vHeadDim != 64 && vHeadDim != 128) {
+  OP_LOGE(opName, "learnable sink supports vHeadDim 64/128, got %ld", vHeadDim);
+  return ge::GRAPH_FAILED;
+}
+```
+
+Why: An unguarded combination falls through to a template that computes something else; constants chosen for one model silently mis-tile other shapes.
+
+Evidence:
+- gitcode.com/cann/ops-transformer issue #2029 (2026-04-22; https://gitcode.com/cann/ops-transformer/issues/2029)
+- gitcode.com/cann/ops-transformer 37a1ed696c6e (2026-06-23; https://gitcode.com/cann/ops-transformer/commit/37a1ed696c6e6dbd2918cde825780dde6325e595)
+- gitcode.com/cann/ops-transformer issue #2155 (2026-04-28; https://gitcode.com/cann/ops-transformer/issues/2155)
+- gitcode.com/cann/ops-transformer !11748 (2026-09-10; https://gitcode.com/cann/ops-transformer/merge_requests/11748)
+- gitcode.com/cann/ops-transformer efb0ba3a70fd (2026-03-24; https://gitcode.com/cann/ops-transformer/commit/efb0ba3a70fd6bfeccfd192251ff2cd0c8342365)
+- gitcode.com/cann/ops-transformer issue #1392 (2026-03-24; https://gitcode.com/cann/ops-transformer/issues/1392)
+- github.com/sgl-project/sgl-kernel-npu issue #590 (2026-07-06; https://github.com/sgl-project/sgl-kernel-npu/issues/590)
+- github.com/sgl-project/sgl-kernel-npu 7a396def6d (2026-07-15; https://github.com/sgl-project/sgl-kernel-npu/commit/7a396def6d0d7ce85e940549a366351ce1d7821b)
+- github.com/sgl-project/sgl-kernel-npu issue #185 (2025-11-14; https://github.com/sgl-project/sgl-kernel-npu/issues/185)
+- github.com/sgl-project/sgl-kernel-npu 9836798925 (2026-01-31; https://github.com/sgl-project/sgl-kernel-npu/commit/9836798925742f595a64dc11bb561322ef77ed52)
+- github.com/sgl-project/sgl-kernel-npu 0bc48b637b (2026-02-05; https://github.com/sgl-project/sgl-kernel-npu/commit/0bc48b637b5cad184fc1b8db437b056a13ac6c78)
+
+Distilled from: discussions-ops-transformer:dot-unsupported-combinations-silently-wrong, discussions-model-and-community:fused-comm-kernels-carry-hidden-shape-limits-users-hit-first

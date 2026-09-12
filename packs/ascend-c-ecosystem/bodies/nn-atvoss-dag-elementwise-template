@@ -1,0 +1,26 @@
+Pattern:
+
+```cpp
+template <typename U, typename T = float> struct MyDAG {
+  using In  = Bind<Vec::CopyIn<U>, Placeholder::In0<U>>;
+  using InF = Bind<Vec::Cast<T, U, 0>, In>;
+  using Op  = Bind<MyRegbaseOp<T>, InF>;
+  using OutC= Bind<Vec::Cast<U, T, 1 /*RINT*/>, Op>;
+  using Out = Bind<Vec::CopyOut<U>, Placeholder::Out0<U>, OutC>;
+  using OpDag = DAGSch<Elems<Out>, void, MemOptCfg<MemLevel::LEVEL_2>>; };
+// kernel
+ElementwiseSch16B<schMode, MyDAG<half>::OpDag> sch(tilingData); sch.Init(x, y); sch.Process();
+```
+
+Why: The schedule owns queues, double buffering, multi-core split and tails once; each operator contributes only its math, so gelu needs about 170 kernel lines.
+
+Evidence:
+- gitcode.com/cann/ops-nn activation/gelu/op_kernel/gelu_apt.cpp (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/activation/gelu/op_kernel/gelu_apt.cpp)
+- gitcode.com/cann/ops-nn activation/gelu/op_kernel/arch35/gelu_dag.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/activation/gelu/op_kernel/arch35/gelu_dag.h)
+- gitcode.com/cann/ops-nn activation/gelu/op_host/arch35/gelu_tiling_arch35.cpp (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/activation/gelu/op_host/arch35/gelu_tiling_arch35.cpp)
+- gitcode.com/cann/ops-nn loss/mse_loss/op_kernel/arch35/mse_loss_dag.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/loss/mse_loss/op_kernel/arch35/mse_loss_dag.h)
+- cann/ops-math math/exp/op_kernel/arch35/exp_dag.h (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/math/exp/op_kernel/arch35/exp_dag.h)
+- cann/ops-math math/tanh/op_kernel/arch35/tanh_dag.h (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/math/tanh/op_kernel/arch35/tanh_dag.h)
+- cann/ops-math math/floor_mod/op_kernel/arch35/floor_mod_dag.h (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/math/floor_mod/op_kernel/arch35/floor_mod_dag.h)
+
+Distilled from: ops-nn:nn-atvoss-dag-elementwise-template, ops-math-cv:atvoss-custom-register-node-pattern

@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+bool CanUseBasicBlock(int64_t h, int64_t rows) { return h % 64 == 0 && h < 2048 && rows % 8 == 0; }
+if (CanUseBasicBlock(h, rows)) RmsNorm<float, true>(y, x, gamma, eps, tiling);
+else                           RmsNorm<float, false>(y, x, gamma, eps, tailTiling);
+```
+
+Evidence:
+- gitcode.com/cann/pyasc bddff08 (2026-08-31; https://gitcode.com/cann/pyasc/commit/bddff08)
+- gitcode.com/cann/pyasc examples/08_rmsnorm/rmsnorm.py#21-46 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/examples/08_rmsnorm/rmsnorm.py#L21)
+- gitcode.com/cann/pyasc examples/08_rmsnorm/rmsnorm.py#100-145 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/examples/08_rmsnorm/rmsnorm.py#L100)
+- gitcode.com/cann/pyasc examples/08_rmsnorm/ascendc/rmsnorm.asc#35-40 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/examples/08_rmsnorm/ascendc/rmsnorm.asc#L35)
+- gitcode.com/cann/pyasc examples/08_rmsnorm/ascendc/rmsnorm.asc#138-156 @2eceb8a (2026-09-12; https://gitcode.com/cann/pyasc/blob/master/examples/08_rmsnorm/ascendc/rmsnorm.asc#L138)
+
+Distilled from: tools-and-tests:tt-pyasc-rmsnorm-basic-block-tail-corrupts-gamma

@@ -1,0 +1,12 @@
+Pattern:
+
+```cpp
+// tiling: rowStrideUb = CeilAlign(numCol, 64)
+// kernel: CopyIn with DataCopyPad(rightPadding) -> compute over rowStrideUb with full masks
+//         CopyOut with DataCopyPad(blockLen = numCol * sizeof(T))   // real length only
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn 0a33c93a11913c3c0c98d1af8846363775615ed3 (2026-04-13; https://gitcode.com/cann/ops-nn/commit/0a33c93a11913c3c0c98d1af8846363775615ed3)
+
+Distilled from: ops-nn:nn-perf-pad-to-alignment-drop-unaligned-path

@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+Duplicate(acc, -INFINITY, maskAll);
+LoadTensorForDtypeTIn(xIn, v, maskTail, tailOff);
+Max(v, acc, v, maskTail); Move<float, MaskMergeMode::MERGING>(acc, v, maskTail);
+for (i = 0; i < fullChunks; i++) { m = UpdateMask<float>(rem);
+  LoadTensorForDtypeTIn(xIn, v, m, i * VL + row * rAligned); Max(acc, acc, v, m); }
+Reduce<ReduceType::MAX>(mx, acc, maskAll); Duplicate(bmx, mx, maskAll);
+for (i = 0; i < chunks; i++) { m = UpdateMask<float>(r);
+  LoadTensorForDtypeTIn(xIn, v, m, off); Sub(v, v, bmx, m); Exp(v, v, m);
+  StoreAlign(tmp + off, v, m); }
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn activation/softmax_v2/op_kernel/arch35/softmax_v2_ar_full_load.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/activation/softmax_v2/op_kernel/arch35/softmax_v2_ar_full_load.h)
+
+Distilled from: ops-nn:nn-softmax-regbase-max-sub-exp

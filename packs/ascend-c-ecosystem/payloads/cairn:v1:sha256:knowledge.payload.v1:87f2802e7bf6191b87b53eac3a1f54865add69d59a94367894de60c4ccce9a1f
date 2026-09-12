@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+// host: pass strides, not just shapes
+tiling.kvStride0 = kv_cache.stride(0); tiling.blockSize = kv_cache.size(1);
+TORCH_CHECK(is_contiguous_from_dim1(kv_cache));
+// kernel
+uint64_t blk = slot / blockSize, off = slot % blockSize;
+uint64_t gmOff = blk * kvStride0 + off * innerSize;   // was slot * innerSize
+```
+
+Why: A kernel reading GM through a fixed layout cannot see tensor strides; the host must materialise a contiguous copy, pass strides, or select the matching layout type.
+
+Evidence:
+- vllm-project/vllm-ascend d8777045c (2026-08-03; https://github.com/vllm-project/vllm-ascend/commit/d8777045c)
+- vllm-project/vllm-ascend PR #12830 (2026-08-03; https://github.com/vllm-project/vllm-ascend/pull/12830)
+- gitee.com/ascend/catlass issue IC5N0Y (2025-05-06; https://gitee.com/ascend/catlass/issues/IC5N0Y)
+- gitcode.com/cann/catlass 786e86ee8c2f2c7e46f7d325337d30266316c432 (2025-05-16; https://gitcode.com/cann/catlass/commit/786e86ee8c2f2c7e46f7d325337d30266316c432)
+
+Distilled from: model-adaptation:kernel-gm-addressing-must-honour-noncontiguous-dim0-stride, api-and-templates:catlass-case-transposed-view-wrong-layout

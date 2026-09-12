@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+// the previous implementation of each reworked function is still reachable:
+//   -DASCENDC_USE_LEGACY_PRECISION
+// which is also how to test whether a library accuracy change caused a regression
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit merge_requests 5600 (2026-09-01; https://gitcode.com/cann/asc-devkit/merge_requests/5600)
+- gitcode.com/cann/asc-devkit merge_requests 5664 (2026-09-04; https://gitcode.com/cann/asc-devkit/merge_requests/5664)
+- gitcode.com/cann/asc-devkit merge_requests 5687 (2026-09-05; https://gitcode.com/cann/asc-devkit/merge_requests/5687)
+- gitcode.com/cann/asc-devkit impl/simt_api/cpp/dav_3510 (2026-09-01; https://gitcode.com/cann/asc-devkit/tree/master/impl/simt_api/cpp/dav_3510)
+
+Distilled from: discussions-math-catlass:devkit-disc-legacy-precision-macro-and-ulp-table

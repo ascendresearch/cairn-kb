@@ -1,0 +1,26 @@
+Pattern:
+
+```cpp
+// before: DataCopy(ub, gm[off], gSize + 16);   // rounded up, reads past gm
+DataCopyExtParams p{1, static_cast<uint32_t>(gSize * sizeof(T)), 0, 0, 0};
+DataCopyPadExtParams<T> pad{false, 0, 0, 0};
+DataCopyPad(ub, gm[off], p, pad);           // reads exactly gSize elements
+```
+
+Why: The OOM package poisons memory next to each allocation, so the fault appears where the bug is instead of in a later operator.
+
+Evidence:
+- gitcode.com/cann/ops-transformer ca4633c9b989 (2026-04-30; https://gitcode.com/cann/ops-transformer/commit/ca4633c9b989cbb70d581baca147c13ea8431191)
+- gitcode.com/cann/ops-transformer issue #2165 (2026-04-28; https://gitcode.com/cann/ops-transformer/issues/2165)
+- gitcode.com/cann/ops-transformer bc242f2dd8a2 (2026-06-08; https://gitcode.com/cann/ops-transformer/commit/bc242f2dd8a2ad29f3228094cb378a12efd0542b)
+- gitcode.com/cann/ops-transformer issue #2971 (2026-06-08; https://gitcode.com/cann/ops-transformer/issues/2971)
+- gitcode.com/cann/ops-transformer ef2f0dd6873f (2026-08-27; https://gitcode.com/cann/ops-transformer/commit/ef2f0dd6873f5c2cd4b066fc07047016aed71973)
+- gitcode.com/cann/ops-transformer issue #4528 (2026-08-24; https://gitcode.com/cann/ops-transformer/issues/4528)
+- gitcode.com/cann/ops-transformer 23423eb9740e (2026-04-24; https://gitcode.com/cann/ops-transformer/commit/23423eb9740e13bff3c3a60e1434a7ea807f8fa6)
+- gitcode.com/cann/ops-transformer issue #2052 (2026-04-24; https://gitcode.com/cann/ops-transformer/issues/2052)
+- gitcode.com/cann/ops-transformer 7345d719777a (2026-05-07; https://gitcode.com/cann/ops-transformer/commit/7345d719777a6309548868ec8cf35a5d9930a029)
+- gitcode.com/cann/ops-transformer issue #2204 (2026-04-30; https://gitcode.com/cann/ops-transformer/issues/2204)
+- gitcode.com/cann/ops-transformer 6aca51731d64 (2026-05-25; https://gitcode.com/cann/ops-transformer/commit/6aca51731d648a0691038ba9afb985eca4dda3e2)
+- gitcode.com/cann/ops-transformer issue #2624 (2026-05-23; https://gitcode.com/cann/ops-transformer/issues/2624)
+
+Distilled from: discussions-ops-transformer:dot-oom-package-exposes-gm-overreach

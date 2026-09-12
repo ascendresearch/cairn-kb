@@ -1,0 +1,24 @@
+Pattern:
+
+```cpp
+// merge two blocks into one strided DMA only if physical order == logical order
+bool both = (off1 >= 0) && (off2 >= 0);
+if (both && off2 > off1) {                 // monotone: one DMA is safe
+    p.blockCount = 2;
+    p.srcStride = (off2 - off1 - blk * hd) * sizeof(KV_T);
+    DataCopyPad(ub, gm[off1], p, pad);
+} else {                                   // keep logical (index) order
+    CopyInSingleKv(ub, off1);
+    CopyInSingleKv(ub[blk * hd], off2);
+}
+```
+
+Why: Floating-point reduction depends on order, and checks on the row multiset or on fixed allocations still pass.
+
+Evidence:
+- github.com/vllm-project/vllm-ascend issue #14013 (2026-08-11; https://github.com/vllm-project/vllm-ascend/issues/14013)
+- github.com/vllm-project/vllm-ascend PR #14040 (2026-08-11; https://github.com/vllm-project/vllm-ascend/pull/14040)
+- github.com/vllm-project/vllm-ascend csrc/attention/sparse_attn_sharedkv/op_kernel/arch32/sparse_attn_sharedkv_scfa_block_vector.h (https://github.com/vllm-project/vllm-ascend/blob/HEAD/csrc/attention/sparse_attn_sharedkv/op_kernel/arch32/sparse_attn_sharedkv_scfa_block_vector.h)
+- github.com/vllm-project/vllm-ascend b4f0100986 (2026-05-18; https://github.com/vllm-project/vllm-ascend/commit/b4f01009860b0b00e243e1eb95d0107b332c1bad)
+
+Distilled from: discussions-model-and-community:paged-kv-merged-dma-orders-blocks-by-physical-address

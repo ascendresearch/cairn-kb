@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+// before
+Adds(t, ax, -0.6931471805599453f); e = Exp(t);
+guard: ax >= 90.0f
+// after
+Adds(t, ax, NEG_LN2_HI);             // hi part
+z = t - ax; err = (ax - (t - z)) + ((-LN2_HI) - z) + LN2_LO;   // TwoSum residual
+e = Exp(t); e = e + e*err  (only where ax < overflow_val)
+guard: ax >= 89.4159927368164f
+```
+
+Why: exp(a+err) ≈ exp(a)(1+err) restores the lost bits of the argument. An overflow threshold must be the exact boundary in the target format, or inputs just below a round threshold overflow to inf through the normal path.
+
+Evidence:
+- gitcode.com/cann/ops-math b2f2b1aeb1 (2026-05-16; https://gitcode.com/cann/ops-math/commit/b2f2b1aeb1)
+- gitcode.com/cann/ops-math fadc5c955e (2026-08-25; https://gitcode.com/cann/ops-math/commit/fadc5c955e)
+- cann/ops-math fadc5c955e2a29937b1633d19f94f5b18261efe4 (2026-08-25; https://gitcode.com/cann/ops-math/commit/fadc5c955e2a29937b1633d19f94f5b18261efe4)
+
+Distilled from: cannbot:cannbot-shifted-exp-constant-and-overflow-threshold, ops-math-cv:sinh-offset-exp-residual-and-overflow-bound

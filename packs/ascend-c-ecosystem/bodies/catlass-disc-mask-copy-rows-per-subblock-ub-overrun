@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+mssanitizer --tool=memcheck --leak-check=yes --check-unused-memory=yes \
+  --log-level=error -- ./app <args>
+# then print DataCopyExtParams: blockCount * blockLen must fit the remaining UB
+# rows = per-AIV sub-block rows, not the block's rows
+```
+
+Evidence:
+- gitcode.com/cann/catlass issue 22 (2025-10-30; https://gitcode.com/cann/catlass/issues/22)
+- gitcode.com/cann/catlass issue 27 (2025-11-01; https://gitcode.com/cann/catlass/issues/27)
+- gitcode.com/cann/catlass include/catlass/epilogue/block/block_epilogue_flash_attention_online_softmax_high_prec.hpp (2025-10-30; https://gitcode.com/cann/catlass/blob/master/include/catlass/epilogue/block/block_epilogue_flash_attention_online_softmax_high_prec.hpp)
+
+Distilled from: discussions-math-catlass:catlass-disc-mask-copy-rows-per-subblock-ub-overrun

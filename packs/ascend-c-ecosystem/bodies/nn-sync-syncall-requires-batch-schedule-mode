@@ -1,0 +1,26 @@
+Pattern:
+
+```cpp
+// op_host tiling, in the branch that selects a SyncAll template
+static constexpr uint32_t BATCH_MODE = 1;
+if (templateUsesSyncAll) {
+    context_->SetScheduleMode(BATCH_MODE); // all blocks co-resident
+}
+// op_kernel
+... per-core partial -> GM ...
+SyncAll();          // safe only under batch mode
+... read other cores' partials ...
+```
+
+Why: A software all-core barrier assumes every block is running at once; the default schedule mode does not promise that.
+
+Evidence:
+- gitcode.com/cann/ops-nn 2077d80f85880b5f2d70e9883babead641ae0f85 (2026-09-12; https://gitcode.com/cann/ops-nn/commit/2077d80f85880b5f2d70e9883babead641ae0f85)
+- gitcode.com/cann/ops-nn a9b2268cafc6934a222e285289b4964dcf8f3818 (2026-07-06; https://gitcode.com/cann/ops-nn/commit/a9b2268cafc6934a222e285289b4964dcf8f3818)
+- gitcode.com/cann/ops-nn d35e5342a967f07b16f723f364eb92616f80c35a (2026-07-07; https://gitcode.com/cann/ops-nn/commit/d35e5342a967f07b16f723f364eb92616f80c35a)
+- gitcode.com/cann/ops-nn 0eccc23a018201fedd245f6003e3b8780a2b6c4c (2026-07-07; https://gitcode.com/cann/ops-nn/commit/0eccc23a018201fedd245f6003e3b8780a2b6c4c)
+- gitcode.com/cann/ops-nn 6ede9b10d9595c3bc70e4e2c91dd92f1d78635a1 (2026-09-12; https://gitcode.com/cann/ops-nn/commit/6ede9b10d9595c3bc70e4e2c91dd92f1d78635a1)
+- gitcode.com/cann/ops-nn 5e9296d8765ea26a4bd2c160e0e3afa1f767314d (2026-07-07; https://gitcode.com/cann/ops-nn/commit/5e9296d8765ea26a4bd2c160e0e3afa1f767314d)
+- gitcode.com/cann/ops-nn a49a8b1cf0fcb6c58ee7eb288f8bf18cddc9ee48 (2026-07-28; https://gitcode.com/cann/ops-nn/commit/a49a8b1cf0fcb6c58ee7eb288f8bf18cddc9ee48)
+
+Distilled from: ops-nn:nn-sync-syncall-requires-batch-schedule-mode, ops-nn:nn-sync-crosscoresetflag-mode0-needs-batch-mode

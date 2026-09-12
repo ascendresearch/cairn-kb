@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+offsetScale = nOffset * MXFP_MULTI_BASE_SIZE;   // include the packing factor
+// tests: per-block scales that differ (e.g. 0x78..0x7F cycling), never only 0x7F (= 1.0)
+```
+
+Why: Uniform test data makes every lookup return the same value, so an indexing error has nothing to disagree with.
+
+Evidence:
+- gitcode.com/cann/ops-transformer 03b5c2074c1f (2026-07-24; https://gitcode.com/cann/ops-transformer/commit/03b5c2074c1f583a6f5d47386aed901b617b7a5d)
+- gitcode.com/cann/ops-transformer issue #2872 (2026-06-03; https://gitcode.com/cann/ops-transformer/issues/2872)
+- gitcode.com/cann/ops-transformer !6373 (2026-06-04; https://gitcode.com/cann/ops-transformer/merge_requests/6373)
+- gitcode.com/cann/ops-transformer 39e417305f74 (2026-09-04; https://gitcode.com/cann/ops-transformer/commit/39e417305f745a7595a5a48a58b6a1b09e4bff5a)
+
+Distilled from: discussions-ops-transformer:dot-identity-scales-hide-scale-indexing-bugs

@@ -1,0 +1,9 @@
+Why: A checker's constant is a claim, not a measurement; the same table also misnames the SoC, a sign it was not reviewed against the 950.
+
+Evidence:
+- gitcode.com/cann/asc-tools cpudebug/src/api_check/inc/ascend950pr_9599_ini.h:20-52 (2026-07-15; https://gitcode.com/cann/asc-tools/blob/master/cpudebug/src/api_check/inc/ascend950pr_9599_ini.h)
+- gitcode.com/cann/asc-tools cpudebug/src/api_check/inc/ascend910B1_ini.h:20-52 (2026-07-15; https://gitcode.com/cann/asc-tools/blob/master/cpudebug/src/api_check/inc/ascend910B1_ini.h)
+- gitcode.com/cann/asc-tools cpudebug/src/api_check/kernel_mmad_check.cpp:39 (2026-06-26; https://gitcode.com/cann/asc-tools/blob/master/cpudebug/src/api_check/kernel_mmad_check.cpp)
+- gitcode.com/cann/pyasc python/asc/runtime/launcher.py:86-101 (2026-08-29; https://gitcode.com/cann/pyasc/blob/master/python/asc/runtime/launcher.py)
+
+Distilled from: tools-and-tests:tt-asctools-950-cpu-twin-l1-size-1mb

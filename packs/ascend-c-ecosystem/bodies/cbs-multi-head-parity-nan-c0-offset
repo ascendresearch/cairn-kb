@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+constexpr uint32_t C0 = 32 / sizeof(T);                         // fp16 16, fp8 32, fp4 64 (2 per byte)
+DataCopy(aL1[g * mEff * C0], aGm[src], params);                 // data carrier
+DataCopy(sL1B16[g * mEff * scaleKB16], sGm[src], scaleParams);  // scale carrier: its own count
+```
+
+Why: A head-periodic error points at per-head offsets, not at the matmul or the softmax.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-precision-debug/references/case-studies.md@44031230 (2026-06-10; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-precision-debug/references/case-studies.md)
+
+Distilled from: cannbot-skills:cbs-multi-head-parity-nan-c0-offset

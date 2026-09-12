@@ -1,0 +1,12 @@
+Pattern:
+
+```cpp
+using OpVarT = Bind<Vec::Div<T>, OpLrMulGrad, OpAccumSqrt>;   // was Vec::DivHighPrecision<T>
+```
+
+Why: The compensated divide adds several vector instructions per element.
+
+Evidence:
+- gitcode.com/cann/ops-nn 3da1cbbf803629adcef0eb7532683ea8442c17f1 (2026-09-05; https://gitcode.com/cann/ops-nn/commit/3da1cbbf803629adcef0eb7532683ea8442c17f1)
+
+Distilled from: ops-nn:nn-prec-divhighprecision-tradeoff

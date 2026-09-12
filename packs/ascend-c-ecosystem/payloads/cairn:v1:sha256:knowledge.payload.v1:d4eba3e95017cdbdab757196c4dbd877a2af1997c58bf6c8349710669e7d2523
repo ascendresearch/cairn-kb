@@ -1,0 +1,22 @@
+Pattern:
+
+```cpp
+auto plat = platform_ascendc::PlatformAscendC(context->GetPlatformInfo());
+uint32_t aivNum = plat.GetCoreNumAiv();
+uint64_t ubSize; plat.GetCoreMemSize(platform_ascendc::CoreMemType::UB, ubSize);
+// tile: margin + sum over queues (bufNum * len) + work buffers + outputs <= ubSize
+```
+
+Why: Constants copied from one machine break on another, and the reported capacity includes space the kernel does not own.
+
+Evidence:
+- gitee.com/ascend/ascendc-api-adv 31fd537 (2025-08-28; https://gitee.com/ascend/ascendc-api-adv/commit/31fd53701ab51241c2d031eb26a50d8fc429692d)
+- gitee.com/ascend/ascendc-api-adv atvc/include/common/compile_info.h (2025-10-17; https://gitee.com/ascend/ascendc-api-adv/blob/master/atvc/include/common/compile_info.h)
+- gitcode.com/cann/ops-blas blas/asum/arch35/sasum_kernel.cpp:21-45 (2026-06-25; https://gitcode.com/cann/ops-blas/blob/master/blas/asum/arch35/sasum_kernel.cpp)
+- gitcode.com/cann/ops-blas blas/nrm2/arch35/snrm2_kernel.cpp:21-40 (2026-06-25; https://gitcode.com/cann/ops-blas/blob/master/blas/nrm2/arch35/snrm2_kernel.cpp)
+- gitcode.com/cann/ops-blas blas/dot/arch35/sdot_kernel.cpp:16-37 (2026-06-23; https://gitcode.com/cann/ops-blas/blob/master/blas/dot/arch35/sdot_kernel.cpp)
+- gitee.com/ascend/cann-ops 1ce9f120cd16945c38c6aeb38efc9ef19b0ebce1 (2025-06-25; https://gitee.com/ascend/cann-ops/commit/1ce9f120cd16945c38c6aeb38efc9ef19b0ebce1)
+- gitee.com/ascend/cann-ops 42504cb75fac42886c97f8d38e6b393219660aed (2025-06-26; https://gitee.com/ascend/cann-ops/commit/42504cb75fac42886c97f8d38e6b393219660aed)
+- gitee.com/ascend/cann-ops src/math/cos/op_host/cos.cpp (2025-06-27; https://gitee.com/ascend/cann-ops/blob/master/src/math/cos/op_host/cos.cpp)
+
+Distilled from: api-and-templates:advapi-do-not-hardcode-ub-or-core-count, more-operator-libraries:blas-ub-budget-solved-with-tpipe-safety-margin, samples-and-community:cannops-core-count-and-ub-from-platform-api

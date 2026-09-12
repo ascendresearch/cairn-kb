@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+using RegT = Reg::RegTensor<T, Reg::RegTraitNumTwo>;              // 8-byte T
+constexpr uint16_t step = (sizeof(T) == 8) ? GetVecLen() / sizeof(float)   // 64 per logical reg
+                                           : GetVecLen() / sizeof(T);
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit 3112ee868cf56900a948f65ae486b25f0214fc39 (2026-07-23; https://gitcode.com/cann/asc-devkit/commit/3112ee868cf56900a948f65ae486b25f0214fc39)
+- gitcode.com/cann/asc-devkit c432c6aa24045a1a8288ba7dc4f86cd3b911455d (2026-07-06; https://gitcode.com/cann/asc-devkit/commit/c432c6aa24045a1a8288ba7dc4f86cd3b911455d)
+
+Distilled from: api-and-templates:devkit-commits-b64-regtraitnumtwo-vl

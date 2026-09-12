@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+if has_atomic_or_scatter_write or has_indirect_read:   route = SIMT
+elif group_local and group_size < 256:                  route = SIMT (unless profiling proves SIMD)
+elif all_lanes_same_instruction_stream:                 route = SIMD (TQue pipeline, MTE2/V overlap)
+else:                                                   route = SIMT
+# always A/B on the same NPU/session; never change group semantics to win
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/target/ascendc/SIMT_VS_SIMD_DECISION.md@662d5364 (2026-08-05; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/target/ascendc/SIMT_VS_SIMD_DECISION.md)
+
+Distilled from: cannbot-skills:cbs-simt-vs-simd-group-local-decision

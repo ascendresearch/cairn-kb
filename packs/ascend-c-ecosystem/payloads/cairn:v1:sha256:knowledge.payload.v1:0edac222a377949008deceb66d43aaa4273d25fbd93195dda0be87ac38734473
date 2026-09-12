@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+maskRegFresh = Reg::UpdateMask<uint32_t>(handleSize);          // tail limit
+Reg::LoadAlign(maskRegCalc, maskAddr);                         // data mask from UB
+Reg::MaskAnd(maskRegCalc, maskRegCalc, maskRegFresh, maskReg); // both
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer 247b8e4a5a294eb216d1aff412e21854a301c92f (2026-07-21; https://gitcode.com/cann/ops-transformer/commit/247b8e4a5a294eb216d1aff412e21854a301c92f)
+- gitcode.com/cann/ops-transformer mhc/mhc_sinkhorn/op_kernel/arch35/mhc_sinkhorn_arch35.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/mhc/mhc_sinkhorn/op_kernel/arch35/mhc_sinkhorn_arch35.h)
+
+Distilled from: ops-transformer:ot-a35-ub-loaded-mask-must-be-anded-with-tail-mask

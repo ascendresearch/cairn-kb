@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+// Horner with FMA (one rounding per step) instead of Mul + Add
+Reg::Duplicate(p, C_N, m);
+for (int k = N - 1; k >= 0; --k) { /* p = p * x2 + C_k, fused (MulAddDst) */ }
+```
+
+Why: Truncating an alternating series fixes the sign of its error, which is exactly what a Min combination relies on.
+
+Evidence:
+- cann/ops-cv c4ceedf720fa60f56cb937c4bed54ebc506fef58 (2026-09-02; https://gitcode.com/cann/ops-cv/commit/c4ceedf720fa60f56cb937c4bed54ebc506fef58)
+- gitcode.com/cann/ops-cv merge_requests 1429 (2026-08-29; https://gitcode.com/cann/ops-cv/merge_requests/1429)
+- gitcode.com/cann/ops-cv objdetect/rotated_box_decode/op_kernel/arch35 (2026-08-29; https://gitcode.com/cann/ops-cv/tree/master/objdetect/rotated_box_decode/op_kernel/arch35)
+
+Distilled from: discussions-math-catlass:cv-disc-taylor-last-term-sign-decides-a-branch, ops-math-cv:alternating-series-truncation-and-min-combination

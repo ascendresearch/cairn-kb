@@ -1,0 +1,15 @@
+Why: A barrier on the vector pipe cannot make the scalar unit wait.
+
+Evidence:
+- cairn probe ascend-distill/probes/syncprobe scalarvec.asc (SV arms), 950PR card 2 (2026-09-12; SetValue loop into a TBuf, Abs, GetValue loop, no events: 0 wrong in 15 runs with the default build; with --cce-auto-sync=off wrong (up to 769 of 98,304); with S_V and V_S events and auto-sync off 0 wrong; one-element helper shape 0 wrong in 15 runs with and without events)
+- gitcode.com/cann/cannbot-skills plugins-official/ops-direct-invoke/skills/repo-coding-rules/references/red-lines.md:128@fc2d21aa (the claim: PipeBarrier<PIPE_V> is an acceptable sync between a vector op and a scalar GetValue/SetValue on the same UB tensor.)
+- gitcode.com/cann/cannbot-skills ops/ascendc-sync-audit/scripts/sync_audit.py:SYNC-02 message@9ccbab70 (the claim: the detector itself advises it)
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/target/ascendc/OPERATIONAL_KNOWLEDGE.md:OL-195@662d5364 (the claim: PipeBarrier<PIPE_V> is an acceptable sync between a vector op and a scalar GetValue/SetValue on the same UB tensor.)
+- gitcode.com/cann/cannbot-skills ops/ascendc-api-best-practices/references/api-arithmetic.md, api-restrictions.md:ReduceMax -> GetValue(0) -> Muls examples (the claim: no sync at all; correct only when compiler auto-sync inserts V_S)
+- vendor-fix ops-nn 366a307b3513a27ee66bf9e23ded18638196073d (2026-08-10) (the vendor's own fix inserts V_S and S_V in an arch35 kernel)
+- vendor-fix ops-nn PR 3177, PR 2916 (add V_S 以保证两次执行的确定性)
+- vendor-code asc-devkit impl/basic_api/kernel_reg.h:58-78 (PipeBarrierImpl skips the barrier entirely for PIPE_V on 3510)
+- cairn-run-withdrawn task:01a09131 candidate 40e23131 (cause not isolated; under the default build (automatic synchronisation on) this helper shape was right in 15 of 15 runs with no events (SV2 probe, 2026-09-12), so this run is not evidence of a scalar-vector ordering fault)
+- cairn-probe ascend-distill/probes/syncprobe scalarvec.asc SV arms, 950PR card 2, 2026-09-12 (scalar<->vector is ordered by automatic synchronisation under the default build; with it off, S_V and V_S events are needed and PIPE_V is no substitute)
+
+Distilled from: central:refuted-claims:vendor-pipebarrier-v-for-scalar-ub-access

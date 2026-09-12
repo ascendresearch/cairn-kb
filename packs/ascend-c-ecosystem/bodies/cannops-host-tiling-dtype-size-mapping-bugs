@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+uint32_t len = 0;
+ge::TypeUtils::GetDataTypeLength(context->GetInputDesc(0)->GetDataType(), len);
+if (len == 0) return ge::GRAPH_FAILED;
+uint32_t alignNum = 32 / len;   // elements per 32-byte block
+```
+
+Evidence:
+- gitee.com/ascend/cann-ops de3ec168774d81a836e64a08f997e23dc17d2e3e (2025-07-15; https://gitee.com/ascend/cann-ops/commit/de3ec168774d81a836e64a08f997e23dc17d2e3e)
+- gitee.com/ascend/cann-ops b20ffa0f01673d9c0f6da2e2142cb25eb38f384d (2025-06-23; https://gitee.com/ascend/cann-ops/commit/b20ffa0f01673d9c0f6da2e2142cb25eb38f384d)
+- gitee.com/ascend/cann-ops 7f2de39d2710fa5d7aadad1c11e82cb93ec9447b (2025-06-23; https://gitee.com/ascend/cann-ops/commit/7f2de39d2710fa5d7aadad1c11e82cb93ec9447b)
+
+Distilled from: samples-and-community:cannops-host-tiling-dtype-size-mapping-bugs

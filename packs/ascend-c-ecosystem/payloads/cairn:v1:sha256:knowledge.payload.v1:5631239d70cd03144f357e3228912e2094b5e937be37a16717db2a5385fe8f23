@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+if (usedCoreNum > coreNum) usedCoreNum = coreNum;
+// kernel
+uint64_t tn = GetThreadNum(), bn = GetBlockNum(), stride = tn * bn;
+for (uint64_t i = (uint64_t)GetBlockIdx() * tn + GetThreadIdx(); i < (uint64_t)n; i += stride) { ... }
+```
+
+Why: A grid-stride kernel covers any element count with a fixed grid; a 32-bit product wraps before it is widened.
+
+Evidence:
+- gitcode.com/cann/ops-math d383b613ac (2026-05-25; https://gitcode.com/cann/ops-math/commit/d383b613ac)
+- gitcode.com/cann/ops-math 3c7a57ae0f (2026-06-12; https://gitcode.com/cann/ops-math/commit/3c7a57ae0f)
+
+Distilled from: cannbot:cannbot-simt-blockdim-exceeds-cores-32bit-index

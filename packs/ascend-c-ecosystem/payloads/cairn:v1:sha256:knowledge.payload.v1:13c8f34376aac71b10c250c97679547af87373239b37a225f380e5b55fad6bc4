@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+int64_t outCount = N * C * inputShape[D] * inputShape[H] * inputShape[W];   // y, not grad
+uint32_t idxTpl = outCount <= (int64_t)INT32_MAX ? TPL_INT32 : TPL_INT64;
+// kernel: template <typename OFFSET_T> __simt_vf__ ... yData[(OFFSET_T)idx] = ...
+```
+
+Why: The int32 variant exists because int64 arithmetic costs registers; the selector must bound every index the kernel forms.
+
+Evidence:
+- gitcode.com/cann/ops-nn d24400dbf1ba8ed98c7f9fe37fd50ce98ca14913 (2026-09-10; https://gitcode.com/cann/ops-nn/commit/d24400dbf1ba8ed98c7f9fe37fd50ce98ca14913)
+- gitcode.com/cann/ops-nn 7542a8339adee155c315babe98fc1108a2fad1a3 (2026-06-18; https://gitcode.com/cann/ops-nn/commit/7542a8339adee155c315babe98fc1108a2fad1a3)
+- gitcode.com/cann/ops-nn 9c9b69697a59fd2b3ce7565cce9c8316d666adad (2026-05-11; https://gitcode.com/cann/ops-nn/commit/9c9b69697a59fd2b3ce7565cce9c8316d666adad)
+
+Distilled from: ops-nn:nn-a35-simt-index-width-by-largest-traversed-tensor

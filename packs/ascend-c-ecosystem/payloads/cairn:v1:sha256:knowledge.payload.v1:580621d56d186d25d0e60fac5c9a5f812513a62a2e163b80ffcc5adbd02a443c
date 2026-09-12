@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+auto x = inQue.DeQue<float>();                  // waits for MTE2
+auto y = outQue.AllocTensor<float>();
+__ubuf__ float* xa = (__ubuf__ float*)x.GetPhyAddr();
+__ubuf__ float* ya = (__ubuf__ float*)y.GetPhyAddr();
+VfCompute(xa, ya, n);                           // __VEC_SCOPE__ body
+inQue.FreeTensor(x);
+outQue.EnQue<float>(y);                         // signals V -> MTE3
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn activation/sigmoid/op_kernel/arch35/sigmoid_f32.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/activation/sigmoid/op_kernel/arch35/sigmoid_f32.h)
+- gitcode.com/cann/ops-nn activation/softmax_v2/op_kernel/arch35/softmax_v2_ar_full_load.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/activation/softmax_v2/op_kernel/arch35/softmax_v2_ar_full_load.h)
+
+Distilled from: ops-nn:nn-regbase-ubuf-handoff-from-tque

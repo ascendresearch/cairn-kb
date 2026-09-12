@@ -1,0 +1,23 @@
+Pattern:
+
+```cpp
+template <typename T>
+__simd_vf__ inline void RmsNormVF(__ubuf__ T* x, __ubuf__ T* y, float scale,
+                                  uint32_t r, uint16_t vfLoopNum)   // no this->, no structs
+{ ... }
+// caller (__aicore__):
+asc_vf_call<RmsNormVF<float>>((__ubuf__ float*)xLocal.GetPhyAddr(),
+                              (__ubuf__ float*)yLocal.GetPhyAddr(), scale_, r, loops);
+```
+
+Why: Parameters travel from the main scalar unit to the vector unit through a parameter buffer; object state lives on the scalar stack, which the VF cannot see.
+
+Evidence:
+- gitcode.com/cann/asc-devkit issue 1013 (2026-08-19; https://gitcode.com/cann/asc-devkit/issues/1013)
+- gitcode.com/cann/cann-samples merge_requests 362 (2026-07-28; https://gitcode.com/cann/cann-samples/merge_requests/362)
+- gitcode.com/cann/cann-samples Samples/1_Features/hardware_features/simd_vf_constraints (2026-07-28; https://gitcode.com/cann/cann-samples/tree/master/Samples/1_Features/hardware_features/simd_vf_constraints)
+- gitcode.com/cann/cann-samples Samples/2_Performance/rms_norm_quant_story (2026-07-28; https://gitcode.com/cann/cann-samples/tree/master/Samples/2_Performance/rms_norm_quant_story)
+- gitcode.com/cann/cann-samples a9a1a43878 (2026-07-29; https://gitcode.com/cann/cann-samples/commit/a9a1a43878398a8076f1a0b0222d2f6ce7977207)
+- gitcode.com/cann/cann-samples Samples/1_Features/hardware_features/simd_vf_constraints/README.md@55f9724bd5 (2026-06-17; https://gitcode.com/cann/cann-samples/blob/master/Samples/1_Features/hardware_features/simd_vf_constraints/README.md)
+
+Distilled from: discussions-math-catlass:devkit-disc-simd-vf-must-be-a-free-function, samples-and-community:cannsamples-simd-vf-entry-must-be-free-function

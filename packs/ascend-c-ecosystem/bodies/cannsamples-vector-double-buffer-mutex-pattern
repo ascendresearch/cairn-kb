@@ -1,0 +1,25 @@
+Pattern:
+
+```cpp
+constexpr AscendC::MutexID MUTEX_X[2] = {0, 1}, MUTEX_Y[2] = {2, 3};
+for (uint32_t t = 0; t < tiles; ++t) {
+    uint32_t s = t & 1;
+    AscendC::Mutex::Lock<PIPE_MTE2>(MUTEX_X[s]);
+    AscendC::DataCopyPad<float>(x[s], xGm[t * tileElems], cpIn, pad);
+    AscendC::Mutex::Unlock<PIPE_MTE2>(MUTEX_X[s]);
+    AscendC::Mutex::Lock<PIPE_V>(MUTEX_X[s]);
+    AscendC::Mutex::Lock<PIPE_V>(MUTEX_Y[s]);
+    Compute(x[s], y[s], elems);                 // vector or asc_vf_call
+    AscendC::Mutex::Unlock<PIPE_V>(MUTEX_Y[s]);
+    AscendC::Mutex::Unlock<PIPE_V>(MUTEX_X[s]);
+    AscendC::Mutex::Lock<PIPE_MTE3>(MUTEX_Y[s]);
+    AscendC::DataCopyPad<float>(yGm[t * tileElems], y[s], cpOut);
+    AscendC::Mutex::Unlock<PIPE_MTE3>(MUTEX_Y[s]);
+}
+```
+
+Evidence:
+- gitcode.com/cann/cann-samples 7c6094dc47 (2026-08-27; https://gitcode.com/cann/cann-samples/commit/7c6094dc472a0e2ab30204edc4449a4bc4f91039)
+- gitcode.com/cann/cann-samples Samples/2_Performance/softmax_regbase_story/src/7_merged_vf_direct.asc@5ef4961e6b (2026-08-26; https://gitcode.com/cann/cann-samples/blob/master/Samples/2_Performance/softmax_regbase_story/src/7_merged_vf_direct.asc)
+
+Distilled from: samples-and-community:cannsamples-vector-double-buffer-mutex-pattern

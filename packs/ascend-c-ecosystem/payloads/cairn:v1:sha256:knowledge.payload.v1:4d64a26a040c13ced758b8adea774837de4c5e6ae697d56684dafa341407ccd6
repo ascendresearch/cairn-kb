@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+for case in cases:   # one process per case
+    r = subprocess.run([py, 'run_one.py', case.id], timeout=T)
+    status[case.id] = r.returncode
+```
+
+Why: A device exception leaves the stream unusable, so later refusals get charged to the wrong case.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/target/ascendc/OPERATIONAL_KNOWLEDGE.md@de7e2941 (2026-09-04; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/target/ascendc/OPERATIONAL_KNOWLEDGE.md)
+
+Distilled from: cannbot-skills:cbs-sticky-stream-after-device-exception

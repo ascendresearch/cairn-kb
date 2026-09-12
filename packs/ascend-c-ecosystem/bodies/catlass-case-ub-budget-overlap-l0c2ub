@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+constexpr uint32_t ROWS = DUAL_DST ? CeilDiv(L1_M, 2U) : L1_M;
+constexpr uint32_t COL_BYTES = RoundUp(L1_N * sizeof(ElementC), 32);   // C = L0C dtype
+constexpr uint32_t STAGE = ROWS * COL_BYTES;
+static_assert(STAGE * UB_STAGES + EPILOGUE_BYTES + OTHER_LIVE_BYTES <= ArchTag::UB_SIZE, "UB ring overflows");
+ubListId = loopIdx % UB_STAGES;   // offset, pitch and stride all from STAGE
+```
+
+Why: UB offsets are hand-computed and nothing checks them at run time, so overlapping stages silently corrupt each other under double buffering.
+
+Evidence:
+- gitcode.com/cann/catlass 1103168b443968cf40448f169d002c21f0b45897 (2026-09-11; https://gitcode.com/cann/catlass/commit/1103168b443968cf40448f169d002c21f0b45897)
+- gitcode.com/cann/catlass a91e0e8bf6159176efc8f5725717b26e50a64f61 (2026-09-11; https://gitcode.com/cann/catlass/commit/a91e0e8bf6159176efc8f5725717b26e50a64f61)
+- gitcode.com/cann/catlass .agents/skills/catlass-ascend950-migration/references/09-hazards.md (2026-08-07; https://gitcode.com/cann/catlass/blob/59754de8679d5562a9645ff779811cd96af33cc7/.agents/skills/catlass-ascend950-migration/references/09-hazards.md)
+- gitcode.com/cann/catlass .agents/skills/catlass-ascend950-migration/references/08-l0c-to-ub-rewrite.md (2026-08-07; https://gitcode.com/cann/catlass/blob/59754de8679d5562a9645ff779811cd96af33cc7/.agents/skills/catlass-ascend950-migration/references/08-l0c-to-ub-rewrite.md)
+- gitcode.com/cann/catlass .agents/skills/catlass-ascend950-migration/references/05-implement.md (2026-08-07; https://gitcode.com/cann/catlass/blob/59754de8679d5562a9645ff779811cd96af33cc7/.agents/skills/catlass-ascend950-migration/references/05-implement.md)
+
+Distilled from: api-and-templates:catlass-case-ub-budget-overlap-l0c2ub, vendor-agent-skills:vas-resource-budget-one-byte-expression

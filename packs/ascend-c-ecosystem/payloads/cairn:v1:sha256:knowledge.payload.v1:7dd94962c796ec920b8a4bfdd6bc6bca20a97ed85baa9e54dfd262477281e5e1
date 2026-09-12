@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+Duplicate(tmpLocal, (T)1.0, len);                                   // V writes UB
+event_t e = static_cast<event_t>(GetTPipePtr()->FetchEventID(HardEvent::V_MTE3));
+SetFlag<HardEvent::V_MTE3>(e); WaitFlag<HardEvent::V_MTE3>(e);
+DataCopyPad(gm, tmpLocal, params);                                   // MTE3 reads it
+LocalTensor<T> old = d1OldInQueue.AllocTensor<T>();                  // own VECIN queue
+DataCopyPad(old, d1Gm, cp, pad); d1OldInQueue.EnQue(old); old = d1OldInQueue.DeQue<T>();
+```
+
+Evidence:
+- cann/ops-math 9edcfa3337cfe8044610a898bdd0c2ed1c6dae8c (2026-07-07; https://gitcode.com/cann/ops-math/commit/9edcfa3337cfe8044610a898bdd0c2ed1c6dae8c)
+
+Distilled from: ops-math-cv:multi-core-large-shape-hang-507034

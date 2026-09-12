@@ -1,0 +1,6 @@
+Why: The compiler front end is the same one the CMake flow drives, so a direct call catches API and syntax errors without the build scaffolding.
+
+Evidence:
+- gitcode.com/cann/asc-devkit .agent/skills/asc-ar-dev/references/02_local_environment.md (2026-07-13; https://gitcode.com/cann/asc-devkit/blob/639b2b5c1031188107d23d785d52b935f1b4f13b/.agent/skills/asc-ar-dev/references/02_local_environment.md)
+
+Distilled from: vendor-agent-skills:vas-bisheng-direct-compile-and-cann-path

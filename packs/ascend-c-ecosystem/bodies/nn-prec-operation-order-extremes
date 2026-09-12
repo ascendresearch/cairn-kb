@@ -1,0 +1,7 @@
+Evidence:
+- gitcode.com/cann/ops-nn f061d637e3e931386166d752c7d4d4cb402ce099 (2026-09-03; https://gitcode.com/cann/ops-nn/commit/f061d637e3e931386166d752c7d4d4cb402ce099)
+- gitcode.com/cann/ops-nn 8e6b992ef9c5ed93a2b5e4e19015f8381415dfdf (2026-08-20; https://gitcode.com/cann/ops-nn/commit/8e6b992ef9c5ed93a2b5e4e19015f8381415dfdf)
+- gitcode.com/cann/ops-nn 2c3978da37 (2026-06-27; https://gitcode.com/cann/ops-nn/commit/2c3978da37)
+- gitcode.com/cann/ops-nn 8e6b992ef9 (2026-08-20; https://gitcode.com/cann/ops-nn/commit/8e6b992ef9)
+
+Distilled from: cannbot:cannbot-apply-shrinking-factor-first, ops-nn:nn-prec-operation-order-extremes

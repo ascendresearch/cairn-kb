@@ -1,0 +1,7 @@
+Why: In Reg VF code the compiler's unrolling did not produce the best schedule. Hand unrolling that keeps counter and key in registers and interleaves the stores cut cycles by a fifth. Related: advapi-950-vf-loop-split-and-unroll (loop structure inside VFs matters on 950).
+
+Evidence:
+- gitcode.com/cann/asc-devkit impl/adv_api/detail/math/philox/philox_3510_impl.h:95-112 (2026-09-12; https://gitcode.com/cann/asc-devkit/blob/master/impl/adv_api/detail/math/philox/philox_3510_impl.h)
+- gitcode.com/cann/asc-devkit impl/adv_api/detail/math/philox/philox_3510_impl.h:586-600 (2026-09-12; https://gitcode.com/cann/asc-devkit/blob/master/impl/adv_api/detail/math/philox/philox_3510_impl.h)
+
+Distilled from: more-operator-libraries:rand-philox-manual-unroll-perf

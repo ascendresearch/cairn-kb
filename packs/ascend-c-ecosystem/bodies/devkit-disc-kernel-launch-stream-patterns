@@ -1,0 +1,6 @@
+Why: torch_npu queues framework operators asynchronously; a direct launch that neither drains nor joins that queue is unordered with it.
+
+Evidence:
+- gitcode.com/cann/asc-devkit issue 1640 (2026-09-07; https://gitcode.com/cann/asc-devkit/issues/1640)
+
+Distilled from: discussions-math-catlass:devkit-disc-kernel-launch-stream-patterns

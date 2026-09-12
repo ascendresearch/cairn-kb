@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+# cosine alone is scale-blind; gate on an element-wise check plus a norm ratio
+ok = np.all(np.abs(a - g) <= atol + rtol * np.abs(g))
+ok &= abs(np.linalg.norm(a) / np.linalg.norm(g) - 1) <= tol
+```
+
+Why: Cosine similarity is scale-invariant and averages away localised corruption.
+
+Evidence:
+- gitcode.com/cann/ops-test-kit ttk/core_modules/comparison/cosine_similarity.py:L40-78 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/core_modules/comparison/cosine_similarity.py)
+- gitcode.com/cann/ops-test-kit 46fe46ebdbb60f07a63662a6419cb67c17efc55f (2026-08-24; https://gitcode.com/cann/ops-test-kit/commit/46fe46ebdbb60f07a63662a6419cb67c17efc55f)
+- gitcode.com/cann/ops-test-kit e559b7f1f55040a5f6a8d3cb0c05e4d6f8e9a3fe (2026-07-13; https://gitcode.com/cann/ops-test-kit/commit/e559b7f1f55040a5f6a8d3cb0c05e4d6f8e9a3fe)
+- gitcode.com/cann/ops-test-kit docs/Precision_Comparison.md:L163-193 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/docs/Precision_Comparison.md)
+- gitcode.com/cann/ops-test-kit tests/core_modules/comparison/test_resolve_convergence.py:L64-70 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/tests/core_modules/comparison/test_resolve_convergence.py)
+
+Distilled from: tools-and-tests:tt-ttk-cosine-criterion-scale-blind-and-crashing

@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+auto ubNeed = [&](m){ return 2 * (m*n*sizeof(float) + m*n*sizeof(q) + m*sizeof(float)); };
+for (m = baseM; m >= CUBE_BLOCK && ubNeed(m) > ubSize; m -= CUBE_BLOCK) {}
+if (avgBlocks(m) <= avgBlocks(baseM)) baseM = m;
+DoL1Tiling(baseM);
+```
+
+Why: A Cube-optimal baseM can leave the epilogue single-buffered; trading tile size for overlap is worth it only if it adds no rounds.
+
+Evidence:
+- gitcode.com/cann/ops-transformer ba7ef88ab3b5555af7fcf1f46ac900e3ca8016ee (2026-09-08; https://gitcode.com/cann/ops-transformer/commit/ba7ef88ab3b5555af7fcf1f46ac900e3ca8016ee)
+
+Distilled from: ops-transformer:ot-moe-fit-epilogue-double-buffer

@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/ops-transformer 79bbba553f (2026-08-29; https://gitcode.com/cann/ops-transformer/commit/79bbba553fc138684eb2f2f1f0ebeee7b62c952c)
+- gitcode.com/cann/ops-transformer attention/chunk_gated_delta_rule/op_kernel/arch35/chunk_gated_delta_rule_matmul_basic.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/attention/chunk_gated_delta_rule/op_kernel/arch35/chunk_gated_delta_rule_matmul_basic.h)
+
+Distilled from: ops-transformer:ot-perf-basic-api-matmul-beats-matmulimpl-small

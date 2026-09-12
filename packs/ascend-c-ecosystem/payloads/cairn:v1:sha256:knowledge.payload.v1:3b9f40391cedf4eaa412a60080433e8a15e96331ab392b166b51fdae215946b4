@@ -1,0 +1,25 @@
+Pattern:
+
+```cpp
+pipe.InitBuffer(xPowBuf, 2 * ubFactor * sizeof(float));   // the type it is read as
+DataCopyExtParams p{rows, dk * sizeof(StateT), 0, 0, 0};    // state dtype, not output dtype
+uint32_t lenBytes = lenElems * sizeof(T);                   // name both
+```
+
+Why: The same number is right for one dtype, so the bug passes whichever dtype was tested first.
+
+Evidence:
+- gitcode.com/cann/ops-transformer c03eea6a8e3a (2026-07-28; https://gitcode.com/cann/ops-transformer/commit/c03eea6a8e3a0a272ad8573fd8115599e7c87926)
+- gitcode.com/cann/ops-transformer issue #3945 (2026-07-27; https://gitcode.com/cann/ops-transformer/issues/3945)
+- gitcode.com/cann/ops-transformer 75d5e758b349 (2026-05-23; https://gitcode.com/cann/ops-transformer/commit/75d5e758b3495ee617eb53b4e05af96645f2ee0d)
+- gitcode.com/cann/ops-transformer !5809 (2026-05-23; https://gitcode.com/cann/ops-transformer/merge_requests/5809)
+- gitcode.com/cann/ops-transformer 59bcc85e124d (2026-08-03; https://gitcode.com/cann/ops-transformer/commit/59bcc85e124dc8966ffd1ed6ce582ca5ab584c6d)
+- gitcode.com/cann/ops-transformer issue #4058 (2026-07-31; https://gitcode.com/cann/ops-transformer/issues/4058)
+- gitcode.com/cann/ops-transformer !8511 (2026-07-09; https://gitcode.com/cann/ops-transformer/merge_requests/8511)
+- gitcode.com/cann/ops-transformer !1064 (2026-01-28; https://gitcode.com/cann/ops-transformer/merge_requests/1064)
+- gitcode.com/cann/asc-devkit .agent/skills/asc-api-ut-gen/references/troubleshooting/faq.md (2026-05-16; https://gitcode.com/cann/asc-devkit/blob/639b2b5c1031188107d23d785d52b935f1b4f13b/.agent/skills/asc-api-ut-gen/references/troubleshooting/faq.md)
+- gitcode.com/cann/ops-rand ce384a2 (2026-08-15; https://gitcode.com/cann/ops-rand/commit/ce384a2)
+- gitcode.com/cann/ops-rand src/stateless_random_uniform_v2/stateless_random_uniform_v2.cpp:84-111 (2026-08-18; https://gitcode.com/cann/ops-rand/blob/master/src/stateless_random_uniform_v2/stateless_random_uniform_v2.cpp)
+- gitcode.com/cann/ops-math random/stateless_random_uniform_v2/op_host/arch35/stateless_random_uniform_v2_tiling_arch35.cpp:60-150 (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/random/stateless_random_uniform_v2/op_host/arch35/stateless_random_uniform_v2_tiling_arch35.cpp)
+
+Distilled from: discussions-ops-transformer:dot-bytes-vs-elements-and-wrong-sizeof, more-operator-libraries:rand-tiling-units-bytes-vs-elements-oob, vendor-agent-skills:vas-host-init-must-write-elements-not-bytes

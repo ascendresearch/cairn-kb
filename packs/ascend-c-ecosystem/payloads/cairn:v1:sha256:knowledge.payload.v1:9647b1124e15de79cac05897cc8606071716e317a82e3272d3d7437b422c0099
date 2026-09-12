@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+for key in declared_tiling_keys(host_tiling):
+    assert any(case_selects(key, c) for c in oracle_cases), key   # every key exercised
+assert min_tiles_per_core(shape, cores) >= 2                        # steady-state loop reached
+assert any(dim % tile != 0 for dim, tile in tiled_dims(shape))      # tail reached
+```
+
+Why: A gate that passes a stub is a gate whose inputs never reached the stub.
+
+Evidence:
+- ascend-factory-work/ports/cuda-matmul 776df04 (2026-07-24; git:/data/projects/ascend-factory-work/ports/cuda-matmul@776df04)
+- ascend-factory specimens/cuda-matmul/adapter.py (2026-07-24; file:///data/projects/ascend-factory/specimens/cuda-matmul/adapter.py)
+- gitcode.com/cann/cannbot-skills ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-nn.jsonl@1f6b39bf (2026-09-03; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-nn.jsonl)
+
+Distilled from: ascend-factory:single-shape-oracle-misses-multi-tile-paths, cannbot-skills:cbs-untested-tiling-branch-stub-escapes-ci

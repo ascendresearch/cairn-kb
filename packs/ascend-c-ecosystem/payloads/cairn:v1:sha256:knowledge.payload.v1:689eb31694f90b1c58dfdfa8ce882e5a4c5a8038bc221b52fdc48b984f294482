@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+msprof op ./test_app                    # Task Duration, Block Dim
+# OPPROF_*/ArithmeticUtilization.csv  -> vec/mte2/mte3 ratios
+msprof op simulator --output=$PWD/pipe --kernel-name "MyOp" ./test_app
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn docs/zh/debug/op_debug_prof.md (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/docs/zh/debug/op_debug_prof.md)
+- gitcode.com/cann/ops-nn docs/QUICKSTART.md (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/docs/QUICKSTART.md)
+
+Distilled from: ops-nn:nn-skill-msprof-op

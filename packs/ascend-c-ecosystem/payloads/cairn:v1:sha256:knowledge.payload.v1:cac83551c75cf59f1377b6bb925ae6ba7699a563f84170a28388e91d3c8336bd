@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+int64_t per = batch / blockNum, extra = batch % blockNum;
+int64_t start = blockIdx < extra ? blockIdx * (per + 1) : extra * (per + 1) + (blockIdx - extra) * per;
+int64_t local = blockIdx < extra ? per + 1 : per;
+if (local <= 0) return;
+for (int s = 0; s < stages; ++s) asc_vf_call<Stage>(dim3(T), start, local, ...);   // same core, no inter-core sync
+```
+
+Why: Removing inter-core dependencies is what makes a multi-pass GM-to-GM algorithm safe without barriers.
+
+Evidence:
+- gitcode.com/cann/ops-fft src/fft1_d/arch35/fft/fft1_d_c2c_kernel.h:240-266 (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/src/fft1_d/arch35/fft/fft1_d_c2c_kernel.h)
+- gitcode.com/cann/ops-fft src/fft1_d/arch35/mix/fft1_d_c2c_mix_kernel.h:1216-1260 (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/src/fft1_d/arch35/mix/fft1_d_c2c_mix_kernel.h)
+
+Distilled from: more-operator-libraries:fft-split-batches-across-cores-keep-all-stages-on-one-core

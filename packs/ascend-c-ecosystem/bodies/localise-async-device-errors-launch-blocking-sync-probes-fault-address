@@ -1,0 +1,22 @@
+Pattern:
+
+```cpp
+export ASCEND_LAUNCH_BLOCKING=1   # debugging only
+y = my_kernel(x); torch.npu.synchronize()   # raises here if this launch faulted
+grep -m1 'error from device' plog*.log     # first fault only
+# index = (fault_addr - base) / elem_size
+```
+
+Why: Launches are queued; synchronising or probing moves the error report to the faulting launch.
+
+Evidence:
+- ascend/pytorch ce7e989aa (2024-11-20; https://gitee.com/ascend/pytorch/commit/ce7e989aa)
+- vllm-project/vllm-ascend issue #13761 (2026-08-07; https://github.com/vllm-project/vllm-ascend/issues/13761)
+- vllm-project/vllm-ascend issue #9816 (2026-06-01; https://github.com/vllm-project/vllm-ascend/issues/9816)
+- vllm-project/vllm-ascend issue #16275 (2026-09-10; https://github.com/vllm-project/vllm-ascend/issues/16275)
+- github.com/vllm-project/vllm-ascend issue #14122 (2026-08-12; https://github.com/vllm-project/vllm-ascend/issues/14122)
+- github.com/vllm-project/vllm-ascend issue #15903 (2026-09-07; https://github.com/vllm-project/vllm-ascend/issues/15903)
+- github.com/vllm-project/vllm-ascend issue #8960 (2026-05-07; https://github.com/vllm-project/vllm-ascend/issues/8960)
+- github.com/vllm-project/vllm-ascend issue #11514 (2026-07-06; https://github.com/vllm-project/vllm-ascend/issues/11514)
+
+Distilled from: model-adaptation:localise-async-device-errors-launch-blocking-sync-probes-fault-address, discussions-model-and-community:skill-first-device-fault-forensics-from-plog-and-exception-dump

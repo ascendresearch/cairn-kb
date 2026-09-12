@@ -1,0 +1,12 @@
+Why: Gives Cairn the vendor rule for cast/quantisation tasks: exact for index-like integers, +/-1 LSB for float-to-int quantisation, 1 ULP for 8-bit floats.
+
+Evidence:
+- gitcode.com/cann/ops-test-kit ttk/core_modules/comparison/resolve.py:L82-127 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/core_modules/comparison/resolve.py)
+- gitcode.com/cann/ops-test-kit ttk/core_modules/comparison/resolve.py:L199-235 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/core_modules/comparison/resolve.py)
+- gitcode.com/cann/ops-test-kit ttk/core_modules/comparison/quant.py:L1-75 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/core_modules/comparison/quant.py)
+- gitcode.com/cann/ops-test-kit 03a2bfddaa50918580fc4f99d487175b5d25d69b (2026-08-26; https://gitcode.com/cann/ops-test-kit/commit/03a2bfddaa50918580fc4f99d487175b5d25d69b)
+- gitcode.com/cann/ops-test-kit 669c04819a7b8d8d6a0447b7446c57b97a07648c (2026-08-07; https://gitcode.com/cann/ops-test-kit/commit/669c04819a7b8d8d6a0447b7446c57b97a07648c)
+- gitcode.com/cann/ops-test-kit 5bc3ffe3ec3469230ee4c69651b717fc5ca7b62c (2026-08-31; https://gitcode.com/cann/ops-test-kit/commit/5bc3ffe3ec3469230ee4c69651b717fc5ca7b62c)
+- gitcode.com/cann/ops-test-kit docs/Precision_Comparison.md:L232-298 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/docs/Precision_Comparison.md)
+
+Distilled from: tools-and-tests:tt-ttk-quant-and-requant-standards

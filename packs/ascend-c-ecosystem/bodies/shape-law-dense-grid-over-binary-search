@@ -1,0 +1,8 @@
+Why: Sort and search primitives with data-dependent control flow fell to AI_CPU, three orders of magnitude slower than AI-core bandwidth-bound scatter/gather.
+
+Evidence:
+- ascend-factory kb/t2/PRINCIPLES.md#P1 (2026-07-12; file:///data/projects/ascend-factory/kb/t2/PRINCIPLES.md)
+- ascend-factory kb/t1/ascend950pr.jsonl#op-unique-dim0 (2026-07-11; file:///data/projects/ascend-factory/kb/t1/ascend950pr.jsonl)
+- ascend-factory kb/t1/ascend950pr.jsonl#op-searchsorted-aicpu (2026-07-12; file:///data/projects/ascend-factory/kb/t1/ascend950pr.jsonl)
+
+Distilled from: ascend-factory:shape-law-dense-grid-over-binary-search

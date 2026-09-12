@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+out = np.ascontiguousarray(out); ref = np.ascontiguousarray(ref)
+assert out.dtype == ref.dtype and out.shape == ref.shape
+ob = out.reshape(-1).view(np.uint8).reshape(-1, out.itemsize)
+rb = ref.reshape(-1).view(np.uint8).reshape(-1, ref.itemsize)
+bad = np.flatnonzero((ob != rb).any(axis=1))   # element indices, logical order
+```
+
+Evidence:
+- gitcode.com/cann/ops-test-kit 7136cc9398afd782a7000c562b25b199b97b89fe (2026-09-07; https://gitcode.com/cann/ops-test-kit/commit/7136cc9398afd782a7000c562b25b199b97b89fe)
+- gitcode.com/cann/ops-test-kit ttk/core_modules/comparison/binary_equal.py:L30-110 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/core_modules/comparison/binary_equal.py)
+
+Distilled from: tools-and-tests:tt-ttk-bytewise-compare-must-canonicalise-layout

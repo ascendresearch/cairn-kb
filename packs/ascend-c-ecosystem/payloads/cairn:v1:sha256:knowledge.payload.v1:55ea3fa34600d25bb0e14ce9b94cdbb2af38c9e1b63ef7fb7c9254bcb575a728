@@ -1,0 +1,30 @@
+Pattern:
+
+```cpp
+// consume the flag before any early return
+AscendC::CrossCoreWaitFlag(SYNC_C2V1);
+if (vectorOffset_.singleCoreM <= 0) { return; }
+// idle AIV must drain credits the AIC seeded for double buffering
+if (logicalBlockIdx >= tilingData->cubeBlockDimM) {
+  if ASCEND_IS_AIV {
+    CrossCoreWaitFlag<SYNC_MODE4, PIPE_MTE3>(SYNC_AIC_AIV_FLAG);
+    CrossCoreWaitFlag<SYNC_MODE4, PIPE_MTE3>(SYNC_AIC_AIV_FLAG);
+  } else { mmService_.End(); }
+  return;
+}
+```
+
+Why: Cross-core flags are hardware counters that persist across the kernel on the 950: an unmatched Set leaves a count a later Wait may consume, and an unmatched Wait blocks forever.
+
+Evidence:
+- gitcode.com/cann/ops-nn docs/zh/develop/cross_platform_migration_guide.md (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/docs/zh/develop/cross_platform_migration_guide.md)
+- gitcode.com/cann/ops-nn 4761ffc0fd75e0d324687eb612bca2cfec32f635 (2026-04-20; https://gitcode.com/cann/ops-nn/commit/4761ffc0fd75e0d324687eb612bca2cfec32f635)
+- gitcode.com/cann/ops-nn d2a3e013671eb52024d5737f865ae13e336b5d28 (2026-06-24; https://gitcode.com/cann/ops-nn/commit/d2a3e013671eb52024d5737f865ae13e336b5d28)
+- gitcode.com/cann/ops-transformer 6d7a1c2bb165161487896db1981bd243faad89ad (2026-06-10; https://gitcode.com/cann/ops-transformer/commit/6d7a1c2bb165161487896db1981bd243faad89ad)
+- gitcode.com/cann/ops-transformer 47a70201c7474cbd03dff5791a69b02c381b22c5 (2026-09-04; https://gitcode.com/cann/ops-transformer/commit/47a70201c7474cbd03dff5791a69b02c381b22c5)
+- gitcode.com/cann/ops-transformer docs/zh/develop/cross_platform_migration_guide.md (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/docs/zh/develop/cross_platform_migration_guide.md)
+- gitcode.com/cann/ops-transformer mhc/mhc_pre/op_kernel/arch35/mhc_pre_split_bs.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/mhc/mhc_pre/op_kernel/arch35/mhc_pre_split_bs.h)
+- gitcode.com/cann/catlass 31ed570436e1414121240536e6ea6fa3b4d1a54c (2025-08-28; https://gitcode.com/cann/catlass/commit/31ed570436e1414121240536e6ea6fa3b4d1a54c)
+- gitcode.com/cann/catlass .agents/skills/catlass-ascend950-migration/references/09-hazards.md:sec.6 (2026-08-07; https://gitcode.com/cann/catlass/blob/master/.agents/skills/catlass-ascend950-migration/references/09-hazards.md)
+
+Distilled from: ops-nn:nn-950-crosscore-flag-must-match, ops-transformer:ot-a35-crosscore-flags-must-balance-on-every-path, api-and-templates:catlass-case-zero-row-subblock-still-syncs

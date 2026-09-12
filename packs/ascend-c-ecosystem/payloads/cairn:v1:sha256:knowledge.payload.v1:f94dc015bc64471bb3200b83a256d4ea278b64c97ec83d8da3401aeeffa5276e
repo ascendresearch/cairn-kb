@@ -1,0 +1,15 @@
+Why: SIMD expresses per-lane branches and scattered addresses with masks, selects and many small DMAs; SIMT threads address memory individually but have per-thread scalar overhead and bounded throughput per byte.
+
+Evidence:
+- gitcode.com/cann/ops-nn docs/zh/develop/cross_platform_migration_guide.md (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/docs/zh/develop/cross_platform_migration_guide.md)
+- cann/ops-math docs/zh/develop/cross_platform_migration_guide.md (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/docs/zh/develop/cross_platform_migration_guide.md)
+- gitcode.com/cann/ops-transformer issue #2870 (2026-06-02; https://gitcode.com/cann/ops-transformer/issues/2870)
+- gitcode.com/cann/ops-transformer 0d5aab8967cc (2026-03-30; https://gitcode.com/cann/ops-transformer/commit/0d5aab8967cc83618606800fa002359f190b09b2)
+- gitcode.com/cann/ops-transformer issue #1583 (2026-03-30; https://gitcode.com/cann/ops-transformer/issues/1583)
+- gitcode.com/cann/ops-transformer 33d8f49d7c13e3b2ed5785f562c5c3d2f7d0c8fa (2026-03-24; https://gitcode.com/cann/ops-transformer/commit/33d8f49d7c13e3b2ed5785f562c5c3d2f7d0c8fa)
+- gitcode.com/cann/ops-transformer 7713a8ba5a0d33ffd806e823aac2d404393cdd2b (2026-09-02; https://gitcode.com/cann/ops-transformer/commit/7713a8ba5a0d33ffd806e823aac2d404393cdd2b)
+- gitcode.com/cann/ops-transformer 3aa749c73f388c4474db3ea9fa134a2fca07e290 (2026-05-12; https://gitcode.com/cann/ops-transformer/commit/3aa749c73f388c4474db3ea9fa134a2fca07e290)
+- gitcode.com/cann/ops-blas d5d8aad (2026-08-06; https://gitcode.com/cann/ops-blas/commit/d5d8aad250a67e52e33eeeac09c70efec66162b6)
+- gitcode.com/cann/ops-blas agent/skills/repo-op-templates/SKILL.md (2026-08-06; https://gitcode.com/cann/ops-blas/blob/master/agent/skills/repo-op-templates/SKILL.md)
+
+Distilled from: ops-nn:nn-950-simt-migration-guidance, ops-math-cv:simt-vs-simd-route-gather-2048, discussions-ops-transformer:dot-simt-not-adopted-for-dense-transformer-ops, ops-transformer:ot-moe-simt-for-small-irregular-gather, more-operator-libraries:blas-agent-generated-simt-and-wrong-arch

@@ -1,0 +1,7 @@
+Evidence:
+- ascend-factory probes/agent/cuda-matmul-te-perf.py (2026-07-24; file:///data/projects/ascend-factory/probes/agent/cuda-matmul-te-perf.py)
+- ascend-factory probes/agent/cuda-matmul-te-perf.receipt.json (2026-07-24; file:///data/projects/ascend-factory/probes/agent/cuda-matmul-te-perf.receipt.json)
+- ascend-factory docs/IO_PERF_MODEL_950PR.md#3 (2026-07-11; file:///data/projects/ascend-factory/docs/IO_PERF_MODEL_950PR.md)
+- ascend-factory reference/cuda-matmul-te/README.md (2026-07-24; file:///data/projects/ascend-factory/reference/cuda-matmul-te/README.md)
+
+Distilled from: ascend-factory:te-gemm-512-perf-and-roof-correction

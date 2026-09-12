@@ -1,0 +1,23 @@
+Pattern:
+
+```cpp
+__simt_vf__ __aicore__ LAUNCH_BOUND(THREAD_NUM) inline void HistEdgesVf(
+    __gm__ int32_t* q2k, __gm__ int32_t* rowMap, __gm__ int32_t* hist, int32_t nEdges, int32_t maxKv)
+{
+    for (uint64_t e = Simt::GetThreadIdx(); e < nEdges; e += Simt::GetThreadNum()) {
+        int32_t v = q2k[e];
+        if (v < 0 || v >= maxKv) continue;          // bounds check before indexing
+        int32_t row = rowMap[v];
+        if (row >= 0) (void)Simt::AtomicAdd(hist + row, 1);
+    }
+}
+```
+
+Why: Atomic latency is fixed by hardware, so fewer elements per thread is the lever; wider loads cannot help a kernel bound by atomics.
+
+Evidence:
+- gitcode.com/cann/cann-samples Samples/2_Performance/simt_histogram_story/README.md@7307eb487b (2026-07-30; https://gitcode.com/cann/cann-samples/blob/master/Samples/2_Performance/simt_histogram_story/README.md)
+- vllm-project/vllm-ascend csrc/attention/k2q_csr/k2q_csr_hist/op_kernel/common/arch35/k2q_csr_simt_hist_arch35.h (2026-09-12; https://github.com/vllm-project/vllm-ascend/blob/main/csrc/attention/k2q_csr/k2q_csr_hist/op_kernel/common/arch35/k2q_csr_simt_hist_arch35.h)
+- vllm-project/vllm-ascend 1acbcc36c (2026-08-20; https://github.com/vllm-project/vllm-ascend/commit/1acbcc36c)
+
+Distilled from: samples-and-community:cannsamples-simt-histogram-gridstride-atomics, model-adaptation:arch35-simt-vector-functions-for-irregular-scatter-and-histogram

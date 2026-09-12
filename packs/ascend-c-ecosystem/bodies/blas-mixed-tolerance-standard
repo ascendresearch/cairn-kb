@@ -1,0 +1,23 @@
+Pattern:
+
+```cpp
+bool pass(float a, float g, const D& d) {
+  if (isnan(a) && isnan(g)) return true;
+  if (isinf(a) || isinf(g) || isnan(a) || isnan(g)) return a == g;
+  double diff = fabs((double)a - g);
+  double ulp = (g == 0) ? ldexp(1.0, d.emin - d.m) : ldexp(1.0, (int)floor(log2(fabs(g))) - d.m);
+  hardFail |= diff > fmax(d.fixed, 32 * ulp);
+  return diff <= d.atol + d.rtol * fabs(g);   // tensor passes if ratio >= 0.99 && !hardFail
+}
+```
+
+Evidence:
+- gitcode.com/cann/ops-blas 2a0ca68 (2026-07-16; https://gitcode.com/cann/ops-blas/commit/2a0ca68d13e0beb7c1c7ba5c9625574686c51f4c)
+- gitcode.com/cann/ops-blas test/frame/verify.h:222-267 (2026-08-26; https://gitcode.com/cann/ops-blas/blob/master/test/frame/verify.h)
+- gitcode.com/cann/ops-blas test/frame/types.h:22-33 (2026-07-16; https://gitcode.com/cann/ops-blas/blob/master/test/frame/types.h)
+- gitcode.com/cann/ops-blas a1690b5 (2026-07-22; https://gitcode.com/cann/ops-blas/commit/a1690b5589a6d4a3584e4283a7d9890e33c7b746)
+- gitcode.com/cann/ops-sparse ceeeb27 (2026-07-27; https://gitcode.com/cann/ops-sparse/commit/ceeeb27)
+- gitcode.com/cann/ops-sparse 05eb204 (2026-07-25; https://gitcode.com/cann/ops-sparse/commit/05eb204)
+- gitcode.com/cann/ops-sparse 8872ab3 (2026-07-28; https://gitcode.com/cann/ops-sparse/commit/8872ab3)
+
+Distilled from: more-operator-libraries:blas-mixed-tolerance-standard

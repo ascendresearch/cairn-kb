@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+SetMaskNorm();
+SetVectorMask<float>(0, (1ull << h) - 1);          // bit mask for a short-row branch
+Mul<float, false>(dst, a, b, MASK_PLACEHOLDER, rows, params);
+SetMaskCount();
+SetVectorMask<float>(0, total);                    // restore the count mask before the next op
+Add<float, false>(out, dst, c, MASK_PLACEHOLDER, 1, params2);
+ResetMask();                                       // leave the default for callers
+```
+
+Why: Mask registers are per-core state shared by all vector APIs; high-level APIs and user code interleave on it.
+
+Evidence:
+- gitee.com/ascend/ascendc-api-adv 81218d610f75914d07dc405775adaf0157f58376 (2024-09-18; https://gitee.com/ascend/ascendc-api-adv/commit/81218d610f75914d07dc405775adaf0157f58376)
+- gitee.com/ascend/ascendc-api-adv 5f79933504c1ead6637f768b8869232d4629805d (2024-09-26; https://gitee.com/ascend/ascendc-api-adv/commit/5f79933504c1ead6637f768b8869232d4629805d)
+
+Distilled from: api-and-templates:devkit-commits-vector-mask-is-sticky-state

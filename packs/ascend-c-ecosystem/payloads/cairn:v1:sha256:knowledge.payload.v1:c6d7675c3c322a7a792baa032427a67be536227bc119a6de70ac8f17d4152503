@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+// before: TBuf + manual sync, no prefetch
+DataCopyPad(buf, gm[off], ...);
+SetFlag<HardEvent::MTE2_V>(ev); WaitFlag<HardEvent::MTE2_V>(ev);
+// after: queue with 2 buffers, framework overlaps next CopyIn with current Compute
+pipe.InitBuffer(meanVarQue, DOUBLE_BUFFER, bytes);
+LocalTensor<float> t = meanVarQue.AllocTensor<float>(); DataCopyPad(t, gm[off], ...); meanVarQue.EnQue(t);
+LocalTensor<float> u = meanVarQue.DeQue<float>();  /* compute */  meanVarQue.FreeTensor(u);
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn 162dd73b99443c6468dfdc4c856b49c5a681e467 (2026-07-28; https://gitcode.com/cann/ops-nn/commit/162dd73b99443c6468dfdc4c856b49c5a681e467)
+
+Distilled from: ops-nn:nn-perf-queue-instead-of-manual-flags-prefetch

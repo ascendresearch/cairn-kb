@@ -1,0 +1,23 @@
+Pattern:
+
+```cpp
+// warp per row, lanes strided (coalesced, uniform trip count)
+uint32_t lane = laneid();
+uint32_t warp = (blockIdx.x * blockDim.x + threadIdx.x) / warpSize;
+for (uint32_t j = row_ptr[warp] + lane; j < row_ptr[warp + 1]; j += warpSize)
+    sum += values[j] * x[col_idx[j]];
+sum = asc_reduce_add(sum);
+if (lane == 0) y[warp] = sum;
+```
+
+Why: The SIMT data cache fetches 128 B sectors and a warp issues one instruction for all 32 lanes, so strided lanes multiply transactions and divergent trip counts idle lanes.
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/guide/operator_practice/simt_operator_optimization/memory_access/memory_access_merge.md (2026-08-18; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/operator_practice/simt_operator_optimization/memory_access/memory_access_merge.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/operator_practice/simt_operator_optimization/control_flow/avoid_warp_branch.md (2026-08-17; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/operator_practice/simt_operator_optimization/control_flow/avoid_warp_branch.md)
+- gitcode.com/cann/ops-blas blas/gemv/arch35/sgemv_kernel.cpp:63-94 (2026-06-23; https://gitcode.com/cann/ops-blas/blob/master/blas/gemv/arch35/sgemv_kernel.cpp)
+- gitcode.com/cann/ops-blas 79481c5 (2026-07-09; https://gitcode.com/cann/ops-blas/commit/79481c5f78967901bdf8160b7be78e388076b1a2)
+- gitcode.com/cann/ops-blas blas/gemv_batched/arch35/gemv_batched_kernel.cpp:405-431 (2026-07-03; https://gitcode.com/cann/ops-blas/blob/master/blas/gemv_batched/arch35/gemv_batched_kernel.cpp)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-35-aclblasCgemv-950/Louislu68888/docs/design.md (2026-08-31; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-35-aclblasCgemv-950/Louislu68888/docs/design.md)
+
+Distilled from: api-and-templates:apitpl-arch35-simt-coalescing-and-warp-divergence, more-operator-libraries:blas-simt-column-walk-uncoalesced-use-simd-regbase, competitions:comp-950-simt-gemv-streaming-numbers

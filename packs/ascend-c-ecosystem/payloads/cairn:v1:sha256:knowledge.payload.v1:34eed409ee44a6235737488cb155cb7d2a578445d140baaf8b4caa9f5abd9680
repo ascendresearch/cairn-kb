@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+for (kBase = 0; kBase < K; kBase += singleK) {
+  kCount = min(singleK, K - kBase);
+  mm.SetSingleShape(m, n, kCount);        // orgK stays the full K
+  mm.IterateAll(c, kBase == 0 ? 0 : 1);   // 1 = atomic accumulate
+}
+```
+
+Why: A model that tunes Matmul knobs will hit these and see only wrong numbers or a hang.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-10-矩阵乘系列算子开发/Euler_teng/docs/design.md (2026-08-28; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-10-矩阵乘系列算子开发/Euler_teng/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions a02c4da (2026-08-28; https://gitcode.com/cann/cann-ops-competitions/commit/a02c4da)
+
+Distilled from: competitions:comp-case-matmul-api-silent-failures-singlek-preload-reorder

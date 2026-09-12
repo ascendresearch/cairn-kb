@@ -1,0 +1,23 @@
+Pattern:
+
+```cpp
+bisheng kernel.asc -o demo --npu-arch=dav-3510          # SIMT/hybrid: add --enable-simt
+# CMake: set(CMAKE_ASC_ARCHITECTURES "dav-3510") before find_package(ASC)
+#if defined(__NPU_ARCH__) && (__NPU_ARCH__ == 3510)
+    // Ascend 950PR path (Reg API, native Scatter, FTZ config ...)
+#else
+    // Atlas A2/A3 (2201) path
+#endif
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/guide/cross_gen_migration_guide/overview.md (2026-08-18; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/cross_gen_migration_guide/overview.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/compilation_and_execution/operator_compilation/ai_core_operator_compilation.md (2026-09-08; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/compilation_and_execution/operator_compilation/ai_core_operator_compilation.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/cross_gen_migration_guide/3510_arch_migration/2201_to_3510_guide/op_compilation_migration.md (2026-09-01; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/cross_gen_migration_guide/3510_arch_migration/2201_to_3510_guide/op_compilation_migration.md)
+- gitcode.com/cann/asc-devkit 7b43656e66728a318f880908e8494925a26653fd (2026-03-04; https://gitcode.com/cann/asc-devkit/commit/7b43656e66728a318f880908e8494925a26653fd)
+- gitcode.com/cann/asc-devkit 70cc462f54f571a1128e718773240c9d4df5c23e (2026-03-27; https://gitcode.com/cann/asc-devkit/commit/70cc462f54f571a1128e718773240c9d4df5c23e)
+- gitcode.com/cann/asc-devkit 4f12fb6649baf061d8090cfc4b3fa852a0023c25 (2026-03-25; https://gitcode.com/cann/asc-devkit/commit/4f12fb6649baf061d8090cfc4b3fa852a0023c25)
+- ascend-factory docs/TOOLCHAIN_SPIKE.md (2026-07-11; file:///data/projects/ascend-factory/docs/TOOLCHAIN_SPIKE.md)
+- ascend-factory kb/NAVIGATION.md#2 (2026-07-11; file:///data/projects/ascend-factory/kb/NAVIGATION.md)
+
+Distilled from: api-and-templates:apitpl-arch35-compile-target-and-arch-macro, ascend-factory:asc-cmake-build-dav3510-naming

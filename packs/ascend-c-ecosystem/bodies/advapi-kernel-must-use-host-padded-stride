@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+// host: one function computes the layout from aligned sizes
+addr = AlignUp(addr + qSizeAlign * sizeof(float), ADDR_ALIGN);   // not qSize
+tiling.splitK = AlignUp(K, 32 / sizeof(T));
+// kernel: consume, never re-derive
+Sub(buf, buf, rowMax, tiling.splitK);
+```
+
+Evidence:
+- gitee.com/ascend/ascendc-api-adv 7de9e60 (2025-10-15; https://gitee.com/ascend/ascendc-api-adv/commit/7de9e60438ea8c22c98ae2633461bff38cbad777)
+- gitcode.com/cann/ops-transformer 84192563fd (2026-07-08; https://gitcode.com/cann/ops-transformer/commit/84192563fd6ae7fa6ac73e6fcdccb054aff4c866)
+
+Distilled from: api-and-templates:advapi-kernel-must-use-host-padded-stride, ops-transformer:ot-attn-case-workspace-offsets-from-aligned-sizes

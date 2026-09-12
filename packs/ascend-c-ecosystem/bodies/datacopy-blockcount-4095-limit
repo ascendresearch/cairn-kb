@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+constexpr uint32_t MAX_BLOCK_COUNT = 4095;
+for (uint32_t r = 0; r < rows; r += MAX_BLOCK_COUNT) {
+  uint16_t n = static_cast<uint16_t>(min(MAX_BLOCK_COUNT, rows - r));
+  DataCopyExtParams cp{n, rowBytes, gmGap, ubGap, 0};
+  DataCopyPad(ub[r * rowElems], gm[r * gmRowElems], cp, pad);
+}
+```
+
+Evidence:
+- cann/ops-math math/sort/op_host/arch35/sort_tiling_common.h (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/math/sort/op_host/arch35/sort_tiling_common.h)
+
+Distilled from: ops-math-cv:datacopy-blockcount-4095-limit

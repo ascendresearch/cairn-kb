@@ -1,0 +1,7 @@
+Why: It names the exact mechanism and the exact threshold at which the standard cheap argument reduction fails (about 4e8 for fp32), which is the same failure the sin operator shows at 1e7-1e38, and it shows what a correct large-argument path costs: a three-way split plus Payne-Hanek. The stated ULP tolerances are also a usable specification for a transcendental's acceptance.
+
+Evidence:
+- gitcode.com/cann/asc-devkit issue 1637 (2026-09-04; https://gitcode.com/cann/asc-devkit/issues/1637)
+- gitcode.com/cann/asc-devkit impl/simt_api/cpp/dav_3510/kernel_simt_bessel_impl.h (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/impl/simt_api/cpp/dav_3510/kernel_simt_bessel_impl.h)
+
+Distilled from: discussions-math-catlass:devkit-disc-simt-bessel-range-reduction-limits

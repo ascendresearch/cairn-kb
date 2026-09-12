@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+grep -rn ERROR $HOME/ascend/log/debug/plog/plog-*.log | head   # first error wins
+grep -rn 'fault kernel_name\|kernelName' $HOME/ascend/log/debug/plog/
+```
+
+Evidence:
+- gitcode.com/cann/docs docs/zh/troubleshooting/usage_guide.md:3-44 @96217e9 (2026-08-06; https://gitcode.com/cann/docs/blob/master/docs/zh/troubleshooting/usage_guide.md#L3)
+- gitcode.com/cann/docs docs/zh/troubleshooting/process_interrupt_analysis.md:11-21 @96217e9 (2026-08-06; https://gitcode.com/cann/docs/blob/master/docs/zh/troubleshooting/process_interrupt_analysis.md#L11)
+- gitcode.com/cann/docs docs/zh/ops-lib/appendix/faq_get_aclnn_call_logs.md:20-33 @bdf3e11 (2026-08-19; https://gitcode.com/cann/docs/blob/master/docs/zh/ops-lib/appendix/faq_get_aclnn_call_logs.md#L20)
+- gitcode.com/cann-agent/skills skills/cann-log-analysis/eval-skill/references/err-messages.md (2026-04-09; https://gitcode.com/cann-agent/skills/blob/cf0b40e2d10d55933c37bdc6b5f01298bc9e0134/skills/cann-log-analysis/eval-skill/references/err-messages.md)
+
+Distilled from: tools-and-tests:tt-docs-error-code-anatomy-and-first-error, vendor-agent-skills:vas-cann-error-code-format

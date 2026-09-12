@@ -1,0 +1,12 @@
+Why: Weighting review by where defects actually occurred (48% numerics, semantics and special values; 3% synchronisation in this record) spends attention where it pays.
+
+Evidence:
+- gitcode.com/cann/ops-nn 52d86f03c4 (2026-07-14; https://gitcode.com/cann/ops-nn/commit/52d86f03c4)
+- gitcode.com/cann/ops-math ba6eeab666 (2026-07-09; https://gitcode.com/cann/ops-math/commit/ba6eeab666)
+- gitcode.com/cann/ops-math 1f32dee141 (2026-08-13; https://gitcode.com/cann/ops-math/commit/1f32dee141)
+- gitcode.com/cann/ops-math e3eff6f6a4 (2026-08-27; https://gitcode.com/cann/ops-math/commit/e3eff6f6a4)
+- gitcode.com/cann/ops-nn 260136131a (2026-08-12; https://gitcode.com/cann/ops-nn/commit/260136131a)
+- gitcode.com/cann/ops-nn 45eee584ea (2026-08-10; https://gitcode.com/cann/ops-nn/commit/45eee584ea)
+- gitcode.com/cann/ops-cv 932ec6b7b0 (2026-08-26; https://gitcode.com/cann/ops-cv/commit/932ec6b7b0)
+
+Distilled from: cannbot:cannbot-review-checklist-agent-kernels-950

@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+plan: inventory kernels, helpers, runtime APIs, dispatch branches
+  for each branch: preserve | migrate | downgrade | blocked | excluded (+reason)
+  if flatten_abstraction or collapse_dispatch: stop, ask user
+validate: build -> targeted test -> e2e -> re-read output
+status in {validated_950pr, migrated_not_validated, blocked, failed}
+```
+
+Why: Collapsing dispatch is where ports lose behaviour silently, because the edge-shape paths are the ones tests rarely reach.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/cuda2ascend/cuda2ascend-simt/SKILL.md@91c02ecc (2026-07-13; https://gitcode.com/cann/cannbot-skills/commit/55e5d5bb)
+
+Distilled from: cannbot-skills:cbs-cuda-port-preserve-dispatch-and-honest-status

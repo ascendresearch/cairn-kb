@@ -1,0 +1,6 @@
+Why: Tells the reviser when to stop: a cancellation-floor mismatch is a property of the formula and the reference's rounding, not a kernel bug, and chasing it wastes iterations. Report it rather than retreating to slower code.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions dbbe4f8 (2026-06-11; https://gitcode.com/cann/cann-ops-competitions/commit/dbbe4f8)
+
+Distilled from: competitions:comp-case-fp32-cancellation-floor-in-fused-multiply-add

@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+// tile [D2][Bp] in UB, D2 = next pow2 (pad rows with -inf), idx[d][b] = float(d)
+for (uint32_t h = D2 / 2; h >= 1; h /= 2) {
+  uint32_t c = h * Bp;                                 // Bp multiple of 64
+  Compare(m, val, val[c], CMPMODE::GE, c);             // lower half wins ties
+  Select(val, m, val, val[c], SELMODE::VSEL_TENSOR_TENSOR_MODE, c);
+  Select(idx, m, idx, idx[c], SELMODE::VSEL_TENSOR_TENSOR_MODE, c);
+}
+// row 0 holds the max and the first index; Cast idx to int32 (exact below 2^24)
+```
+
+Why: CUDA argmax kernels use warp shuffles, which have no Ascend equivalent; this shows a vector-unit formulation with first-index tie semantics and measured gains.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/05-6-MinDim&MaxDim/看不见我/docs/design.md (2026-06-08; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/05-6-MinDim&MaxDim/%E7%9C%8B%E4%B8%8D%E8%A7%81%E6%88%91/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions efd0bed (2026-06-08; https://gitcode.com/cann/cann-ops-competitions/commit/efd0bed)
+
+Distilled from: competitions:comp-fact-arg-reduction-fp32-upcast-and-log-depth-fold

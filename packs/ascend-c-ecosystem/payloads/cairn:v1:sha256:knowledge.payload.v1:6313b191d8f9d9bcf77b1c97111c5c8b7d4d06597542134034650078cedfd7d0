@@ -1,0 +1,12 @@
+Pattern:
+
+```cpp
+for each tile: Add(accum, accum, tileResult, len);   // vector, no scalar read
+ReduceSum(partial, accum, work, len);                  // once
+// multi-core: partial -> workspace[blockIdx]; SyncAll(); core 0 sums
+```
+
+Evidence:
+- gitcode.com/cann/ops-math issue 2276 (2026-07-21; https://gitcode.com/cann/ops-math/issues/2276)
+
+Distilled from: discussions-math-catlass:math-disc-accumulate-in-vector-then-one-reduce

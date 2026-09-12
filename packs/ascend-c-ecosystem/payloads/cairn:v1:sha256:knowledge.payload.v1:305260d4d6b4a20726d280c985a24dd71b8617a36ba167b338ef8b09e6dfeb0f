@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+Mull(lo0, hi0, ctr0, M0, pg);   Mull(lo1, hi1, ctr2, M1, pg);  // M0=0xD2511F53, M1=0xCD9E8D57
+Xor(t1, hi1, ctr1, pg);  Xor(ctr0, t1, key0, pg);
+Xor(t0, hi0, ctr3, pg);  Xor(ctr2, t0, key1, pg);
+ctr1 = lo1;  ctr3 = lo0;
+Adds(key0, key0, 0x9E3779B9, pg);  Adds(key1, key1, 0xBB67AE85, pg);
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit include/adv_api/math/philox.h:15-50 (2026-09-12; https://gitcode.com/cann/asc-devkit/blob/master/include/adv_api/math/philox.h)
+- gitcode.com/cann/asc-devkit impl/adv_api/detail/math/philox/philox_3510_impl.h:20-30 (2026-09-12; https://gitcode.com/cann/asc-devkit/blob/master/impl/adv_api/detail/math/philox/philox_3510_impl.h)
+- gitcode.com/cann/asc-devkit impl/adv_api/detail/math/philox/philox_3510_impl.h:95-112 (2026-09-12; https://gitcode.com/cann/asc-devkit/blob/master/impl/adv_api/detail/math/philox/philox_3510_impl.h)
+- gitcode.com/cann/asc-devkit impl/adv_api/detail/math/philox/philox_3510_impl.h:529-551 (2026-09-12; https://gitcode.com/cann/asc-devkit/blob/master/impl/adv_api/detail/math/philox/philox_3510_impl.h)
+
+Distilled from: more-operator-libraries:rand-philox-mulhi-via-reg-mull-and-arch-gate

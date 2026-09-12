@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+bool prevNan = prev != prev, keyNan = key != key;
+if (prevNan != keyNan)      needMove = IsDescend ? keyNan : prevNan;   // NaN is 'largest'
+else if (prevNan)           needMove = false;                          // keep NaN order stable
+else                        needMove = IsDescend ? (prev < key) : (prev > key);
+// -0 fast check: Reg::Compares<BitsT, CMPMODE::EQ>(m, bits, signBit, mask); Reg::Or(found, found, m, all);
+```
+
+Why: Hardware compare-based sorts treat NaN inconsistently and see -0 == +0, so matching torch.sort/topk (NaN last ascending; stable tie order for zeros) needs explicit handling. Doing that only when needed keeps the common case fast.
+
+Evidence:
+- cann/ops-math math/sort/op_kernel/arch35/common/small_axis_insertion_base.h (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/math/sort/op_kernel/arch35/common/small_axis_insertion_base.h)
+- cann/ops-math math/sort/op_kernel/arch35/common/signed_zero_sort_utils.h (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/math/sort/op_kernel/arch35/common/signed_zero_sort_utils.h)
+- cann/ops-math fcc01f3883aa626e1e0b81ccde1bc1280f29d35f (2026-08-31; https://gitcode.com/cann/ops-math/commit/fcc01f3883aa626e1e0b81ccde1bc1280f29d35f)
+
+Distilled from: ops-math-cv:sort-nan-and-signed-zero-ordering

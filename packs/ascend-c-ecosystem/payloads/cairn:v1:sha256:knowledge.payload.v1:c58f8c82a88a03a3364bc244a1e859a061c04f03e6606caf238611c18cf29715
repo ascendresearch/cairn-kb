@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+Cast(h, x_i8, RoundMode::CAST_NONE, n);   // int8 -> half
+Cast(f, h,    RoundMode::CAST_NONE, n);   // half -> float
+/* compute in float; exact while |result| < 2^24 */
+/* narrow once back to int8 with the reference's wrap-around semantics */
+```
+
+Why: Developers repeatedly retreated to scalar loops here; the half-and-float route keeps the vector path.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions dbbe4f8 (2026-06-11; https://gitcode.com/cann/cann-ops-competitions/commit/dbbe4f8)
+- gitcode.com/cann/cann-ops-competitions 41ddf2d (2026-06-11; https://gitcode.com/cann/cann-ops-competitions/commit/41ddf2d)
+- gitcode.com/cann/cann-ops-competitions 792566b (2026-06-11; https://gitcode.com/cann/cann-ops-competitions/commit/792566b)
+
+Distilled from: competitions:comp-case-int8-arithmetic-route-via-half

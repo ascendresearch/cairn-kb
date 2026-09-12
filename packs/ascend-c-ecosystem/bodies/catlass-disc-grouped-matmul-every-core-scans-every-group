@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+struct GroupDesc { uint64_t offsetA, offsetB, offsetC; uint32_t m, tileCount, taskBegin, taskEnd; };
+// build groupDesc[0..G-1] and taskPrefix[0..G] once
+// each AIC binary-searches taskPrefix for its first group, then advances
+```
+
+Why: Tile ownership may move between cores without changing results; the K order may not.
+
+Evidence:
+- gitcode.com/cann/catlass issue 544 (2026-09-08; https://gitcode.com/cann/catlass/issues/544)
+- gitcode.com/cann/catlass include/catlass/gemm/kernel/grouped_matmul_slice_m.hpp (2026-09-08; https://gitcode.com/cann/catlass/blob/master/include/catlass/gemm/kernel/grouped_matmul_slice_m.hpp)
+
+Distilled from: discussions-math-catlass:catlass-disc-grouped-matmul-every-core-scans-every-group

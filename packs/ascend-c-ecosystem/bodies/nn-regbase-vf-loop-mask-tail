@@ -1,0 +1,24 @@
+Pattern:
+
+```cpp
+__ubuf__ float* in  = (__ubuf__ float*)xLocal.GetPhyAddr();
+__ubuf__ float* out = (__ubuf__ float*)yLocal.GetPhyAddr();
+uint32_t size = n; constexpr uint32_t VL = AscendC::VECTOR_REG_WIDTH / sizeof(float);
+uint16_t loops = (n + VL - 1) / VL;
+__VEC_SCOPE__ {
+  RegTensor<float> v, r; MaskReg m;
+  for (uint16_t i = 0; i < loops; i++) {
+    m = AscendC::Reg::UpdateMask<float>(size);   // partial on the last iteration
+    AscendC::Reg::LoadAlign(v, in + i * VL);
+    AscendC::Reg::Exp(r, v, m);
+    AscendC::Reg::StoreAlign(out + i * VL, r, m);
+  } }
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn activation/sigmoid/op_kernel/arch35/sigmoid_f32.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/activation/sigmoid/op_kernel/arch35/sigmoid_f32.h)
+- gitcode.com/cann/ops-nn activation/gelu/op_kernel/arch35/gelu_dag.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/activation/gelu/op_kernel/arch35/gelu_dag.h)
+- gitcode.com/cann/ops-nn activation/softmax_v2/op_kernel/arch35/softmax_v2_ar_full_load.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/activation/softmax_v2/op_kernel/arch35/softmax_v2_ar_full_load.h)
+- gitcode.com/cann/ops-nn 44fd9d0acc565047f0387cdca04d7f0d4406a70c (2026-08-04; https://gitcode.com/cann/ops-nn/commit/44fd9d0acc565047f0387cdca04d7f0d4406a70c)
+
+Distilled from: ops-nn:nn-regbase-vf-loop-mask-tail, ops-nn:nn-perf-tail-loop-updatemask-ilp

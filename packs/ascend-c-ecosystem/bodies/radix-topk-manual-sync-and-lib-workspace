@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+// host tiling: always reserve the library workspace
+auto plat = platform_ascendc::PlatformAscendC(context_->GetPlatformInfo());
+workspaceSize_ += plat.GetLibApiWorkSpaceSize();
+// kernel: round boundaries across cores
+for (round...) { BuildHistogram(); SyncAll(); if (Update(round)) break; }
+SToVSync();   // scalar-computed bins -> vector Sub
+```
+
+Evidence:
+- cann/ops-math 937ad5b241d1c28dbbd9edf7963666c368cf0494 (2026-07-22; https://gitcode.com/cann/ops-math/commit/937ad5b241d1c28dbbd9edf7963666c368cf0494)
+- cann/ops-math 1157bde1d264b260ccf4ddea721d988569c0b73f (2026-09-03; https://gitcode.com/cann/ops-math/commit/1157bde1d264b260ccf4ddea721d988569c0b73f)
+
+Distilled from: ops-math-cv:radix-topk-manual-sync-and-lib-workspace

@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+float v = __bfloat162float(gradVal);
+asc_atomic_add(&xGradFp32[inputIdx], v);   // fp32 accumulator; ignore the returned old value
+// not: Simt::AtomicAdd<bfloat16_t>(&xGrad[inputIdx], gradVal)
+```
+
+Why: The accumulator's dtype is a separate decision from the tensor's dtype, and the low-precision atomic exists and will happily be used.
+
+Evidence:
+- gitcode.com/cann/asc-devkit issue 619 (2026-05-09; https://gitcode.com/cann/asc-devkit/issues/619)
+
+Distilled from: discussions-math-catlass:devkit-disc-simt-bf16-atomic-add

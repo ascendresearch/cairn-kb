@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+AscendC::Mutex::Lock<PIPE_MTE1>(l1Mutex);
+for (uint32_t k = 0; k < kL0Iter; ++k) {
+    Te::Copy(copyL12L0A, tensorAL0, tensorBlockAL1[k]);
+    Te::Copy(copyL12L0B, tensorBL0, tensorBlockBL1[k]);
+    ...
+}
+AscendC::Mutex::Unlock<PIPE_MTE1>(l1Mutex);   // only now may MTE2 refill this L1 slot
+```
+
+Evidence:
+- gitcode.com/cann/cann-samples 8f59f1afea (2026-08-31; https://gitcode.com/cann/cann-samples/commit/8f59f1afeadad4a1e56163b9e077e6bbcb9102d6)
+
+Distilled from: samples-and-community:cannsamples-mutex-lock-scope-covers-consumer-phase

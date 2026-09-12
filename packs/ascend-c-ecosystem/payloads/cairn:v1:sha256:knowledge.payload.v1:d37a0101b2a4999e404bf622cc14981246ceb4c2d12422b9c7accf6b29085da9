@@ -1,0 +1,10 @@
+Why: A golden computed on unrounded inputs flags correct fp16 kernels, and a hard gate over denormal inputs fails correct kernels on hardware that flushes them.
+
+Evidence:
+- gitcode.com/cann/cannbot plugins/ops-direct-invoke/skills/repo-test-develop/references/precision-and-perf.md:85-100 (2026-09-03; https://gitcode.com/cann/cannbot/blob/master/plugins/ops-direct-invoke/skills/repo-test-develop/references/precision-and-perf.md)
+- gitcode.com/cann/cannbot plugins/ops-direct-invoke/skills/repo-test-develop/references/whitebox-design.md:50-56 (2026-09-03; https://gitcode.com/cann/cannbot/blob/master/plugins/ops-direct-invoke/skills/repo-test-develop/references/whitebox-design.md)
+- gitcode.com/cann/cannbot-skills plugins-official/ops-direct-invoke/skills/repo-knowledge/references/evaluation-contract.md@fc2d21aa (2026-09-01; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-official/ops-direct-invoke/skills/repo-knowledge/references/evaluation-contract.md)
+- gitcode.com/cann/cannbot-skills plugins-official/ops-direct-invoke/skills/repo-test-develop/references/precision-and-perf.md@fc2d21aa (2026-09-01; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-official/ops-direct-invoke/skills/repo-test-develop/references/precision-and-perf.md)
+- gitcode.com/cann/cannbot-skills plugins-official/ops-direct-invoke/skills/repo-test-develop/references/whitebox-design.md@fc2d21aa (2026-09-01; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-official/ops-direct-invoke/skills/repo-test-develop/references/whitebox-design.md)
+
+Distilled from: tools-and-tests:tt-cannbot-golden-same-source-and-special-values, cannbot-skills:cbs-precision-gate-authoritative-metric

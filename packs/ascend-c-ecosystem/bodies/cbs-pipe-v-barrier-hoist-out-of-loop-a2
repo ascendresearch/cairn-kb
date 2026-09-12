@@ -1,0 +1,12 @@
+Pattern:
+
+```cpp
+for (int ow = 0; ow < OW; ++ow)
+  Add(acc[ow * C], acc[ow * C], in[iw * C], C);   // disjoint destinations
+PipeBarrier<PIPE_V>();                            // once, before acc is reused
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/tilelang2ascendc-ops-generator/skills/tilelang2ascend-translator/references/pooling-patterns/references/pooling-anti-patterns.md@359f3e52 (2026-08-26; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/tilelang2ascendc-ops-generator/skills/tilelang2ascend-translator/references/pooling-patterns/references/pooling-anti-patterns.md)
+
+Distilled from: cannbot-skills:cbs-pipe-v-barrier-hoist-out-of-loop-a2

@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+__global__ __vector__ void k(__gm__ uint8_t* x, __gm__ uint8_t* y) {
+  AscendC::InitSocState();                 // mandatory without TPipe
+  AscendC::LocalMemAllocator<AscendC::Hardware::UB> ub;
+  // ... copy in / events / compute / events / copy out ...
+  AscendC::PipeBarrier<PIPE_ALL>();        // drain every pipe before exit
+}
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/programming_model/ai_core_simd_programming/cpp_tensor_programming/static_tensor_programming.md:121-124 (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/programming_model/ai_core_simd_programming/cpp_tensor_programming/static_tensor_programming.md)
+- gitcode.com/cann/asc-devkit examples/01_simd_cpp_api/00_introduction/04_reg_compute/gelu/gelu.asc:35-72 (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/examples/01_simd_cpp_api/00_introduction/04_reg_compute/gelu/gelu.asc)
+- gitcode.com/cann/asc-devkit eccd5ec7a0f21fa131b9ed11f3c288fb50c44db0 (2026-05-07; https://gitcode.com/cann/asc-devkit/commit/eccd5ec7a0f21fa131b9ed11f3c288fb50c44db0)
+- gitcode.com/cann/asc-devkit 49970cf725a340a5bff348f4642e695fcf81d801 (2026-03-20; https://gitcode.com/cann/asc-devkit/commit/49970cf725a340a5bff348f4642e695fcf81d801)
+- gitcode.com/cann/asc-devkit impl/basic_api/dav_3510/kernel_tpipe_impl_c310.h:787-822 (2026-07-29; https://gitcode.com/cann/asc-devkit/blob/master/impl/basic_api/dav_3510/kernel_tpipe_impl_c310.h)
+
+Distilled from: api-and-templates:apitpl-arch35-static-tensor-prologue-epilogue-and-tpipe-destroy

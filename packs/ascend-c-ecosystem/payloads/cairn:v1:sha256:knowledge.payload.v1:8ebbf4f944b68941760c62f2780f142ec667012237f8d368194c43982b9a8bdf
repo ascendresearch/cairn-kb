@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+LocalTensor<float> acc = accBuf.Get<float>();
+Duplicate(acc, 0.0f, tile);                     // once
+for (t = 0; t < tiles; ++t) {                   // no GetValue inside the loop
+    ...; Add(acc, acc, partLocal, tile);        // vector accumulate
+}
+ReduceSum(acc, acc, work, tile);                // once per core
+// V_S event, then acc.GetValue(0) -> workspace[blockIdx]; phase 2 reads AlignUp(nCores, 8) floats
+```
+
+Why: Every GetValue after a vector op waits for the vector pipe; one read per item serialises the two pipes, while batching amortises that wait.
+
+Evidence:
+- gitcode.com/cann/ops-sparse sparse/sddmm/arch22/sddmm_simd_kernel.h:20-60 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/sddmm/arch22/sddmm_simd_kernel.h)
+- gitcode.com/cann/ops-sparse sparse/sddmm/arch22/sddmm_simd_kernel.h:215-240 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/sddmm/arch22/sddmm_simd_kernel.h)
+- gitcode.com/cann/ops-sparse 218a9e2 (2026-09-01; https://gitcode.com/cann/ops-sparse/commit/218a9e2)
+- gitcode.com/cann/cannbot-skills plugins-community/collaborative-agent-kernel-evolution/skills/code-performance-advisor/assets/rules/special_rules/R_REDUCE_MORE_CORES/R_REDUCE_MORE_CORES.md@3f9bcb4f (2026-07-21; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/collaborative-agent-kernel-evolution/skills/code-performance-advisor/assets/rules/special_rules/R_REDUCE_MORE_CORES/R_REDUCE_MORE_CORES.md)
+
+Distilled from: more-operator-libraries:sparse-sddmm-batched-wholereducesum-removes-per-nnz-scalar-stall, cannbot-skills:cbs-perf-reduce-more-cores-vector-accumulate

@@ -1,0 +1,12 @@
+Why: A bandwidth-bound kernel cannot beat the measured streaming rate; knowing it separates a slow kernel from an impossible target.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-48-aclblasScasum/anning-2026/docs/design.md (2026-09-02; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-48-aclblasScasum/anning-2026/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-44-aclblasCcopy-950/wsnidie1/docs/design.md (2026-09-02; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-44-aclblasCcopy-950/wsnidie1/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-44-aclblasCcopy-950/xukunming2025/docs/design.md (2026-08-30; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-44-aclblasCcopy-950/xukunming2025/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-50-aclblasCdotc-950/LLl312/docs/design.md (2026-09-02; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-50-aclblasCdotc-950/LLl312/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-35-aclblasCgemv-950/Louislu68888/docs/design.md (2026-08-31; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-35-aclblasCgemv-950/Louislu68888/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-36-aclblasCgerc/wsnidie1/docs/design.md (2026-09-11; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-36-aclblasCgerc/wsnidie1/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-35-aclblasCgemv-950/xiying1996/docs/design.md (2026-09-10; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-35-aclblasCgemv-950/xiying1996/docs/design.md)
+
+Distilled from: competitions:comp-950-achieved-bandwidth-blas1

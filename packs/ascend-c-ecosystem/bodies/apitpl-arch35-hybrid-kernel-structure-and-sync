@@ -1,0 +1,23 @@
+Pattern:
+
+```cpp
+__global__ __vector__ void k(__gm__ float* in, __gm__ uint32_t* idx, __gm__ float* out, uint32_t n) {
+    extern __ubuf__ float buf[];                              // dynamic UB (dyn_ubuf_size in <<<>>>)
+    asc_vf_call<simt_gather>(dim3(1024), in, idx, buf, n);   // SIMT: discrete GM reads -> UB
+    asc_vf_call<simd_exp>(buf, buf, 1024u);                   // SIMD Reg VF on UB, same PIPE_V
+    asc_sync_notify(PIPE_V, PIPE_MTE3, EVENT_ID0);
+    asc_sync_wait(PIPE_V, PIPE_MTE3, EVENT_ID0);
+    asc_copy_ub2gm_align(out + 1024 * block_idx, buf, 1, 1024 * sizeof(float),
+                         asc_store_l2_cache_mode::NORMAL_FIRST_VICTIM, 0, 0);
+}
+```
+
+Why: Both VF kinds are vector-pipe work, so only the cross-pipe edges (V to MTE3, MTE2 to V) need events.
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/advanced_programming/advanced_ai_core_programming_model/simd_simt_hybrid_programming/kernel_and_vf_functions.md (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/advanced_programming/advanced_ai_core_programming_model/simd_simt_hybrid_programming/kernel_and_vf_functions.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/operator_practice/simd_simt_hybrid_operator_impl/operator_impl.md (2026-08-27; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/operator_practice/simd_simt_hybrid_operator_impl/operator_impl.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/advanced_programming/advanced_ai_core_programming_model/simd_simt_hybrid_programming/memory_hierarchy.md (2026-08-18; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/advanced_programming/advanced_ai_core_programming_model/simd_simt_hybrid_programming/memory_hierarchy.md)
+- gitcode.com/cann/asc-devkit examples/05_simd_simt_hybrid/02_best_practices/simd_simt_high_performance/floor_mod.asc:185-216 (2026-09-01; https://gitcode.com/cann/asc-devkit/blob/master/examples/05_simd_simt_hybrid/02_best_practices/simd_simt_high_performance/floor_mod.asc)
+
+Distilled from: api-and-templates:apitpl-arch35-hybrid-kernel-structure-and-sync

@@ -1,0 +1,25 @@
+Pattern:
+
+```cpp
+CompareScalar(mask, out, 0.0f, CMPMODE::LT, n);                // the named reference's branch condition
+Cast<T, float, CAST_FP32_TO_B16>(yB16, normalized, mask);   // what the reference stores
+Cast<float, T, CAST_B16_TO_FP32>(widened, yB16, mask);      // downstream sees the rounded value
+```
+
+Why: Two correct-looking fixes can be opposite when the contract is implicit.
+
+Evidence:
+- gitcode.com/cann/ops-nn issue #3976 (2026-07-09; https://gitcode.com/cann/ops-nn/issues/3976)
+- gitcode.com/cann/ops-nn 52d86f03c482 (2026-07-14; https://gitcode.com/cann/ops-nn/commit/52d86f03c482fbb1c6881594356b4e09a64c4183)
+- gitcode.com/cann/ops-nn issue #4846 (2026-08-17; https://gitcode.com/cann/ops-nn/issues/4846)
+- gitcode.com/cann/ops-nn e75664a60154 (2026-08-24; https://gitcode.com/cann/ops-nn/commit/e75664a6015431edf5d1b9134e87a01e308c5047)
+- gitcode.com/cann/ops-nn issue #4736 (2026-08-12; https://gitcode.com/cann/ops-nn/issues/4736)
+- gitcode.com/cann/ops-nn 3e7c55fbcdf2 (2026-09-12; https://gitcode.com/cann/ops-nn/commit/3e7c55fbcdf2c9cd2f78d5964b015dee270694b6)
+- gitcode.com/cann/ops-nn issue #3161 (2026-06-05; https://gitcode.com/cann/ops-nn/issues/3161)
+- gitcode.com/cann/ops-nn issue #2277 (2026-04-23; https://gitcode.com/cann/ops-nn/issues/2277)
+- vllm-project/vllm-ascend b0c49dc7a (2026-09-08; https://github.com/vllm-project/vllm-ascend/commit/b0c49dc7a)
+- vllm-project/vllm-ascend PR #15902 (2026-09-08; https://github.com/vllm-project/vllm-ascend/pull/15902)
+- vllm-project/vllm-ascend 2fe29773b (2026-09-05; https://github.com/vllm-project/vllm-ascend/commit/2fe29773b)
+- sgl-project/sgl-kernel-npu 146153e (2026-08-26; https://github.com/sgl-project/sgl-kernel-npu/commit/146153e)
+
+Distilled from: discussions-ops-nn:nnd-reference-contract-decides-boundaries, model-adaptation:match-the-reference-rounding-point-not-just-fp32-accumulation

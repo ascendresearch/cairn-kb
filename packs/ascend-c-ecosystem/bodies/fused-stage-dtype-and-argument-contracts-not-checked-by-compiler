@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+template <class ElementA, class ScaleT> struct Dispatch;   // producer typed by the consumer's inputs
+using D = Dispatch<Gmm1::ElementA, Gmm1::ScaleType>;
+// or reject in tiling:
+OP_CHECK_IF(moeExpertNumPerRank == 1 && !deepFuse, "unsupported: int8 dispatch feeds MX-fp8 GMM1");
+```
+
+Why: The only contract between fused stages is the template parameter or tiling field that ties them together.
+
+Evidence:
+- github.com/sgl-project/sgl-kernel-npu PR #661 review comment on csrc/deepep/ops/op_kernel/fused_deep_moe_a5/fused_deep_moe_a5.h (2026-08-13; https://github.com/sgl-project/sgl-kernel-npu/pull/661#discussion_r3774923344)
+- github.com/sgl-project/sgl-kernel-npu PR #661 review comment on csrc/deepep/ops/op_kernel/fused_deep_moe_a5/fused_deep_moe_a5.h (2026-08-13; https://github.com/sgl-project/sgl-kernel-npu/pull/661#discussion_r3774106452)
+- github.com/sgl-project/sgl-kernel-npu 0a7c55a4d4 (2026-08-17; https://github.com/sgl-project/sgl-kernel-npu/commit/0a7c55a4d468000b9147b6e8f110ea5f4962967e)
+
+Distilled from: discussions-model-and-community:fused-stage-dtype-and-argument-contracts-not-checked-by-compiler

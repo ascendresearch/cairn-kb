@@ -1,0 +1,27 @@
+Pattern:
+
+```cpp
+for (uint16_t i = 0; i < loops; ++i) {
+  AscendC::Reg::LocalMemBar<AscendC::Reg::MemType::VEC_STORE, AscendC::Reg::MemType::VEC_LOAD>();
+  AscendC::Reg::LoadAlign(acc, accAddr);      // reads what the previous iteration stored
+  AscendC::Reg::LoadAlign(v, src + i * VL);
+  AscendC::Reg::Add(acc, acc, v, m);
+  AscendC::Reg::StoreAlign(accAddr, acc, m);
+}
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/reg_vector_compute/sync_control/LocalMemBar.md (2026-08-31; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/reg_vector_compute/sync_control/LocalMemBar.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/programming_model/ai_core_simd_programming/c_pointer_programming/reg_vector_computation.md (2026-08-27; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/programming_model/ai_core_simd_programming/c_pointer_programming/reg_vector_computation.md)
+- gitcode.com/cann/asc-devkit impl/basic_api/dav_3510/kernel_operator_vec_template_impl.h:192-194 (2026-08-21; https://gitcode.com/cann/asc-devkit/blob/master/impl/basic_api/dav_3510/kernel_operator_vec_template_impl.h)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/reg_vector_compute/overview.md:49-51 (2026-08-31; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/reg_vector_compute/overview.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/basic_api_list.md:446 (2026-08-31; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/basic_api_list.md)
+- gitcode.com/cann/asc-devkit impl/adv_api/detail/activation/softmax/regbase/3510/softmax_impl.h:396-420 (2026-08-28; https://gitcode.com/cann/asc-devkit/blob/master/impl/adv_api/detail/activation/softmax/regbase/3510/softmax_impl.h)
+- gitcode.com/cann/cann-samples Samples/1_Features/hardware_features/simd_vf_constraints/README.md@55f9724bd5 (2026-06-17; https://gitcode.com/cann/cann-samples/blob/master/Samples/1_Features/hardware_features/simd_vf_constraints/README.md)
+- gitcode.com/cann/cann-samples Samples/1_Features/memory_optimization/reg_data_movement/Reg数据搬运场景选型指南.md@4a720bfc69 (2026-06-15; https://gitcode.com/cann/cann-samples/blob/master/Samples/1_Features/memory_optimization/reg_data_movement/Reg数据搬运场景选型指南.md)
+- gitcode.com/cann/ops-nn e20a54375f9bcf413df3bcbd96fae473805cbe70 (2026-08-03; https://gitcode.com/cann/ops-nn/commit/e20a54375f9bcf413df3bcbd96fae473805cbe70)
+- gitcode.com/cann/cannbot-dsl samples/flash_attn/flash_attn.py:225-305 (2026-09-04; https://gitcode.com/cann/cannbot-dsl/blob/master/samples/flash_attn/flash_attn.py)
+- gitcode.com/cann/cannbot-dsl 02ac4d5a429f (2026-08-06; https://gitcode.com/cann/cannbot-dsl/commit/02ac4d5a429f610f28fd8fdfbde1fdc4bd579dc3)
+- cann/ops-math 8fa862c3f67551bfea8b36fc2ab13b79a54bcf63 (2026-06-04; https://gitcode.com/cann/ops-math/commit/8fa862c3f67551bfea8b36fc2ab13b79a54bcf63)
+
+Distilled from: api-and-templates:apitpl-arch35-reg-ub-alias-localmembar, ops-math-cv:regbase-store-to-store-membar, ops-nn:nn-a35-localmembar-vec-store-to-vec-load, samples-and-community:cannsamples-vf-localmembar-out-of-order, tools-and-tests:tt-dsl-vmem-bar-store-then-load-inside-vf

@@ -1,0 +1,29 @@
+Pattern:
+
+```cpp
+template<uint8_t MODE, pipe_t PIPE>
+void SetWithReverse(Flag& f) {            // producer (e.g. AIC after Fixpipe)
+  AscendC::CrossCoreSetFlag<MODE, PIPE>(f.id);
+  if (++f.count >= 15) { AscendC::CrossCoreWaitFlag(f.reverseId); f.count = 0; }
+}
+template<uint8_t MODE, pipe_t PIPE>
+void WaitWithReverse(Flag& f) {           // consumer (e.g. AIV before epilogue)
+  AscendC::CrossCoreWaitFlag(f.id);
+  if (++f.count >= 15) { AscendC::CrossCoreSetFlag<MODE, PIPE>(f.reverseId); f.count = 0; }
+}
+```
+
+Why: The hardware cross-core flag is a small counter. Nothing but an explicit credit stops a producer from overflowing it, and the bug stays hidden while the per-core loop count happens to stay at or below 15.
+
+Evidence:
+- gitcode.com/cann/catlass f457683a841c40e8b038b266febba76a8aaf90da (2025-12-18; https://gitcode.com/cann/catlass/commit/f457683a841c40e8b038b266febba76a8aaf90da)
+- gitcode.com/cann/catlass include/catlass/arch/cross_core_sync.hpp:18-25,98-116 (2026-07-16; https://gitcode.com/cann/catlass/blob/master/include/catlass/arch/cross_core_sync.hpp)
+- vllm-project/vllm-ascend 77ea87322 (2026-01-30; https://github.com/vllm-project/vllm-ascend/commit/77ea87322)
+- vllm-project/vllm-ascend PR #6416 (2026-01-30; https://github.com/vllm-project/vllm-ascend/pull/6416)
+- gitcode.com/cann/ops-transformer 6b47e90761cb (2026-03-20; https://gitcode.com/cann/ops-transformer/commit/6b47e90761cb7443b8d6b78efa7adead54f6b77c)
+- gitcode.com/cann/ops-transformer issue #1322 (2026-03-20; https://gitcode.com/cann/ops-transformer/issues/1322)
+- gitcode.com/cann/ops-transformer 9e7e365f2c77 (2026-08-18; https://gitcode.com/cann/ops-transformer/commit/9e7e365f2c777f9ef8bf422eba4fdbba44c56ce5)
+- gitcode.com/cann/ops-transformer issue #4393 (2026-08-18; https://gitcode.com/cann/ops-transformer/issues/4393)
+- gitcode.com/cann/ops-nn 4bf092c721fcabb261b2c9e9304774ae807905dc (2026-01-31; https://gitcode.com/cann/ops-nn/commit/4bf092c721fcabb261b2c9e9304774ae807905dc)
+
+Distilled from: api-and-templates:catlass-cross-core-flag-15-set-limit, model-adaptation:crosscore-flag-ids-are-counters-reuse-deadlocks, discussions-ops-transformer:dot-crosscore-flag-counter-max-15-pending, ops-nn:nn-sync-crosscoresetflag-counter-limit-15

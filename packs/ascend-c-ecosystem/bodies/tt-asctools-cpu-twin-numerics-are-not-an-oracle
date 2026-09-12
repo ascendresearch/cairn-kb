@@ -1,0 +1,8 @@
+Evidence:
+- gitcode.com/cann/asc-tools 0a6d4193897d (2026-03-20; https://gitcode.com/cann/asc-tools/commit/0a6d4193897dc80c4c5e0adefee738daedc80837)
+- gitcode.com/cann/asc-tools bcc042fc4acc (2026-08-27; https://gitcode.com/cann/asc-tools/commit/bcc042fc4accd9d27a8c4d44db3ccf0d920d7cb5)
+- gitcode.com/cann/asc-tools 9a009a9073f2 (2026-05-13; https://gitcode.com/cann/asc-tools/commit/9a009a9073f20c60df5ab17db530cf63ad6dce03)
+- gitcode.com/cann/asc-tools b1798626119f (2026-08-28; https://gitcode.com/cann/asc-tools/commit/b1798626119f31cf5ea98e93dbd090245b8ee886)
+- gitcode.com/cann/asc-tools 282f244b8f35 (2026-09-02; https://gitcode.com/cann/asc-tools/commit/282f244b8f358afc810c4888dd6041398686c739)
+
+Distilled from: tools-and-tests:tt-asctools-cpu-twin-numerics-are-not-an-oracle

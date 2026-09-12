@@ -1,0 +1,11 @@
+Pattern:
+
+```cpp
+// choose FTZ_TRUE unless quotients can be subnormal
+static constexpr DivConfig DIV_PRECISE = {DivAlgo::PRECISION_0ULP_FTZ_TRUE};
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn b8c49e8b3e1871ce81b5baadef8a64509f9fee18 (2026-09-08; https://gitcode.com/cann/ops-nn/commit/b8c49e8b3e1871ce81b5baadef8a64509f9fee18)
+
+Distilled from: ops-nn:nn-prec-div-ftz-false-cost-9x

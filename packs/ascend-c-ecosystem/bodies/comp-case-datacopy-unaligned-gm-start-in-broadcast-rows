@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+bool aligned = ((gmOffset * sizeof(T)) % 32 == 0) && ((len * sizeof(T)) % 32 == 0);
+if (aligned) DataCopy(xLocal, xGm[gmOffset], len);
+else DataCopyPad(xLocal, xGm[gmOffset], {1, uint32_t(len * sizeof(T)), 0, 0, 0}, {false, 0, 0, T(0)});
+```
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions dbbe4f8 (2026-06-11; https://gitcode.com/cann/cann-ops-competitions/commit/dbbe4f8)
+- gitcode.com/cann/cann-ops-competitions 03_university/fdu/CANN-ops-fdu-challenge-2026/submissions/_liangsiqi/readme.md (2026-06-11; https://gitcode.com/cann/cann-ops-competitions/blob/master/03_university/fdu/CANN-ops-fdu-challenge-2026/submissions/_liangsiqi/readme.md)
+
+Distilled from: competitions:comp-case-datacopy-unaligned-gm-start-in-broadcast-rows

@@ -1,0 +1,25 @@
+Pattern:
+
+```cpp
+Duplicate(ones, 1.0f, n);
+Sqrt(tmp, var, n);
+Div(rstd, ones, tmp, n);        // instead of Exp(Muls(Ln(var), -0.5f))
+Duplicate(tmp, sumValue, n);
+Div(xNorm, xNorm, tmp, n);      // instead of Muls(xNorm, xNorm, 1.0f / sumValue, n)
+```
+
+Why: A true division rounds once; reciprocal-then-multiply rounds twice, and the hardware reciprocal and log/exp are approximations whose errors compound.
+
+Evidence:
+- gitee.com/ascend/cann-ops issue ICOUUM (2025-07-25; https://gitee.com/ascend/cann-ops/issues/ICOUUM)
+- gitee.com/ascend/ascendc-api-adv PR !418 (2025-04-01; https://gitee.com/ascend/ascendc-api-adv/pulls/418)
+- gitee.com/ascend/ascendc-api-adv ebc8486814 (2025-04-01; https://gitee.com/ascend/ascendc-api-adv/commit/ebc84868148fdaad2263c18b07a159560aa3dd4e)
+- gitee.com/ascend/ascendc-api-adv faf964c9d1 (2025-04-02; https://gitee.com/ascend/ascendc-api-adv/commit/faf964c9d105fe187d53d253cddf0377c01325ef)
+- gitcode.com/cann/ops-transformer 5dbcb68badc5b6dd7375d86422db546dffe75d41 (2026-06-27; https://gitcode.com/cann/ops-transformer/commit/5dbcb68badc5b6dd7375d86422db546dffe75d41)
+- cann/ops-math math/rsqrt/op_kernel/arch35/rsqrt.h (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/math/rsqrt/op_kernel/arch35/rsqrt.h)
+- cann/ops-math math/sqrt/op_kernel/arch35/sqrt_dag.h (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/math/sqrt/op_kernel/arch35/sqrt_dag.h)
+- gitcode.com/cann/ops-nn 1d6ead9f014b0875a34b8903429e9b2a27cb5a86 (2026-08-18; https://gitcode.com/cann/ops-nn/commit/1d6ead9f014b0875a34b8903429e9b2a27cb5a86)
+- gitcode.com/cann/ops-nn de78be83bd3ca947275ad08a626ba87b8aef6084 (2026-09-03; https://gitcode.com/cann/ops-nn/commit/de78be83bd3ca947275ad08a626ba87b8aef6084)
+- gitcode.com/cann/ops-nn d24400dbf1ba8ed98c7f9fe37fd50ce98ca14913 (2026-09-10; https://gitcode.com/cann/ops-nn/commit/d24400dbf1ba8ed98c7f9fe37fd50ce98ca14913)
+
+Distilled from: discussions-model-and-community:reciprocal-and-exp-log-rsqrt-lose-precision-use-div-and-sqrt, ops-math-cv:rsqrt-as-sqrt-then-precise-div, ops-nn:nn-a35-simt-reciprocal-multiply-loses-precision, ops-nn:nn-prec-reciprocal-multiply-vs-divide, ops-transformer:ot-moe-reciprocal-mul-vs-div

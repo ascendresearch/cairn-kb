@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+t_theory = GM_to_UB_bytes / peak_bw
+if mte2_time <= 1.2 * t_theory: stop tuning copies; only overlap or fewer bytes remain
+if vec_ratio > 0.80: stop micro-tuning; reduce instruction count or accept
+if abs(mte2_active - vec_active) <= 0.10: balanced wall
+roof_fraction = achieved_GBps / measured_streaming_roof   # report with every timing
+```
+
+Why: Without a rule for 'good enough', tuning continues past the point where only noise moves.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ops-profiling/references/optimization_quickref.md@fec02a91 (2026-04-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ops-profiling/references/optimization_quickref.md)
+- gitcode.com/cann/cannbot-skills ops/ops-profiling/references/csv_fields_reference.md@fec02a91 (2026-04-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ops-profiling/references/csv_fields_reference.md)
+- gitcode.com/cann/cannbot-skills ops/ops-simulator/references/performance-metrics-reference.md@e3a2ee6d (2026-08-14; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ops-simulator/references/performance-metrics-reference.md)
+- gitcode.com/cann/cannbot-skills plugins-community/ops-perf-evolution/skills/evolution-knowledge/references/a3/hardware/ascend910b_arch.md@453efc9f (2026-07-21; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ops-perf-evolution/skills/evolution-knowledge/references/a3/hardware/ascend910b_arch.md)
+- gitcode.com/cann/cannbot-skills plugins-community/collaborative-agent-kernel-evolution/skills/code-performance-advisor/references/standards/performance_threshold_guide.md@3f9bcb4f (2026-07-21; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/collaborative-agent-kernel-evolution/skills/code-performance-advisor/references/standards/performance_threshold_guide.md)
+
+Distilled from: cannbot-skills:cbs-perf-when-to-stop-rules

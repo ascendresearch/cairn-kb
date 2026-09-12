@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+cp.blockCount = rows;                           // one MTE2 instruction for the batch
+cp.blockLen   = cols * sizeof(float);
+cp.srcStride  = gmRowPitchBytes - cols * sizeof(float);
+DataCopyPad(xLocal, xGm[off], cp, pad);
+SetFlag<HardEvent::MTE2_V>(e); WaitFlag<HardEvent::MTE2_V>(e);   // one fence per batch
+Exp(yLocal, xLocal, rows * paddedCols);
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-api-best-practices/references/api-datacopy.md@aa55f948 (2026-08-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-api-best-practices/references/api-datacopy.md)
+
+Distilled from: cannbot-skills:cbs-one-event-per-batch-not-per-row

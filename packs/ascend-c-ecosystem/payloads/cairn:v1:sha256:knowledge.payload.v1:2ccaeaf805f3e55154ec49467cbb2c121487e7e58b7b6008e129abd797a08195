@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+pipe.InitBuffer(inQueue, BUFFER_NUM, TILE * sizeof(T));   // TQue initialiser
+auto t = tbuf.Get<T>();                                    // TBuf: Get, not AllocTensor
+auto view = xGm[offset];                                   // GlobalTensor offset view
+```
+
+Why: A reviewer without the headers fills gaps by analogy with other frameworks.
+
+Evidence:
+- github.com/sgl-project/sgl-kernel-npu PR #34 review comment on csrc/deepep/ops/op_kernel/cam_moe_dispatch_normal.h (2025-08-19; https://github.com/sgl-project/sgl-kernel-npu/pull/34#discussion_r2283857333)
+- github.com/sgl-project/sgl-kernel-npu PR #176 review comment on csrc/deepep/ops2/op_kernel/moe_distribute_dispatch_v2_single.h (2025-11-11; https://github.com/sgl-project/sgl-kernel-npu/pull/176#discussion_r2514439466)
+- github.com/sgl-project/sgl-kernel-npu PR #287 review comment on csrc/deepep/ops/op_kernel/cam_moe_combine_normal.h (2025-12-27; https://github.com/sgl-project/sgl-kernel-npu/pull/287#discussion_r2649081541)
+
+Distilled from: discussions-model-and-community:llm-code-reviewer-asserts-false-ascend-c-api-rules

@@ -1,0 +1,22 @@
+Pattern:
+
+```cpp
+#ifdef ASCENDC_CPU_DEBUG
+#include "cpu_debug_launch.h"
+#endif
+// CMakeLists: project(x LANGUAGES ASC CXX); add_executable(k k.asc)
+//   target_compile_options(k PRIVATE $<$<COMPILE_LANGUAGE:ASC>:--npu-arch=${CMAKE_ASC_ARCHITECTURES}>)
+mkdir build && cd build
+cmake -DCMAKE_ASC_RUN_MODE=cpu -DCMAKE_ASC_ARCHITECTURES=dav-3510 .. && make -j && ./k
+gdb ./k   # (gdb) set follow-fork-mode child ; break <func> ; run
+```
+
+Why: The CPU twin gives printf and a debugger at kernel level without device access, which isolates logic bugs from device-only faults.
+
+Evidence:
+- gitcode.com/cann/asc-tools docs/01_cpu_debug.md (2026-06-13; https://gitcode.com/cann/asc-tools/blob/master/docs/01_cpu_debug.md)
+- gitcode.com/cann/asc-tools 6f474f71a60e (2026-03-03; https://gitcode.com/cann/asc-tools/commit/6f474f71a60e2112435afe3e683772566009adc7)
+- gitcode.com/cann/asc-tools e33ed08d523f (2026-02-24; https://gitcode.com/cann/asc-tools/commit/e33ed08d523fe81ba11889aa328960935efe95b0)
+- gitcode.com/cann/asc-tools examples/02_cpudebug/CMakeLists.txt (2026-07-15; https://gitcode.com/cann/asc-tools/blob/master/examples/02_cpudebug/CMakeLists.txt)
+
+Distilled from: tools-and-tests:tt-asctools-cpu-debug-build-for-950

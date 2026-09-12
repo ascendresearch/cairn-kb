@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+double sign  = inverse ? 1.0 : -1.0;
+double angle = sign * 2.0 * K_PI * (double)u * (double)v / (double)n;  // u*v can exceed 2^24
+tbl[2*k]     = static_cast<float>(std::cos(angle));
+tbl[2*k + 1] = static_cast<float>(std::sin(angle));
+// normalisation folded in double: norm = 1.0 / n  or  1.0 / std::sqrt((double)n)
+```
+
+Why: In float, i*j stops being an exact integer above 2^24, and the absolute error of the angle grows with its magnitude (up to N^2). cos/sin of large-index entries are then off by far more than 1 ulp, and fp32 device-side sin/cos would hit the same problem. Precomputed tables cost memory but make twiddle accuracy independent of the device's transcendental precision.
+
+Evidence:
+- gitcode.com/cann/ops-fft b20d9ab (2026-03-30; https://gitcode.com/cann/ops-fft/commit/b20d9ab)
+- gitcode.com/cann/ops-fft src/fft1_d/arch35/fft/fft1_d_c2c.cpp:35-71 (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/src/fft1_d/arch35/fft/fft1_d_c2c.cpp)
+- gitcode.com/cann/ops-fft src/fft1_d/arch35/mix/fft1_d_c2c_mix.cpp:64-105 (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/src/fft1_d/arch35/mix/fft1_d_c2c_mix.cpp)
+- gitcode.com/cann/ops-fft src/rfft1_d/arch35/fft/rfft1_d_fft.cpp:30-75 (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/src/rfft1_d/arch35/fft/rfft1_d_fft.cpp)
+
+Distilled from: more-operator-libraries:fft-host-twiddle-and-dft-tables-in-double

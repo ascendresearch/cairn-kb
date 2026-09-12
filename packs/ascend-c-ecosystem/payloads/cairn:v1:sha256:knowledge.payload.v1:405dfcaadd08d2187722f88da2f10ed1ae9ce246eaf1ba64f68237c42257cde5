@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+int64_t outCols = (N * sizeof(float) < 32) ? 32 / sizeof(float) : N;   // host output shape
+// kernel: zero [N, outCols) and write outCols elements per token
+out = out.narrow(-1, 0, N).contiguous();                                // after the launch
+// alternative: give all tokens that share a 32-byte block to one core
+```
+
+Why: A GM write lands in whole 32-byte blocks, so two cores writing halves of one block race on it.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/collaborative-agent-kernel-evolution/skills/ascendc-op-debug/hypotheses/H01_cache_line_write_conflict.md@3f9bcb4f (2026-07-21; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/collaborative-agent-kernel-evolution/skills/ascendc-op-debug/hypotheses/H01_cache_line_write_conflict.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-crash-debug/references/memcheck/mssanitizer_guide.md@d3cd2edc (2026-05-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-crash-debug/references/memcheck/mssanitizer_guide.md)
+
+Distilled from: cannbot-skills:cbs-small-row-multicore-cross-talk

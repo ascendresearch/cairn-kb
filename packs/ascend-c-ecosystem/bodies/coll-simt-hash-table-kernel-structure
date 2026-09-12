@@ -1,0 +1,25 @@
+Pattern:
+
+```cpp
+template<class K, class V> __simt_vf__ __aicore__ LAUNCH_BOUND(1024) inline void InsertSimt(...) {
+  uint32_t g = Simt::GetBlockIdx() * Simt::GetThreadNum() + Simt::GetThreadIdx();
+  uint32_t T = Simt::GetBlockNum() * Simt::GetThreadNum();
+  uint32_t local = 0;
+  for (uint32_t i = g; i < n; i += T) if (!ref.Insert(vals[i])) ++local;
+  if (local) Simt::AtomicAdd(failed, local);
+}
+__attribute__((aiv)) __global__ __aicore__ void Insert(...) { Simt::VF_CALL<InsertSimt<K, V>>(Simt::Dim3{1024}, ...); }
+// host: if (N == 0) return; Insert<<<min(ceil(N/1024), aivCores), 0, stream>>>(...);
+```
+
+Evidence:
+- gitcode.com/cann/ops-collections include/detail/open_addressing/kernels.h (2026-07-01; https://gitcode.com/cann/ops-collections/blob/master/include/detail/open_addressing/kernels.h)
+- gitcode.com/cann/ops-collections include/macros.h (2026-08-19; https://gitcode.com/cann/ops-collections/blob/master/include/macros.h)
+- gitcode.com/cann/ops-collections include/detail/open_addressing/open_addressing_impl.h:95-96 (2026-07-01; https://gitcode.com/cann/ops-collections/blob/master/include/detail/open_addressing/open_addressing_impl.h)
+- gitcode.com/cann/ops-collections include/detail/probing_scheme/probing_scheme_impl.inl (2026-04-10; https://gitcode.com/cann/ops-collections/blob/master/include/detail/probing_scheme/probing_scheme_impl.inl)
+- gitcode.com/cann/ops-collections README.md (2026-09-07; https://gitcode.com/cann/ops-collections/blob/master/README.md)
+- gitcode.com/cann/ops-collections eb2fcd7 (2026-06-10; https://gitcode.com/cann/ops-collections/commit/eb2fcd77843fe5ee9a5ffcc68a509eae87597c3b)
+- gitcode.com/cann/ops-collections include/detail/roaring_bitmap/kernels.h (2026-09-07; https://gitcode.com/cann/ops-collections/blob/master/include/detail/roaring_bitmap/kernels.h)
+- gitcode.com/cann/ops-collections docs/RoaringBitmap_design.md:430-445 (2026-09-07; https://gitcode.com/cann/ops-collections/blob/master/docs/RoaringBitmap_design.md)
+
+Distilled from: more-operator-libraries:coll-simt-hash-table-kernel-structure, more-operator-libraries:coll-simt-launch-shape-1024-threads

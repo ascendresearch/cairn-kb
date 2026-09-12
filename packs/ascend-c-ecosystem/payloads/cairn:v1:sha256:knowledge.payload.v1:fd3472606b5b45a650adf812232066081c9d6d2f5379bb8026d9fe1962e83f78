@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+std::vector<T> buf(G + n + G, SENTINEL);
+// run the kernel writing into buf.data() + G
+assert(all_of(buf.begin(), buf.begin() + G, is_sentinel));
+assert(all_of(buf.end() - G, buf.end(), is_sentinel));
+assert(bitwise_equal(buf.data() + G, golden, n));
+```
+
+Evidence:
+- gitcode.com/cann/cann-samples Samples/2_Performance/vf_data_transform_story/README.md@60dc4ad220 (2026-09-08; https://gitcode.com/cann/cann-samples/blob/master/Samples/2_Performance/vf_data_transform_story/README.md)
+
+Distilled from: samples-and-community:cannsamples-guard-region-verification

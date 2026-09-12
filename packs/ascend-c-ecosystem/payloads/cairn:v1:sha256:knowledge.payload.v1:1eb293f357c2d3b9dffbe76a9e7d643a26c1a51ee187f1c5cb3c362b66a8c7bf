@@ -1,0 +1,7 @@
+Why: Without a control, tuning chases noise.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 0cb52650de515c49fd3c09172b8946fc9128171b (2026-09-08; https://gitcode.com/cann/cann-ops-competitions/commit/0cb52650de515c49fd3c09172b8946fc9128171b)
+- gitcode.com/cann/cann-ops-competitions 01_official/operator-challenge/operator-challenge-champ2/submissions/GeluV2/wangcai-jarvis/VALIDATION_REPORT.md (2026-07-29; https://gitcode.com/cann/cann-ops-competitions/blob/master/01_official/operator-challenge/operator-challenge-champ2/submissions/GeluV2/wangcai-jarvis/VALIDATION_REPORT.md)
+
+Distilled from: competitions:comp-950-dma-burst-length-control-group, competitions:comp-fact-custom-activation-wins-depend-on-size-and-dtype

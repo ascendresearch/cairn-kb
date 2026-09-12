@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+PipeBarrier<PIPE_ALL>();
+uint64_t epoch = magicTensor.GetValue(blockIdx * FLAG_CNT) + 1;   // never a constant
+tmp.SetValue(0, epoch);
+// S_MTE3 event, copy tmp to the peer flag slot; the peer waits for flag == epoch
+```
+
+Evidence:
+- sgl-project/sgl-kernel-npu 8d83ca0 (2025-12-31; https://github.com/sgl-project/sgl-kernel-npu/commit/8d83ca0)
+- sgl-project/sgl-kernel-npu da5a4e0 (2025-11-27; https://github.com/sgl-project/sgl-kernel-npu/commit/da5a4e0)
+
+Distilled from: model-adaptation:cross-rank-ready-flag-must-be-monotonic-64bit-epoch

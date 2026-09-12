@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+input_data_ranges per input: '((-1, 1, 0), (0, 10))'  # third value 0 is forced in
+full-range fp16: '((-65504, 65504),)'  -> log-uniform magnitudes 1e-5..1e4, plus +/-max and 0 injected
+```
+
+Why: Linear sampling spends almost every sample on the largest decade of magnitudes.
+
+Evidence:
+- gitcode.com/cann/ops-test-kit ttk/utilities/data.py:L27-28 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/utilities/data.py)
+- gitcode.com/cann/ops-test-kit ttk/utilities/data.py:L90-164 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/utilities/data.py)
+- gitcode.com/cann/ops-test-kit ttk/utilities/data.py:L252-276 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/ttk/utilities/data.py)
+- gitcode.com/cann/ops-test-kit 0719e69cff6ef4774b8dde9fc995543d2c582f50 (2026-09-01; https://gitcode.com/cann/ops-test-kit/commit/0719e69cff6ef4774b8dde9fc995543d2c582f50)
+- gitcode.com/cann/ops-test-kit 20535549b47d46de7588ed16d36733d85e157f8d (2026-08-27; https://gitcode.com/cann/ops-test-kit/commit/20535549b47d46de7588ed16d36733d85e157f8d)
+- gitcode.com/cann/ops-test-kit docs/Test_Case_Generation.md:L51 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/docs/Test_Case_Generation.md)
+- gitcode.com/cann/ops-test-kit CLAUDE.md:L28 (2026-09-11; https://gitcode.com/cann/ops-test-kit/blob/master/CLAUDE.md)
+
+Distilled from: tools-and-tests:tt-ttk-input-generation-boundary-mixing

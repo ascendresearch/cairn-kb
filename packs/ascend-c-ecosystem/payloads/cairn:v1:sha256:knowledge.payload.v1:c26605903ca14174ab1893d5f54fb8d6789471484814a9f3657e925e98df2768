@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+size_t ws;
+if (socIsAscend950) {
+    constexpr int64_t s1Base = 4, s2Base = 128;
+    ws = coreNum * s1Base * AlignUp(s2Size, s2Base) * sizeof(float);   // arch35 score workspace
+} else {
+    ws = LegacyWorkspace(...);
+}
+// kernel: if ASCEND_IS_AIV { scoreWs = wsBase + aivIdx * perCoreScoreBytes; }
+```
+
+Why: The workspace formula is part of the kernel's contract; the fault stays hidden until a size large enough to cross the real allocation.
+
+Evidence:
+- vllm-project/vllm-ascend issue #10204 (2026-06-08; https://github.com/vllm-project/vllm-ascend/issues/10204)
+- vllm-project/vllm-ascend 849a92e60 (2026-06-13; https://github.com/vllm-project/vllm-ascend/commit/849a92e60)
+- vllm-project/vllm-ascend PR #10041 (2026-06-13; https://github.com/vllm-project/vllm-ascend/pull/10041)
+
+Distilled from: model-adaptation:arch-specific-workspace-size-mismatch-mte-out-of-range-long-seq-950

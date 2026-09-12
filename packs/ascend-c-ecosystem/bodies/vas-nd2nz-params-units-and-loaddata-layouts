@@ -1,0 +1,7 @@
+Why: Mixing element counts and C0-block strides scrambles the NZ matrix without any error.
+
+Evidence:
+- gitcode.com/cann/catlass .agents/skills/catlass-tile-level-ut/SKILL.md (2026-07-28; https://gitcode.com/cann/catlass/blob/59754de8679d5562a9645ff779811cd96af33cc7/.agents/skills/catlass-tile-level-ut/SKILL.md)
+- gitcode.com/cann/catlass 9ccd2c0652e35c8fe07556c1a3fc326fb52ea689 (2026-07-28; https://gitcode.com/cann/catlass/commit/9ccd2c0652e35c8fe07556c1a3fc326fb52ea689)
+
+Distilled from: vendor-agent-skills:vas-nd2nz-params-units-and-loaddata-layouts

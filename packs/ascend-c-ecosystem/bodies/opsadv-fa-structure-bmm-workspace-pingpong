@@ -1,0 +1,23 @@
+Pattern:
+
+```cpp
+for (i = 0; i < loopCount; ++i) {
+  if ASCEND_IS_AIC  mm(chunk i) -> ws[i % 2];
+  SyncAll<false>();                        // stage barrier, all cores
+  if ASCEND_IS_AIV  post(chunk i - 1) from ws[(i - 1) % 2];
+  if ASCEND_IS_AIV { pipe->Reset(); SyncAll<true>(); }   // workspace barrier
+}
+SyncAll<false>(); post(last chunk);
+```
+
+Why: Ping-pong workspace lets the cube compute the next chunk while the vector processes the previous one.
+
+Evidence:
+- gitee.com/ascend/cann-ops-adv src/transformer/flash_attention_score/flash_attention_score.cpp@5f944522de (2024-09-18; https://gitee.com/ascend/cann-ops-adv/blob/master/src/transformer/flash_attention_score/flash_attention_score.cpp)
+- gitee.com/ascend/cann-ops-adv src/transformer/flash_attention_score/flash_attention_score_s1s2_bn2gs1.h@ca08050f77 (2024-10-08; https://gitee.com/ascend/cann-ops-adv/blob/master/src/transformer/flash_attention_score/flash_attention_score_s1s2_bn2gs1.h)
+- gitcode.com/cann/ops-transformer gmm/grouped_matmul_swiglu_quant/op_kernel/grouped_matmul_swiglu_quant_split_ws.h (2026-09-11; https://gitcode.com/cann/ops-transformer/blob/master/gmm/grouped_matmul_swiglu_quant/op_kernel/grouped_matmul_swiglu_quant_split_ws.h)
+- gitcode.com/cann/ops-transformer gmm/grouped_matmul_swiglu_quant/op_kernel/grouped_matmul_swiglu_pipeline.h (2026-09-11; https://gitcode.com/cann/ops-transformer/blob/master/gmm/grouped_matmul_swiglu_quant/op_kernel/grouped_matmul_swiglu_pipeline.h)
+- gitcode.com/cann/ops-transformer gmm/grouped_matmul_swiglu_quant/op_kernel/grouped_matmul_swiglu_quant_utils_kernel.h (2026-09-11; https://gitcode.com/cann/ops-transformer/blob/master/gmm/grouped_matmul_swiglu_quant/op_kernel/grouped_matmul_swiglu_quant_utils_kernel.h)
+- gitcode.com/cann/ops-transformer ffdd25724239173bbd762130d3272105c4cc8324 (2026-08-18; https://gitcode.com/cann/ops-transformer/commit/ffdd25724239173bbd762130d3272105c4cc8324)
+
+Distilled from: samples-and-community:opsadv-fa-structure-bmm-workspace-pingpong, ops-transformer:ot-moe-gmm-swiglu-quant-workspace-pipeline

@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+aclblasDestroy(handle);          // synchronises and frees on the handle's stream
+aclrtDestroyStream(stream);      // only after the library is done with it
+aclrtResetDevice(dev); aclFinalize();
+```
+
+Evidence:
+- gitcode.com/cann/ops-blas 1386187 (2026-06-22; https://gitcode.com/cann/ops-blas/commit/1386187b9d8f5b7043752b676a2be84d7e2f8501)
+- gitcode.com/cann/ops-blas 6ff6888 (2026-07-09; https://gitcode.com/cann/ops-blas/commit/6ff6888b0300f60553150fa3b8878f9bc179dbb9)
+
+Distilled from: more-operator-libraries:blas-destroy-handle-before-stream

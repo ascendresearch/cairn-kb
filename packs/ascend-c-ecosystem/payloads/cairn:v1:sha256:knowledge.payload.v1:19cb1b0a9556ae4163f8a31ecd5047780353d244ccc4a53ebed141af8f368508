@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+AscendC::SetMaskCount(); /* ... counter-mode work ... */
+AscendC::Exp(z, x, n);           // Level-2, 950 leaves mode = Counter
+AscendC::SetMaskNorm();          // required before Normal-mode Level-0
+AscendC::Muls(z, z, s, mask, reps, {1, 1, 8, 8});
+```
+
+Why: The dav-3510 AIV is register-based and Level-2 calls go through VF code, so they never drive the legacy mask registers they used to reset.
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/memory_vector_compute/SIMD_compute/mask.md:27-36 (2026-08-25; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/memory_vector_compute/SIMD_compute/mask.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/cross_gen_migration_guide/instructions_for_new_features/3510_new_features.md:248-262 (2026-09-02; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/cross_gen_migration_guide/instructions_for_new_features/3510_new_features.md)
+
+Distilled from: api-and-templates:vec-3510-mask-emulated-mode-leak

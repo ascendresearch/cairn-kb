@@ -1,0 +1,6 @@
+Why: The strings are machine-matchable and name the class of bug (sync, out of bounds, address, environment).
+
+Evidence:
+- gitcode.com/cann/docs docs/zh/troubleshooting/use_msaicerr_ai_core_err.md:24-37 @3eee588 (2026-08-28; https://gitcode.com/cann/docs/blob/master/docs/zh/troubleshooting/use_msaicerr_ai_core_err.md#L24)
+
+Distilled from: tools-and-tests:tt-docs-msaicerr-verdict-strings

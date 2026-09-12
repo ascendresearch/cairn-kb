@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+__simt_callee__ __aicore__ inline float AtanhFloat(float v) {
+  if (v > -0.125f && v < 0.125f) {
+    float s = v * v;   // x + x^3/3 + x^5/5 + x^7/7
+    return v + v * s * (1.0f/3.0f + s * (1.0f/5.0f + s * (1.0f/7.0f)));
+  }
+  return atanhf(v);
+}
+```
+
+Why: atanh(x) = 0.5*log((1+x)/(1-x)) forms 1+x, which discards the low bits of a small x; the short series is exact to fp32 there.
+
+Evidence:
+- cann/ops-math ec00f4d7084b5f5bde2e7e8b23ee86f58b38e196 (2026-08-17; https://gitcode.com/cann/ops-math/commit/ec00f4d7084b5f5bde2e7e8b23ee86f58b38e196)
+- gitcode.com/cann/ops-math d383b613ac (2026-05-25; https://gitcode.com/cann/ops-math/commit/d383b613ac)
+- gitcode.com/cann/ops-math ec00f4d708 (2026-08-17; https://gitcode.com/cann/ops-math/commit/ec00f4d708)
+
+Distilled from: ops-math-cv:atanh-near-zero-series, cannbot:cannbot-simt-libm-near-zero

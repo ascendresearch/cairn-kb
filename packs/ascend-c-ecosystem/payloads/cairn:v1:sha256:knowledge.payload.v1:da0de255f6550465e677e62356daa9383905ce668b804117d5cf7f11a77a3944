@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+TQue<TPosition::VECIN, 1> inQ; TQue<TPosition::VECOUT, 1> outQ;
+pipe.InitBuffer(inQ, 2, tileBytes); pipe.InitBuffer(outQ, 2, tileBytes);   // two buffers each
+for (i = 0; i < n; ++i) { CopyIn(i); Compute(i); CopyOut(i); }             // TQue: overlap from the queue
+// TBuf + SetFlag/WaitFlag: issue CopyIn(i+1) before Compute(i) yourself, one event ID
+// per ping/pong buffer, and wait MTE3_MTE2 before a buffer is refilled
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-performance-best-practices/references/elementwise/double_buffer_design.md@cd0d092b (2026-07-27; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-performance-best-practices/references/elementwise/double_buffer_design.md)
+- gitcode.com/cann/cannbot-skills ops/ops-simulator/references/performance-issues-aiv.md@e3a2ee6d (2026-08-14; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ops-simulator/references/performance-issues-aiv.md)
+
+Distilled from: cannbot-skills:cbs-perf-double-buffer-loop-shape-contradiction

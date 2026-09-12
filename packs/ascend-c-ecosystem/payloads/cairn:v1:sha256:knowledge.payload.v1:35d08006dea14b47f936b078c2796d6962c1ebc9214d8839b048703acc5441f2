@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+for (k...) {
+    l0c.Wait<HardEvent::FIX_M>();   // previous Fixpipe finished reading L0C
+    Mmad(l0c, l0a, l0b, params);
+    ...
+}
+Fixpipe(gm, l0c, fp);
+l0c.Set<HardEvent::FIX_M>();
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer 2734ccc54b (2026-06-16; https://gitcode.com/cann/ops-transformer/commit/2734ccc54b808103c2988a57d2ebdb653a16db16)
+- gitcode.com/cann/ops-transformer 960f58bc0c (2026-07-14; https://gitcode.com/cann/ops-transformer/commit/960f58bc0c4b0454077d725f2f29b0d134e2d4f6)
+
+Distilled from: ops-transformer:ot-attn-case-l0c-reuse-needs-fix-m

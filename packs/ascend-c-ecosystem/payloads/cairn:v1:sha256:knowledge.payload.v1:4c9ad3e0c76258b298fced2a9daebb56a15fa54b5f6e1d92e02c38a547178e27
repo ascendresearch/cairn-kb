@@ -1,0 +1,12 @@
+Pattern:
+
+```cpp
+static constexpr float SOFTMAX_MIN_NUM = -std::numeric_limits<float>::infinity();
+float minValue = SOFTMAX_MIN_NUM;    // was -2e38
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer 25b1c7c6e7 (2026-08-26; https://gitcode.com/cann/ops-transformer/commit/25b1c7c6e72588b803c38d1c7b8f45beb8838b5f)
+- gitcode.com/cann/ops-transformer aa7cf7743d (2026-08-07; https://gitcode.com/cann/ops-transformer/commit/aa7cf7743dbe3a47b0ef576bec6240300bbba1e2)
+
+Distilled from: ops-transformer:ot-attn-case-softmax-min-value-finite-nan

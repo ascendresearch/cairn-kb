@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+float run = 0.0f; int32_t cur = lane0;
+for (...) { if (lane != cur) { acc.SetValue(cur, run); cur = lane; run = 0.0f; } run += v; }
+acc.SetValue(cur, run);   // then order it before the consumer
+```
+
+Why: A scatter-add with duplicate keys turns into repeated scalar RMW on one UB address.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills plugins-community/ascendc-port-orchestrator/kb/target/ascendc/patterns/domains/determinism.md@662d5364 (2026-08-05; https://gitcode.com/cann/cannbot-skills/blob/master/plugins-community/ascendc-port-orchestrator/kb/target/ascendc/patterns/domains/determinism.md)
+
+Distilled from: cannbot-skills:cbs-scalar-read-modify-write-same-ub-lane-nondeterministic

@@ -1,0 +1,7 @@
+Why: Leaving fill work where the empty item happened to fall serialises it on one core.
+
+Evidence:
+- gitcode.com/cann/ops-transformer !10007 (2026-08-13; https://gitcode.com/cann/ops-transformer/merge_requests/10007)
+- gitcode.com/cann/ops-transformer !7111 (2026-06-18; https://gitcode.com/cann/ops-transformer/merge_requests/7111)
+
+Distilled from: discussions-ops-transformer:dot-zero-fill-empty-work-globally

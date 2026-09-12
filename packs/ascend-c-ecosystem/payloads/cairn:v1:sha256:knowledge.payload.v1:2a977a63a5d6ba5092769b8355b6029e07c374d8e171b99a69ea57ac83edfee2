@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+SetFlag<HardEvent::V_MTE2>(EVENT_ID1);
+/* ... */
+WaitFlag<HardEvent::V_MTE2>(EVENT_ID1);   // identical <event>(id)
+// never: SetFlag<E>(0); SetFlag<E>(0);   -> undefined; a later PipeBarrier<PIPE_ALL> hangs
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/SetFlag_WaitFlag_ISASI.md:43-44 (2026-09-08; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/SetFlag_WaitFlag_ISASI.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/SetFlag_WaitFlag_ISASI.md:73-109 (2026-09-08; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/SetFlag_WaitFlag_ISASI.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/SetFlag_WaitFlag_ISASI.md (2026-09-08; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/SetFlag_WaitFlag_ISASI.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/advanced_programming/hardware_implementation/architecture_spec/npu_arch_3510.md (2026-09-02; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/advanced_programming/hardware_implementation/architecture_spec/npu_arch_3510.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-api-best-practices/references/api-pipeline.md@aa55f948 (2026-08-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-api-best-practices/references/api-pipeline.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-mc2-best-practice/references/foundations/apace/troubleshooting/failure-navigation.md@aa55f948 (2026-08-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-mc2-best-practice/references/foundations/apace/troubleshooting/failure-navigation.md)
+- gitcode.com/cann/catlass a5069c1891dbc931f3641c3cde2bd64b338c64d4 (2026-05-19; https://gitcode.com/cann/catlass/commit/a5069c1891dbc931f3641c3cde2bd64b338c64d4)
+
+Distilled from: api-and-templates:catlass-case-missing-fixm-wait-hang, api-and-templates:sync-setflag-waitflag-pairing-hang, cannbot-skills:cbs-950-set-set-same-event-across-iterations-507014

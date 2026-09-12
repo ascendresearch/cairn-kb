@@ -1,0 +1,27 @@
+Pattern:
+
+```cpp
+template <typename T>
+__simt_vf__ __aicore__ LAUNCH_BOUND(1024) inline void FloorModInt_1(
+    __ubuf__ T* dst, __ubuf__ T* a, __ubuf__ T* b, int count) {
+  for (uint32_t i = threadIdx.x; i < count; i += blockDim.x) {
+    T r = a[i] % b[i];
+    dst[i] = (((r < 0) != (b[i] < 0)) && r != 0) ? r + b[i] : r;
+  }
+}
+// inside the ElemwiseBinaryOP node constructor:
+asc_vf_call<FloorModInt_1<T>>(dim3(1024), dstAddr, aAddr, bAddr, count);
+```
+
+Why: SIMD must express per-lane branches with masks and selects; SIMT threads branch directly and have a scalar ALU with integer modulo, while MTE staging keeps GM access in bulk bursts.
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/advanced_programming/advanced_ai_core_programming_model/simd_simt_hybrid_programming/overview.md (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/advanced_programming/advanced_ai_core_programming_model/simd_simt_hybrid_programming/overview.md)
+- gitcode.com/cann/asc-devkit docs/zh/asc_how_to_choose_api.md (2026-08-28; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/asc_how_to_choose_api.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/operator_practice/simd_simt_hybrid_optimization/compute_optimization/simt_branch_judgment.md (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/operator_practice/simd_simt_hybrid_optimization/compute_optimization/simt_branch_judgment.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/operator_practice/simd_simt_hybrid_optimization/memory_access/ub_memory_access.md (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/operator_practice/simd_simt_hybrid_optimization/memory_access/ub_memory_access.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/operator_practice/simd_simt_hybrid_optimization/instruction_optimization/fast_integer_division.md (2026-09-04; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/operator_practice/simd_simt_hybrid_optimization/instruction_optimization/fast_integer_division.md)
+- cann/ops-math math/floor_mod/op_kernel/arch35/floor_mod_dag.h (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/math/floor_mod/op_kernel/arch35/floor_mod_dag.h)
+- cann/ops-math math/sin/op_kernel/arch35/sin_dag.h (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/math/sin/op_kernel/arch35/sin_dag.h)
+
+Distilled from: api-and-templates:apitpl-arch35-hybrid-simd-simt-route-choice, ops-math-cv:simt-in-dag-node-for-int-and-libm

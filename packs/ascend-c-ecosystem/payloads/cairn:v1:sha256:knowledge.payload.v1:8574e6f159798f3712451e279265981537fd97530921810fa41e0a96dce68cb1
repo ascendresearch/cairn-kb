@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+Duplicate<int32_t>(statusTensor, 0, n);        // V pipe
+SyncFunc<AscendC::HardEvent::V_S>();           // added
+v = statusTensor.GetValue(i);                  // S pipe
+DataCopy(counterGm, ubCnt, n);                 // MTE3 writes GM
+SyncFunc<AscendC::HardEvent::MTE3_MTE2>();     // added
+DataCopy(ubTmp, counterGm, n);                 // MTE2 reads the same GM
+```
+
+Why: Each pipe executes asynchronously and in order only with itself.
+
+Evidence:
+- gitcode.com/cann/ops-transformer 15b549d7f2dc (2026-03-28; https://gitcode.com/cann/ops-transformer/commit/15b549d7f2dc0972c28313172bcab1ec9e0ca854)
+- gitcode.com/cann/ops-transformer b6ea8122a9d5 (2026-07-21; https://gitcode.com/cann/ops-transformer/commit/b6ea8122a9d59e541a0ec48c77fcdb86c9a24682)
+
+Distilled from: ops-transformer:ot-mc2-missing-v-s-and-mte3-mte2-events

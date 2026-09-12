@@ -1,0 +1,33 @@
+Pattern:
+
+```cpp
+x = np.concatenate([uniform(-R, R, n), [0.0, -0.0, 1e-30, -1e-30, np.inf, -np.inf, np.nan],
+                    branch_thresholds +/- ulp, poles +/- k*ulp, overflow_bound +/- ulp])
+ref = f(x.astype(np.float64))
+ulp_err = abs(npu - ref) / np.spacing(ref.astype(np.float32))
+assert np.nanmax(ulp_err) <= budget and nan_positions_match(npu, ref)
+```
+
+Why: Uniform random inputs rarely hit the narrow bands where approximations break, and an fp32 golden cannot measure sub-ULP errors.
+
+Evidence:
+- cann/ops-math 3ac99bf1747fb7eac337f054af37d3c1bd840f96 (2026-09-10; https://gitcode.com/cann/ops-math/commit/3ac99bf1747fb7eac337f054af37d3c1bd840f96)
+- cann/ops-math ba6eeab6668cd9fd2085e8c6e67f2dc75960c100 (2026-07-09; https://gitcode.com/cann/ops-math/commit/ba6eeab6668cd9fd2085e8c6e67f2dc75960c100)
+- cann/ops-math fb7fd5371e5036478acda056b1946677c7863701 (2026-08-28; https://gitcode.com/cann/ops-math/commit/fb7fd5371e5036478acda056b1946677c7863701)
+- cann/ops-math c1c686c02c6699defc7a96da2d01cf94016e0d65 (2026-08-25; https://gitcode.com/cann/ops-math/commit/c1c686c02c6699defc7a96da2d01cf94016e0d65)
+- gitcode.com/cann/ops-nn 52d86f03c4 (2026-07-14; https://gitcode.com/cann/ops-nn/commit/52d86f03c4)
+- gitcode.com/cann/ops-nn 260136131a (2026-08-12; https://gitcode.com/cann/ops-nn/commit/260136131a)
+- gitcode.com/cann/ops-math 3ac99bf174 (2026-09-10; https://gitcode.com/cann/ops-math/commit/3ac99bf174)
+- gitcode.com/cann/ops-math fb7fd5371e (2026-08-28; https://gitcode.com/cann/ops-math/commit/fb7fd5371e)
+- gitcode.com/cann/ops-nn bc34c69b31 (2026-06-26; https://gitcode.com/cann/ops-nn/commit/bc34c69b31)
+- gitcode.com/cann/ops-math b2f2b1aeb (2026-05-16; https://gitcode.com/cann/ops-math/commit/b2f2b1aeb)
+- gitcode.com/cann/ops-nn f3d343deb (2026-05-19; https://gitcode.com/cann/ops-nn/commit/f3d343deb)
+- gitcode.com/cann/ops-math ba6eeab66 (2026-07-09; https://gitcode.com/cann/ops-math/commit/ba6eeab66)
+- gitcode.com/cann/ops-nn fe05fcb68 (2026-08-06; https://gitcode.com/cann/ops-nn/commit/fe05fcb68)
+- gitcode.com/cann/ops-multimodal-fusion docs/zh/operators/addmv.md (2026-07-25; https://gitcode.com/cann/ops-multimodal-fusion/blob/master/docs/zh/operators/addmv.md)
+- gitcode.com/cann/ops-multimodal-fusion 1d47597 (2026-07-25; https://gitcode.com/cann/ops-multimodal-fusion/commit/1d47597ca10499eb621fe8ea33ce05a8873926a5)
+- gitcode.com/cann/ops-transformer attention/chunk_gated_delta_rule/tests/pytest/chunk_gated_delta_rule_main.py (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/attention/chunk_gated_delta_rule/tests/pytest/chunk_gated_delta_rule_main.py)
+- gitcode.com/cann/ops-transformer 1524a9ac04a2a2cf66a1e73e153d251e05ce25a8 (2026-08-12; https://gitcode.com/cann/ops-transformer/commit/1524a9ac04a2a2cf66a1e73e153d251e05ce25a8)
+- gitcode.com/cann/ops-transformer a2ee2d92804d6d04fcc64e748628000539ab1464 (2026-08-18; https://gitcode.com/cann/ops-transformer/commit/a2ee2d92804d6d04fcc64e748628000539ab1464)
+
+Distilled from: ops-math-cv:three-way-cross-check-finds-kernel-bugs, cannbot:cannbot-defects-found-by-stronger-oracles, cannbot:cannbot-intro-pr-test-claims-vs-later-detection, more-operator-libraries:mmf-judge-fp32-accumulating-kernels-against-fp64, ops-transformer:ot-misc-skill-precision-compare-relative-to-high-precision-golden

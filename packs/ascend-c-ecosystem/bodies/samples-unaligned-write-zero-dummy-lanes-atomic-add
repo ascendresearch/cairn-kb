@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+AscendC::Fill<half>(dstGlobal, blockLength, 0);
+AscendC::SyncAll(syncGlobal, syncLocal, USE_CORE_NUM);   // all zero-fills done
+...
+uint64_t mask0 = (1ul << 16) - (1ul << BLOCK_ELEMENT_NUM);  // dummy lanes only
+uint64_t mask[2] = {mask0, 0};
+AscendC::Duplicate<half>(inLocal[i*BLOCKLEN_CEIL], static_cast<half>(0), mask, 1, 1, 1);
+AscendC::Abs(outLocal, inLocal, BLOCKLEN_CEIL*BLOCK_GROUP_NUM);
+AscendC::SetAtomicAdd<half>();
+AscendC::DataCopy<half>(dstGlobal[i*BLOCK_ELEMENT_NUM], outLocal[i*BLOCKLEN_CEIL], BLOCKLEN_CEIL);
+AscendC::SetAtomicNone();
+```
+
+Evidence:
+- gitee.com/ascend/samples operator/ascendc/0_introduction/16_unaligned_abs_kernellaunch/AbsDuplicateKernelInvocation/abs_duplicate.cpp@adb50a46f3 (2025-11-13; https://gitee.com/ascend/samples/blob/master/operator/ascendc/0_introduction/16_unaligned_abs_kernellaunch/AbsDuplicateKernelInvocation/abs_duplicate.cpp)
+- gitee.com/ascend/samples operator/ascendc/0_introduction/17_unaligned_reducemin_kernellaunch/ReduceMinKernelInvocation/reduce_min.cpp@adb50a46f3 (2025-11-13; https://gitee.com/ascend/samples/blob/master/operator/ascendc/0_introduction/17_unaligned_reducemin_kernellaunch/ReduceMinKernelInvocation/reduce_min.cpp)
+
+Distilled from: samples-and-community:samples-unaligned-write-zero-dummy-lanes-atomic-add

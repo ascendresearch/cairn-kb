@@ -1,0 +1,11 @@
+Pattern:
+
+```cpp
+constexpr int64_t ALIGN_ELEMS = 512 / sizeof(T);
+int64_t perCore = CeilAlign(CeilDiv(total, coreNum), ALIGN_ELEMS);   // 512-byte bursts per core
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn 8e15f38a3c56504c822b87f8d78dce8013b38950 (2026-07-29; https://gitcode.com/cann/ops-nn/commit/8e15f38a3c56504c822b87f8d78dce8013b38950)
+
+Distilled from: ops-nn:nn-perf-mte2-bound-elementwise-know-when-to-stop

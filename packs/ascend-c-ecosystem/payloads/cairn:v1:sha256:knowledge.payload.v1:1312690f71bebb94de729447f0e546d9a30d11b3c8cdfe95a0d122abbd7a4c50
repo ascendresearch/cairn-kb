@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+uint64_t loops = CeilDiv(n, f);
+uint64_t tail  = n - f * (loops - 1);   // in (0, f] when n > 0
+for (uint64_t i = 0; i < loops; ++i) Process(i * f, i == loops - 1 ? tail : f);
+```
+
+Why: Modulo returns the remainder, not the size of the last iteration; the two differ exactly when the division is exact.
+
+Evidence:
+- github.com/sgl-project/sgl-kernel-npu PR #29 review comment on csrc/assign_cache_op/op_kernel/assign_cache_op.cpp (2025-08-21; https://github.com/sgl-project/sgl-kernel-npu/pull/29#discussion_r2290449518)
+- github.com/sgl-project/sgl-kernel-npu csrc/assign_cache_op/op_kernel/assign_cache_op.cpp (https://github.com/sgl-project/sgl-kernel-npu/blob/HEAD/csrc/assign_cache_op/op_kernel/assign_cache_op.cpp)
+- gitcode.com/cann/ops-nn issue #2153 (2026-04-17; https://gitcode.com/cann/ops-nn/issues/2153)
+- gitcode.com/cann/ops-nn 59f28a6edfd5 (2026-04-20; https://gitcode.com/cann/ops-nn/commit/59f28a6edfd5102c27a28f0873de6debbcc0e1b9)
+- gitcode.com/cann/ops-nn issue #4518 (2026-08-03; https://gitcode.com/cann/ops-nn/issues/4518)
+- gitcode.com/cann/ops-nn 8b0b3bf4c481 (2026-09-01; https://gitcode.com/cann/ops-nn/commit/8b0b3bf4c481a88cdfc9d3b277b331a351eb9cf5)
+- gitcode.com/cann/ops-nn issue #1420 (2026-03-11; https://gitcode.com/cann/ops-nn/issues/1420)
+- gitcode.com/cann/ops-nn d97de0912dd3 (2026-03-25; https://gitcode.com/cann/ops-nn/commit/d97de0912dd320e4b3e8a0df3c6579a34af1784d)
+
+Distilled from: discussions-model-and-community:tail-by-modulo-is-zero-on-exact-multiple-drops-last-chunk, discussions-ops-nn:nnd-tail-remainder-zero-when-divisible

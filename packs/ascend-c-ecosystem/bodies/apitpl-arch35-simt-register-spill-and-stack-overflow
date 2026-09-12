@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+__global__ __launch_bounds__(512) void k(float* in, float* s, float* c, uint64_t n) { ... }
+// check: bisheng k.asc --npu-arch=dav-3510 --enable-simt --cce-res-usage   -> Stack size must be 0
+// acl.json: {"StackSize": {"simt_stack_size": 2048, "simt_divergence_stack_size": 1024}}
+```
+
+Why: Registers per thread are 128 KB divided by the declared maximum threads; everything beyond goes to a GM-backed stack or, in a VF, through UB with barriers.
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/guide/operator_practice/simt_operator_optimization/execution_config/thread_count_register_overflow.md (2026-08-18; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/operator_practice/simt_operator_optimization/execution_config/thread_count_register_overflow.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/programming_guide/programming_model/ai_core_simt_programming/memory_hierarchy.md (2026-08-27; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/programming_guide/programming_model/ai_core_simt_programming/memory_hierarchy.md)
+- gitcode.com/cann/asc-devkit examples/03_simt_api/05_troubleshooting/stack_overflow/README.md (2026-09-11; https://gitcode.com/cann/asc-devkit/blob/master/examples/03_simt_api/05_troubleshooting/stack_overflow/README.md)
+- gitcode.com/cann/asc-devkit 2e2f957b563e29069791887a88dc378ea1302fe5 (2026-08-18; https://gitcode.com/cann/asc-devkit/commit/2e2f957b563e29069791887a88dc378ea1302fe5)
+- gitcode.com/cann/asc-devkit examples/03_simt_api/03_best_practices/00_memory_optimizations/matrix_transpose_practice/README.md (2026-09-11; https://gitcode.com/cann/asc-devkit/blob/master/examples/03_simt_api/03_best_practices/00_memory_optimizations/matrix_transpose_practice/README.md)
+
+Distilled from: api-and-templates:apitpl-arch35-simt-register-spill-and-stack-overflow, api-and-templates:devkit-commits-vreg-spill-mem-bar

@@ -1,0 +1,25 @@
+Pattern:
+
+```cpp
+if (matB->ld > INT32_MAX || matC->ld > INT32_MAX) return NOT_SUPPORTED;
+int64_t elems = (int64_t)m * n;                        // not int m*n
+int32_t len = rowEnd - rowStart; if (len < 0) continue; // before any uint32 cast
+const size_t inputSize = static_cast<size_t>(n) * batches * sizeof(float) * 2;
+```
+
+Why: Public descriptors are 64-bit while kernel tiling fields are often 32-bit to save scalar registers; every narrowing is a place where validation must happen.
+
+Evidence:
+- gitcode.com/cann/ops-sparse d86aa93 (2026-09-09; https://gitcode.com/cann/ops-sparse/commit/d86aa93)
+- gitcode.com/cann/ops-solver 5188c59 (2026-09-11; https://gitcode.com/cann/ops-solver/commit/5188c59)
+- gitcode.com/cann/ops-sparse sparse/spmv/arch22/kernels/spmv_kernel.h:112-125 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/spmv/arch22/kernels/spmv_kernel.h)
+- gitcode.com/cann/ops-sparse 642ffa6 (2026-07-01; https://gitcode.com/cann/ops-sparse/commit/642ffa6)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-12-aclsparseSpMM-A2A3/2501_91839129/docs/design.md (2026-09-02; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-12-aclsparseSpMM-A2A3/2501_91839129/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 21409b7 (2026-09-02; https://gitcode.com/cann/cann-ops-competitions/commit/21409b7)
+- gitcode.com/cann/ops-fft 3cf374e (2026-08-17; https://gitcode.com/cann/ops-fft/commit/3cf374e)
+- gitcode.com/cann/ops-fft 0831d9d (2026-08-25; https://gitcode.com/cann/ops-fft/commit/0831d9d)
+- gitcode.com/cann/ops-fft 00ed45e (2026-09-10; https://gitcode.com/cann/ops-fft/commit/00ed45e)
+- gitcode.com/cann/ops-fft ef11ae5 (2026-09-10; https://gitcode.com/cann/ops-fft/commit/ef11ae5)
+- gitcode.com/cann/ops-fft src/rfft1_d/rfft1_d_size_utils.h (2026-09-10; https://gitcode.com/cann/ops-fft/blob/master/src/rfft1_d/rfft1_d_size_utils.h)
+
+Distilled from: more-operator-libraries:sparse-host-integer-narrowing-at-the-tiling-boundary, competitions:comp-case-silent-32bit-narrowing-of-sizes, more-operator-libraries:fft-host-size-uint32-overflow-recurring

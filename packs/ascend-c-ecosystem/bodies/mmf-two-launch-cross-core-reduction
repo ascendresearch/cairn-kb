@@ -1,0 +1,23 @@
+Pattern:
+
+```cpp
+analysis_serial_kernel<<<1, ...>>>(...);      // format conversion, levels, histogram, scan
+analysis_parallel_kernel<<<nb, ...>>>(...);   // scatter rows into levels
+analysis_final_kernel<<<1, ...>>>(...);       // finalize levelPtr, numLevels
+```
+
+Evidence:
+- gitcode.com/cann/ops-multimodal-fusion applications/llm/c2_lars/arch35/c2_lars.asc:20-50 (2026-07-30; https://gitcode.com/cann/ops-multimodal-fusion/blob/master/applications/llm/c2_lars/arch35/c2_lars.asc)
+- gitcode.com/cann/ops-multimodal-fusion applications/llm/c2_lars/arch35/c2_lars.asc:418-445 (2026-07-30; https://gitcode.com/cann/ops-multimodal-fusion/blob/master/applications/llm/c2_lars/arch35/c2_lars.asc)
+- gitcode.com/cann/ops-multimodal-fusion 4b9bff2 (2026-07-30; https://gitcode.com/cann/ops-multimodal-fusion/commit/4b9bff297311e4902baf5c2adfb071a47d07d2e7)
+- gitcode.com/cann/ops-sparse sparse/spsv/arch35/spsv_kernel.cpp:982-990 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/spsv/arch35/spsv_kernel.cpp)
+- gitcode.com/cann/ops-sparse sparse/spsv/arch35/spsv_kernel.cpp:1330-1384 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/spsv/arch35/spsv_kernel.cpp)
+- gitcode.com/cann/ops-sparse sparse/spsv/arch35/spsv_host.cpp:474-490 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/spsv/arch35/spsv_host.cpp)
+- gitcode.com/cann/ops-gnn csrc/npu/scatter/op_kernel/arch35/scatter.cpp:100-150 (2026-09-11; https://gitcode.com/cann/ops-gnn/blob/master/csrc/npu/scatter/op_kernel/arch35/scatter.cpp)
+- gitcode.com/cann/ops-blas blas/nrm2/arch35/snrm2_kernel.cpp:420-435 (2026-06-25; https://gitcode.com/cann/ops-blas/blob/master/blas/nrm2/arch35/snrm2_kernel.cpp)
+- gitcode.com/cann/ops-blas blas/asum/arch35/sasum_kernel.cpp:370-385 (2026-06-25; https://gitcode.com/cann/ops-blas/blob/master/blas/asum/arch35/sasum_kernel.cpp)
+- gitcode.com/cann/ops-blas blas/nrm2/arch35/snrm2_ex_kernel.cpp:540-545 (2026-07-03; https://gitcode.com/cann/ops-blas/blob/master/blas/nrm2/arch35/snrm2_ex_kernel.cpp)
+- gitcode.com/cann/ops-blas blas/dot/arch35/sdot_kernel.cpp:219-232 (2026-06-23; https://gitcode.com/cann/ops-blas/blob/master/blas/dot/arch35/sdot_kernel.cpp)
+- gitcode.com/cann/ops-blas fdafab7 (2026-07-03; https://gitcode.com/cann/ops-blas/commit/fdafab720c2d29e5efa5c3514f5f48107b5ec95c)
+
+Distilled from: more-operator-libraries:blas-cross-core-reduction-second-launch-as-barrier, more-operator-libraries:mmf-two-launch-cross-core-reduction, more-operator-libraries:sparse-serial-phase-as-its-own-single-block-launch

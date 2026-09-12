@@ -1,0 +1,25 @@
+Pattern:
+
+```cpp
+evt = GetTPipePtr()->AllocEventID<HardEvent::V_MTE2>();
+SetFlag<HardEvent::V_MTE2>(evt);                 // prime: first Wait passes
+for (...) {
+    WaitFlag<HardEvent::V_MTE2>(evt);
+    CopyIn(); Compute();
+    SetFlag<HardEvent::V_MTE2>(evt);             // also on every early-return path
+}
+WaitFlag<HardEvent::V_MTE2>(evt);                // drain before release
+GetTPipePtr()->ReleaseEventID<HardEvent::V_MTE2>(evt);
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer 6e17c10c51 (2026-09-10; https://gitcode.com/cann/ops-transformer/commit/6e17c10c5134381af910f3b1ea8812edb148c3eb)
+- gitcode.com/cann/ops-transformer 33f761932c (2026-08-19; https://gitcode.com/cann/ops-transformer/commit/33f761932cc2ded57ea27ecf5a13ef1788a7ac10)
+- gitcode.com/cann/ops-transformer f5cb7ce237 (2026-09-08; https://gitcode.com/cann/ops-transformer/commit/f5cb7ce23715d5a2498eb398cff1320f5277f0de)
+- gitcode.com/cann/ops-transformer docs/zh/develop/cross_platform_migration_guide.md (2026-09-11; https://gitcode.com/cann/ops-transformer/blob/master/docs/zh/develop/cross_platform_migration_guide.md)
+- gitcode.com/cann/ops-nn 7df93a44a1c411693166e551d0a73fc0d398b339 (2026-08-21; https://gitcode.com/cann/ops-nn/commit/7df93a44a1c411693166e551d0a73fc0d398b339)
+- gitcode.com/cann/ops-transformer 870ed2f8a2 (2026-06-15; https://gitcode.com/cann/ops-transformer/commit/870ed2f8a2b22c78ff0d1d5f248ea1c3bc2973d9)
+- cann/ops-math 3ffbafbfef8d31b7f960a19efd74bf21fbf77f11 (2026-06-30; https://gitcode.com/cann/ops-math/commit/3ffbafbfef8d31b7f960a19efd74bf21fbf77f11)
+- cann/ops-math docs/zh/develop/cross_platform_migration_guide.md (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/docs/zh/develop/cross_platform_migration_guide.md)
+
+Distilled from: ops-transformer:ot-attn-case-prime-and-drain-event-credits, ops-nn:nn-sync-loop-carried-event-must-be-set-every-iteration, ops-transformer:ot-attn-case-early-return-skips-setflag-hang, ops-math-cv:setflag-waitflag-count-must-match

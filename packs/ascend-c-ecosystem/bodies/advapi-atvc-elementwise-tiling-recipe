@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+blockNum  = clamp(total / baseLine, 1, aivNum);
+ubLimit   = ubBytes / (bytesPerElemAllIO * nBufferNum);   // IO share of UB
+tile      = align_down(min(pickBySize(total / blockNum), ubLimit), 32);
+tiles     = total / tile;
+perCore   = tiles / blockNum;  extraCores = tiles % blockNum;
+tailElems = total % tile;
+```
+
+Why: Splitting whole tiles across cores with a single tail keeps the kernel branch-light.
+
+Evidence:
+- gitee.com/ascend/ascendc-api-adv atvc/docs/02_developer_guide.md:237-352 (2025-10-17; https://gitee.com/ascend/ascendc-api-adv/blob/master/atvc/docs/02_developer_guide.md)
+
+Distilled from: api-and-templates:advapi-atvc-elementwise-tiling-recipe

@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+// x = IntX + DecimalX, IntX = floor(x)
+Cast(intPart, x, RoundMode::CAST_FLOOR, n);
+Sub(frac, x, intPart, n);
+Exp(intPart, intPart, n);
+// frac in [0, 1): sum_{k <= L} frac^k / k! via Muls/Adds (Horner)
+Mul(dst, intPart, taylor(frac), n);
+```
+
+Evidence:
+- gitee.com/ascend/ascendc-api-adv impl/math/exp/exp_common_impl.h:23-150 (2025-10-16; https://gitee.com/ascend/ascendc-api-adv/blob/master/impl/math/exp/exp_common_impl.h)
+
+Distilled from: api-and-templates:advapi-exp-split-integer-fraction-taylor

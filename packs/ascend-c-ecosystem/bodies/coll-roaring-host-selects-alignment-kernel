@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+// host, once
+bool a16 = ((uintptr_t)dev + keyCardsOff) % 2 == 0;
+bool a32 = hasOffsets && ((uintptr_t)dev + offsetsOff) % 4 == 0;
+if (a16 && a32) Contains32Aligned<<<b, 0, s>>>(...);   // VF_CALL<Simt<true, true>>
+else if (a16)   Contains32Aligned16<<<b, 0, s>>>(...); // VF_CALL<Simt<true, false>>
+else            Contains32<<<b, 0, s>>>(...);          // byte-assembled loads
+```
+
+Why: A per-key alignment branch costs every thread; a template parameter chosen on the host keeps the query loop branch-free.
+
+Evidence:
+- gitcode.com/cann/ops-collections docs/RoaringBitmap_design.md:447-475 (2026-09-07; https://gitcode.com/cann/ops-collections/blob/master/docs/RoaringBitmap_design.md)
+- gitcode.com/cann/ops-collections include/detail/roaring_bitmap/kernels.h (2026-09-07; https://gitcode.com/cann/ops-collections/blob/master/include/detail/roaring_bitmap/kernels.h)
+
+Distilled from: more-operator-libraries:coll-roaring-host-selects-alignment-kernel

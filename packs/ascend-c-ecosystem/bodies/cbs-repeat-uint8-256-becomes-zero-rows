@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+constexpr uint32_t kMaxRepeat = 255;
+for (uint32_t done = 0; done < rows; done += kMaxRepeat) {
+    uint8_t rep = (uint8_t)min(rows - done, kMaxRepeat);
+    Sub<float>(dst[done * ld + col], src0[done * ld + col], src1[col], mask, rep,
+               {1, 1, 1, (uint8_t)(ld / 8), (uint8_t)(ld / 8), 0});   // src1 re-read each repeat
+}
+```
+
+Why: The narrowing conversion to uint8_t is silent and a repeat count of 0 is a valid no-op.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-api-best-practices/references/api-repeat-limits.md@fec02a91 (2026-04-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-api-best-practices/references/api-repeat-limits.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-tiling-design/references/reduction/ara-fullload.md@fec02a91 (2026-04-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-tiling-design/references/reduction/ara-fullload.md)
+
+Distilled from: cannbot-skills:cbs-repeat-uint8-256-becomes-zero-rows

@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+template <uint32_t TOTAL, uint32_t TILE>
+__aicore__ inline void Process() {
+  constexpr uint32_t loops = TOTAL / TILE;   // folded
+  for (uint32_t i = 0; i < loops; ++i) { CopyIn(i); Compute(i); CopyOut(i); }
+}
+```
+
+Why: Runtime shape values cost scalar time and push the compiler to conservative synchronisation.
+
+Evidence:
+- gitcode.com/cann/docs docs/zh/ops-lib/appendix/staticKernel_introduction.md:5-34 @96217e9 (2026-08-06; https://gitcode.com/cann/docs/blob/master/docs/zh/ops-lib/appendix/staticKernel_introduction.md#L5)
+- gitcode.com/cann/docs docs/zh/ops-lib/appendix/staticKernel_tuning.md:18-40 @96217e9 (2026-08-06; https://gitcode.com/cann/docs/blob/master/docs/zh/ops-lib/appendix/staticKernel_tuning.md#L18)
+- gitee.com/ascend/cann-ops src/math/matmul_api_constant/README.md (2025-05-07; https://gitee.com/ascend/cann-ops/blob/master/src/math/matmul_api_constant/README.md)
+
+Distilled from: tools-and-tests:tt-docs-static-shape-kernels-avoid-scalar-and-extra-sync, samples-and-community:cannops-matmul-constant-tiling-cuts-scalar-overhead

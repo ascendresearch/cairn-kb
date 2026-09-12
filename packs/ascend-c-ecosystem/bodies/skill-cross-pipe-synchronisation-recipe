@@ -1,0 +1,69 @@
+Cross-pipe synchronisation on dav-3510: a working order
+
+1. Default to the queue discipline. With TQue the hand-offs order the pipes for you:
+
+```cpp
+// copy in
+LocalTensor<float> x = inQueue.AllocTensor<float>();
+DataCopy(x, gIn[off], TILE);
+inQueue.EnQue(x);
+// compute
+LocalTensor<float> xv = inQueue.DeQue<float>();
+LocalTensor<float> y = outQueue.AllocTensor<float>();
+Exp(y, xv, TILE);
+outQueue.EnQue<float>(y);
+inQueue.FreeTensor(xv);
+// copy out
+LocalTensor<float> yv = outQueue.DeQue<float>();
+DataCopy(gOut[off], yv, TILE);
+outQueue.FreeTensor(yv);
+```
+
+   A queue orders pipe against pipe, not two vector operations on one tensor; consecutive vector
+   operations are ordered by hardware on dav-3510.
+
+2. When you hold buffers yourself (TBuf, or tensors carved from one), write every cross-pipe edge
+   per buffer, and pair every SetFlag with a WaitFlag on every path:
+
+```cpp
+for (uint64_t off = 0; off < count; off += TILE) {
+    if (off != 0) { WaitFlag<HardEvent::V_MTE2>(EVENT_ID0); }   // the last vector read of x is done
+    DataCopy(x, gIn[off], TILE);
+    SetFlag<HardEvent::MTE2_V>(EVENT_ID0);
+    WaitFlag<HardEvent::MTE2_V>(EVENT_ID0);                     // x has landed
+    if (off != 0) { WaitFlag<HardEvent::MTE3_V>(EVENT_ID0); }   // the last copy out of y is done
+    Abs(y, x, TILE);
+    SetFlag<HardEvent::V_MTE2>(EVENT_ID0);
+    SetFlag<HardEvent::V_MTE3>(EVENT_ID0);
+    WaitFlag<HardEvent::V_MTE3>(EVENT_ID0);                     // y is written
+    DataCopy(gOut[off], y, TILE);
+    SetFlag<HardEvent::MTE3_V>(EVENT_ID0);
+}
+WaitFlag<HardEvent::V_MTE2>(EVENT_ID0);                         // drain: every SetFlag is waited
+WaitFlag<HardEvent::MTE3_V>(EVENT_ID0);
+```
+
+   - MTE2_V after each copy-in, before the vector read.
+   - V_MTE3 after the vector write, before the copy-out.
+   - When a loop reuses the buffers: V_MTE2 before the next copy-in, MTE3_V before the next vector
+     write, and a drain after the loop.
+   - Use one event id per hand-off; do not share an id between two different hand-offs.
+
+3. Scalar access (GetValue, SetValue on a LocalTensor) is ordered by the compiler's automatic
+   synchronisation, which is on by default. With --cce-auto-sync=off it needs S_V, V_S, MTE2_S,
+   S_MTE3, S_MTE2 and MTE3_S events.
+
+4. Never use PipeBarrier<PIPE_MTE2> or PipeBarrier<PIPE_V> as a cross-pipe order: a PipeBarrier
+   orders one pipe against itself, and PipeBarrier<PIPE_V> emits nothing on dav-3510.
+   PipeBarrier<PIPE_ALL> is correct but stalls every pipe.
+
+5. When outputs are wrong, suspect ordering before arithmetic: run the same input several times
+   and compare (a timing-dependent result is a missing edge), use sizes that span many tiles, and
+   list for each buffer which pipes write and read it.
+
+Evidence:
+- cairn probe ascend-distill/probes/syncprobe probe.asc arms A-E, 950PR card 2, CANN 9.1.0-beta.1 build image (2026-09-12; A no sync, B auto-sync off, C auto-sync on, D PipeBarrier<PIPE_MTE2> only: wrong on nearly every element at n=4,096 and 98,304 and in 2 of 5 runs at n=256; E SetFlag/WaitFlag MTE2_V, V_MTE3, V_MTE2, MTE3_V: 0 wrong in 15 runs)
+- cairn probe ascend-distill/probes/syncprobe pipeall.asc (arm P), 950PR card 2 (2026-09-12; the same pipeline guarded only by PipeBarrier<PIPE_ALL>: 0 wrong in 15 runs at n=256, 4,096 and 98,304)
+- cairn probe ascend-distill/probes/syncprobe scalarvec.asc (SV arms), 950PR card 2 (2026-09-12; SetValue loop into a TBuf, Abs, GetValue loop, no events: 0 wrong in 15 runs with the default build; with --cce-auto-sync=off wrong (up to 769 of 98,304); with S_V and V_S events and auto-sync off 0 wrong; one-element helper shape 0 wrong in 15 runs with and without events)
+- cairn probe ascend-distill/probes/syncprobe scalarmte.asc (SM arms), 950PR card 2 (2026-09-12; DataCopy in, GetValue, SetValue into a second buffer, DataCopy out, no events: 0 wrong in 15 runs with the default build; with --cce-auto-sync=off wrong (up to 7,546 of 98,304); with MTE2_S, S_MTE3, S_MTE2 and MTE3_S events 0 wrong)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/sync_control/intra_core_sync/key_features.md, automatic synchronisation table 3 (cce-auto-sync inserts S<->V, S<->MTE2, S<->MTE3 and V<->V, never MTE2->V or V->MTE3)

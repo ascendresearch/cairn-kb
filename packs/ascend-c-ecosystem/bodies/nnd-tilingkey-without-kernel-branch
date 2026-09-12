@@ -1,0 +1,27 @@
+Pattern:
+
+```cpp
+// kernel entry: make an unmatched key loud instead of silent
+if (TILING_KEY_IS(1)) { ... }
+else if (TILING_KEY_IS(2)) { ... }
+else { /* unreachable by contract */ trap(); }
+// host: unit-test every emitted key against the compiled key list
+```
+
+Why: An unmatched key skips every kernel branch and the kernel returns immediately with the output buffer untouched, which reads back as zeros. Nothing faults, so only a precision comparison catches it.
+
+Evidence:
+- gitcode.com/cann/ops-nn issue #1211 (2026-02-27; https://gitcode.com/cann/ops-nn/issues/1211)
+- gitcode.com/cann/ops-nn c4d5efbd1c46 (2026-02-28; https://gitcode.com/cann/ops-nn/commit/c4d5efbd1c46719f2877f82e7d9898955ed75544)
+- gitcode.com/cann/ops-nn issue #1992 (2026-04-09; https://gitcode.com/cann/ops-nn/issues/1992)
+- gitcode.com/cann/ops-nn f0f0c5f47040 (2026-04-09; https://gitcode.com/cann/ops-nn/commit/f0f0c5f47040282083a53a25ec0bd0abee7d5958)
+- gitcode.com/cann/ops-nn issue #2782 (2026-05-20; https://gitcode.com/cann/ops-nn/issues/2782)
+- gitcode.com/cann/ops-nn d27a946afbe9 (2026-05-20; https://gitcode.com/cann/ops-nn/commit/d27a946afbe93f6101ef7e5c806172a8e0ff4d24)
+- gitcode.com/cann/ops-nn issue #3903 (2026-07-07; https://gitcode.com/cann/ops-nn/issues/3903)
+- gitcode.com/cann/ops-nn 1f3843d4773c (2026-07-10; https://gitcode.com/cann/ops-nn/commit/1f3843d4773c8afb72cd058f8a06793f9e460349)
+- gitcode.com/cann/ops-nn issue #1032 (2026-02-12; https://gitcode.com/cann/ops-nn/issues/1032)
+- gitcode.com/cann/ops-nn 2344235e7202 (2026-02-13; https://gitcode.com/cann/ops-nn/commit/2344235e72023e005baabd2a8b09c5a69cd94bb2)
+- gitcode.com/cann/ops-nn issue #4797 (2026-08-14; https://gitcode.com/cann/ops-nn/issues/4797)
+- gitcode.com/cann/ops-nn db2ad7075052 (2026-08-20; https://gitcode.com/cann/ops-nn/commit/db2ad7075052cac9c15240da007ab4d445db1718)
+
+Distilled from: discussions-ops-nn:nnd-tilingkey-without-kernel-branch

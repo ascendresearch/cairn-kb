@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+// 950 removed the non-TLA GM->L0 and L1->GM cube data paths, so the port is
+// a re-expression on the TLA stack, not a tag swap:
+//   BasicMatmul  -> BasicMatmulTla + MmadPingpong<Ascend950>
+//   tile sizes   -> 256-scale (A5 doubles L0C to 256 KB)
+```
+
+Why: Block components are selected by partial specialisation; A2-only specialisations have no 950 counterpart, so the migration is a change of stack, not of tag.
+
+Evidence:
+- gitcode.com/cann/catlass merge_requests 897 (2026-07-17; https://gitcode.com/cann/catlass/merge_requests/897)
+- gitcode.com/cann/catlass include/catlass/gemm/block/block_mmad.hpp (2026-07-17; https://gitcode.com/cann/catlass/blob/master/include/catlass/gemm/block/block_mmad.hpp)
+
+Distilled from: discussions-math-catlass:catlass-disc-a2-to-950-migration-inventory

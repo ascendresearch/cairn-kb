@@ -1,0 +1,8 @@
+Why: Different valid accumulation orders give different fp32 roundings; a reference more accurate than the hardware's order is not a floor.
+
+Evidence:
+- ascend-factory specimens/cuda-matmul/project.yaml (2026-07-24; file:///data/projects/ascend-factory/specimens/cuda-matmul/project.yaml)
+- ascend-factory 09b4ae3 (2026-07-24; git:/data/projects/ascend-factory@09b4ae3)
+- ascend-factory oracle/judge.py (2026-07-24; file:///data/projects/ascend-factory/oracle/judge.py)
+
+Distilled from: ascend-factory:precision-floor-accumulating-kernel-oracle

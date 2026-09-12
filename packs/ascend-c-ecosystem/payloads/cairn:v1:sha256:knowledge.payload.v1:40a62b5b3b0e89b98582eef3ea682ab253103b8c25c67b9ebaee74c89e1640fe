@@ -1,0 +1,33 @@
+Pattern:
+
+```cpp
+constexpr static Reg::CastTrait up = {Reg::RegLayout::ZERO, Reg::SatMode::UNKNOWN,
+    Reg::MaskMergeMode::ZEROING, RoundMode::UNKNOWN};
+constexpr static Reg::CastTrait down = {Reg::RegLayout::ZERO, Reg::SatMode::NO_SAT,
+    Reg::MaskMergeMode::ZEROING, RoundMode::CAST_RINT};
+m = Reg::UpdateMask<float>(size);
+Reg::LoadAlign<half, Reg::LoadDist::DIST_UNPACK_B16>(vh, in + i * 64);
+Reg::Cast<float, half, up>(vf, vh, m);
+/* fp32 math on vf */
+Reg::Cast<half, float, down>(vh, vf, m);
+Reg::StoreAlign<half, Reg::StoreDist::DIST_PACK_B32>(out + i * 64, vh, m);
+```
+
+Why: fp16 exp and div lose several ulp and overflow easily; promoting in registers costs no UB and no extra DMA.
+
+Evidence:
+- gitcode.com/cann/ops-nn activation/sigmoid/op_kernel/arch35/sigmoid_f16.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/activation/sigmoid/op_kernel/arch35/sigmoid_f16.h)
+- gitcode.com/cann/ops-nn activation/sigmoid/op_kernel/arch35/sigmoid_bf16.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/activation/sigmoid/op_kernel/arch35/sigmoid_bf16.h)
+- gitcode.com/cann/ops-nn activation/elu/op_kernel/arch35/elu_dag.h (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/activation/elu/op_kernel/arch35/elu_dag.h)
+- gitcode.com/cann/ops-nn 44a4000eea7e0b084cca47478ed84b194778c85c (2026-08-29; https://gitcode.com/cann/ops-nn/commit/44a4000eea7e0b084cca47478ed84b194778c85c)
+- gitcode.com/cann/ops-nn efefb340835e4fa6b25ae5893ea01d8df1ead04c (2026-08-08; https://gitcode.com/cann/ops-nn/commit/efefb340835e4fa6b25ae5893ea01d8df1ead04c)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-1-ELU/三寸人间/docs/design.md (2026-08-19; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-1-ELU/三寸人间/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-1-ELU/socean/docs/design.md (2026-08-19; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-1-ELU/socean/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 794bad8 (2026-08-18; https://gitcode.com/cann/cann-ops-competitions/commit/794bad8)
+- gitcode.com/cann/cann-ops-competitions 5bfdd31 (2026-08-18; https://gitcode.com/cann/cann-ops-competitions/commit/5bfdd31)
+- cann/ops-math math/exp/op_kernel/arch35/exp_dag.h (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/math/exp/op_kernel/arch35/exp_dag.h)
+- cann/ops-math math/log/op_kernel/arch35/log_dag.h (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/math/log/op_kernel/arch35/log_dag.h)
+- cann/ops-math math/erfc/op_kernel/arch35/erfc_dag.h (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/math/erfc/op_kernel/arch35/erfc_dag.h)
+- cann/ops-math math/rsqrt/op_kernel/arch35/rsqrt.h (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/math/rsqrt/op_kernel/arch35/rsqrt.h)
+
+Distilled from: competitions:comp-case-950-fp16-c-api-widen-narrow-chain-and-speed, ops-math-cv:arch35-fp16-bf16-upcast-in-register, ops-nn:nn-regbase-fp16-unpack-cast-fp32

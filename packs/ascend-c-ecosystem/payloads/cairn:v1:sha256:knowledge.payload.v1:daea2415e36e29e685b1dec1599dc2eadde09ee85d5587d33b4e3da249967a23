@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+atomicCandidate = (sum||mean) && dtype in {f16,bf16,f32,i32} && numel >= 4096
+vectorAtomic    = atomicCandidate && f32 && rowBytes % 32 == 0
+f16Atomic       = atomicCandidate && f16 && !hasOut && rowBytes % 32 == 0
+orderedLowPrec  = (f16 && !f16Atomic) || bf16      // keep ordered: atomics in low precision are lossy and order-dependent
+atomic          = atomicCandidate && !orderedLowPrec
+```
+
+Why: Low-precision atomics round at every step in a run-dependent order, so fp16 is promoted to an fp32 workspace or kept ordered and bf16 always stays ordered; DMA atomics need 32-byte-aligned bursts.
+
+Evidence:
+- gitcode.com/cann/ops-gnn csrc/npu/scatter/op_host/scatter.cpp:77-240 (2026-09-11; https://gitcode.com/cann/ops-gnn/blob/master/csrc/npu/scatter/op_host/scatter.cpp)
+- gitcode.com/cann/ops-gnn csrc/npu/scatter/op_kernel/arch35/scatter_tiling.h:12-79 (2026-09-11; https://gitcode.com/cann/ops-gnn/blob/master/csrc/npu/scatter/op_kernel/arch35/scatter_tiling.h)
+- gitcode.com/cann/ops-gnn csrc/npu/scatter/op_kernel/arch35/scatter_kernel.h:244-265 (2026-09-11; https://gitcode.com/cann/ops-gnn/blob/master/csrc/npu/scatter/op_kernel/arch35/scatter_kernel.h)
+- gitcode.com/cann/ops-gnn 4fbfabd (2026-08-22; https://gitcode.com/cann/ops-gnn/commit/4fbfabd)
+
+Distilled from: more-operator-libraries:gnn-scatter-reduce-path-selection

@@ -1,0 +1,27 @@
+Pattern:
+
+```cpp
+// per element (slow): for (i) xLocal.SetValue(i, xGm.GetValue(idx(i)));
+DataCopyPad(xLocal, xGm[off], {1, (uint32_t)(n * sizeof(T)), 0, 0, 0}, {false, 0, 0, 0});  // one copy
+// MTE2 -> V ordering (queue, or SetFlag/WaitFlag<HardEvent::MTE2_V>) before computing
+Mul(xLocal, xLocal, yLocal, n);                                     // one vector op over the tile
+```
+
+Evidence:
+- gitcode.com/cann/ops-blas agent/skills/repo-coding-rules/references/R1-禁止逐元素操作.md (2026-07-27; https://gitcode.com/cann/ops-blas/blob/master/agent/skills/repo-coding-rules/references/R1-禁止逐元素操作.md)
+- gitcode.com/cann/ops-blas agent/skills/repo-coding-rules/references/R3-TPipe禁止成员变量.md (2026-07-27; https://gitcode.com/cann/ops-blas/blob/master/agent/skills/repo-coding-rules/references/R3-TPipe禁止成员变量.md)
+- gitcode.com/cann/ops-blas blas/dot/arch35/sdot_kernel.cpp:171-205 (2026-06-23; https://gitcode.com/cann/ops-blas/blob/master/blas/dot/arch35/sdot_kernel.cpp)
+- gitcode.com/cann/ops-blas 47c5427 (2026-07-14; https://gitcode.com/cann/ops-blas/commit/47c5427a1531fc95d3a5afe7c9b67395f23ff47b)
+- gitcode.com/cann/ops-sparse agent/skills/repo-coding-rules/references/R3-TPipe禁止成员变量.md (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/agent/skills/repo-coding-rules/references/R3-TPipe禁止成员变量.md)
+- gitcode.com/cann/ops-sparse agent/skills/repo-coding-rules/references/R4-TilingData禁止数组.md (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/agent/skills/repo-coding-rules/references/R4-TilingData禁止数组.md)
+- gitcode.com/cann/ops-sparse agent/skills/repo-coding-rules/references/R2-动态获取CoreNum.md (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/agent/skills/repo-coding-rules/references/R2-动态获取CoreNum.md)
+- gitcode.com/cann/ops-sparse sparse/scatter/arch22/scatter_kernel.cpp:30-40 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/scatter/arch22/scatter_kernel.cpp)
+- gitcode.com/cann/ops-multimodal-fusion agent/skills/repo-coding-rules/references/R1-禁止逐元素操作.md (2026-07-21; https://gitcode.com/cann/ops-multimodal-fusion/blob/master/agent/skills/repo-coding-rules/references/R1-禁止逐元素操作.md)
+- gitcode.com/cann/ops-multimodal-fusion agent/skills/repo-coding-rules/references/R2-动态获取CoreNum.md (2026-07-21; https://gitcode.com/cann/ops-multimodal-fusion/blob/master/agent/skills/repo-coding-rules/references/R2-动态获取CoreNum.md)
+- gitcode.com/cann/ops-multimodal-fusion agent/skills/repo-coding-rules/references/R4-TilingData禁止数组.md (2026-07-21; https://gitcode.com/cann/ops-multimodal-fusion/blob/master/agent/skills/repo-coding-rules/references/R4-TilingData禁止数组.md)
+- gitcode.com/cann/ops-sparse sparse/spmv/arch22/kernels/spmv_kernel.h:98-300 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/spmv/arch22/kernels/spmv_kernel.h)
+- gitcode.com/cann/ops-sparse sparse/spmv/arch22/kernels/spmv_kernel.h:600-660 (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/sparse/spmv/arch22/kernels/spmv_kernel.h)
+- gitcode.com/cann/ops-sparse 4423abe (2026-06-23; https://gitcode.com/cann/ops-sparse/commit/4423abe)
+- gitcode.com/cann/ops-sparse agent/skills/repo-coding-rules/references/R1-禁止逐元素操作.md (2026-09-11; https://gitcode.com/cann/ops-sparse/blob/master/agent/skills/repo-coding-rules/references/R1-禁止逐元素操作.md)
+
+Distilled from: more-operator-libraries:mol-vendor-agent-coding-rules-r1-r4, more-operator-libraries:sparse-arch22-spmv-row-parallel-scalar-gather-baseline

@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+if constexpr (is_same_v<X, half> && is_same_v<Y, int32_t>)
+    Cast(y, x, RoundMode::CAST_TRUNC, n);          // C/PyTorch truncation
+else if constexpr (is_same_v<X, float> && is_same_v<Y, bfloat16_t>)
+    Cast(y, x, RoundMode::CAST_RINT, n);           // round half to even
+else if constexpr (is_same_v<X, half> && is_same_v<Y, bfloat16_t>) {
+    Cast(tmp32, x, RoundMode::CAST_NONE, n);       // no direct pair
+    Cast(y, tmp32, RoundMode::CAST_RINT, n);
+}
+```
+
+Why: The vector Cast supports only some source/destination pairs directly, and the default rounding differs from C/PyTorch truncation for float->int. A wrong mode is an off-by-one in the last ulp or integer, and passes loose tolerances.
+
+Evidence:
+- gitee.com/ascend/cann-ops src/math/cast/op_kernel/cast.cpp (2025-07-04; https://gitee.com/ascend/cann-ops/blob/master/src/math/cast/op_kernel/cast.cpp)
+- gitee.com/ascend/cann-ops 068ffe2c138d632fd4975fb003faf080d8f80925 (2025-07-04; https://gitee.com/ascend/cann-ops/commit/068ffe2c138d632fd4975fb003faf080d8f80925)
+
+Distilled from: samples-and-community:cannops-cast-round-mode-per-dtype-pair

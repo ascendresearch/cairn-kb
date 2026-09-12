@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+auto dataType = context->GetInputDesc(X_INDEX)->GetDataType();
+int32_t dataTypeKey = FP32_DTYPE_KEY;
+GetDataTypeKey(dataType, dataTypeKey);   // was missing: every dtype ran the fp32 template
+// dispatch on a dtype id in the tiling data (0 fp32, 1 fp16, 2 bf16), not on sizeof(T)
+```
+
+Why: The tiling key selects the kernel template and therefore the element width used to interpret GM; bf16 and fp16 share a size but not an encoding.
+
+Evidence:
+- gitee.com/ascend/cann-ops c4e875c2e71a0679afc9312e157be277183789ca (2025-07-03; https://gitee.com/ascend/cann-ops/commit/c4e875c2e71a0679afc9312e157be277183789ca)
+- gitee.com/ascend/cann-ops 250b9a464e709647c690705870176217e8ba3c08 (2025-07-03; https://gitee.com/ascend/cann-ops/commit/250b9a464e709647c690705870176217e8ba3c08)
+- gitcode.com/cann/cannbot a693401a7c5d:plugins/ops-direct-invoke/evals/evals.json (2026-09-03; https://gitcode.com/cann/cannbot/blob/a693401a7c5d37717015b1ef9bd85f2c5e0d2026/plugins/ops-direct-invoke/evals/evals.json)
+
+Distilled from: samples-and-community:cannops-dtype-tiling-key-never-set-accuracy-failure, tools-and-tests:tt-cannbot-bf16-dispatched-as-fp16

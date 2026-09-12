@@ -1,0 +1,9 @@
+Evidence:
+- gitcode.com/cann/ops-blas blas/axpy/arch35/saxpy_kernel.cpp:34-35 (2026-06-17; https://gitcode.com/cann/ops-blas/blob/master/blas/axpy/arch35/saxpy_kernel.cpp)
+- gitcode.com/cann/ops-blas blas/axpy/arch35/saxpy_kernel.cpp:105-120 (2026-06-17; https://gitcode.com/cann/ops-blas/blob/master/blas/axpy/arch35/saxpy_kernel.cpp)
+- gitcode.com/cann/ops-blas blas/iamax/arch35/isamax_kernel.cpp:74-95 (2026-06-27; https://gitcode.com/cann/ops-blas/blob/master/blas/iamax/arch35/isamax_kernel.cpp)
+- gitcode.com/cann/ops-blas CMakeLists.txt:208-209 (2026-09-10; https://gitcode.com/cann/ops-blas/blob/master/CMakeLists.txt)
+- gitcode.com/cann/ops-blas 5df6617 (2026-06-17; https://gitcode.com/cann/ops-blas/commit/5df661783c3fcef7b5a95560f4fa1b6a00259137)
+- gitcode.com/cann/ops-blas 709c953 (2026-06-23; https://gitcode.com/cann/ops-blas/commit/709c9537d8d912d212271544ec519cf0e9496820)
+
+Distilled from: more-operator-libraries:blas-tbuf-kernels-without-mte-v-flags-pass-vendor-tests

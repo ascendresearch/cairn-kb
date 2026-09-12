@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+AscendC::LocalTensor<CType> ping = epilogue.GetL0c2UbPingTensor();
+AscendC::LocalTensor<CType> pong = epilogue.GetL0c2UbPongTensor();
+Init(params, ping, pong);   // by reference; not stored as members
+```
+
+Why: Member storage adds descriptor assignments the compiler cannot fold.
+
+Evidence:
+- gitcode.com/cann/ops-nn issue #3151 (2026-06-05; https://gitcode.com/cann/ops-nn/issues/3151)
+- gitcode.com/cann/ops-nn b429c1b79aa9 (2026-06-09; https://gitcode.com/cann/ops-nn/commit/b429c1b79aa95eaf62975fc72e20aff4fe187b03)
+
+Distilled from: discussions-ops-nn:nnd-perf-localtensor-class-member-regression

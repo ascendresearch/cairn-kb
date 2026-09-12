@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+-RepeatReduceSum<float, false>(dst, src, 1, 1, 0, 0, 1, 1);
++WholeReduceSum<float, false>(dst, src, MASK_PLACEHOLDER, 1, 0, 1, 0);
+// (repeat, dstRepStride, srcBlkStride, srcRepStride)
+```
+
+Why: Level-0 reduce APIs are being consolidated and renamed between CANN releases.
+
+Evidence:
+- gitee.com/ascend/cann-ops b5de338d1a99fa69d73a72bc1b2134afcc852a80 (2025-09-08; https://gitee.com/ascend/cann-ops/commit/b5de338d1a99fa69d73a72bc1b2134afcc852a80)
+- gitcode.com/cann/asc-devkit include/basic_api/kernel_operator_vec_reduce_intf.h@639b2b5c1031 (2026-09-12; https://gitcode.com/cann/asc-devkit/blob/639b2b5c1031188107d23d785d52b935f1b4f13b/include/basic_api/kernel_operator_vec_reduce_intf.h)
+- gitcode.com/cann/asc-devkit impl/basic_api/kernel_operator_vec_reduce_intf_impl.h@639b2b5c1031 (2026-09-12; https://gitcode.com/cann/asc-devkit/blob/639b2b5c1031188107d23d785d52b935f1b4f13b/impl/basic_api/kernel_operator_vec_reduce_intf_impl.h)
+
+Distilled from: samples-and-community:cannops-repeatreducesum-gone-use-wholereducesum

@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+coreNum_ = platform.GetCoreNumAiv();   // was min(totalLength, indexRow) rounded to even
+// kernel: if (GetBlockIdx() >= activeCores) return;
+```
+
+Why: Two derivations of the active core count, one in tiling and one in the kernel, drift apart.
+
+Evidence:
+- vllm-project/vllm-ascend 4b90a7c49 (2026-09-11; https://github.com/vllm-project/vllm-ascend/commit/4b90a7c49)
+- vllm-project/vllm-ascend PR #16127 (2026-09-11; https://github.com/vllm-project/vllm-ascend/pull/16127)
+
+Distilled from: model-adaptation:launch-all-vector-cores-do-not-clamp-to-workload

@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+ArithProgression<int32_t>(evenOff, 0, 8, t);   // byte offsets of real parts
+ArithProgression<int32_t>(oddOff, 4, 8, t);    // imaginary parts
+Gather(wRe, cplxUb, evenOff, 0, cnt); Gather(wIm, cplxUb, oddOff, 0, cnt);   // UB -> UB only
+PipeBarrier<PIPE_ALL>();
+... compute ...
+DataCopyPad(aGm[off], outUb, {1, cnt * 8, 0, 0, 0});  // never Scatter to GM
+```
+
+Why: A silent write loss is invisible until the golden comparison and looks like a tiling bug.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-36-aclblasCgerc/wsnidie1/docs/design.md (2026-09-11; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-36-aclblasCgerc/wsnidie1/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 0cb52650de515c49fd3c09172b8946fc9128171b (2026-09-08; https://gitcode.com/cann/cann-ops-competitions/commit/0cb52650de515c49fd3c09172b8946fc9128171b)
+
+Distilled from: competitions:comp-950-gm-scatter-silent-loss

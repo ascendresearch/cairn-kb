@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+AscendC::FixpipeParamsArch3510<AscendC::CO2Layout::ROW_MAJOR> fp;
+fp.mSize = DivCeilU32(baseM, 2) * 2;    // split along M across 2 AIVs
+fp.dualDstCtl = 0b01;
+AscendC::Fixpipe<float, float, CFG_ROW_MAJOR_UB>(ubDst, cLocal, fp);
+AscendC::CrossCoreSetFlag<0x2, PIPE_FIX>(AIC_SYNC_AIV_FLAG);
+// AIV: AscendC::CrossCoreWaitFlag(AIC_SYNC_AIV_FLAG); Relu on its UB half; CopyOut
+```
+
+Evidence:
+- gitcode.com/cann/cann-samples Samples/1_Features/hardware_features/cv_datapath/README.md@f0cd1e7058 (2026-07-29; https://gitcode.com/cann/cann-samples/blob/master/Samples/1_Features/hardware_features/cv_datapath/README.md)
+- gitcode.com/cann/cann-samples merge_requests 349 (2026-07-23; https://gitcode.com/cann/cann-samples/merge_requests/349)
+- gitcode.com/cann/cann-samples issue 235 (2026-07-23; https://gitcode.com/cann/cann-samples/issues/235)
+- gitcode.com/cann/cann-samples Samples/2_Performance/flash_attn_lite_story (2026-07-23; https://gitcode.com/cann/cann-samples/tree/master/Samples/2_Performance/flash_attn_lite_story)
+
+Distilled from: samples-and-community:cannsamples-cv-datapath-l0c-to-ub, discussions-math-catlass:samples-disc-gm-exchange-to-l0c-ub-is-1.96x

@@ -1,0 +1,23 @@
+Pattern:
+
+```cpp
+extern "C" __global__ __aicore__ void op(GM_ADDR x, GM_ADDR y, GM_ADDR ws, GM_ADDR tiling) {
+  GET_TILING_DATA(t, tiling);
+  if (t.baseTiling.blockNum == 0) return;   // empty tensor: nothing to schedule
+  ...
+}
+```
+
+Why: Tiling often treats empty input as 'launch one core and do nothing', but loops and schedulers do not handle a zero count.
+
+Evidence:
+- gitcode.com/cann/ops-nn issue #4673 (2026-08-10; https://gitcode.com/cann/ops-nn/issues/4673)
+- gitcode.com/cann/ops-nn 76a48cd610a5 (2026-08-12; https://gitcode.com/cann/ops-nn/commit/76a48cd610a533cf7732af3e029e450f4e0ff30d)
+- gitcode.com/cann/ops-nn issue #3177 (2026-06-08; https://gitcode.com/cann/ops-nn/issues/3177)
+- gitcode.com/cann/ops-nn a9946c6734a8 (2026-06-12; https://gitcode.com/cann/ops-nn/commit/a9946c6734a803bda0c630dc99654808d1790647)
+- gitcode.com/cann/ops-nn issue #1599 (2026-03-20; https://gitcode.com/cann/ops-nn/issues/1599)
+- gitcode.com/cann/ops-nn 755d29b74ab4 (2026-03-23; https://gitcode.com/cann/ops-nn/commit/755d29b74ab4b92ee77da137b2d34191fa0a63f6)
+- cann/ops-math 3ac99bf1747fb7eac337f054af37d3c1bd840f96 (2026-09-10; https://gitcode.com/cann/ops-math/commit/3ac99bf1747fb7eac337f054af37d3c1bd840f96)
+- cann/ops-math bd8e84c3130109ba5cdbfb0cca5f392439d96039 (2026-09-10; https://gitcode.com/cann/ops-math/commit/bd8e84c3130109ba5cdbfb0cca5f392439d96039)
+
+Distilled from: discussions-ops-nn:nnd-zero-work-path-hangs, ops-math-cv:empty-tensor-negative-offset-hang

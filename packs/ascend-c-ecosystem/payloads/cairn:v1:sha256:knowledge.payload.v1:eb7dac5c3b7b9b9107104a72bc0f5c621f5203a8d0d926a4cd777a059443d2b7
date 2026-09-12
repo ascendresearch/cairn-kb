@@ -1,0 +1,7 @@
+Evidence:
+- gitcode.com/cann/asc-comm examples/ccu/ccu_allreduce/op_kernel_ccu/ccu_kernel.cc:20-130 (2026-09-11; https://gitcode.com/cann/asc-comm/blob/master/examples/ccu/ccu_allreduce/op_kernel_ccu/ccu_kernel.cc)
+- gitcode.com/cann/asc-comm include/ccu/hcomm/ccu_control_flow_macro.h (2026-09-11; https://gitcode.com/cann/asc-comm/blob/master/include/ccu/hcomm/ccu_control_flow_macro.h)
+- gitcode.com/cann/asc-comm include/ccu/ccu_host_launch.h (2026-08-24; https://gitcode.com/cann/asc-comm/blob/master/include/ccu/ccu_host_launch.h)
+- gitcode.com/cann/asc-comm examples/ccu/ccu_direct/01_allgather/README.md (2026-08-24; https://gitcode.com/cann/asc-comm/blob/master/examples/ccu/ccu_direct/01_allgather/README.md)
+
+Distilled from: more-operator-libraries:comm-ccu-kernel-is-a-host-built-instruction-stream

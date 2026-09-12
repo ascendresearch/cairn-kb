@@ -1,0 +1,13 @@
+Pattern:
+
+```cpp
+# cmake/func.cmake get_target_dir()
+set(compute_unit_long_values "ascend910b1" "ascend310p1" "ascend910_9391" "ascend950pr_9599" "ascend350_355e")
+set(target_dir_values        "arch22"      "arch22"      "arch22"         "arch35"           "arch35")
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn cmake/func.cmake (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/cmake/func.cmake)
+- gitcode.com/cann/ops-nn docs/zh/develop/aicore_develop_guide.md (2026-09-12; https://gitcode.com/cann/ops-nn/blob/master/docs/zh/develop/aicore_develop_guide.md)
+
+Distilled from: ops-nn:nn-org-arch-directories-map-to-soc

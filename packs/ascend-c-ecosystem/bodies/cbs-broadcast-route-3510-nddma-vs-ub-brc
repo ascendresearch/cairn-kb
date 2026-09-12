@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+AscendC::MultiCopyLoopInfo<5> li;
+// li.loopSize[i], li.loopSrcStride[i] (0 on broadcast axes), li.loopDstStride[i]
+AscendC::MultiCopyParams<T, 5> mp = {li, (T)0};
+static constexpr AscendC::MultiCopyConfig cfg = {false, 0, 0, false};
+AscendC::DataCopy<T, 5, cfg>(bLocal, bGm[gmOff], mp);   // arrives already broadcast
+```
+
+Why: CUDA broadcasts by per-thread index arithmetic; the 950 equivalent is a DMA descriptor that elementwise examples do not show.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-tiling-design/references/broadcast/patterns.md@fec02a91 (2026-04-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-tiling-design/references/broadcast/patterns.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-tiling-design/references/broadcast/nddma-broadcast.md@fec02a91 (2026-04-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-tiling-design/references/broadcast/nddma-broadcast.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-tiling-design/references/broadcast/dynamic-ub-broadcast.md@fec02a91 (2026-04-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-tiling-design/references/broadcast/dynamic-ub-broadcast.md)
+
+Distilled from: cannbot-skills:cbs-broadcast-route-3510-nddma-vs-ub-brc

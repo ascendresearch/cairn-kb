@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+LocalTensor<uint8_t> mask = deadBuf.ReinterpretCast<uint8_t>();  // no extra UB
+AscendC::CompareScalar(mask, direct, 2.9932229518890380859375f, CMPMODE::LT, n);
+AscendC::Select(y, mask, compensated, direct, SELMODE::VSEL_TENSOR_TENSOR_MODE, n);
+AscendC::CompareScalar(mask, direct, 45.0545654296875f, CMPMODE::GE, n);
+AscendC::Select(y, mask, logxPlusLn2, y, SELMODE::VSEL_TENSOR_TENSOR_MODE, n);
+```
+
+Why: Each formula is accurate only on part of the domain: compensation fixes cancellation near 1 but costs 1-2 ULP elsewhere, and the asymptotic form avoids overflow. A global min() of two approximations is biased toward the smaller one.
+
+Evidence:
+- gitcode.com/cann/ops-math 6bc57e6427 (2026-05-21; https://gitcode.com/cann/ops-math/commit/6bc57e6427)
+- gitcode.com/cann/ops-math 50ba6e6fa5 (2026-08-27; https://gitcode.com/cann/ops-math/commit/50ba6e6fa5)
+- cann/ops-math 50ba6e6fa573bc4d633040446cf7051eb64e89fe (2026-08-27; https://gitcode.com/cann/ops-math/commit/50ba6e6fa573bc4d633040446cf7051eb64e89fe)
+
+Distilled from: cannbot:cannbot-min-of-two-approximations-biases-result, ops-math-cv:acosh-range-split-thresholds

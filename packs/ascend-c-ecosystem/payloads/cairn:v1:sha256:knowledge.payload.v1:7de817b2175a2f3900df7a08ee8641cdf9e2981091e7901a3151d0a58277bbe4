@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+// int64 via 32-bit lanes
+// 1. GatherMask -> hi32, lo32
+// 2. subtract with borrow: Sub, Not, And, Or, Shift
+// 3. square: split lo32 into 16-bit halves, add cross terms
+// 4. Gather to re-interleave; order each dependent stage
+```
+
+Why: Each 64-bit operation becomes a chain of 32-bit and 16-bit steps, so emulation multiplies the instruction count.
+
+Evidence:
+- gitcode.com/cann/ops-math issue 2245 (2026-07-15; https://gitcode.com/cann/ops-math/issues/2245)
+
+Distilled from: discussions-math-catlass:math-disc-int64-emulated-on-32-bit-vector

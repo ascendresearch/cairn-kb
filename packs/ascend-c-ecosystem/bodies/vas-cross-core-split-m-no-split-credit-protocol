@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+// per ring slot s, SPLIT_M
+// Cube:  CrossCoreWaitFlag(free[s]) x2 (one per AIV) -> Fixpipe L0C->UB -> CrossCoreSetFlag(ready[s]) to both AIV
+// AIV i: CrossCoreWaitFlag(ready[s]) -> vector epilogue -> CrossCoreSetFlag(free[s])
+// seed:  AIV i sets free[s] once for every slot before the loop (even with 0 rows)
+// drain: Cube consumes exactly the credits left after the last tile
+```
+
+Evidence:
+- gitcode.com/cann/catlass .agents/skills/catlass-ascend950-migration/references/09-hazards.md (2026-08-07; https://gitcode.com/cann/catlass/blob/59754de8679d5562a9645ff779811cd96af33cc7/.agents/skills/catlass-ascend950-migration/references/09-hazards.md)
+- gitcode.com/cann/catlass .agents/skills/catlass-ascend950-migration/references/08-l0c-to-ub-rewrite.md (2026-08-07; https://gitcode.com/cann/catlass/blob/59754de8679d5562a9645ff779811cd96af33cc7/.agents/skills/catlass-ascend950-migration/references/08-l0c-to-ub-rewrite.md)
+
+Distilled from: vendor-agent-skills:vas-cross-core-split-m-no-split-credit-protocol

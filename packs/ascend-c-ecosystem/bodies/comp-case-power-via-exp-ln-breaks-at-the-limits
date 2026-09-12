@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+Sub(d, a, b, m); Abs(d, d, m);
+if (pIsInf)      { ReduceMax(out, d, work, m); }
+else if (p == 0) { Compares(msk, d, 0.f, CMPMODE::NE, m); /* count set bits */ }
+else if (p == 1) { ReduceSum(out, d, work, m); }
+else if (p == 2) { Mul(d, d, d, m); ReduceSum(s, d, work, m); Sqrt(out, s, 1); }
+else { Ln(d, d, m); Muls(d, d, p, m); Exp(d, d, m); ReduceSum(s, d, work, m);
+       Ln(s, s, 1); Muls(s, s, 1.f / p, 1); Exp(out, s, 1); }
+```
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/docs/202604/Pdist_task_doc.md (2026-06-08; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/docs/202604/Pdist_task_doc.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/04-3-Pdist/桶桶罐罐/docs/design.md (2026-06-08; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/04-3-Pdist/%E6%A1%B6%E6%A1%B6%E7%BD%90%E7%BD%90/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/04-3-Pdist/肖肖元元宝宝/doc/design.md (2026-05-12; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/04-3-Pdist/%E8%82%96%E8%82%96%E5%85%83%E5%85%83%E5%AE%9D%E5%AE%9D/doc/design.md)
+
+Distilled from: competitions:comp-case-power-via-exp-ln-breaks-at-the-limits

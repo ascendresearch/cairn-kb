@@ -1,0 +1,8 @@
+Why: Few large DMA transfers approach bandwidth, while many small ones each pay fixed setup.
+
+Evidence:
+- gitcode.com/cann/ops-gnn csrc/npu/gather_csr/op_kernel/arch35/gather_csr_kernel.h:166-210 (2026-09-11; https://gitcode.com/cann/ops-gnn/blob/master/csrc/npu/gather_csr/op_kernel/arch35/gather_csr_kernel.h)
+- gitcode.com/cann/ops-gnn csrc/npu/gather_csr/op_host/gather_csr.cpp:285-310 (2026-09-11; https://gitcode.com/cann/ops-gnn/blob/master/csrc/npu/gather_csr/op_host/gather_csr.cpp)
+- gitcode.com/cann/ops-gnn 3729711 (2026-08-17; https://gitcode.com/cann/ops-gnn/commit/3729711)
+
+Distilled from: more-operator-libraries:gnn-gather-csr-repeat-buffer-doubling-and-skew-schedule

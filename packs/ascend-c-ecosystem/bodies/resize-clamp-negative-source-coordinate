@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+float srcH = halfPixel ? (h + 0.5f) * scaleH - 0.5f : h * scaleH;
+if (srcH < 0.0f) { srcH = 0.0f; }     // torch: area_pixel_compute_source_index clamps
+int32_t h0 = static_cast<int32_t>(srcH);
+int32_t h1 = min(h0 + 1, inH - 1);
+float lh = srcH - h0;
+```
+
+Why: A negative coordinate truncates toward zero while its fraction becomes negative, giving weights outside [0, 1].
+
+Evidence:
+- cann/ops-cv aa03395eb9aefd9fcf70c67341f54b2e4e153a1f (2026-06-11; https://gitcode.com/cann/ops-cv/commit/aa03395eb9aefd9fcf70c67341f54b2e4e153a1f)
+
+Distilled from: ops-math-cv:resize-clamp-negative-source-coordinate

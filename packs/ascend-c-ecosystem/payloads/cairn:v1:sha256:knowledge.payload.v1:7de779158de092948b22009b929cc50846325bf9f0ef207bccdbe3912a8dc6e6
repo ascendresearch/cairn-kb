@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+auto gmB = MakeTensor(MakeMemPtr<Location::GM>(bAddr), layoutB);   // rebuilt per block
+if (bypassB) gmB.SetL2CacheHint(AscendC::Te::CacheMode::CACHE_MODE_DISABLE);   // after every MakeTensor
+```
+
+Why: Bypassing L2 for one operator frees it for its neighbours or starves them.
+
+Evidence:
+- gitcode.com/cann/ops-tensor 85220bd (2026-07-01; https://gitcode.com/cann/ops-tensor/commit/85220bdb3d1b5c2d256c4e6080633714af3d5a04)
+- gitcode.com/cann/ops-tensor 81e3d34 (2026-07-03; https://gitcode.com/cann/ops-tensor/commit/81e3d347777a1ee4359e7466b327b6886967dbb6)
+- gitcode.com/cann/ops-tensor 4b99769 (2026-07-07; https://gitcode.com/cann/ops-tensor/commit/4b997694d81080258e001ee6ce31d2990ca39306)
+- gitcode.com/cann/ops-tensor f0615bc (2026-07-30; https://gitcode.com/cann/ops-tensor/commit/f0615bc485de2eb6a231e4763997bec12effd31f)
+
+Distilled from: more-operator-libraries:tensor-l2-cache-hints-are-fragile

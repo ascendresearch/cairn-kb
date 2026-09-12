@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+// tanh(x) via exp: clip first
+Mins(t, x, 8.8f, n); Maxs(t, t, -8.8f, n);
+Muls(t, t, 2.0f, n); Exp(t, t, n);   // e^{2x} now finite
+// stable logistic: never exponentiate a positive number
+// s(t) = t>=0 ? 1/(1+e^{-t}) : e^{t}/(1+e^{t})
+```
+
+Why: Epilogue inputs are unbounded matmul sums. Textbook formulas that exponentiate positive arguments overflow in fp32 long before the math saturates.
+
+Evidence:
+- gitcode.com/cann/catlass c5c90f451c86ed6ff5669b43f858e02ad0d4e1eb (2026-06-30; https://gitcode.com/cann/catlass/commit/c5c90f451c86ed6ff5669b43f858e02ad0d4e1eb)
+- gitcode.com/cann/catlass a91e0e8bf6159176efc8f5725717b26e50a64f61 (2026-09-11; https://gitcode.com/cann/catlass/commit/a91e0e8bf6159176efc8f5725717b26e50a64f61)
+
+Distilled from: api-and-templates:catlass-case-exp-overflow-nan-passes-compare

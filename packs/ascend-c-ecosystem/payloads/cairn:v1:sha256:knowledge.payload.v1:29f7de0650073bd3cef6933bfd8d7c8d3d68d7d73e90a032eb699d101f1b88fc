@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+uint32_t rowBytes = cols * sizeof(T);
+AscendC::DataCopyExtParams p{rows, rowBytes, /*srcStride: GM bytes*/0, /*dstStride: UB blocks*/0, 0};
+AscendC::DataCopyPad(ub, gm, p, AscendC::DataCopyPadExtParams<T>{true, 0, padElems, static_cast<T>(0)});
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/memory_vector_compute/data_move/DataCopyPad_GMToUB.md:131-159 (2026-09-09; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/memory_vector_compute/data_move/DataCopyPad_GMToUB.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/memory_vector_compute/data_move/DataCopyPad_UBToGM.md:119-147 (2026-09-09; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/memory_vector_compute/data_move/DataCopyPad_UBToGM.md)
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/memory_vector_compute/data_move/DataCopyPad_GMToUB.md:296-324 (2026-09-09; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/memory_vector_compute/data_move/DataCopyPad_GMToUB.md)
+
+Distilled from: api-and-templates:datacopypad-mixed-stride-units

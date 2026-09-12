@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+VecOp(A); VecOp(B); VecOp(C);          // A, B, C alias the same UB bytes
+SetFlag<HardEvent::V_MTE2>(0);         // release the region only after the last reader
+WaitFlag<HardEvent::V_MTE2>(0);
+DataCopy(A, gm[next], n);              // refill
+```
+
+Evidence:
+- vllm-project/vllm-ascend e67608041 (2026-01-15; https://github.com/vllm-project/vllm-ascend/commit/e67608041)
+- vllm-project/vllm-ascend PR #5808 (2026-01-15; https://github.com/vllm-project/vllm-ascend/pull/5808)
+
+Distilled from: model-adaptation:aliased-ub-regions-set-v-mte2-flag-after-last-reader

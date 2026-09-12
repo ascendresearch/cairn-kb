@@ -1,0 +1,22 @@
+Pattern:
+
+```cpp
+bash build.sh --pkg --ops=<op> --soc=ascend950 --op_debug_config "sanitizer" -j96
+mssanitizer -t racecheck --log-level=error -- bash build.sh --run_example <op> eager --soc=ascend950
+mssanitizer -t memcheck ./build/test_aclnn_<op>
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer bf2c60abfe04 (2026-06-26; https://gitcode.com/cann/ops-transformer/commit/bf2c60abfe04ff91d475146ea86fd859e71a6561)
+- gitcode.com/cann/ops-transformer issue #3290 (2026-06-24; https://gitcode.com/cann/ops-transformer/issues/3290)
+- gitcode.com/cann/ops-transformer 3d8ea6b8d8d6 (2026-06-26; https://gitcode.com/cann/ops-transformer/commit/3d8ea6b8d8d6669ea9cd4a1956b499012f4e4ae1)
+- gitcode.com/cann/ops-transformer issue #3335 (2026-06-26; https://gitcode.com/cann/ops-transformer/issues/3335)
+- gitcode.com/cann/ops-transformer 83d25ddaa197 (2026-08-24; https://gitcode.com/cann/ops-transformer/commit/83d25ddaa197c7471c032b8fc6267bde4a1d991c)
+- gitcode.com/cann/ops-transformer issue #4282 (2026-08-12; https://gitcode.com/cann/ops-transformer/issues/4282)
+- gitcode.com/cann/ops-transformer issue #4495 (2026-08-21; https://gitcode.com/cann/ops-transformer/issues/4495)
+- gitcode.com/cann/ops-transformer issue #4439 (2026-08-19; https://gitcode.com/cann/ops-transformer/issues/4439)
+- gitcode.com/cann/ops-transformer issue #4206 (2026-08-09; https://gitcode.com/cann/ops-transformer/issues/4206)
+- gitcode.com/cann/ops-transformer 59bcc85e124d (2026-08-03; https://gitcode.com/cann/ops-transformer/commit/59bcc85e124dc8966ffd1ed6ce582ca5ab584c6d)
+- gitcode.com/cann/ops-transformer issue #4058 (2026-07-31; https://gitcode.com/cann/ops-transformer/issues/4058)
+
+Distilled from: discussions-ops-transformer:dot-mssanitizer-triage

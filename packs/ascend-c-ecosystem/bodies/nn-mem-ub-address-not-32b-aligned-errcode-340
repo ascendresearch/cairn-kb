@@ -1,0 +1,29 @@
+Pattern:
+
+```cpp
+uint32_t off = 0;                                   // carve with 32-byte-aligned offsets
+auto a = buf.GetWithOffset<float>(nA, off);
+off += AlignUp(nA * sizeof(float), 32);
+auto b = buf.GetWithOffset<float>(nB, off);
+// element count from a UB budget: round down to whole 32-byte blocks
+constexpr uint32_t LEN = RoundDown<32 / sizeof(T)>(UB_SIZE / sizeof(T) / BUFFER_NUM);
+// merge rows into one vector call only when the row stride is aligned
+const bool rowAligned = (inner * sizeof(int32_t)) % 32 == 0;
+```
+
+Why: Vector instructions and the DMA's UB side address UB in 32-byte blocks; the GM side of a DMA is byte-addressed, which is why an unaligned GM start or length is accepted where an unaligned UB start is not.
+
+Evidence:
+- gitcode.com/cann/ops-nn 940a7534f9d0d6ef56f4e01c8012deb45207150f (2026-08-29; https://gitcode.com/cann/ops-nn/commit/940a7534f9d0d6ef56f4e01c8012deb45207150f)
+- vllm-project/vllm-ascend 1e7707778 (2026-02-14; https://github.com/vllm-project/vllm-ascend/commit/1e7707778)
+- vllm-project/vllm-ascend PR #6707 (2026-02-11; https://github.com/vllm-project/vllm-ascend/pull/6707)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-aclblasCtpmv-A2A3/aaaccc9/docs/design.md (2026-09-10; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-aclblasCtpmv-A2A3/aaaccc9/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-aclblasCtpmv-A2A3/fenfenzhong/docs/design.md (2026-09-04; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-aclblasCtpmv-A2A3/fenfenzhong/docs/design.md)
+- gitcode.com/cann-agent/skills skills/cann-log-analysis/eval-skill/references/fault-handling.md (2026-04-29; https://gitcode.com/cann-agent/skills/blob/cf0b40e2d10d55933c37bdc6b5f01298bc9e0134/skills/cann-log-analysis/eval-skill/references/fault-handling.md)
+- gitcode.com/cann-agent/skills 2a5c1226e47ae9fb1cd37a4c048092d75828cbde (2026-04-29; https://gitcode.com/cann-agent/skills/commit/2a5c1226e47ae9fb1cd37a4c048092d75828cbde)
+- gitcode.com/cann/catlass 30c28b58 (2026-05-21; https://gitcode.com/cann/catlass/pull/603)
+- gitcode.com/cann/catlass issue 194 (2026-05-21; https://gitcode.com/cann/catlass/issues/194)
+- gitcode.com/cann/catlass include/catlass/gemm/kernel/padding_matmul.hpp (2026-05-21; https://gitcode.com/cann/catlass/blob/master/include/catlass/gemm/kernel/padding_matmul.hpp)
+- gitcode.com/cann/cannbot-skills ops/ascendc-api-best-practices/references/api-datacopy.md@44031230 (2026-06-10; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-api-best-practices/references/api-datacopy.md)
+
+Distilled from: ops-nn:nn-mem-ub-address-not-32b-aligned-errcode-340, model-adaptation:ub-subbuffer-offsets-must-be-aligned-up-to-32b, competitions:comp-a2-vector-operand-alignment-and-reducesum-alias, vendor-agent-skills:vas-aicore-errcode-0x10-illegal-instruction-unaligned-ub, discussions-math-catlass:catlass-disc-vec-ub-unaligned-errcode-80-340, cannbot-skills:cbs-datacopypad-ub-start-address-32b-aiv-error-80

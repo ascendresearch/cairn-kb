@@ -1,0 +1,11 @@
+Pattern:
+
+```cpp
+Cast(outTensor, sumFp32, AscendC::RoundMode::CAST_RINT, n);
+```
+
+Evidence:
+- gitcode.com/cann/ops-transformer b446297f9ebe00973512ea637634d6fa025c23f6 (2026-08-01; https://gitcode.com/cann/ops-transformer/commit/b446297f9ebe00973512ea637634d6fa025c23f6)
+- gitcode.com/cann/ops-transformer mc2/engram_fetch_grad/op_kernel/arch35/engram_fetch_grad_arch35.h (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/mc2/engram_fetch_grad/op_kernel/arch35/engram_fetch_grad_arch35.h)
+
+Distilled from: ops-transformer:ot-misc-cast-round-vs-rint

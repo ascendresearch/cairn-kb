@@ -1,0 +1,12 @@
+Evidence:
+- gitcode.com/cann/asc-devkit 4ddbf97deb6197ffe8c37c84506cbeb3e0a171cc (2026-03-09; https://gitcode.com/cann/asc-devkit/commit/4ddbf97deb6197ffe8c37c84506cbeb3e0a171cc)
+- gitcode.com/cann/asc-devkit 370818823c2bb23794f66fb46bd57fd2b4a2c341 (2026-03-11; https://gitcode.com/cann/asc-devkit/commit/370818823c2bb23794f66fb46bd57fd2b4a2c341)
+- gitcode.com/cann/asc-devkit impl/basic_api/kernel_macros.h:131 (2026-09-10; https://gitcode.com/cann/asc-devkit/blob/master/impl/basic_api/kernel_macros.h)
+- gitcode.com/cann/asc-devkit v9.0.0:examples/01_simd_cpp_api/02_features/03_basic_api/00_data_movement/move_mask_reg/move_mask_reg.asc (2026-04-24; https://gitcode.com/cann/asc-devkit/blob/v9.0.0/examples/01_simd_cpp_api/02_features/03_basic_api/00_data_movement/move_mask_reg/move_mask_reg.asc)
+- gitcode.com/cann/asc-devkit v9.1.0:examples/01_simd_cpp_api/00_introduction/04_reg_compute/gelu/gelu.asc (2026-07-30; https://gitcode.com/cann/asc-devkit/blob/v9.1.0/examples/01_simd_cpp_api/00_introduction/04_reg_compute/gelu/gelu.asc)
+- gitcode.com/cann/ops-transformer 303bdb32647164bee6616f466d0c255aa6d42876 (2026-09-03; https://gitcode.com/cann/ops-transformer/commit/303bdb32647164bee6616f466d0c255aa6d42876)
+- gitcode.com/cann/ops-transformer 32edf4254dbfc12b60880b7acff5a3d2f216d9c8 (2026-09-03; https://gitcode.com/cann/ops-transformer/commit/32edf4254dbfc12b60880b7acff5a3d2f216d9c8)
+- gitcode.com/cann/ops-transformer b752ffd7e1bee817962c698facae785dcfec4663 (2026-09-09; https://gitcode.com/cann/ops-transformer/commit/b752ffd7e1bee817962c698facae785dcfec4663)
+- gitcode.com/cann/ops-transformer docs/zh/develop/cross_platform_migration_guide.md (2026-09-12; https://gitcode.com/cann/ops-transformer/blob/master/docs/zh/develop/cross_platform_migration_guide.md)
+
+Distilled from: api-and-templates:apitpl-arch35-microapi-renamed-reg-and-vf-launch, ops-transformer:ot-a35-microapi-is-an-alias-of-reg

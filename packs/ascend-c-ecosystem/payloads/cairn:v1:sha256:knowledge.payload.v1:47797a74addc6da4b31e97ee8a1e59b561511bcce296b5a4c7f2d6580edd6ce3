@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+// Init: byte offsets into packed = [re(0..T-1) | im(0..T-1)]
+//   off[j] = 4 * (j >> 1) + (j & 1) * 4 * T    (built once with int32 vector ops)
+Cos(packed, ang, T);            Sin(packed[T], ang, T);
+Mul(packed, packed, mag, T);    Mul(packed[T], packed[T], mag, T);
+Gather(out, packed, off, 0, 2 * T);    // out viewed as 2T fp32 = T complex64
+DataCopyPad(yGm[2 * base], out, {1, 2 * T * 4, 0, 0, 0});
+```
+
+Why: Split planes keep every operand contiguous so full-width vector instructions run without de-interleaving; one Gather at the boundary replaces a per-element shuffle.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/04-5-Polar/看不见我/docs/design.md (2026-05-21; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/04-5-Polar/%E7%9C%8B%E4%B8%8D%E8%A7%81%E6%88%91/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions d8ee0b9 (2026-05-21; https://gitcode.com/cann/cann-ops-competitions/commit/d8ee0b9)
+- gitcode.com/cann/ops-solver src/cheevj/kernel/complex_vec.hpp:20-120 (2026-09-11; https://gitcode.com/cann/ops-solver/blob/master/src/cheevj/kernel/complex_vec.hpp)
+- gitcode.com/cann/ops-solver 53970be (2026-09-08; https://gitcode.com/cann/ops-solver/commit/53970be)
+
+Distilled from: competitions:comp-fact-complex64-interleave-by-gather-offset-table-on-dav-c220, more-operator-libraries:solver-complex-arithmetic-as-split-planes

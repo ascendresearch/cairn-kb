@@ -1,0 +1,27 @@
+Pattern:
+
+```cpp
+uint64_t start = blockIdx * perCoreMax;
+uint64_t actual = start >= total ? 0 : Min(perCoreMax, total - start);
+if (actual == 0) return;                   // only if no all-core barrier follows
+uint32_t loops = CeilDiv(actual, TILE);    // this core's count, not perCoreMax
+for (uint32_t i = 0; i < loops; ++i) {
+  uint32_t len = (i == loops - 1) ? actual - i * TILE : TILE;
+  CopyIn(start + i * TILE, len); Compute(len); CopyOut(start + i * TILE, len);
+}
+```
+
+Why: Only shapes whose split leaves a remainder exercise the tail path, so the main-core constant passes every evenly divisible test.
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-math.jsonl@1f6b39bf (2026-09-03; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-math.jsonl)
+- gitcode.com/cann/cannbot-skills ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-transformer.jsonl@1f6b39bf (2026-09-03; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-code-review/evals/reviewer_bench/history_real_comment/refined/ops-transformer.jsonl)
+- gitcode.com/cann/cannbot-skills ops/ascendc-code-review/references/ascendc-perf.md@fec02a91 (2026-04-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-code-review/references/ascendc-perf.md)
+- gitcode.com/cann/ops-transformer 3f9b27a6932b (2026-08-05; https://gitcode.com/cann/ops-transformer/commit/3f9b27a6932be8052a614b0e2041fda44187830e)
+- gitcode.com/cann/ops-transformer issue #4127 (2026-08-04; https://gitcode.com/cann/ops-transformer/issues/4127)
+- gitcode.com/cann/ops-transformer 82a6b964e389 (2026-06-12; https://gitcode.com/cann/ops-transformer/commit/82a6b964e389b285144cf0193950b6d561ad1340)
+- gitcode.com/cann/ops-transformer issue #3081 (2026-06-12; https://gitcode.com/cann/ops-transformer/issues/3081)
+- gitcode.com/cann/ops-transformer !5777 (2026-05-23; https://gitcode.com/cann/ops-transformer/merge_requests/5777)
+- cann/ops-math ae9dc546955dfe1d4f900a50d3ab80f50a28415a (2026-05-25; https://gitcode.com/cann/ops-math/commit/ae9dc546955dfe1d4f900a50d3ab80f50a28415a)
+
+Distilled from: cannbot-skills:cbs-tail-path-reuses-main-core-parameters, discussions-ops-transformer:dot-last-core-and-tail-block-state, ops-math-cv:single-core-degenerate-split

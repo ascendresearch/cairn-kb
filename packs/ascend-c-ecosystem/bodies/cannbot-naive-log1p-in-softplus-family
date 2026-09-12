@@ -1,0 +1,25 @@
+Pattern:
+
+```cpp
+Exp(e, bx);
+Adds(u, e, 1.0f);   mask1 = Compare(u, ones, EQ);   // u == 1
+Adds(v, u, -1.0f);  Log(lu, u);
+Div(r, e, v);       Mul(out, lu, r);                // log(u) * e / (u - 1)
+Select(out, mask1, e, out);                         // u == 1 -> log1p(e) ~ e
+mask2 = Compare(u, inf, EQ); Select(out, mask2, inf, out);
+```
+
+Why: With u = fl(1+e), log(u)*e/(u-1) cancels the rounding error made when forming u; when u == 1 exactly, log1p(e) is e to working precision.
+
+Evidence:
+- gitcode.com/cann/ops-nn f918d26f2c (2026-06-03; https://gitcode.com/cann/ops-nn/commit/f918d26f2c)
+- gitcode.com/cann/ops-nn bc34c69b31 (2026-06-26; https://gitcode.com/cann/ops-nn/commit/bc34c69b31)
+- gitcode.com/cann/ops-nn 92d64bd022 (2026-05-29; https://gitcode.com/cann/ops-nn/commit/92d64bd022)
+- gitcode.com/cann/ops-nn b405035cb1 (2026-08-31; https://gitcode.com/cann/ops-nn/commit/b405035cb1)
+- gitcode.com/cann/ops-nn f3d343debb (2026-05-19; https://gitcode.com/cann/ops-nn/commit/f3d343debb)
+- gitcode.com/cann/ops-nn e8ae781a93 (2026-08-31; https://gitcode.com/cann/ops-nn/commit/e8ae781a93)
+- gitcode.com/cann/ops-nn b405035cb10e7b3d91bba467fd2e6219f5e940b0 (2026-08-31; https://gitcode.com/cann/ops-nn/commit/b405035cb10e7b3d91bba467fd2e6219f5e940b0)
+- gitcode.com/cann/ops-nn e8ae781a93db7f81a47a2b1d6144b433bb708d90 (2026-08-31; https://gitcode.com/cann/ops-nn/commit/e8ae781a93db7f81a47a2b1d6144b433bb708d90)
+- gitcode.com/cann/ops-nn bc34c69b31490cede47fa1594b5bafc5ea5c88d7 (2026-06-26; https://gitcode.com/cann/ops-nn/commit/bc34c69b31490cede47fa1594b5bafc5ea5c88d7)
+
+Distilled from: cannbot:cannbot-naive-log1p-in-softplus-family, ops-nn:nn-prec-log1p-compensated

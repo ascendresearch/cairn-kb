@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+CopyOut(xInputUb_, yGm, 1, bytes, yOffset);          // MTE3 reads xInputUb_
+event_t e = static_cast<event_t>(GetTPipePtr()->FetchEventID(HardEvent::MTE3_MTE2));
+SetFlag<HardEvent::MTE3_MTE2>(e); WaitFlag<HardEvent::MTE3_MTE2>(e);
+xInputQueue_.FreeTensor(xInputUb_);                   // next MTE2 may now overwrite
+```
+
+Why: The queue's events cover the edges its position implies (MTE2 to V for VECIN), not an extra MTE3 consumer.
+
+Evidence:
+- cann/ops-math 6d86f38577667aceba1122a7b22ad52a3e1c4e3c (2026-05-12; https://gitcode.com/cann/ops-math/commit/6d86f38577667aceba1122a7b22ad52a3e1c4e3c)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-36-aclblasCgerc/wsnidie1/docs/design.md (2026-09-11; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-36-aclblasCgerc/wsnidie1/docs/design.md)
+
+Distilled from: competitions:comp-950-output-slot-reused-before-mte3, ops-math-cv:in-place-ub-reuse-needs-mte3-mte2

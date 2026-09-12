@@ -1,0 +1,8 @@
+Why: HF32 truncates fp32 mantissas before the multiply, which a complex product's cancellations amplify.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-20-aclblasCgemmStridedBatched-950/Ivyalways/docs/design.md (2026-08-31; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-20-aclblasCgemmStridedBatched-950/Ivyalways/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-1-aclblasCsyrk/swx2002/docs/design.md (2026-09-10; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-1-aclblasCsyrk/swx2002/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-25-aclblasCsyrk-950/fangfangssj/docs/design.md (2026-09-02; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-25-aclblasCsyrk-950/fangfangssj/docs/design.md)
+
+Distilled from: competitions:comp-950-hf32-fails-complex-gemm-precision

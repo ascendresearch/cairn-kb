@@ -1,0 +1,2448 @@
+{
+ "schema_version": 1,
+ "target": {
+  "architecture": "dav-3510",
+  "cann": "9.1.0-beta.1",
+  "soc": "ascend-950pr"
+ },
+ "exposure": [
+  "organic-reasoning-safe"
+ ],
+ "cases": [
+  {
+   "name": "the withdrawn evaluation-side seed entry is not in supply",
+   "request": {
+    "kind": "map"
+   },
+   "must_not_surface": [
+    "fact-vadd-ascendc-verified"
+   ]
+  },
+  {
+   "name": "a candidate build's link-language failure reaches the entry that answers it",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "CMake Error: Cannot determine link language for target \"cairn_candidate\"."
+   },
+   "must_surface": [
+    "asc-language-rejects-cpp-extension"
+   ]
+  },
+  {
+   "name": "an explorer writing a copy into a TBuf is shown how to order it",
+   "request": {
+    "kind": "map"
+   },
+   "must_surface": [
+    "sync-copy-into-a-tbuf-needs-mte2-v-before-the-vector-read",
+    "sync-a-reused-tbuf-also-needs-v-mte2-and-mte3-v",
+    "skill-cross-pipe-synchronisation-recipe"
+   ]
+  },
+  {
+   "name": "a barrier on the copy pipe is answered with its correction",
+   "request": {
+    "kind": "subject",
+    "text": "PipeBarrier"
+   },
+   "must_surface": [
+    "corrects-pipebarrier-mte2-as-copy-to-vector-order",
+    "corrects-pipebarrier-v-as-scalar-vector-order",
+    "pipebarrier-orders-one-pipe-against-itself"
+   ]
+  },
+  {
+   "name": "error 107025 is looked up by its number",
+   "request": {
+    "kind": "subject",
+    "text": "107025"
+   },
+   "must_surface": [
+    "runtime-error-107025-is-stream-unjoined"
+   ]
+  },
+  {
+   "name": "a fp32 to fp16 cast finds the measured round modes",
+   "request": {
+    "kind": "subject",
+    "text": "Cast fp32 to fp16"
+   },
+   "must_surface": [
+    "cast-fp32-to-fp16-round-modes-on-dav-3510"
+   ]
+  },
+  {
+   "name": "symptom reaches advapi-507035-mte-ddr-address-out-of-range-means-gm-overrun",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... MTE accesses an invalid GM address ..."
+   },
+   "must_surface": [
+    "advapi-507035-mte-ddr-address-out-of-range-means-gm-overrun"
+   ]
+  },
+  {
+   "name": "symptom reaches advapi-507035-mte-ddr-address-out-of-range-means-gm-overrun",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... MTE illegal GM address access ..."
+   },
+   "must_surface": [
+    "advapi-507035-mte-ddr-address-out-of-range-means-gm-overrun"
+   ]
+  },
+  {
+   "name": "symptom reaches advapi-507035-mte-ddr-address-out-of-range-means-gm-overrun",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... MTE out of address ..."
+   },
+   "must_surface": [
+    "advapi-507035-mte-ddr-address-out-of-range-means-gm-overrun"
+   ]
+  },
+  {
+   "name": "symptom reaches advapi-507035-mte-ddr-address-out-of-range-means-gm-overrun",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... The DDR address of the MTE instruction is out of range ..."
+   },
+   "must_surface": [
+    "advapi-507035-mte-ddr-address-out-of-range-means-gm-overrun"
+   ]
+  },
+  {
+   "name": "symptom reaches advapi-ub-overflow-surfaces-as-507035-vec-ub-out-of-bounds",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... VEC instruction error: the ub address out of bounds ..."
+   },
+   "must_surface": [
+    "advapi-ub-overflow-surfaces-as-507035-vec-ub-out-of-bounds"
+   ]
+  },
+  {
+   "name": "symptom reaches advapi-ub-overflow-surfaces-as-507035-vec-ub-out-of-bounds",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... there is an exception of aivec error ..."
+   },
+   "must_surface": [
+    "advapi-ub-overflow-surfaces-as-507035-vec-ub-out-of-bounds"
+   ]
+  },
+  {
+   "name": "symptom reaches apitpl-arch35-simt-register-spill-and-stack-overflow",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... Used register number: ..."
+   },
+   "must_surface": [
+    "apitpl-arch35-simt-register-spill-and-stack-overflow"
+   ]
+  },
+  {
+   "name": "symptom reaches arch-specific-workspace-size-mismatch-mte-out-of-range-long-seq-950",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... The DDR address of the MTE instruction is out of range ..."
+   },
+   "must_surface": [
+    "arch-specific-workspace-size-mismatch-mte-out-of-range-long-seq-950"
+   ]
+  },
+  {
+   "name": "symptom reaches blas-cann90-lacks-tensor-api-intrinsics-for-3510",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... asc_get_phy_buf_addr ..."
+   },
+   "must_surface": [
+    "blas-cann90-lacks-tensor-api-intrinsics-for-3510"
+   ]
+  },
+  {
+   "name": "symptom reaches blas-cann90-lacks-tensor-api-intrinsics-for-3510",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... asc_set_l0c2gm_channel_para ..."
+   },
+   "must_surface": [
+    "blas-cann90-lacks-tensor-api-intrinsics-for-3510"
+   ]
+  },
+  {
+   "name": "symptom reaches cannbot-empty-tensor-launch-and-init-guard",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... INVALID_TILING ..."
+   },
+   "must_surface": [
+    "cannbot-empty-tensor-launch-and-init-guard"
+   ]
+  },
+  {
+   "name": "symptom reaches cannot-find-binary-means-dtype-combo",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Cannot find binary ..."
+   },
+   "must_surface": [
+    "cannot-find-binary-means-dtype-combo"
+   ]
+  },
+  {
+   "name": "symptom reaches catlass-950-examples-need-the-cann-9-0-0-release",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... no member named 'LoadDataWithStride' in namespace 'AscendC' ..."
+   },
+   "must_surface": [
+    "catlass-950-examples-need-the-cann-9-0-0-release"
+   ]
+  },
+  {
+   "name": "symptom reaches catlass-950-examples-need-the-cann-9-0-0-release",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... no member named 'SetLoadDataRepeatWithStride' in namespace 'AscendC' ..."
+   },
+   "must_surface": [
+    "catlass-950-examples-need-the-cann-9-0-0-release"
+   ]
+  },
+  {
+   "name": "symptom reaches catlass-case-507015-bias-table-overflow",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... BIAS_BUF_SIZE exceeding the BT space! Reduce L0TileShape::N ..."
+   },
+   "must_surface": [
+    "catlass-case-507015-bias-table-overflow"
+   ]
+  },
+  {
+   "name": "symptom reaches catlass-disc-a2-to-950-migration-inventory",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... include/catlass/gemm/block/block_mmad.hpp:33 ..."
+   },
+   "must_surface": [
+    "catlass-disc-a2-to-950-migration-inventory"
+   ]
+  },
+  {
+   "name": "symptom reaches cbs-507035-errcode-subclasses",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... BIU data to VEC incorrect ..."
+   },
+   "must_surface": [
+    "cbs-507035-errcode-subclasses"
+   ]
+  },
+  {
+   "name": "symptom reaches cbs-507035-errcode-subclasses",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Illegal instruction, which is usually caused by unaligned UUB addresses ..."
+   },
+   "must_surface": [
+    "cbs-507035-errcode-subclasses"
+   ]
+  },
+  {
+   "name": "symptom reaches cbs-507035-errcode-subclasses",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... MPU address access is invalid ..."
+   },
+   "must_surface": [
+    "cbs-507035-errcode-subclasses"
+   ]
+  },
+  {
+   "name": "symptom reaches cbs-507035-errcode-subclasses",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... MTE write address out of range ..."
+   },
+   "must_surface": [
+    "cbs-507035-errcode-subclasses"
+   ]
+  },
+  {
+   "name": "symptom reaches cbs-507035-errcode-subclasses",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... The DDR address of the MTE instruction is out of range ..."
+   },
+   "must_surface": [
+    "cbs-507035-errcode-subclasses"
+   ]
+  },
+  {
+   "name": "symptom reaches cbs-507035-errcode-subclasses",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... The address for VEC to access UB is not aligned ..."
+   },
+   "must_surface": [
+    "cbs-507035-errcode-subclasses"
+   ]
+  },
+  {
+   "name": "symptom reaches cbs-507035-errcode-subclasses",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... error code is 507035 ..."
+   },
+   "must_surface": [
+    "cbs-507035-errcode-subclasses"
+   ]
+  },
+  {
+   "name": "symptom reaches cbs-5070xx-hang-vs-fault-signatures",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... fftsplus aivector error ..."
+   },
+   "must_surface": [
+    "cbs-5070xx-hang-vs-fault-signatures"
+   ]
+  },
+  {
+   "name": "symptom reaches cbs-5070xx-hang-vs-fault-signatures",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... retCode=0x25 ..."
+   },
+   "must_surface": [
+    "cbs-5070xx-hang-vs-fault-signatures"
+   ]
+  },
+  {
+   "name": "symptom reaches cbs-5070xx-hang-vs-fault-signatures",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... retCode=0x26 ..."
+   },
+   "must_surface": [
+    "cbs-5070xx-hang-vs-fault-signatures"
+   ]
+  },
+  {
+   "name": "symptom reaches cbs-950-pipebarrier-s-for-setvalue-is-compile-error",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... kernel_reg.h:85 ..."
+   },
+   "must_surface": [
+    "cbs-950-pipebarrier-s-for-setvalue-is-compile-error"
+   ]
+  },
+  {
+   "name": "symptom reaches cbs-950-traps-gm-overrun-910b-tolerated",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... The DDR address of the MTE instruction is out of range ..."
+   },
+   "must_surface": [
+    "cbs-950-traps-gm-overrun-910b-tolerated"
+   ]
+  },
+  {
+   "name": "symptom reaches cbs-950-traps-gm-overrun-910b-tolerated",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... errcode:(95) ..."
+   },
+   "must_surface": [
+    "cbs-950-traps-gm-overrun-910b-tolerated"
+   ]
+  },
+  {
+   "name": "symptom reaches cbs-a5-soc-version-mismatch-507035-illegal-instruction",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Illegal instruction, which is usually caused by unaligned UUB addresses ..."
+   },
+   "must_surface": [
+    "cbs-a5-soc-version-mismatch-507035-illegal-instruction"
+   ]
+  },
+  {
+   "name": "symptom reaches cbs-a5-soc-version-mismatch-507035-illegal-instruction",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... errcode:(259) ..."
+   },
+   "must_surface": [
+    "cbs-a5-soc-version-mismatch-507035-illegal-instruction"
+   ]
+  },
+  {
+   "name": "symptom reaches cbs-a5-ub-l1-datacopy-pure-aiv-illegal-instruction",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Illegal instruction, which is usually caused by unaligned UUB addresses ..."
+   },
+   "must_surface": [
+    "cbs-a5-ub-l1-datacopy-pure-aiv-illegal-instruction"
+   ]
+  },
+  {
+   "name": "symptom reaches cbs-a5-v220-guards-false-on-arch35",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... only support bfloat16_t ..."
+   },
+   "must_surface": [
+    "cbs-a5-v220-guards-false-on-arch35"
+   ]
+  },
+  {
+   "name": "symptom reaches cbs-a5-vec-scope-induction-uint16-compile-error",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... Induction variable must have a type uint16_t ..."
+   },
+   "must_surface": [
+    "cbs-a5-vec-scope-induction-uint16-compile-error"
+   ]
+  },
+  {
+   "name": "symptom reaches cbs-a5-vec-scope-induction-uint16-compile-error",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... expected type of ops in vector loop cond ..."
+   },
+   "must_surface": [
+    "cbs-a5-vec-scope-induction-uint16-compile-error"
+   ]
+  },
+  {
+   "name": "symptom reaches cbs-msaicerr-and-asys-usage-limits",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... there is an aicore error exception ..."
+   },
+   "must_surface": [
+    "cbs-msaicerr-and-asys-usage-limits"
+   ]
+  },
+  {
+   "name": "symptom reaches cbs-msaicerr-and-asys-usage-limits",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... there is an aivec error exception ..."
+   },
+   "must_surface": [
+    "cbs-msaicerr-and-asys-usage-limits"
+   ]
+  },
+  {
+   "name": "symptom reaches cbs-skill-mssanitizer-order-and-reports",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Potential RAW hazard ..."
+   },
+   "must_surface": [
+    "cbs-skill-mssanitizer-order-and-reports"
+   ]
+  },
+  {
+   "name": "symptom reaches cbs-skill-mssanitizer-order-and-reports",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Unpaired set_flag ..."
+   },
+   "must_surface": [
+    "cbs-skill-mssanitizer-order-and-reports"
+   ]
+  },
+  {
+   "name": "symptom reaches cbs-skill-mssanitizer-order-and-reports",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... illegal read of size ..."
+   },
+   "must_surface": [
+    "cbs-skill-mssanitizer-order-and-reports"
+   ]
+  },
+  {
+   "name": "symptom reaches cbs-skill-mssanitizer-order-and-reports",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... misaligned access of size ..."
+   },
+   "must_surface": [
+    "cbs-skill-mssanitizer-order-and-reports"
+   ]
+  },
+  {
+   "name": "symptom reaches cbs-skill-mssanitizer-order-and-reports",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... out of bounds of size ..."
+   },
+   "must_surface": [
+    "cbs-skill-mssanitizer-order-and-reports"
+   ]
+  },
+  {
+   "name": "symptom reaches cbs-skill-mssanitizer-order-and-reports",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... uninitialized read of size ..."
+   },
+   "must_surface": [
+    "cbs-skill-mssanitizer-order-and-reports"
+   ]
+  },
+  {
+   "name": "symptom reaches cbs-skill-mssanitizer-order-and-reports",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... unused memory in ..."
+   },
+   "must_surface": [
+    "cbs-skill-mssanitizer-order-and-reports"
+   ]
+  },
+  {
+   "name": "symptom reaches cbs-skill-plog-decode-fault",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... device error type 3, error code is 507015 ..."
+   },
+   "must_surface": [
+    "cbs-skill-plog-decode-fault"
+   ]
+  },
+  {
+   "name": "symptom reaches cbs-skill-plog-decode-fault",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... there is an aicore error exception, core id is ..."
+   },
+   "must_surface": [
+    "cbs-skill-plog-decode-fault"
+   ]
+  },
+  {
+   "name": "symptom reaches cbs-sticky-stream-after-device-exception",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... BIU data to VEC incorrect ..."
+   },
+   "must_surface": [
+    "cbs-sticky-stream-after-device-exception"
+   ]
+  },
+  {
+   "name": "symptom reaches cbs-ub-overflow-only-at-widest-dtype",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... MPU address access is invalid ..."
+   },
+   "must_surface": [
+    "cbs-ub-overflow-only-at-widest-dtype"
+   ]
+  },
+  {
+   "name": "symptom reaches comm-cqe-count-must-match-drain-expectation",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Hcomm URMA Poll CQ timeout ..."
+   },
+   "must_surface": [
+    "comm-cqe-count-must-match-drain-expectation"
+   ]
+  },
+  {
+   "name": "symptom reaches comm-hcomm-drain-return-codes-and-limits",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Hcomm URMA CQE failed status= ..."
+   },
+   "must_surface": [
+    "comm-hcomm-drain-return-codes-and-limits"
+   ]
+  },
+  {
+   "name": "symptom reaches comm-hcomm-drain-return-codes-and-limits",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Hcomm URMA Poll CQ timeout ..."
+   },
+   "must_surface": [
+    "comm-hcomm-drain-return-codes-and-limits"
+   ]
+  },
+  {
+   "name": "symptom reaches comm-protocol-is-fixed-by-the-link",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Hcomm ROCE WriteWithNotifyNbi is not supported ..."
+   },
+   "must_surface": [
+    "comm-protocol-is-fixed-by-the-link"
+   ]
+  },
+  {
+   "name": "symptom reaches comp-950-simt-complex-struct-no-viable-constructor",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... no viable constructor ..."
+   },
+   "must_surface": [
+    "comp-950-simt-complex-struct-no-viable-constructor"
+   ]
+  },
+  {
+   "name": "symptom reaches comp-case-950-c-api-docs-ahead-of-installed-toolkit",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... use of undeclared identifier 'asc_set_fp32_mode' ..."
+   },
+   "must_surface": [
+    "comp-case-950-c-api-docs-ahead-of-installed-toolkit"
+   ]
+  },
+  {
+   "name": "symptom reaches comp-case-asc-host-libm-and-std-min-in-aicore",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... no matching function for call to 'min' ..."
+   },
+   "must_surface": [
+    "comp-case-asc-host-libm-and-std-min-in-aicore"
+   ]
+  },
+  {
+   "name": "symptom reaches comp-case-asc-host-libm-and-std-min-in-aicore",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... undefined symbol: expf ..."
+   },
+   "must_surface": [
+    "comp-case-asc-host-libm-and-std-min-in-aicore"
+   ]
+  },
+  {
+   "name": "symptom reaches comp-mssanitizer-four-tools-usage",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Redundant wait_flag instructions detected ..."
+   },
+   "must_surface": [
+    "comp-mssanitizer-four-tools-usage"
+   ]
+  },
+  {
+   "name": "symptom reaches comp-mssanitizer-four-tools-usage",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... contains invalid characters ..."
+   },
+   "must_surface": [
+    "comp-mssanitizer-four-tools-usage"
+   ]
+  },
+  {
+   "name": "symptom reaches corrects-pipebarrier-v-as-scalar-vector-order",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... PipeBarrier<PIPE_S> is not supported on current device ..."
+   },
+   "must_surface": [
+    "corrects-pipebarrier-v-as-scalar-vector-order"
+   ]
+  },
+  {
+   "name": "symptom reaches cstdint-not-found-when-bisheng-lacks-host-cxx-headers",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... 'bits/c++config.h' file not found ..."
+   },
+   "must_surface": [
+    "cstdint-not-found-when-bisheng-lacks-host-cxx-headers"
+   ]
+  },
+  {
+   "name": "symptom reaches cstdint-not-found-when-bisheng-lacks-host-cxx-headers",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... fatal error: 'cstdint' file not found ..."
+   },
+   "must_surface": [
+    "cstdint-not-found-when-bisheng-lacks-host-cxx-headers"
+   ]
+  },
+  {
+   "name": "symptom reaches custom-op-unavailable-on-new-soc-until-opdef-and-build-list-include-it",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... find_value_by_key ..."
+   },
+   "must_surface": [
+    "custom-op-unavailable-on-new-soc-until-opdef-and-build-list-include-it"
+   ]
+  },
+  {
+   "name": "symptom reaches cv-disc-161001-is-a-soc-mismatch",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... ACLNN_ERR_INNER_FIND_KERNEL_ERROR ..."
+   },
+   "must_surface": [
+    "cv-disc-161001-is-a-soc-mismatch"
+   ]
+  },
+  {
+   "name": "symptom reaches cv-disc-161001-is-a-soc-mismatch",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... GetWorkspaceSize failed. ERROR: 161001 ..."
+   },
+   "must_surface": [
+    "cv-disc-161001-is-a-soc-mismatch"
+   ]
+  },
+  {
+   "name": "symptom reaches datacopy-count-rounds-down-silently",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... In NPU mode, no error is reported. The value is rounded down by 32B. ..."
+   },
+   "must_surface": [
+    "datacopy-count-rounds-down-silently"
+   ]
+  },
+  {
+   "name": "symptom reaches datacopy-count-rounds-down-silently",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... count * sizeof(T) must be 32B align ..."
+   },
+   "must_surface": [
+    "datacopy-count-rounds-down-silently"
+   ]
+  },
+  {
+   "name": "symptom reaches device-error-strings-and-what-they-meant-in-resolved-threads",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... The VEC instruction parameter is invalid ..."
+   },
+   "must_surface": [
+    "device-error-strings-and-what-they-meant-in-resolved-threads"
+   ]
+  },
+  {
+   "name": "symptom reaches device-error-strings-and-what-they-meant-in-resolved-threads",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... aicore execution times out ..."
+   },
+   "must_surface": [
+    "device-error-strings-and-what-they-meant-in-resolved-threads"
+   ]
+  },
+  {
+   "name": "symptom reaches device-error-strings-and-what-they-meant-in-resolved-threads",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... exceed limits 196608 ..."
+   },
+   "must_surface": [
+    "device-error-strings-and-what-they-meant-in-resolved-threads"
+   ]
+  },
+  {
+   "name": "symptom reaches device-error-strings-and-what-they-meant-in-resolved-threads",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... the current capture mode does not support this operation ..."
+   },
+   "must_surface": [
+    "device-error-strings-and-what-they-meant-in-resolved-threads"
+   ]
+  },
+  {
+   "name": "symptom reaches devkit-commits-simt-stack-overflow-messages",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... The VEC SIMT stack overflows ..."
+   },
+   "must_surface": [
+    "devkit-commits-simt-stack-overflow-messages"
+   ]
+  },
+  {
+   "name": "symptom reaches devkit-commits-simt-stack-overflow-messages",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... VEC SIMT DVG stack overflows ..."
+   },
+   "must_surface": [
+    "devkit-commits-simt-stack-overflow-messages"
+   ]
+  },
+  {
+   "name": "symptom reaches devkit-commits-vector-precision-modes-3510",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... Reg Sqrt for PRECISION_1ULP_FTZ_FALSE only supports half. ..."
+   },
+   "must_surface": [
+    "devkit-commits-vector-precision-modes-3510"
+   ]
+  },
+  {
+   "name": "symptom reaches devkit-disc-simd-vf-must-be-a-free-function",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... must be a free function or static member function ..."
+   },
+   "must_surface": [
+    "devkit-disc-simd-vf-must-be-a-free-function"
+   ]
+  },
+  {
+   "name": "symptom reaches devkit-disc-unsupported-cast-is-a-silent-noop",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... CAST_NONE from float to int32_t is not supported on current device ..."
+   },
+   "must_surface": [
+    "devkit-disc-unsupported-cast-is-a-silent-noop"
+   ]
+  },
+  {
+   "name": "symptom reaches dot-caller-cann-and-source-version-mismatch",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... 'ACL_FLOAT4_E2M1' was not declared in this scope ..."
+   },
+   "must_surface": [
+    "dot-caller-cann-and-source-version-mismatch"
+   ]
+  },
+  {
+   "name": "symptom reaches dot-caller-cann-and-source-version-mismatch",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... 'ASCEND950' is not a member of ..."
+   },
+   "must_surface": [
+    "dot-caller-cann-and-source-version-mismatch"
+   ]
+  },
+  {
+   "name": "symptom reaches dot-caller-cann-and-source-version-mismatch",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... IsRegbaseSocVersion ..."
+   },
+   "must_surface": [
+    "dot-caller-cann-and-source-version-mismatch"
+   ]
+  },
+  {
+   "name": "symptom reaches dot-caller-index-tensor-values-unchecked",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... VEC instruction error: the ub address out of bounds ..."
+   },
+   "must_surface": [
+    "dot-caller-index-tensor-values-unchecked"
+   ]
+  },
+  {
+   "name": "symptom reaches dot-co-resident-simt-kernel-shrinks-ub-hypothesis",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... The address for VEC to access UB is out of bounds ..."
+   },
+   "must_surface": [
+    "dot-co-resident-simt-kernel-shrinks-ub-hypothesis"
+   ]
+  },
+  {
+   "name": "symptom reaches dot-crosscore-flag-counter-max-15-pending",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Kernel task happen error, retCode=0x25 ..."
+   },
+   "must_surface": [
+    "dot-crosscore-flag-counter-max-15-pending"
+   ]
+  },
+  {
+   "name": "symptom reaches dot-crosscore-flag-counter-max-15-pending",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... The aicore execution times out ..."
+   },
+   "must_surface": [
+    "dot-crosscore-flag-counter-max-15-pending"
+   ]
+  },
+  {
+   "name": "symptom reaches dot-mssanitizer-triage",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Potential RAW hazard detected at UB in ..."
+   },
+   "must_surface": [
+    "dot-mssanitizer-triage"
+   ]
+  },
+  {
+   "name": "symptom reaches dot-mssanitizer-triage",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... illegal write of size 32 ..."
+   },
+   "must_surface": [
+    "dot-mssanitizer-triage"
+   ]
+  },
+  {
+   "name": "symptom reaches dot-oom-package-exposes-gm-overreach",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... The trap instruction reports an error ..."
+   },
+   "must_surface": [
+    "dot-oom-package-exposes-gm-overreach"
+   ]
+  },
+  {
+   "name": "symptom reaches dot-sym-507057-is-usually-secondary",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... SUSPECT REMOTE ERROR ..."
+   },
+   "must_surface": [
+    "dot-sym-507057-is-usually-secondary"
+   ]
+  },
+  {
+   "name": "symptom reaches dot-sym-507057-is-usually-secondary",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... error code is 507057 ..."
+   },
+   "must_surface": [
+    "dot-sym-507057-is-usually-secondary"
+   ]
+  },
+  {
+   "name": "symptom reaches dot-sym-getworkspacesize-codes-are-host-side",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... GetWorkspaceSize failed. ret = 561002 ..."
+   },
+   "must_surface": [
+    "dot-sym-getworkspacesize-codes-are-host-side"
+   ]
+  },
+  {
+   "name": "symptom reaches dot-sym-getworkspacesize-codes-are-host-side",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Invalid_Argument_Tensor_Shape_Dim(EZ0012) ..."
+   },
+   "must_surface": [
+    "dot-sym-getworkspacesize-codes-are-host-side"
+   ]
+  },
+  {
+   "name": "symptom reaches dot-sym-large-shape-only-failure-is-narrow-integer",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... MTE accesses an invalid GM address or the cross-device memory access times out ..."
+   },
+   "must_surface": [
+    "dot-sym-large-shape-only-failure-is-narrow-integer"
+   ]
+  },
+  {
+   "name": "symptom reaches dot-sym-large-shape-only-failure-is-narrow-integer",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... The address for VEC to access UB is out of bounds ..."
+   },
+   "must_surface": [
+    "dot-sym-large-shape-only-failure-is-narrow-integer"
+   ]
+  },
+  {
+   "name": "symptom reaches dot-sym-vec-ub-out-of-bounds",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... VEC instruction error: the ub address out of bounds ..."
+   },
+   "must_surface": [
+    "dot-sym-vec-ub-out-of-bounds"
+   ]
+  },
+  {
+   "name": "symptom reaches dot-sym-vec-ub-out-of-bounds",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... there is an exception of fftsplus aivector error ..."
+   },
+   "must_surface": [
+    "dot-sym-vec-ub-out-of-bounds"
+   ]
+  },
+  {
+   "name": "symptom reaches dot-tiling-struct-alignment-ccu-address-error",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... CCU instruction address check error ..."
+   },
+   "must_surface": [
+    "dot-tiling-struct-alignment-ccu-address-error"
+   ]
+  },
+  {
+   "name": "symptom reaches dot-zero-length-segments-hang-or-corrupt",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... timeout or trap error ..."
+   },
+   "must_surface": [
+    "dot-zero-length-segments-hang-or-corrupt"
+   ]
+  },
+  {
+   "name": "symptom reaches error-code-507xxx-symptom-index",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... aivec error exception ..."
+   },
+   "must_surface": [
+    "error-code-507xxx-symptom-index"
+   ]
+  },
+  {
+   "name": "symptom reaches localise-async-device-errors-launch-blocking-sync-probes-fault-address",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Since the operator is called asynchronously, the stacktrace may be inaccurate ..."
+   },
+   "must_surface": [
+    "localise-async-device-errors-launch-blocking-sync-probes-fault-address"
+   ]
+  },
+  {
+   "name": "symptom reaches localise-async-device-errors-launch-blocking-sync-probes-fault-address",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... The DDR address of the MTE instruction is out of range ..."
+   },
+   "must_surface": [
+    "localise-async-device-errors-launch-blocking-sync-probes-fault-address"
+   ]
+  },
+  {
+   "name": "symptom reaches localise-async-device-errors-launch-blocking-sync-probes-fault-address",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... error from device ..."
+   },
+   "must_surface": [
+    "localise-async-device-errors-launch-blocking-sync-probes-fault-address"
+   ]
+  },
+  {
+   "name": "symptom reaches math-disc-kernel-name-collides-with-libm",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... conflicting declaration of C function ..."
+   },
+   "must_surface": [
+    "math-disc-kernel-name-collides-with-libm"
+   ]
+  },
+  {
+   "name": "symptom reaches msprof-bandwidth-columns-misscaled",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... aiv_main_mem_read_bw ..."
+   },
+   "must_surface": [
+    "msprof-bandwidth-columns-misscaled"
+   ]
+  },
+  {
+   "name": "symptom reaches multi-core-large-shape-hang-507034",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... ACL stream synchronize failed, error code: 507034 ..."
+   },
+   "must_surface": [
+    "multi-core-large-shape-hang-507034"
+   ]
+  },
+  {
+   "name": "symptom reaches nn-a35-binary-fold-reduce-zero-or-vec-error",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... VEC_ERROR ..."
+   },
+   "must_surface": [
+    "nn-a35-binary-fold-reduce-zero-or-vec-error"
+   ]
+  },
+  {
+   "name": "symptom reaches nn-a35-simt-dcache-and-thread-count-conventions",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... dynamic UB pool ..."
+   },
+   "must_surface": [
+    "nn-a35-simt-dcache-and-thread-count-conventions"
+   ]
+  },
+  {
+   "name": "symptom reaches nn-mem-ub-address-not-32b-aligned-errcode-340",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Illegal instruction, which is usually caused by unaligned UUB addresses ..."
+   },
+   "must_surface": [
+    "nn-mem-ub-address-not-32b-aligned-errcode-340"
+   ]
+  },
+  {
+   "name": "symptom reaches nn-mem-ub-address-not-32b-aligned-errcode-340",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... The UB address accessed by the VEC instruction is not aligned ..."
+   },
+   "must_surface": [
+    "nn-mem-ub-address-not-32b-aligned-errcode-340"
+   ]
+  },
+  {
+   "name": "symptom reaches nn-mem-ub-address-not-32b-aligned-errcode-340",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... The address for VEC to access UB is not aligned ..."
+   },
+   "must_surface": [
+    "nn-mem-ub-address-not-32b-aligned-errcode-340"
+   ]
+  },
+  {
+   "name": "symptom reaches nn-mem-ub-address-not-32b-aligned-errcode-340",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... errcode:(340) ..."
+   },
+   "must_surface": [
+    "nn-mem-ub-address-not-32b-aligned-errcode-340"
+   ]
+  },
+  {
+   "name": "symptom reaches nn-mem-ub-address-not-32b-aligned-errcode-340",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... errcode:(80, 340) ..."
+   },
+   "must_surface": [
+    "nn-mem-ub-address-not-32b-aligned-errcode-340"
+   ]
+  },
+  {
+   "name": "symptom reaches nn-perf-addrreg-vs-post-increment",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... arguments of VAG intrinsic exceeds the loop nesting depth ..."
+   },
+   "must_surface": [
+    "nn-perf-addrreg-vs-post-increment"
+   ]
+  },
+  {
+   "name": "symptom reaches nnd-case-build-switches-that-did-nothing",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Kernel missed debug_line information ..."
+   },
+   "must_surface": [
+    "nnd-case-build-switches-that-did-nothing"
+   ]
+  },
+  {
+   "name": "symptom reaches nnd-conv-load3d-limits-route-to-dma",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... of the LOAD3D instruction exceeds the range of the km matrix ..."
+   },
+   "must_surface": [
+    "nnd-conv-load3d-limits-route-to-dma"
+   ]
+  },
+  {
+   "name": "symptom reaches nnd-cube-tile-align-up-overflows-l0",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... The address for CUBE to operate L0A is out of bounds ..."
+   },
+   "must_surface": [
+    "nnd-cube-tile-align-up-overflows-l0"
+   ]
+  },
+  {
+   "name": "symptom reaches nnd-cube-tile-align-up-overflows-l0",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... The address for the LOAD3D instruction to write L0A/L0B is out of bounds ..."
+   },
+   "must_surface": [
+    "nnd-cube-tile-align-up-overflows-l0"
+   ]
+  },
+  {
+   "name": "symptom reaches nnd-hang-no-aic-error-flag-imbalance",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Kernel task happen error, retCode=0x25 ..."
+   },
+   "must_surface": [
+    "nnd-hang-no-aic-error-flag-imbalance"
+   ]
+  },
+  {
+   "name": "symptom reaches nnd-hang-no-aic-error-flag-imbalance",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... ProcessDavidStarsCoreErrorInfo ..."
+   },
+   "must_surface": [
+    "nnd-hang-no-aic-error-flag-imbalance"
+   ]
+  },
+  {
+   "name": "symptom reaches nnd-hang-no-aic-error-flag-imbalance",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... The aicore execution times out ..."
+   },
+   "must_surface": [
+    "nnd-hang-no-aic-error-flag-imbalance"
+   ]
+  },
+  {
+   "name": "symptom reaches nnd-hang-no-aic-error-flag-imbalance",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Wait event time out or no event ..."
+   },
+   "must_surface": [
+    "nnd-hang-no-aic-error-flag-imbalance"
+   ]
+  },
+  {
+   "name": "symptom reaches nnd-hang-no-aic-error-flag-imbalance",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... timeout or trap error ..."
+   },
+   "must_surface": [
+    "nnd-hang-no-aic-error-flag-imbalance"
+   ]
+  },
+  {
+   "name": "symptom reaches nnd-hang-no-aic-error-flag-imbalance",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... vector core excution timed out ..."
+   },
+   "must_surface": [
+    "nnd-hang-no-aic-error-flag-imbalance"
+   ]
+  },
+  {
+   "name": "symptom reaches nnd-kernel-task-type-mix-for-cross-core-sync",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Aicore kernel execute failed ..."
+   },
+   "must_surface": [
+    "nnd-kernel-task-type-mix-for-cross-core-sync"
+   ]
+  },
+  {
+   "name": "symptom reaches nnd-l0c-ecc-error-is-buffer-conflict",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... A multi-bit ECC error occurs when fixpipe reads L0C ..."
+   },
+   "must_surface": [
+    "nnd-l0c-ecc-error-is-buffer-conflict"
+   ]
+  },
+  {
+   "name": "symptom reaches nnd-l0c-ecc-error-is-buffer-conflict",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... ECC verification failed when l0c is read ..."
+   },
+   "must_surface": [
+    "nnd-l0c-ecc-error-is-buffer-conflict"
+   ]
+  },
+  {
+   "name": "symptom reaches nnd-l0c-ecc-error-is-buffer-conflict",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... errcode:(171) ..."
+   },
+   "must_surface": [
+    "nnd-l0c-ecc-error-is-buffer-conflict"
+   ]
+  },
+  {
+   "name": "symptom reaches nnd-mr-simt-gm-cross-thread-visibility",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... errorCode=0x701002d ..."
+   },
+   "must_surface": [
+    "nnd-mr-simt-gm-cross-thread-visibility"
+   ]
+  },
+  {
+   "name": "symptom reaches nnd-mr-simt-gm-cross-thread-visibility",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... timeout or trap error ..."
+   },
+   "must_surface": [
+    "nnd-mr-simt-gm-cross-thread-visibility"
+   ]
+  },
+  {
+   "name": "symptom reaches nnd-sym-950-errcode-cause-index",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... A multi-bit ECC error occurs when fixpipe reads L0C ..."
+   },
+   "must_surface": [
+    "nnd-sym-950-errcode-cause-index"
+   ]
+  },
+  {
+   "name": "symptom reaches nnd-sym-950-errcode-cause-index",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... ERROR_CODE:507015 ..."
+   },
+   "must_surface": [
+    "nnd-sym-950-errcode-cause-index"
+   ]
+  },
+  {
+   "name": "symptom reaches nnd-sym-950-errcode-cause-index",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Instruction address misalign ..."
+   },
+   "must_surface": [
+    "nnd-sym-950-errcode-cause-index"
+   ]
+  },
+  {
+   "name": "symptom reaches nnd-sym-950-errcode-cause-index",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... The DDR address of the MTE instruction is out of range ..."
+   },
+   "must_surface": [
+    "nnd-sym-950-errcode-cause-index"
+   ]
+  },
+  {
+   "name": "symptom reaches nnd-sym-950-errcode-cause-index",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... The MPU address access is invalid ..."
+   },
+   "must_surface": [
+    "nnd-sym-950-errcode-cause-index"
+   ]
+  },
+  {
+   "name": "symptom reaches nnd-sym-950-errcode-cause-index",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... The write address of the MTE instruction is out of range ..."
+   },
+   "must_surface": [
+    "nnd-sym-950-errcode-cause-index"
+   ]
+  },
+  {
+   "name": "symptom reaches nnd-sym-950-errcode-cause-index",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... UB access address overflow ..."
+   },
+   "must_surface": [
+    "nnd-sym-950-errcode-cause-index"
+   ]
+  },
+  {
+   "name": "symptom reaches nnd-sym-950-errcode-cause-index",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... timeout or trap error ..."
+   },
+   "must_surface": [
+    "nnd-sym-950-errcode-cause-index"
+   ]
+  },
+  {
+   "name": "symptom reaches nnd-sym-a2-310p-errorstr-cause-index",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Illegal instruction, which is usually caused by unaligned UUB addresses ..."
+   },
+   "must_surface": [
+    "nnd-sym-a2-310p-errorstr-cause-index"
+   ]
+  },
+  {
+   "name": "symptom reaches nnd-sym-a2-310p-errorstr-cause-index",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... L0C read/write conflict ..."
+   },
+   "must_surface": [
+    "nnd-sym-a2-310p-errorstr-cause-index"
+   ]
+  },
+  {
+   "name": "symptom reaches nnd-sym-a2-310p-errorstr-cause-index",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... The value of the flag counter for inter-core communication exceeds the maximum value 15 ..."
+   },
+   "must_surface": [
+    "nnd-sym-a2-310p-errorstr-cause-index"
+   ]
+  },
+  {
+   "name": "symptom reaches nnd-sym-a2-310p-errorstr-cause-index",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... VEC instruction error: the ub address out of bounds ..."
+   },
+   "must_surface": [
+    "nnd-sym-a2-310p-errorstr-cause-index"
+   ]
+  },
+  {
+   "name": "symptom reaches nnd-vf-fusion-flag-by-kernel-shape",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Potential WAW hazard detected at UB ..."
+   },
+   "must_surface": [
+    "nnd-vf-fusion-flag-by-kernel-shape"
+   ]
+  },
+  {
+   "name": "symptom reaches ot-moe-tiling-must-cap-rows-by-ub",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... exceed limits ..."
+   },
+   "must_surface": [
+    "ot-moe-tiling-must-cap-rows-by-ub"
+   ]
+  },
+  {
+   "name": "symptom reaches samples-disc-most-sample-failures-are-version-skew",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... ld.lld: error: cannot open <unknown>: No such file or directory ..."
+   },
+   "must_surface": [
+    "samples-disc-most-sample-failures-are-version-skew"
+   ]
+  },
+  {
+   "name": "symptom reaches samples-disc-most-sample-failures-are-version-skew",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... no member named 'copy_n' in namespace 'std' ..."
+   },
+   "must_surface": [
+    "samples-disc-most-sample-failures-are-version-skew"
+   ]
+  },
+  {
+   "name": "symptom reaches samples-disc-most-sample-failures-are-version-skew",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... type alias redefinition ..."
+   },
+   "must_surface": [
+    "samples-disc-most-sample-failures-are-version-skew"
+   ]
+  },
+  {
+   "name": "symptom reaches solver-verification-script-silently-passed-without-running",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Case accuracy is verification passed ..."
+   },
+   "must_surface": [
+    "solver-verification-script-silently-passed-without-running"
+   ]
+  },
+  {
+   "name": "symptom reaches tque-alloc-without-free-spins",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... EnQue/DeQue is not matched with the previous state ..."
+   },
+   "must_surface": [
+    "tque-alloc-without-free-spins"
+   ]
+  },
+  {
+   "name": "symptom reaches tque-alloc-without-free-spins",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... which exceed depth limits ..."
+   },
+   "must_surface": [
+    "tque-alloc-without-free-spins"
+   ]
+  },
+  {
+   "name": "symptom reaches tque-buffer-count-limit-hang",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... max buffer number in same queue position is ..."
+   },
+   "must_surface": [
+    "tque-buffer-count-limit-hang"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-asctools-cpu-twin-api-check-messages",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Allocated buffer size overflow ..."
+   },
+   "must_surface": [
+    "tt-asctools-cpu-twin-api-check-messages"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-asctools-cpu-twin-api-check-messages",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Failed to check leftPadding value in DataCopyPad ..."
+   },
+   "must_surface": [
+    "tt-asctools-cpu-twin-api-check-messages"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-asctools-cpu-twin-api-check-messages",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Failed to check mask in counter mode ..."
+   },
+   "must_surface": [
+    "tt-asctools-cpu-twin-api-check-messages"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-asctools-cpu-twin-api-check-messages",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... catched, backtrace info: ..."
+   },
+   "must_surface": [
+    "tt-asctools-cpu-twin-api-check-messages"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-asctools-cpu-twin-api-check-messages",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... current tensor address is ..."
+   },
+   "must_surface": [
+    "tt-asctools-cpu-twin-api-check-messages"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-asctools-npuchk-memory-queue-error-codes",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... [ErrorRead3] on read ..."
+   },
+   "must_surface": [
+    "tt-asctools-npuchk-memory-queue-error-codes"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-asctools-npuchk-sync-error-codes",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... ERROR STATISTICS ..."
+   },
+   "must_surface": [
+    "tt-asctools-npuchk-sync-error-codes"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-asctools-npuchk-sync-error-codes",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... ErrorSync1 ..."
+   },
+   "must_surface": [
+    "tt-asctools-npuchk-sync-error-codes"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-asctools-npuchk-sync-error-codes",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... ErrorSync2 ..."
+   },
+   "must_surface": [
+    "tt-asctools-npuchk-sync-error-codes"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-asctools-npuchk-sync-error-codes",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... ErrorSync3 ..."
+   },
+   "must_surface": [
+    "tt-asctools-npuchk-sync-error-codes"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-asctools-npuchk-sync-error-codes",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... ErrorSync4 ..."
+   },
+   "must_surface": [
+    "tt-asctools-npuchk-sync-error-codes"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-950-aicore-error-david-format-trap",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... PrintDavidCoreInfo ..."
+   },
+   "must_surface": [
+    "tt-docs-950-aicore-error-david-format-trap"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-950-aicore-error-david-format-trap",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... The trap instruction reports an error. ..."
+   },
+   "must_surface": [
+    "tt-docs-950-aicore-error-david-format-trap"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-950-aicore-error-david-format-trap",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... the error is aivec error ..."
+   },
+   "must_surface": [
+    "tt-docs-950-aicore-error-david-format-trap"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-950-aicore-error-david-format-trap",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... vector core exception ..."
+   },
+   "must_surface": [
+    "tt-docs-950-aicore-error-david-format-trap"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-aicore-errorstr-symptom-index",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... MTE accesses an invalid GM address or the cross-device memory access times out ..."
+   },
+   "must_surface": [
+    "tt-docs-aicore-errorstr-symptom-index"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-aicore-errorstr-symptom-index",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... The DDR address of the MTE instruction is out of range ..."
+   },
+   "must_surface": [
+    "tt-docs-aicore-errorstr-symptom-index"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-aicore-errorstr-symptom-index",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... The trap instruction reports an error ..."
+   },
+   "must_surface": [
+    "tt-docs-aicore-errorstr-symptom-index"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-aicore-errorstr-symptom-index",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... [aicore exception] ..."
+   },
+   "must_surface": [
+    "tt-docs-aicore-errorstr-symptom-index"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-aicore-errorstr-symptom-index",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... [fftsplus task exception] ..."
+   },
+   "must_surface": [
+    "tt-docs-aicore-errorstr-symptom-index"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-aicore-errorstr-symptom-index",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... [vector core exception] ..."
+   },
+   "must_surface": [
+    "tt-docs-aicore-errorstr-symptom-index"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-aicore-errorstr-symptom-index",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... ccu_illegal_instr ..."
+   },
+   "must_surface": [
+    "tt-docs-aicore-errorstr-symptom-index"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-aicore-errorstr-symptom-index",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... timeout or trap error ..."
+   },
+   "must_surface": [
+    "tt-docs-aicore-errorstr-symptom-index"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-arg-address-zero-or-host-pointer",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Aicore kernel execute failed ..."
+   },
+   "must_surface": [
+    "tt-docs-arg-address-zero-or-host-pointer"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-arg-address-zero-or-host-pointer",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... The input/output memory address of the operator is abnormal ..."
+   },
+   "must_surface": [
+    "tt-docs-arg-address-zero-or-host-pointer"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-arg-address-zero-or-host-pointer",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... after execute: ..."
+   },
+   "must_surface": [
+    "tt-docs-arg-address-zero-or-host-pointer"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-args-changed-after-execute-means-kernel-overwrote-args",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... args before execute ..."
+   },
+   "must_surface": [
+    "tt-docs-args-changed-after-execute-means-kernel-overwrote-args"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-dump-failed-means-invalid-io-address",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Failed to get dump data of error op! ..."
+   },
+   "must_surface": [
+    "tt-docs-dump-failed-means-invalid-io-address"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-dump-failed-means-invalid-io-address",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... cannot find alloc log, if it is not tiling_gm, please check ..."
+   },
+   "must_surface": [
+    "tt-docs-dump-failed-means-invalid-io-address"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-error-code-anatomy-and-first-error",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... AclNN_Parameter_Error(EZ1001) ..."
+   },
+   "must_surface": [
+    "tt-docs-error-code-anatomy-and-first-error"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-error-code-anatomy-and-first-error",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... fault kernel_name ..."
+   },
+   "must_surface": [
+    "tt-docs-error-code-anatomy-and-first-error"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-hang-triage-stack-then-stream-trace",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... stars_wait_sqe_is_timeout ..."
+   },
+   "must_surface": [
+    "tt-docs-hang-triage-stack-then-stream-trace"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-hang-triage-stack-then-stream-trace",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... watchdog timeout ..."
+   },
+   "must_surface": [
+    "tt-docs-hang-triage-stack-then-stream-trace"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-index-kernels-skip-bounds-check-0x800000",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... 0x800000 ..."
+   },
+   "must_surface": [
+    "tt-docs-index-kernels-skip-bounds-check-0x800000"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-index-kernels-skip-bounds-check-0x800000",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... The DDR address of the MTE instruction is out of range ..."
+   },
+   "must_surface": [
+    "tt-docs-index-kernels-skip-bounds-check-0x800000"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-msaicerr-flags-unpaired-set-flag-wait-flag",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... The set_flag and wait_flag instructions are not used together in the operator code. ..."
+   },
+   "must_surface": [
+    "tt-docs-msaicerr-flags-unpaired-set-flag-wait-flag"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-msaicerr-info-txt-pc-to-source-line",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Error occurred most likely at line ..."
+   },
+   "must_surface": [
+    "tt-docs-msaicerr-info-txt-pc-to-source-line"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-msaicerr-info-txt-pc-to-source-line",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... ccu_illegal_instr ..."
+   },
+   "must_surface": [
+    "tt-docs-msaicerr-info-txt-pc-to-source-line"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-msaicerr-verdict-strings",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Atomic add has a precision overflow. Check the operator precision. ..."
+   },
+   "must_surface": [
+    "tt-docs-msaicerr-verdict-strings"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-msaicerr-verdict-strings",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Failed to execute the built-in sample operator. Check the environment. ..."
+   },
+   "must_surface": [
+    "tt-docs-msaicerr-verdict-strings"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-msaicerr-verdict-strings",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Failed to execute the single-operator test case. The operator logic may be incorrect. ..."
+   },
+   "must_surface": [
+    "tt-docs-msaicerr-verdict-strings"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-msaicerr-verdict-strings",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... If the arguments are inconsistent before and after operator execution, memory access may be out of bounds. ..."
+   },
+   "must_surface": [
+    "tt-docs-msaicerr-verdict-strings"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-msaicerr-verdict-strings",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... The memset or atomic_clean operator is not inserted before this operator ..."
+   },
+   "must_surface": [
+    "tt-docs-msaicerr-verdict-strings"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-msaicerr-verdict-strings",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... The number of AI Cores in the environment is less than that required by the operator. ..."
+   },
+   "must_surface": [
+    "tt-docs-msaicerr-verdict-strings"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-msaicerr-verdict-strings",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... The set_flag and wait_flag instructions are not used together in the operator code. ..."
+   },
+   "must_surface": [
+    "tt-docs-msaicerr-verdict-strings"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-mssanitizer-product-scope-statement-conflicts",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... check the operator again by using the msSanitizer tool ..."
+   },
+   "must_surface": [
+    "tt-docs-mssanitizer-product-scope-statement-conflicts"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-rule-out-environment-before-blaming-kernel",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Failed to execute the built-in sample operator ..."
+   },
+   "must_surface": [
+    "tt-docs-rule-out-environment-before-blaming-kernel"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-docs-rule-out-environment-before-blaming-kernel",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... a timeout error occurred ..."
+   },
+   "must_surface": [
+    "tt-docs-rule-out-environment-before-blaming-kernel"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-pyasc-simulator-libruntime-symbol-clash",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Runtime library is not available! ..."
+   },
+   "must_surface": [
+    "tt-pyasc-simulator-libruntime-symbol-clash"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-ttk-cosine-criterion-scale-blind-and-crashing",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... AttributeError: 'CosineSimilarityComparison' object has no attribute 'is_torch' ..."
+   },
+   "must_surface": [
+    "tt-ttk-cosine-criterion-scale-blind-and-crashing"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-ttk-data-dependent-output-length-needs-valid-prefix",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... INVALID_OUTPUT_COUNT ..."
+   },
+   "must_surface": [
+    "tt-ttk-data-dependent-output-length-needs-valid-prefix"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-ttk-npusim-backend-scope-and-limits",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... ACLNN_EXECUTE_FAILED ..."
+   },
+   "must_surface": [
+    "tt-ttk-npusim-backend-scope-and-limits"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-ttk-npusim-backend-scope-and-limits",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... OPTILING_FAILURE ..."
+   },
+   "must_surface": [
+    "tt-ttk-npusim-backend-scope-and-limits"
+   ]
+  },
+  {
+   "name": "symptom reaches tt-ttk-npusim-backend-scope-and-limits",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... SIM_RECORD_FAILED ..."
+   },
+   "must_surface": [
+    "tt-ttk-npusim-backend-scope-and-limits"
+   ]
+  },
+  {
+   "name": "symptom reaches vas-aicore-timeout-dispatch-without-done",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Execution_Error_Stream_Synchronize_Timeout ..."
+   },
+   "must_surface": [
+    "vas-aicore-timeout-dispatch-without-done"
+   ]
+  },
+  {
+   "name": "symptom reaches vas-aicore-timeout-dispatch-without-done",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... rtStreamSynchronize execute failed ..."
+   },
+   "must_surface": [
+    "vas-aicore-timeout-dispatch-without-done"
+   ]
+  },
+  {
+   "name": "symptom reaches vas-api-lookup-gate-before-new-api",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... no matching function for call to ..."
+   },
+   "must_surface": [
+    "vas-api-lookup-gate-before-new-api"
+   ]
+  },
+  {
+   "name": "symptom reaches vas-api-lookup-gate-before-new-api",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... no member named ..."
+   },
+   "must_surface": [
+    "vas-api-lookup-gate-before-new-api"
+   ]
+  },
+  {
+   "name": "symptom reaches vas-atomic-add-overflow-vs-vm-fault",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Atomic add has a precision overflow ..."
+   },
+   "must_surface": [
+    "vas-atomic-add-overflow-vs-vm-fault"
+   ]
+  },
+  {
+   "name": "symptom reaches vas-atomic-add-overflow-vs-vm-fault",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Vm fault failed ..."
+   },
+   "must_surface": [
+    "vas-atomic-add-overflow-vs-vm-fault"
+   ]
+  },
+  {
+   "name": "symptom reaches vas-ez9999-read-nested-fields-first-serial",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... EZ9999: Inner Error! ..."
+   },
+   "must_surface": [
+    "vas-ez9999-read-nested-fields-first-serial"
+   ]
+  },
+  {
+   "name": "symptom reaches vas-ez9999-read-nested-fields-first-serial",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... fault kernel_name= ..."
+   },
+   "must_surface": [
+    "vas-ez9999-read-nested-fields-first-serial"
+   ]
+  },
+  {
+   "name": "symptom reaches vas-ez9999-read-nested-fields-first-serial",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... there is an aivec error exception ..."
+   },
+   "must_surface": [
+    "vas-ez9999-read-nested-fields-first-serial"
+   ]
+  },
+  {
+   "name": "symptom reaches vas-msaicerr-workflow-and-single-op-repro",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Failed to execute the built-in sample operator ..."
+   },
+   "must_surface": [
+    "vas-msaicerr-workflow-and-single-op-repro"
+   ]
+  },
+  {
+   "name": "symptom reaches vas-msaicerr-workflow-and-single-op-repro",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Failed to execute the single-operator test case ..."
+   },
+   "must_surface": [
+    "vas-msaicerr-workflow-and-single-op-repro"
+   ]
+  },
+  {
+   "name": "symptom reaches vas-msaicerr-workflow-and-single-op-repro",
+   "request": {
+    "kind": "symptom",
+    "source": "probe-output",
+    "observation": "[toolchain output] ... Root cause conclusion ..."
+   },
+   "must_surface": [
+    "vas-msaicerr-workflow-and-single-op-repro"
+   ]
+  },
+  {
+   "name": "symptom reaches vas-params-struct-no-brace-init",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... no matching constructor for initialization of 'FixpipeParamsV220' ..."
+   },
+   "must_surface": [
+    "vas-params-struct-no-brace-init"
+   ]
+  },
+  {
+   "name": "no candidate that asserts a refuted or stale claim is in supply",
+   "request": {
+    "kind": "map"
+   },
+   "must_not_surface": [
+    "cbs-sync-audit-accepts-any-barrier-between-copy-and-compute",
+    "cbs-sync-audit-has-no-scalar-to-vector-check",
+    "cbs-vendor-guidance-pipebarrier-v-for-scalar-getvalue",
+    "cbs-vendor-precision-triage-misses-tbuf-and-scalar-edges",
+    "cbs-vendor-skills-teach-pipebarrier-mte2-for-mte2-to-v",
+    "discussions-math-catlass",
+    "nn-a35-vector-scalar-ub-race-needs-v-s-s-v-events",
+    "ops-precision-standard-thresholds",
+    "sync-pipebarrier-is-single-pipe-only",
+    "tt-cannbot-agent-rules-map-cross-pipe-deps-to-pipebarrier"
+   ]
+  }
+ ]
+}

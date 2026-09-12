@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+template <typename T2>
+__simt_callee__ inline void OutIndex(T2 i, T2 mW, T2 sW, T2 W, T2 mH, T2 sH, T2 H, T2& w, T2& h, T2& nc) {
+  T2 t = Simt::UintDiv(i, mW, sW);  w = i - t * W;   // i / W, i % W
+  nc   = Simt::UintDiv(t, mH, sH);  h = t - nc * H;  // t / H, t % H
+}
+```
+
+Why: Integer division is multi-cycle on the scalar and SIMT units; a multiply-high plus shift is a few cycles and the divisors are loop invariant.
+
+Evidence:
+- cann/ops-cv 1bdc7babd5380d3334a80457ee7c95d75d9cb8f4 (2026-07-09; https://gitcode.com/cann/ops-cv/commit/1bdc7babd5380d3334a80457ee7c95d75d9cb8f4)
+- cann/ops-cv image/grid_sampler2_d/op_kernel/arch35/grid_sampler2_d_simt.h (2026-09-11; https://gitcode.com/cann/ops-cv/blob/master/image/grid_sampler2_d/op_kernel/arch35/grid_sampler2_d_simt.h)
+- cann/ops-math docs/zh/develop/cross_platform_migration_guide.md (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/docs/zh/develop/cross_platform_migration_guide.md)
+
+Distilled from: ops-math-cv:simt-uintdiv-magic-number-division

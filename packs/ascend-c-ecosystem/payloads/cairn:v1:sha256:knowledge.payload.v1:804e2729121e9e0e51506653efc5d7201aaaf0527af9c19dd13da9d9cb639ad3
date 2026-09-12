@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+for (uint16_t i = 0; i < groups - 1; i++)
+  for (uint16_t j = 0; j < perGroup; j++) { /* full vectors */ }
+uint16_t tailVecs  = totalVecs - (groups - 1) * perGroup;
+uint32_t tailElems = total - (groups - 1) * perGroup * vl;
+for (uint16_t j = 0; j < tailVecs; j++) {
+  mask = MicroAPI::UpdateMask<uint32_t>(tailElems);
+  /* masked add and store */
+}
+```
+
+Evidence:
+- cann/ops-math 208e15ede481c88a83b7974232391eac9de8a1b0 (2026-04-21; https://gitcode.com/cann/ops-math/commit/208e15ede481c88a83b7974232391eac9de8a1b0)
+
+Distilled from: ops-math-cv:scan-tail-group-overrun

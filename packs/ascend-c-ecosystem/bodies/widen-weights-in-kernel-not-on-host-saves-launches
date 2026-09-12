@@ -1,0 +1,12 @@
+Pattern:
+
+```cpp
+DataCopy(wNative, wGm, K * dimTile);                     // MTE2 into spare scratch
+SetFlag<HardEvent::MTE2_V>(e); WaitFlag<HardEvent::MTE2_V>(e);
+Cast(wF32, wNative, RoundMode::CAST_NONE, K * dimTile);  // widen on device, once per tile
+```
+
+Evidence:
+- sgl-project/sgl-kernel-npu d5630df (2026-07-05; https://github.com/sgl-project/sgl-kernel-npu/commit/d5630df)
+
+Distilled from: model-adaptation:widen-weights-in-kernel-not-on-host-saves-launches

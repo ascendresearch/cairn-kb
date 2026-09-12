@@ -1,0 +1,22 @@
+Pattern:
+
+```cpp
+pipe->InitBuffer(scaleBuf, CeilDiv(rows, BLOCK_ELEM) * BLOCK_ELEM * BLOCK_ELEM * sizeof(float));
+LocalTensor<float> b = scaleBuf.Get<float>();
+Brcb(b, scaleOut, blockCount, {1, MASK_BLK_STRIDE});   // not into the output tile
+// host: num -= BLOCK_ELEM * BLOCK_ELEM * sizeof(float);
+```
+
+Why: A temporary the host formula does not reserve lands on top of live data for some shapes, with no crash.
+
+Evidence:
+- vllm-project/vllm-ascend 88289fc94 (2026-05-21; https://github.com/vllm-project/vllm-ascend/commit/88289fc94)
+- vllm-project/vllm-ascend PR #9259 (2026-05-21; https://github.com/vllm-project/vllm-ascend/pull/9259)
+- vllm-project/vllm-ascend 32f577cd3 (2026-07-27; https://github.com/vllm-project/vllm-ascend/commit/32f577cd3)
+- vllm-project/vllm-ascend PR #12123 (2026-07-27; https://github.com/vllm-project/vllm-ascend/pull/12123)
+- vllm-project/vllm-ascend 842c8a9da (2026-07-31; https://github.com/vllm-project/vllm-ascend/commit/842c8a9da)
+- github.com/vllm-project/vllm-ascend def477d462 (2026-07-27; https://github.com/vllm-project/vllm-ascend/commit/def477d462d3b453122a4b5b2f0db2b71f5782d4)
+- github.com/vllm-project/vllm-ascend 8b0dbd081d (2026-07-27; https://github.com/vllm-project/vllm-ascend/commit/8b0dbd081da1b665650cef051a9f91d1f008fb00)
+- github.com/vllm-project/vllm-ascend 21429cabad (2026-07-29; https://github.com/vllm-project/vllm-ascend/commit/21429cabad6737ea5486af0deec9ccc858546b4a)
+
+Distilled from: model-adaptation:hand-carved-ub-regions-overlap-causes-unstable-results, discussions-model-and-community:ub-budget-omitted-brcb-destination-precision-error-at-small-shapes

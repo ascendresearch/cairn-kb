@@ -1,0 +1,5 @@
+Evidence:
+- ascend/op-plugin 5d43106b (2024-04-23; https://gitee.com/ascend/op-plugin/commit/5d43106b)
+- ascend/op-plugin 2529e8b2 (2025-06-17; https://gitee.com/ascend/op-plugin/commit/2529e8b2)
+
+Distilled from: model-adaptation:mixed-dtype-inputs-promote-outputs-to-fp32-in-vendor-fused-norms

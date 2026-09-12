@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+# padding shapes the tile; the true extent addresses memory
+cos_off = tl.arange(0, pad_dim // 2)
+sin_off = cos_off + rope_dim // 2           # was: tl.arange(pad_dim // 2, pad_dim)
+mask    = cos_off < rope_dim // 2
+```
+
+Why: Padding belongs to the on-chip tile; memory layout is defined by the true extent, so every non-aligned size reads shifted data without faulting.
+
+Evidence:
+- github.com/vllm-project/vllm-ascend issue #12723 (2026-07-23; https://github.com/vllm-project/vllm-ascend/issues/12723)
+- github.com/vllm-project/vllm-ascend d9754ade5d (2026-09-09; https://github.com/vllm-project/vllm-ascend/commit/d9754ade5daca74ae4027d4f994b4d6313ba45d2)
+
+Distilled from: discussions-model-and-community:padded-tile-extent-used-as-physical-offset-breaks-non-pow2-dims

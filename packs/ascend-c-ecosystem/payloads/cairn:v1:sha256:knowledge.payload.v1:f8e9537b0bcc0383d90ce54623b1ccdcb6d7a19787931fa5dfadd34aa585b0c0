@@ -1,0 +1,25 @@
+Pattern:
+
+```cpp
+pipe_.InitBuffer(outQueueY_, 1, CeilAlign(dimFactor * sizeof(float), UB_ALIGN));
+LocalTensor<float> acc = outQueueY_.AllocTensor<float>();
+Duplicate(acc, 0.0f, dimFactor);
+// ... Add rows (cast to fp32) into acc ...
+if constexpr (!std::is_same<T, float>::value) {
+    Cast(acc.ReinterpretCast<T>(), acc, RoundMode::CAST_RINT, n);  // in-place narrow
+    outQueueY_.EnQue(acc); auto y = outQueueY_.DeQue<T>(); CopyOut(y);
+}
+```
+
+Why: fp16 keeps 11 significant bits and bf16 8; after a few thousand additions small addends are swamped, and fp16 overflows at 65504. Accumulating in fp32 and rounding once matches a reference that does the same.
+
+Evidence:
+- gitcode.com/cann/ops-nn 0076da1663a30df183ce9990d2153ee2bbc38b91 (2026-06-02; https://gitcode.com/cann/ops-nn/commit/0076da1663a30df183ce9990d2153ee2bbc38b91)
+- gitcode.com/cann/ops-nn 346a3d55d2166baeba02f7a3a6e126809ec7b3cd (2026-08-25; https://gitcode.com/cann/ops-nn/commit/346a3d55d2166baeba02f7a3a6e126809ec7b3cd)
+- gitee.com/ascend/cann-ops b6d9fc4a001e8f3c7fec66cfe7c60ccb83c3a775 (2025-07-05; https://gitee.com/ascend/cann-ops/commit/b6d9fc4a001e8f3c7fec66cfe7c60ccb83c3a775)
+- gitee.com/ascend/cann-ops src/conversion/reflection_pad3d_grad/op_kernel/reflection_pad3d_grad_f16.h (2025-07-05; https://gitee.com/ascend/cann-ops/blob/master/src/conversion/reflection_pad3d_grad/op_kernel/reflection_pad3d_grad_f16.h)
+- gitcode.com/cann/ops-transformer 0d5aab8967cc83618606800fa002359f190b09b2 (2026-03-30; https://gitcode.com/cann/ops-transformer/commit/0d5aab8967cc83618606800fa002359f190b09b2)
+- gitcode.com/cann/ops-transformer e7f7ad8ffef6a164a48ca5fd3e1bbedf730c2f74 (2026-04-02; https://gitcode.com/cann/ops-transformer/commit/e7f7ad8ffef6a164a48ca5fd3e1bbedf730c2f74)
+- gitcode.com/cann/ops-transformer 8c1f71ff535b6372d9d8ff197f0a85d70d99d9d8 (2026-02-05; https://gitcode.com/cann/ops-transformer/commit/8c1f71ff535b6372d9d8ff197f0a85d70d99d9d8)
+
+Distilled from: ops-nn:nn-prec-fp32-accumulate-low-precision-sum, samples-and-community:cannops-fp16-gradient-accumulates-in-fp32-workspace, ops-transformer:ot-moe-low-precision-accumulate-fp32

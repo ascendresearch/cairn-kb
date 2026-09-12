@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+fusionOp_(offset, rows, n, N, stageSize, stageOffset, /*stage*/1);   // compute in UB
+if (stageOffset + stageSize >= inputSize) {
+  AscendC::CrossCoreSetFlag<AIC_SYNC_AIV_MODE_4, PIPE_V>(flagId);    // release AIC early
+}
+fusionOp_(offset, rows, n, N, stageSize, stageOffset, /*stage*/2);   // MTE3 copy-out
+```
+
+Evidence:
+- gitcode.com/cann/ops-nn b6318f24e3393e8b33ead20e893c582335ff3f80 (2026-02-11; https://gitcode.com/cann/ops-nn/commit/b6318f24e3393e8b33ead20e893c582335ff3f80)
+
+Distilled from: ops-nn:nn-perf-epilogue-split-compute-and-copyout

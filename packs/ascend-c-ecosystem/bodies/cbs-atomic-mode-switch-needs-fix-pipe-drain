@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+if (isSplitSingleK_) {
+  PipeBarrier<PIPE_FIX>();                 // drain earlier FIX writes first
+  if (!isFirstSplitK_) AscendC::SetAtomicAdd<float>();
+}
+AscendC::DataCopy(cGlobal, c1Local, intriParams);
+if (isSplitSingleK_ && isEndSplitK_) AscendC::DisableDmaAtomic();
+```
+
+Evidence:
+- gitcode.com/cann/cannbot-skills ops/ascendc-sync-audit/references/sync-checklist.md@9ccbab70 (2026-08-27; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-sync-audit/references/sync-checklist.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-sync-audit/references/sync-mechanisms.md@9ccbab70 (2026-08-27; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-sync-audit/references/sync-mechanisms.md)
+- gitcode.com/cann/cannbot-skills ops/ascendc-api-best-practices/references/api-atomic.md@aa55f948 (2026-08-28; https://gitcode.com/cann/cannbot-skills/blob/master/ops/ascendc-api-best-practices/references/api-atomic.md)
+
+Distilled from: cannbot-skills:cbs-atomic-mode-switch-needs-fix-pipe-drain

@@ -1,0 +1,7 @@
+Why: A measured roof for 950PR memory-bound kernels; a two-point cost model separates latency-bound from bandwidth-bound behaviour quickly. Related to a2-to-950-hardware-deltas.
+
+Evidence:
+- gitcode.com/cann/cann-ops-competitions 04_tasks/01_community-task-2026/tasklist/08-13-aclsparseSpMM-950/Jessicaruan/docs/design.md (2026-08-26; https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/tasklist/08-13-aclsparseSpMM-950/Jessicaruan/docs/design.md)
+- gitcode.com/cann/cann-ops-competitions e34a846 (2026-08-26; https://gitcode.com/cann/cann-ops-competitions/commit/e34a846)
+
+Distilled from: competitions:comp-fact-950pr-stream-bandwidth-and-spmm-cost-model

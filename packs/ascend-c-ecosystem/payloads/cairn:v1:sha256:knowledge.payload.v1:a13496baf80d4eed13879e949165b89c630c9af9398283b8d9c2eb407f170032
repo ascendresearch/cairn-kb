@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+# golden from the reference definition, not the kernel
+lerp = x - np.floor(x)          # was: x - x.astype(np.int32)
+# compute the golden in float64 from the original inputs
+ref = torch_op(x.double()).to(out_dtype)
+```
+
+Why: A comparison between two artefacts built from the same understanding verifies nothing about the understanding.
+
+Evidence:
+- gitcode.com/cann/ops-cv 60f11cc404 (2026-08-19; https://gitcode.com/cann/ops-cv/commit/60f11cc404)
+- gitcode.com/cann/ops-nn 64a031f0ed (2026-08-31; https://gitcode.com/cann/ops-nn/commit/64a031f0ed)
+- gitcode.com/cann/ops-nn 7e484a64b6 (2026-07-06; https://gitcode.com/cann/ops-nn/commit/7e484a64b6)
+- gitcode.com/cann/ops-nn fab3b3a54c (2026-06-24; https://gitcode.com/cann/ops-nn/commit/fab3b3a54c)
+
+Distilled from: cannbot:cannbot-golden-mirrors-kernel

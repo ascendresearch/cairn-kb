@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+// print computed UB offsets per tile (Ascend C printf) and compare with the declared size
+uint32_t off = tileId * TILE_BYTES;
+printf("tile %u ub_off %u limit %u\n", tileId, off, UB_DECLARED_BYTES);
+// then check off + TILE_BYTES <= UB_DECLARED_BYTES for every tile id, including the last
+```
+
+Why: UB has no per-allocation protection; only the total shared-memory size is checked at launch.
+
+Evidence:
+- gitcode.com/cann/asc-devkit examples/05_simd_simt_hybrid/01_trouble_shooting/simd_simt_ub_usage_limit/README.md (2026-09-11; https://gitcode.com/cann/asc-devkit/blob/master/examples/05_simd_simt_hybrid/01_trouble_shooting/simd_simt_ub_usage_limit/README.md)
+- gitcode.com/cann/asc-devkit 22cbb4a4950f1c4d9053e4b9b77acbcb6b07287f (2026-08-25; https://gitcode.com/cann/asc-devkit/commit/22cbb4a4950f1c4d9053e4b9b77acbcb6b07287f)
+
+Distilled from: api-and-templates:devkit-commits-ub-oob-shows-as-precision-error

@@ -1,0 +1,7 @@
+Why: When the oracle is another accelerator's output, matching its summation topology matters as much as raw precision; the golden itself must not be rounded before comparison.
+
+Evidence:
+- cann/ops-math c1c686c02c6699defc7a96da2d01cf94016e0d65 (2026-08-25; https://gitcode.com/cann/ops-math/commit/c1c686c02c6699defc7a96da2d01cf94016e0d65)
+- cann/ops-math math/square_sum_all/op_kernel/arch35/square_sum_all.h (2026-09-12; https://gitcode.com/cann/ops-math/blob/master/math/square_sum_all/op_kernel/arch35/square_sum_all.h)
+
+Distilled from: ops-math-cv:reduction-order-to-match-gpu-and-fp64-golden

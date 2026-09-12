@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+__simt_callee__ inline void TwoSum(float a, float b, float& s, float& e) {
+  s = a + b; float bb = s - a; e = (a - (s - bb)) + (b - bb);   // exact error
+}
+// keep (hi, lo) pairs through subtraction of nearly equal coordinates
+TwoSum(x2, -x1, dxHi, dxLo);    // width without cancellation loss
+```
+
+Why: fp32 has 24 bits; subtracting two coordinates around 1e3 that differ by 1e-3 leaves about 4 significant bits. Error-free transformations keep the lost bits without needing fp64, which the vector and SIMT units do not provide at speed.
+
+Evidence:
+- cann/ops-cv 96640e1bcbcfedcd72b5426f645d7e2d2f0ba1ad (2026-09-09; https://gitcode.com/cann/ops-cv/commit/96640e1bcbcfedcd72b5426f645d7e2d2f0ba1ad)
+
+Distilled from: ops-math-cv:float-float-expansion-for-small-differences

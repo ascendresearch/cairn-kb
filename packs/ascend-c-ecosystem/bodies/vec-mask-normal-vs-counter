@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+AscendC::SetMaskCount();
+AscendC::SetVectorMask<half>(0, total);   // counter: total elements
+AscendC::Exp<half, false>(dst, src, AscendC::MASK_PLACEHOLDER, 1, {1, 1, 8, 8});
+AscendC::ResetMask();
+AscendC::SetMaskNorm();
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMD-API/basic_api/memory_vector_compute/SIMD_compute/mask.md:3-57 (2026-08-25; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/basic_api/memory_vector_compute/SIMD_compute/mask.md)
+- gitcode.com/cann/asc-devkit docs/zh/guide/operator_practice/simd_operator_optimization/vector_compute/vector_counter_mode.md (2026-08-17; https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/guide/operator_practice/simd_operator_optimization/vector_compute/vector_counter_mode.md)
+
+Distilled from: api-and-templates:vec-mask-normal-vs-counter
