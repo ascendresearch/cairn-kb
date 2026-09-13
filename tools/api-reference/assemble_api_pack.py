@@ -163,8 +163,23 @@ def main():
         protos = ' || '.join(' '.join(p.split()) for p in rec['prototypes'])
         params = '; '.join(f"{p['name']}{' (' + p['direction'] + ')' if p['direction'] else ''}: {' '.join((p['meaning'] or '').split())[:120]}"
                            for p in rec['parameters'][:12])
-        statement = clip(f"{rec['api']}: {' '.join(rec['description'].split())[:500]} Prototypes: {protos}"
-                         + (f" Parameters: {params}" if params else ''), STATEMENT_BYTES)
+        # Prototypes and parameters first and the description last: a lookup by name is asked for
+        # the signature, and with the description first the byte limit cut 122 of 1,765 statements
+        # inside their prototypes (Select among them), sending the explorer to the headers.
+        # A page with more overloads than fit keeps whole prototypes and says how many more the
+        # body lists, rather than being cut in the middle of a signature.
+        declared = [' '.join(p.split()) for p in rec['prototypes']]
+        kept, room = [], STATEMENT_BYTES - len(f"{rec['api']}: Prototypes: ".encode()) - 120
+        for proto in declared:
+            if len(' || '.join(kept + [proto]).encode()) > room:
+                break
+            kept.append(proto)
+        protos = ' || '.join(kept) + (
+            f" (and {len(declared) - len(kept)} more prototypes, every one in the body)"
+            if len(kept) < len(declared) else '')
+        statement = clip(f"{rec['api']}: Prototypes: {protos}"
+                         + (f" Parameters: {params}" if params else '')
+                         + f" Description: {' '.join(rec['description'].split())[:500]}", STATEMENT_BYTES)
         constraints = ' '.join(rec['constraints'].split())
         boundary = clip(
             f"Vendor documentation of asc-devkit {rec['tag']}, applicable where its CANN window and product list say. "
