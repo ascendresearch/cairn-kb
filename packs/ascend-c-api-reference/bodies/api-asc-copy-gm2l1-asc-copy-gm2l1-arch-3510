@@ -103,6 +103,8 @@ __aicore__ inline void asc_copy_gm2l1_sync(__cbuf__ float4_e2m1x2_t *dst, __gm__
 __aicore__ inline void asc_copy_gm2l1_sync(__cbuf__ void *dst, __gm__ void *src, uint32_t m_start_position, uint32_t k_start_position, uint16_t dst_stride, uint16_t m_step, uint16_t k_step, uint8_t decomp_mode, uint8_t l2_cache_ctl)
 ```
 
+Declared in: c_api/cube_datamove/cube_datamove.h.
+
 - 填充模式
 - 填充模式（同步）
 - 2D搬运模式

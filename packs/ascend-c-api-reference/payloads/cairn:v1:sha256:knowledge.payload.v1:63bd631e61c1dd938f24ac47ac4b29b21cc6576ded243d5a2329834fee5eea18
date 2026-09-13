@@ -1,0 +1,39 @@
+# GetStoreAtomicConfig(ISASI)
+
+## 功能说明
+获取原子操作使能位与原子操作类型的值，详细说明见表1.md#zh-cn_topic_0235751031_table33761356)。
+
+## 函数原型
+```
+__aicore__ inline void GetStoreAtomicConfig(uint16_t& atomicType, uint16_t& atomicOp)
+```
+
+Include: kernel_operator.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | atomicType | 输出 | 原子操作使能位。 0：无原子操作 1：使能原子操作，进行原子操作的数据类型为float 2：使能原子操作，进行原子操作的数据类型为half 3：使能原子操作，进行原子操作的数据类型为int16_t 4：使能原子操作，进行原子操作的数据类型为int32_t 5：使能原子操作，进行原子操作的数据类型为int8_t 6：使能原子操作，进行原子操作的数据类型为bfloat16_t |
+| 参数说明 | atomicOp | 输出 | 原子操作类型。 0：求和操作 |
+
+## 约束说明
+此接口需要与SetStoreAtomicConfig(ISASI).md)配合使用，用以获取原子操作使能位与原子操作类型的值。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+AscendC::SetStoreAtomicConfig<AscendC::AtomicDtype::ATOMIC_F16, AscendC::AtomicOp::ATOMIC_SUM>();
+uint16_t type = 0;       // 原子操作使能位
+uint16_t op = 0;         // 原子操作类型
+AscendC::GetStoreAtomicConfig(type, op);
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/GetStoreAtomicConfig(ISASI).md` (sha256 e799a2aeab6717a6). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

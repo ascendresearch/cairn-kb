@@ -31,6 +31,8 @@ template <bool isReuseSource = false, const WelfordFinalizeConfig& config = WFFI
 __aicore__ inline void WelfordFinalize(const LocalTensor<float>& outputMean, const LocalTensor<float>& outputVariance, const LocalTensor<float>& inputMean, const LocalTensor<float>& inputVariance, const LocalTensor<int32_t>& counts, WelfordFinalizePara& para)
 ```
 
+Declared in: adv_api/normalization/welfordfinalize.h.
+
 - 通过sharedTmpBuffer入参传入临时空间
  - 不带counts参数场景
  - 带counts参数场景

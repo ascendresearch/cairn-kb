@@ -14,6 +14,8 @@ template<const LoadDataTrait& trait = DEFAULT_LOAD_DATA_TRAIT, typename T, typen
 __aicore__ inline void LoadData(const T& dst, const U& src, const Coord& coord)
 ```
 
+Include: kernel_operator.h.
+
 - 不支持坐标偏移的接口
 - 支持坐标偏移的接口
 

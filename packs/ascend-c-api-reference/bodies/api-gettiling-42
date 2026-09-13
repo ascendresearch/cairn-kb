@@ -11,6 +11,8 @@ uint32_t GetTiling(::Mc2InitTiling &tiling)
 uint32_t GetTiling(::Mc2CcTiling &tiling)
 ```
 
+Declared in: adv_api/conv/conv3d/conv3d_tiling.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

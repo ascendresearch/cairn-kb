@@ -42,6 +42,8 @@ using TilingSelectParams = std::vector<std::vector<ParamStruct>>;
 #define ASCENDC_TPL_SEL(...) static TilingSelectParams g_tilingSelectParams{ __VA_ARGS__ }
 ```
 
+Declared in: utils/tiling/template_argument.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

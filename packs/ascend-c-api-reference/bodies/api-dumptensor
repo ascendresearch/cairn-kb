@@ -25,6 +25,8 @@ template <typename T>
 __aicore__ inline void DumpTensor(const GlobalTensor<T>& tensor, uint32_t desc, uint32_t dumpSize, const ShapeInfo& shapeInfo)
 ```
 
+Include: kernel_operator.h.
+
 - 无Tensor shape的打印
 - 带Tensor shape的打印
 

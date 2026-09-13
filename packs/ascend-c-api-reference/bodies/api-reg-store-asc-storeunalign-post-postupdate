@@ -66,6 +66,8 @@ __simd_callee__ inline void asc_storeunalign_post_postupdate(__ubuf__  float*& d
 __simd_callee__ inline void asc_storeunalign_post_postupdate(__ubuf__  int64_t*& dst, vector_store_unalign src, int32_t offset)
 ```
 
+Declared in: c_api/reg_compute/reg_store.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

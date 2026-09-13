@@ -61,6 +61,8 @@ __aicore__ inline void asc_shiftright_round_sync(__ubuf__ int16_t* dst, __ubuf__
 __aicore__ inline void asc_shiftright_round_sync(__ubuf__ int32_t* dst, __ubuf__ int32_t* src, int32_t value, uint32_t count)
 ```
 
+Declared in: c_api/reg_compute/reg_vector.h.
+
 - 前n个数据计算
 - 高维切分计算
 - 同步计算

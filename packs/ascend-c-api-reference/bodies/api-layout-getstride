@@ -9,6 +9,8 @@ template <size_t... Is, typename ShapeType, typename StrideType>
 __aicore__ inline constexpr auto GetStride(const Layout<ShapeType, StrideType>& layout)
 ```
 
+Declared in: experimental/tensor_api/tensor/layout.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

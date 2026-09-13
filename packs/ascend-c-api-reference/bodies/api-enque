@@ -13,6 +13,8 @@ template <TPosition srcUserPos, TPosition dstUserPos, typename T>
 __aicore__ inline bool EnQue(const LocalTensor<T>& tensor)
 ```
 
+Include: kernel_operator.h.
+
 - 无需指定源和目的位置
 - 需要指定源和目的位置
  通过TQueBind绑定VECIN和VECOUT可实现VECIN和VECOUT内存复用，如下接口用于存在Vector计算的场景下实现复用，在入队时需要指定源和目的位置；不存在Vector计算的场景下可直接调用bool EnQue(LocalTensor& tensor)入队接口。

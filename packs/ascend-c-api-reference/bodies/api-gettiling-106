@@ -11,6 +11,8 @@ int64_t GetTiling(optiling::TConv3DApiTiling& tiling)
 int64_t GetTiling(AscendC::tiling::TConv3DApiTiling& tiling)
 ```
 
+Declared in: adv_api/conv/conv3d/conv3d_tiling.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

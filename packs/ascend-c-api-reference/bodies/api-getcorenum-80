@@ -8,6 +8,8 @@
 uint32_t GetCoreNum(void) const
 ```
 
+Declared in: adv_api/matmul/bmm_tiling.h.
+
 ## 约束说明
 无
 

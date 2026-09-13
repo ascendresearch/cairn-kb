@@ -17,6 +17,8 @@ template <typename T = BinaryDefaultType, bool isSetMask = true, const BinaryCon
 __aicore__ inline void Adds(const U& dst, const S& src0, const V& src1, uint64_t mask, const uint8_t repeatTime, const UnaryRepeatParams& repeatParams)
 ```
 
+Include: kernel_operator.h.
+
 - tensor前n个数据计算
 - tensor高维切分计算
  - mask逐bit模式

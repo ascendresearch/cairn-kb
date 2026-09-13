@@ -12,6 +12,8 @@ template<pipe_t AIV_PIPE = PIPE_MTE3, pipe_t AIC_PIPE = PIPE_FIX>
 __aicore__ inline void SetNextTaskStart()
 ```
 
+Include: kernel_operator.h.
+
 - 该原型在如下产品型号支持：
  Ascend 950PR/Ascend 950DT
  Atlas A3 训练系列产品/Atlas A3 推理系列产品

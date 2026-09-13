@@ -12,6 +12,8 @@ __simd_callee__ inline void asc_hif82half(vector_half& dst, vector_hifloat8_t sr
 __simd_callee__ inline void asc_hif82half_v2(vector_half& dst, vector_hifloat8_t src, vector_bool mask)
 ```
 
+Declared in: c_api/reg_compute/reg_convert.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

@@ -1,0 +1,33 @@
+# GetCurNpuArch
+
+## 功能说明
+获取当前硬件平台芯片架构版本号。
+
+## 函数原型
+```
+NpuArch GetCurNpuArch(void) const
+```
+
+Declared in: utils/tiling/platform/platform_ascendc.h.
+
+## 约束说明
+无
+
+## 调用示例
+```
+ge::graphStatus TilingXXX(gert::TilingContext* context) {
+    auto ascendcPlatform = platform_ascendc::PlatformAscendC(context->GetPlatformInfo());
+    auto npuArch = ascendcPlatform.GetCurNpuArch();
+    // 根据所获得的版本型号自行设计Tiling策略
+    // DAV_XXX请替换为实际的架构号
+    if (socVersion == NpuArch::DAV_XXXX) {
+        // ...
+    }
+    return ret;
+}
+```
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/GetCurNpuArch.md` (sha256 8878898a89b05b7d). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 9.0.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

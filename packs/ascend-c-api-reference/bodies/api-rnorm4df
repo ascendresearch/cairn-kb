@@ -8,6 +8,8 @@
 __simt_callee__ inline float rnorm4df(float a, float b, float c, float d)
 ```
 
+Include: simt_api/asc_simt.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

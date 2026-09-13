@@ -8,6 +8,8 @@
 __aicore__ inline void asc_sync_block_arrive(pipe_t pipe, int64_t flag_id)
 ```
 
+Declared in: c_api/sync/sync.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

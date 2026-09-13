@@ -8,6 +8,8 @@
 __aicore__ inline void SetStartPosition(uint32_t curDinStartIdx, int32_t curHoStartIdx)
 ```
 
+Declared in: adv_api/conv_backprop/conv3d_bp_filter_intf.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

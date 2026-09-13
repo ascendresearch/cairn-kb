@@ -29,6 +29,8 @@ __simt_callee__ inline half asc_shfl_down(half var, uint32_t delta, int32_t widt
 __simt_callee__ inline half2 asc_shfl_down(half2 var, uint32_t delta, int32_t width = warpSize)
 ```
 
+Include: simt_api/asc_simt.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

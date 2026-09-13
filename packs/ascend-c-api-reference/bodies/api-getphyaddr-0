@@ -11,6 +11,8 @@ __aicore__ inline const __gm__ PrimType* GetPhyAddr() const
 __aicore__ inline __gm__ PrimType* GetPhyAddr(const uint64_t offset) const
 ```
 
+Include: kernel_operator.h.
+
 - 获取全局数据的地址
 - 获取全局数据（指定偏移offset个元素）的地址
 

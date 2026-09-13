@@ -9,6 +9,8 @@
 __aicore__ inline void SetSparseIndex(const GlobalTensor<uint8_t>& indexGlobal)
 ```
 
+Declared in: adv_api/matmul/matmul.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

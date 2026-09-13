@@ -1,0 +1,72 @@
+# GetMrgSortResult
+
+## 功能说明
+获取MrgSort已经处理过的队列里的Region Proposal个数，并依次存储在四个出参中。
+本接口和MrgSort相关指令的配合关系如下：
+- 配合MrgSort指令使用，获取MrgSort指令处理过的队列里的Region Proposal个数。使用时，需要将MrgSort中的MrgSort4Info.ifExhaustedSuspension参数配置为true，该配置模式下某条队列耗尽后，MrgSort指令即停止。
+ 以上说明适用于如下型号：
+ Ascend 950PR/Ascend 950DT
+ Atlas A3 训练系列产品/Atlas A3 推理系列产品
+ Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 函数原型
+```
+__aicore__ inline void GetMrgSortResult(uint16_t &mrgSortList1, uint16_t &mrgSortList2, uint16_t &mrgSortList3, uint16_t &mrgSortList4)
+```
+
+Include: kernel_operator.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | mrgSortList1 | 输出 | 类型为uint16_t，表示MrgSort第一个队列里已经处理过的Region Proposal个数。 |
+| 参数说明 | mrgSortList2 | 输出 | 类型为uint16_t，表示MrgSort第二个队列里已经处理过的Region Proposal个数。 |
+| 参数说明 | mrgSortList3 | 输出 | 类型为uint16_t，表示MrgSort第三个队列里已经处理过的Region Proposal个数。 |
+| 参数说明 | mrgSortList4 | 输出 | 类型为uint16_t，表示MrgSort第四个队列里已经处理过的Region Proposal个数。 |
+
+## 约束说明
+无
+
+## 返回值说明
+无
+
+## 调用示例
+```
+AscendC::LocalTensor<float> dstLocal;
+AscendC::LocalTensor<float> workLocal;
+AscendC::LocalTensor<float> src0Local;
+AscendC::LocalTensor<uint32_t> src1Local;
+
+AscendC::Sort32(workLocal, src0Local, src1Local, 1);
+
+uint16_t elementLengths[4] = { 0 };
+uint32_t sortedNum[4] = { 0 };
+elementLengths[0] = 32;
+elementLengths[1] = 32;
+elementLengths[2] = 32;
+elementLengths[3] = 32;
+uint16_t validBit = 0b1111;
+
+AscendC::MrgSortSrcList<float> srcList;
+srcList.src1 = workLocal[0];
+srcList.src2 = workLocal[32 * 1 * 2];
+srcList.src3 = workLocal[32 * 2 * 2];
+srcList.src4 = workLocal[32 * 3 * 2];
+
+AscendC::MrgSort4Info mrgSortInfo(elementLengths, true, validBit, 1);
+AscendC::MrgSort(dstLocal, srcList, mrgSortInfo);
+
+uint16_t mrgRes1 = 0;
+uint16_t mrgRes2 = 0;
+uint16_t mrgRes3 = 0;
+uint16_t mrgRes4 = 0;
+AscendC::GetMrgSortResult(mrgRes1, mrgRes2, mrgRes3, mrgRes4);
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/GetMrgSortResult.md` (sha256 90e1daee5a5c1ccd). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

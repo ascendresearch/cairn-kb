@@ -12,6 +12,8 @@ template <typename T1> __aicore__ inline __inout_pipe__(S)
 void SetValue(const uint32_t index, const T1 value) const
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

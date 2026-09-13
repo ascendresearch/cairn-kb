@@ -9,6 +9,8 @@
 __aicore__ inline void asc_set_gm2l1_loop1_stride(uint32_t loop1_src_stride, uint32_t loop1_dst_stride)
 ```
 
+Declared in: c_api/cube_datamove/cube_datamove.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

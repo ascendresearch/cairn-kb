@@ -1,0 +1,40 @@
+# ProposalExtract
+
+## 功能说明
+与ProposalConcat功能相反，从Region Proposals内将相应位置的单个元素抽取后重排，每次迭代处理16个Region Proposals，抽取16个元素后连续排列。
+
+## 函数原型
+```
+template <typename T>
+__aicore__ inline void ProposalExtract(const LocalTensor<T>& dst, const LocalTensor<T>& src, const int32_t repeatTime, const int32_t modeNumber)
+```
+
+Include: kernel_operator.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | T |  | 操作数数据类型。 |
+| 参数说明 | dst | 输出 | 目的操作数。 类型为LocalTensor，支持的TPosition为VECIN/VECCALC/VECOUT。 LocalTensor的起始地址需要32字节对齐。 |
+| 参数说明 | src | 输入 | 源操作数。 类型为LocalTensor，支持的TPosition为VECIN/VECCALC/VECOUT。 LocalTensor的起始地址需要32字节对齐。 源操作数的数据类型需要与目的操作数保持一致。 |
+| 参数说明 | repeatTime | 输入 | 重复迭代次数，int32_t类型，每次迭代完成16个Region Proposals的元素抽取并排布到16个元素里，下次迭代跳至相邻的下一组16个Region Proposals和下一组16个元素。取值范围：repeatTime∈[0,255]。 |
+| 参数说明 | modeNumber | 输入 | 抽取位置参数，取值范围：modeNumber∈[0, 5]，int32_t类型，仅限于以下配置：0 – 从x1抽取1 – 从y1抽取2 – 从x2抽取3 – 从y2抽取4 – 从score抽取5 – 从label抽取 |
+
+## 约束说明
+- 用户需保证src中存储的proposal数目大于等于实际所需数目，否则会存在tensor越界错误。
+- 用户需保证dst中存储的元素大于等于实际所需数目，否则会存在tensor越界错误。
+- 操作数地址对齐要求请参见通用地址对齐约束。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+// repeatTime = 2, modeNumber = 4, 把32个Region Proposal中的score域元素抽取出来排列成32个连续元素
+AscendC::ProposalExtract(dstLocal, srcLocal, 2, 4);
+```
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/ProposalExtract.md` (sha256 37d14324e43be650). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

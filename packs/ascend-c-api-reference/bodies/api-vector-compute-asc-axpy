@@ -35,6 +35,8 @@ __aicore__ inline void asc_axpy_sync(__ubuf__ float* dst, __ubuf__ half* src, ha
 __aicore__ inline void asc_axpy_sync(__ubuf__ float* dst, __ubuf__ float* src, float value, uint32_t count)
 ```
 
+Declared in: c_api/reg_compute/reg_vector.h.
+
 - 连续数据计算
 - 高维切分计算
 - 同步计算

@@ -8,6 +8,8 @@
 int32_t SetALayout(int32_t b, int32_t s, int32_t n, int32_t g, int32_t d)
 ```
 
+Declared in: adv_api/matmul/matmul_tiling_base.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

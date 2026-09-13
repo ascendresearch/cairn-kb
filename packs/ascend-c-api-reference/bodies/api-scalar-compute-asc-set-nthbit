@@ -8,6 +8,8 @@
 __aicore__ inline uint64_t asc_set_nthbit(uint64_t bits, int64_t idx)
 ```
 
+Declared in: c_api/scalar_compute/scalar_compute.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

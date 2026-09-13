@@ -8,6 +8,8 @@
 __aicore__ inline void SetHF32(bool enableHF32 = false, int32_t transMode = 0)
 ```
 
+Declared in: adv_api/conv/conv3d/conv3d_tiling_base.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

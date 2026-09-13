@@ -9,6 +9,8 @@ template <size_t... Is, typename Shape, typename Stride>
 __aicore__ inline constexpr auto Get(const Layout<Shape, Stride>& layout)
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

@@ -8,6 +8,8 @@ MxMatmul场景，设置scaleB矩阵的位置、数据格式、是否转置等信
 int32_t SetScaleBType(TPosition scalePos, CubeFormat scaleType, bool isScaleTrans = true)
 ```
 
+Declared in: adv_api/matmul/matmul_tiling_base.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

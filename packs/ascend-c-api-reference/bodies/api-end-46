@@ -8,6 +8,8 @@
 void End()
 ```
 
+Declared in: adv_api/conv/conv3d/conv3d_intf.h.
+
 ## 约束说明
 End接口必须在IterateAll接口后调用。
 

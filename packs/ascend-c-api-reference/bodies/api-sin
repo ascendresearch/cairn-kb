@@ -22,6 +22,8 @@ template<typename T, bool isReuseSource = false, const SinConfig& config = defau
 __aicore__ inline void Sin(const LocalTensor<T>& dstTensor, const LocalTensor<T>& srcTensor)
 ```
 
+Include: kernel_operator.h.
+
 - 通过sharedTmpBuffer入参传入临时空间
  - 源操作数Tensor全部/部分参与计算
  - 源操作数Tensor全部参与计算

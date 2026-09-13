@@ -1,0 +1,39 @@
+# SetBias
+
+## 功能说明
+设置偏置矩阵Bias。
+
+## 函数原型
+```
+__aicore__ inline void SetBias(const AscendC::GlobalTensor<BiasT>& bias)
+```
+
+Declared in: adv_api/conv/conv3d/conv3d_intf.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | bias | 输入 | Bias在Global Memory上的地址。类型为GlobalTensor。偏置矩阵Bias支持的数据类型为：half、bfloat16_t。 |
+
+## 约束说明
+在卷积计算中，如果涉及偏置矩阵Bias，必须调用此接口；若卷积计算不涉及Bias，则不应调用此接口。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+GlobalTensor<float> biasGm;
+biasGm.SetGlobalBuffer(reinterpret_cast<__gm__ half *>(bias));
+if (biasFlag) {
+    conv3dApi.SetBias(biasGm);
+}
+```
+
+## 产品支持情况
+Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/SetBias-44.md` (sha256 adcc3ff7c86e4e3d). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

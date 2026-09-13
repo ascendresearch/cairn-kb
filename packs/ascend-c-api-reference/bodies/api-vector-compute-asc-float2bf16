@@ -57,6 +57,8 @@ __aicore__ inline void asc_float2bfloat16_ru_sync(__ubuf__ bfloat16_t* dst, __ub
 __aicore__ inline void asc_float2bfloat16_rz_sync(__ubuf__ bfloat16_t* dst, __ubuf__ float* src, uint32_t count)
 ```
 
+Declared in: c_api/reg_compute/reg_convert.h.
+
 - 前n个数据连续计算
 - 高维切分计算
 

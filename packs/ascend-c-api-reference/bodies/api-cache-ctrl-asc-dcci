@@ -32,6 +32,8 @@ __aicore__ inline void asc_dcci_entire_out()
 __aicore__ inline void asc_dcci_entire_atomic()
 ```
 
+Declared in: c_api/cache_ctrl/cache_ctrl.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

@@ -9,6 +9,8 @@ template <typename Iterator, typename... Args>
 __aicore__ inline constexpr auto MakeTensor(const Iterator& iter, const Args&... args)
 ```
 
+Declared in: experimental/tensor_api/tensor/local_tensor.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

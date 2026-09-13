@@ -1,0 +1,45 @@
+# SetSingleShape
+
+## 功能说明
+设置Conv3DBackpropFilter在单核上计算的形状。用于运行时修改shape。
+
+## 函数原型
+```
+__aicore__ inline void SetSingleShape(uint64_t singleCoreM, uint64_t singleCoreN, uint64_t singleCoreK)
+```
+
+Declared in: adv_api/conv_backprop/conv3d_bp_filter_intf.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 接口参数说明 | singleCoreM | 输入 | 单核上M的大小，单位为元素个数。 |
+| 接口参数说明 | singleCoreN | 输入 | 单核上N的大小，单位为元素个数。 |
+| 接口参数说明 | singleCoreK | 输入 | 单核上K的大小，单位为元素个数。 |
+
+## 约束说明
+无
+
+## 返回值说明
+无
+
+## 调用示例
+```
+const Conv3DBackpropFilterTilingData* tilingData;
+// ...初始化tilingData
+ConvBackpropApi::Conv3DBackpropFilter <inputType, weightSizeType, gradOutputType, gradWeightType > gradWeight_;
+....
+gradWeight_.Init(&(tilingData->dwTiling));
+gradWeight_.SetInput(inputGm_[offsetB_]);
+gradWeight_.SetGradOutput(gradOutputGm_[offsetA_]);
+gradWeight_.SetSingleShape(singleCoreM, singleCoreN, singleCoreK);// 设置单核计算量
+....
+```
+
+## 产品支持情况
+Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/SetSingleShape-124.md` (sha256 f5d497fb8522cd95). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

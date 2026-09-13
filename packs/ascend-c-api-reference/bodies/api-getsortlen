@@ -9,6 +9,8 @@ template <typename T>
 __aicore__ inline uint32_t GetSortLen(const uint32_t elemCount)
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

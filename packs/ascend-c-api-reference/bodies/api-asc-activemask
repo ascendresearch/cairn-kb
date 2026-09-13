@@ -9,6 +9,8 @@
 __simt_callee__ inline uint32_t asc_activemask()
 ```
 
+Include: simt_api/asc_simt.h.
+
 ## 约束说明
 无
 

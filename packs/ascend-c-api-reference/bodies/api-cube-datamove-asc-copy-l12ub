@@ -11,6 +11,8 @@ __aicore__ inline void asc_copy_l12ub(__ubuf__ void* dst_addr, __cbuf__ void* sr
 __aicore__ inline void asc_copy_l12ub_sync(__ubuf__ void* dst_addr, __cbuf__ void* src_addr, bool sub_blockid, uint32_t size)
 ```
 
+Declared in: c_api/cube_datamove/cube_datamove.h.
+
 - 高维切分搬运
 - 同步搬运
 

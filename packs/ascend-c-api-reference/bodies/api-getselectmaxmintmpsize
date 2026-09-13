@@ -25,6 +25,8 @@ void GetSelectMaxMinTmpSize(const ge::Shape& src0Shape, const ge::Shape& src1Sha
 void GetSelectWithBytesMaskMaxMinTmpSize(const ge::Shape& src0Shape, const ge::Shape& src1Shape, const uint32_t srcTypeSize, const ge::Shape& maskShape, const uint32_t maskTypeSize, const bool isReuseMask, uint32_t& maxValue, uint32_t& minValue)
 ```
 
+Declared in: adv_api/select/selectwithbytesmask_tiling.h.
+
 > [!NOTE]说明 
 >GetSelectWithBytesMaskMinTmpSize、GetSelectWithBytesMaskMaxTmpSize、GetSelectWithBytesMaskMaxMinTmpSize接口废弃，并将在后续版本移除，请不要使用该接口。请使用GetSelectMinTmpSize、GetSelectMaxTmpSize、GetSelectMaxMinTmpSize接口。
 - 获取最小临时空间大小

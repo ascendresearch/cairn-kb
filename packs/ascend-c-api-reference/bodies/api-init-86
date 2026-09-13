@@ -13,6 +13,8 @@ __aicore__ inline void Init(const TCubeTiling* __restrict cubeTiling, TPipe* tpi
 __aicore__ inline void Init(const __gm__ TCubeTiling* gmCubeTiling, TPipe* tpipe = nullptr)
 ```
 
+Include: kernel_operator.h.
+
 - Tiling参数传入栈地址
 - Tiling参数传入GM地址
 

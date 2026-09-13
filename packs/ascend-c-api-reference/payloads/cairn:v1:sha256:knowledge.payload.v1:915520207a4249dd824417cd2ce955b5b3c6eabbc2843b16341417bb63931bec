@@ -1,0 +1,42 @@
+# erfcinvf
+
+## 功能说明
+获取输入数据的逆互补误差函数值。
+
+## 函数原型
+```
+__simt_callee__ inline float erfcinvf(float x)
+```
+
+Include: simt_api/asc_simt.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 函数形参说明 | x | 输入 | 源操作数。 |
+
+## 约束说明
+无
+
+## 返回值说明
+- 当x为0时，返回值为inf。
+- 当x为nan时，返回值为nan。
+- 当x为2时，返回值为-inf。
+- 当x∉[0,2]时，返回nan。
+
+## 调用示例
+```
+__simt_vf__ __launch_bounds__(1024) inline void KernelErfc(__gm__ float* x, __gm__ float* y)
+{
+    int idx = threadIdx.x + blockIdx.x * blockDim.x;
+    y[idx] = erfcinvf(x[idx]);
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/erfcinvf.md` (sha256 325ce2dbcdd71f95). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 9.0.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

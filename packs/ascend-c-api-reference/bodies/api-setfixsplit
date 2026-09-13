@@ -8,6 +8,8 @@
 int32_t SetFixSplit(int32_t baseMIn = -1, int32_t baseNIn = -1, int32_t baseKIn = -1)
 ```
 
+Declared in: adv_api/matmul/matmul_tiling_base.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

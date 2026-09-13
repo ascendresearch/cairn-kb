@@ -11,6 +11,8 @@ __aicore__ inline uint64_t GetPhyAddr() const
 __aicore__ inline uint64_t GetPhyAddr(const uint32_t offset) const
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

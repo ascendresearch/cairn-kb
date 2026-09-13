@@ -1,0 +1,46 @@
+# SetFlag/WaitFlag
+
+## 功能说明
+同一核内不同流水线之间的同步指令，具有数据依赖的不同流水指令之间需要插入此同步。
+- SetFlag：当前序指令的所有读写操作都完成之后，当前指令开始执行，并将硬件中的对应标志位设置为1。
+- WaitFlag：当执行到该指令时，如果发现对应标志位为0，该队列的后续指令将一直被阻塞；如果发现对应标志位为1，则将对应标志位设置为0，同时后续指令开始执行。
+
+## 函数原型
+```
+__aicore__ inline void SetFlag(TEventID id)
+```
+```
+__aicore__ inline void WaitFlag(TEventID id)
+```
+
+Include: kernel_operator.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | id | 输入 | 事件ID，由用户自己指定，推荐通过AllocEventID或者FetchEventID来获取。定义如下： using TEventID = int8_t; Atlas A2 训练系列产品/Atlas A2 推理系列产品，数据范围为：0-7 Atlas A3 训练系列产品/Atlas A3 推理系列产品，数据范围为：0-7 |
+
+## 约束说明
+SetFlag/WaitFlag必须成对出现。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+AscendC::GlobalTensor<half> dstGlobal;
+AscendC::LocalTensor<half> dstLocal;
+dstLocal.SetValue(0, 0);
+AscendC::TQueSync<PIPE_S, PIPE_MTE3> sync;
+sync.SetFlag(0);
+sync.WaitFlag(0);
+AscendC::DataCopy(dstGlobal, dstLocal, dataSize);
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/SetFlag-WaitFlag.md` (sha256 96f2dcd1a7ec2445). Header check at the same tag: 2 of 2 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

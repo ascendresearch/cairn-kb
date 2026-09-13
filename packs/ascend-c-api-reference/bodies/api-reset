@@ -8,6 +8,8 @@
 __aicore__ inline void Reset()
 ```
 
+Include: kernel_operator.h.
+
 ## 约束说明
 无
 

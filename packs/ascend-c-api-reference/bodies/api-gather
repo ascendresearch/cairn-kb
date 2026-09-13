@@ -17,6 +17,8 @@ template <typename T>
 __aicore__ inline void Gather(const LocalTensor<T>& dst, const LocalTensor<T>& src, const LocalTensor<uint32_t>& srcOffset, const uint32_t srcBaseAddr, const uint64_t mask, const uint8_t repeatTime, const uint16_t dstRepStride)
 ```
 
+Include: kernel_operator.h.
+
 - tensor前n个数据计算
 - tensor高维切分计算
  - mask逐bit模式

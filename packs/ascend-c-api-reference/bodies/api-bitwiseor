@@ -9,6 +9,8 @@ template <const BitwiseOrConfig& config = DEFAULT_BITWISE_OR_CONFIG, typename T>
 __aicore__ inline void BitwiseOr(const LocalTensor<T>& dst, const LocalTensor<T>& src0, const LocalTensor<T>& src1, const uint32_t count)
 ```
 
+Declared in: adv_api/math/bitwise_or.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

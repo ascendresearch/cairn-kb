@@ -23,6 +23,8 @@ template <typename T>
 __aicore__ inline void LoadData(const LocalTensor<T>& dst, const GlobalTensor<T>& src,const LoadData2DParamsV2& loadDataParam)
 ```
 
+Include: kernel_operator.h.
+
 - Load2D接口
 - Load2Dv2接口
 

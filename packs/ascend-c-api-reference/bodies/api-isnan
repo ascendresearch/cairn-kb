@@ -15,6 +15,8 @@ template <const IsNanConfig& config = DEFAULT_IS_NAN_CONFIG, typename T, typenam
 __aicore__ inline void IsNan(const LocalTensor<T>& dst, const LocalTensor<U>& src, const uint32_t count)
 ```
 
+Include: kernel_operator.h.
+
 - 通过sharedTmpBuffer入参传入临时空间
 - 接口框架申请临时空间
 由于该接口的内部实现中涉及精度转换。需要额外的临时空间来存储计算过程中的中间变量。临时空间支持开发者**通过sharedTmpBuffer入参传入**和**接口框架申请**两种方式。

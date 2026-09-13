@@ -11,6 +11,8 @@ __simt_callee__ inline half __hfma(half x, half y, half z)
 __simt_callee__ inline bfloat16_t __hfma(bfloat16_t x, bfloat16_t y, bfloat16_t z)
 ```
 
+Declared in: simt_api/asc_bf16.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

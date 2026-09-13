@@ -32,6 +32,8 @@ __aicore__ inline void asc_set_ndim_pad_value(uint32_t pad_value)
 __aicore__ inline void asc_set_ndim_pad_value(float pad_value)
 ```
 
+Declared in: c_api/vector_datamove/vector_datamove.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

@@ -1,0 +1,52 @@
+# TPipe构造函数
+
+## 功能说明
+构造用来管理内存和同步的TPipe对象。
+
+## 函数原型
+```
+__aicore__ inline TPipe()
+```
+
+Include: kernel_operator.h.
+
+## 约束说明
+- 避免TPipe在对象内创建和初始化，TPipe在对象内创建时，可能会影响编译器对对象内常量的优化，引起scalar性能劣化。
+- TPipe对象同一时刻全局只能存在一份，同时定义多个TPipe对象，会出现卡死等随机行为。如果需要使用多个TPipe时，请先调用Destroy接口释放前一个TPipe。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+template <typename ComputeT> class KernelExample {
+public:
+    __aicore__ inline KernelExample() {}
+    __aicore__ inline void Init(..., TPipe* pipeIn)
+    {
+        ...
+        pipe = pipeIn;
+        pipe->InitBuffer(xxxBuf, BUFFER_NUM, xxxSize);
+        ...
+    }
+private:
+    ...
+    TPipe* pipe;
+    ...
+};
+extern "C" __global__ __aicore__ void example_kernel(...) {
+    ...
+    TPipe pipe;
+    KernelExample<float> op;
+    op.Init(..., &pipe);
+    ...
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/TPipe构造函数.md` (sha256 be1b149614f4e88d). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

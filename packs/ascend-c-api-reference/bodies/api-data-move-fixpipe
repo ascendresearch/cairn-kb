@@ -27,6 +27,8 @@ template <const FixpipeTrait& trait = DEFAULT_FIXPIPE_TRAIT, typename T, typenam
 __aicore__ inline void Fixpipe(const T& dst, const U& src, const S& quant, const Coord& coord, const FixpipeParams& params = FixpipeParams{})
 ```
 
+Include: kernel_operator.h.
+
 - 通路L0C->GM/UB, 不使能量化的不支持坐标偏移的接口
 - 通路L0C->GM/UB, 使能量化功能的不支持坐标偏移的接口
 - 通路L0C->GM/UB, 不使能量化功能的支持坐标偏移的接口

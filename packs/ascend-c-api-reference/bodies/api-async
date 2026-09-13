@@ -9,6 +9,8 @@ template <EngineType engine, auto funPtr, class... Args>
 __aicore__ void Async(Args... args)
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

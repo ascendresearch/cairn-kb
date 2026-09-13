@@ -1,0 +1,42 @@
+# __bfloat162ll_ru
+
+## 功能说明
+将bfloat16类型数据转换为向上取整的64位有符号整数。
+
+## 函数原型
+```
+__simt_callee__ inline long long int __bfloat162ll_ru(const bfloat16_t x)
+```
+
+Declared in: simt_api/asc_bf16.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | x | 输入 | 源操作数。 |
+
+## 约束说明
+无
+
+## 返回值说明
+输入转换为向上取整的64位的有符号整数。特别场景说明如下：
+- 当x为nan时，返回值为0。
+- 当x为inf时，返回值为9223372036854775807。
+- 当x为-inf时，返回值为-9223372036854775808。
+
+## 调用示例
+```
+__simt_vf__ __launch_bounds__(1024) inline void kernel__bfloat162ll_ru(__gm__ int64_t* dst, __gm__ bfloat16_t* x)
+{
+    int idx = threadIdx.x + blockIdx.x * blockDim.x;
+    dst[idx] = __bfloat162ll_ru(x[idx]);
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/__bfloat162ll_ru.md` (sha256 c3df7c9d61ccf731). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 9.0.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

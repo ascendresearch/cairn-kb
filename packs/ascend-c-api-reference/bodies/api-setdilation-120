@@ -8,6 +8,8 @@
 void SetDilation(int64_t dilationD, int64_t dilationH, int64_t dilationW)
 ```
 
+Declared in: adv_api/conv/conv3d/conv3d_tiling_base.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

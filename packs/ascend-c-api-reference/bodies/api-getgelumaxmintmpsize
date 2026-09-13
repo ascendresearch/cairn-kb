@@ -16,6 +16,8 @@ uint32_t GetGeluMinTmpSize(const ge::Shape& srcShape, const uint32_t typeSize)
 void GetGeluMaxMinTmpSize(const ge::Shape& srcShape, const uint32_t typeSize, uint32_t& maxValue, uint32_t& minValue)
 ```
 
+Declared in: adv_api/activation/gelu_tiling.h.
+
 - 获取Kernel接口计算所需最大临时空间大小的接口
 - 获取Kernel接口计算所需最小临时空间大小
 - 获取Kernel接口计算所需最大/最小临时空间的接口

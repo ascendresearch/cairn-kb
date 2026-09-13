@@ -32,6 +32,8 @@ __aicore__ inline void asc_mrgsort4_sync(__ubuf__ half* dst, __ubuf__ half* src,
 __aicore__ inline void asc_mrgsort4_sync(__ubuf__ float* dst, __ubuf__ float* src, uint8_t repeat, uint16_t element_length_0, uint16_t element_length_1, uint16_t element_length_2, uint16_t element_length_3, bool if_exhausted_suspension, uint8_t valid_bit)
 ```
 
+Declared in: c_api/vector_compute/vector_compute.h.
+
 - 计算
 - 同步计算
 

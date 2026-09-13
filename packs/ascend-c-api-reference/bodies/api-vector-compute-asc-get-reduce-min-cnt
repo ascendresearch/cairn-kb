@@ -11,6 +11,8 @@ __aicore__ inline void asc_get_reduce_min_cnt(half& val, uint32_t& index)
 __aicore__ inline void asc_get_reduce_min_cnt(float& val, uint32_t& index)
 ```
 
+Declared in: c_api/vector_compute/vector_compute.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

@@ -14,6 +14,8 @@ template <uint16_t Rounds = 7, typename T>
 __aicore__ inline void PhiloxRandom(const LocalTensor<T>& dstLocal, const PhiloxKey& philoxKey, const PhiloxCounter& philoxCounter, const PhiloxRandomParams& params)
 ```
 
+Declared in: adv_api/math/philox.h.
+
 - 连续模式
 - stride模式
 

@@ -8,6 +8,8 @@
 __aicore__ inline uint64_t asc_get_phy_buf_addr(uint64_t offset)
 ```
 
+Declared in: c_api/sys_var/sys_var.h.
+
 ## 约束说明
 不能和以数组方式申请内存的方法混用。
 

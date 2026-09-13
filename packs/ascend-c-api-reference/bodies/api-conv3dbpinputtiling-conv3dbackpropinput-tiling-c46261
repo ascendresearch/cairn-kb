@@ -23,6 +23,8 @@ explicit Conv3DBpInputTilingBase(const platform_ascendc::PlatformAscendC& ascend
 explicit Conv3DBpInputTilingBase(const PlatformInfo& platform)
 ```
 
+Declared in: adv_api/conv_backprop/conv3d_bp_input_tiling.h.
+
 - 带参构造函数，需要传入硬件平台信息，推荐使用这类构造函数来获得更好的兼容性。
  - 使用PlatformAscendC类传入信息
  - 使用PlatformInfo传入信息

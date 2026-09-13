@@ -16,6 +16,8 @@
 void GetAscendQuantTmpBufferFactorSize(uint32_t& maxLiveNodeCount, uint32_t& extraBuf)
 ```
 
+Declared in: adv_api/quantization/ascend_quant_tiling.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

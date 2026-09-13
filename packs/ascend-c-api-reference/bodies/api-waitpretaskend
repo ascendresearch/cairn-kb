@@ -11,6 +11,8 @@ SuperKernel是一种算子的二进制融合技术，与源码融合不同，它
 __aicore__ inline void WaitPreTaskEnd()
 ```
 
+Include: kernel_operator.h.
+
 ## 约束说明
 - 该接口适用于TorchAir图模式开发场景，且需在启用SuperKernel特性后方可生效。相关信息可参考《PyTorch图模式使用指南(TorchAir)》中的“max-autotune模式功能 > 图内标定SuperKernel范围”章节。
 - 在算子运行过程中，需要保证此接口在每个核上都被调用，且每个核上仅被调用一次。

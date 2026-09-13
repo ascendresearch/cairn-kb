@@ -10,6 +10,8 @@ template <PipeMode pipeMode = PipeMode::SCALAR_MODE>
 __aicore__ inline __gm__ CubeMsgType *AllocMessage()
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

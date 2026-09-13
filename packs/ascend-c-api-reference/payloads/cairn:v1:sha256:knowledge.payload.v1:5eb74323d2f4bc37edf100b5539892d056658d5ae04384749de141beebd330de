@@ -1,0 +1,31 @@
+# SetLoadDataBoundary
+
+## 功能说明
+设置Load3D时A1/B1边界值。
+如果Load3D指令在处理源操作数时，源操作数在A1/B1上的地址超出设置的边界，则会从A1/B1起始地址开始读取数据。
+
+## 函数原型
+```
+__aicore__ inline void SetLoadDataBoundary(uint32_t boundaryValue)
+```
+
+Include: kernel_operator.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | boundaryValue | 输入 | 边界值。 Load3Dv1指令：单位是32字节。 Load3Dv2指令：单位是字节。 |
+
+## 约束说明
+- 用于Load3Dv1时，boundaryValue的最小值是16（单位：32字节）；用于Load3Dv2时，boundaryValue的最小值是1024（单位：字节）。
+- 如果使用SetLoadDataBoundary接口设置了边界值，配合Load3D指令使用时，Load3D指令的A1/B1初始地址要在设置的边界内。
+- 如果boundaryValue设置为0，则表示无边界，可使用整个A1/B1。
+- 操作数地址对齐要求请参见通用地址对齐约束。
+
+## 产品支持情况
+Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/SetLoadDataBoundary.md` (sha256 d5543d4e7b9978ed). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

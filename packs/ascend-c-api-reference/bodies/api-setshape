@@ -12,6 +12,8 @@
 int32_t SetShape(int32_t m, int32_t n, int32_t k)
 ```
 
+Declared in: adv_api/matmul/bmm_tiling.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

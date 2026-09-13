@@ -23,6 +23,8 @@ __simt_callee__ inline int64_t asc_atomic_or(__gm__ int64_t *address, int64_t va
 __simt_callee__ inline uint64_t asc_atomic_or(__gm__ uint64_t *address, uint64_t val)
 ```
 
+Include: simt_api/asc_simt.h.
+
 - Unified Buffer数据的原子或操作
 - Global Memory数据的原子或操作
 

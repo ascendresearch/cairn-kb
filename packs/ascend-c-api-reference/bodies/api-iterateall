@@ -11,6 +11,8 @@ template <bool sync = true> __aicore__ inline void IterateAll(const GlobalTensor
 template <bool sync = true> __aicore__ inline void IterateAll(const LocalTensor<DstT>& ubCmatrix, uint8_t enAtomic = 0)
 ```
 
+Declared in: adv_api/conv/conv3d/conv3d_intf.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

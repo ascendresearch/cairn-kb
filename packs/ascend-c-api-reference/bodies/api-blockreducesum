@@ -17,6 +17,8 @@ template <typename T, bool isSetMask = true>
 __aicore__ inline void BlockReduceSum(const LocalTensor<T>& dst, const LocalTensor<T>& src,const int32_t repeatTime, const int32_t mask, const int32_t dstRepStride, const int32_t srcBlkStride, const int32_t srcRepStride)
 ```
 
+Include: kernel_operator.h.
+
 - mask逐比特模式
 - mask连续模式
 

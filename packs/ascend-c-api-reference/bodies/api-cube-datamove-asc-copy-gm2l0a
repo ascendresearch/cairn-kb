@@ -47,6 +47,8 @@ __aicore__ inline void asc_copy_gm2l0a_sync(__ca__ int8_t* dst, __gm__ int8_t* s
 __aicore__ inline void asc_copy_gm2l0a_sync(__ca__ uint32_t* dst, __gm__ uint32_t* src, uint16_t base_idx, uint8_t repeat, uint16_t src_stride, uint16_t dst_stride)
 ```
 
+Declared in: c_api/cube_datamove/cube_datamove.h.
+
 - 常规搬运
 - 同步搬运
 

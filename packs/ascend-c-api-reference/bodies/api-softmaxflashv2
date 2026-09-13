@@ -36,6 +36,8 @@ __aicore__ inline void SoftmaxFlashV2(const LocalTensor<half>& dstTensor, const 
 __aicore__ inline constexpr SoftMaxTiling SoftMaxFlashV2TilingFunc(const SoftMaxShapeInfo& shapeInfo, const uint32_t dataTypeSize1, const uint32_t dataTypeSize2, const uint32_t localWorkSpaceSize, const bool isUpdate = false, const bool isBasicBlock = false, const bool isDataFormatNZ = false, const bool isFlashOutputBrc = false)
 ```
 
+Declared in: adv_api/activation/softmax_tiling.h.
+
 - 接口框架申请临时空间
  - LocalTensor的数据类型相同，不输出ReduceMax
  - LocalTensor的数据类型相同，且输出ReduceMax

@@ -57,6 +57,8 @@ __simd_callee__ inline void asc_load(vector_hifloat8_t& dst, __ubuf__ hifloat8_t
 __simd_callee__ inline void asc_load(vector_int4x2_t& dst, __ubuf__ int4b_t* src)
 ```
 
+Declared in: c_api/reg_compute/reg_load.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

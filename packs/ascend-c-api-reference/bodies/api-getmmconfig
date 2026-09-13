@@ -10,6 +10,8 @@ template <MatmulConfigMode configMode, typename... ArgTypes>
 __aicore__ inline constexpr MatmulConfig GetMMConfig(ArgTypes&&... args)
 ```
 
+Declared in: adv_api/matmul/tiling.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

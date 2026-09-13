@@ -11,6 +11,8 @@
 __aicore__ inline uint16_t PostFakeMsg(__gm__ CubeMsgType* msg)
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

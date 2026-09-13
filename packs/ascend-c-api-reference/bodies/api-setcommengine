@@ -8,6 +8,8 @@
 uint32_t SetCommEngine(uint8_t commEngine)
 ```
 
+Declared in: adv_api/hccl/hccl_tiling.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

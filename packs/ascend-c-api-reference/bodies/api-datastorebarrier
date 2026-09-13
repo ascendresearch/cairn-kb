@@ -8,6 +8,8 @@
 DataStoreBarrier(void)
 ```
 
+Declared in: aicpu_api/aicpu_api.h.
+
 ## 约束说明
 - 该接口仅支持通过>>调用，并在异构编译场景使用。
 

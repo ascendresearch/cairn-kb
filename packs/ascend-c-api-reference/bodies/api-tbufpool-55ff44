@@ -9,6 +9,8 @@ template <TPosition pos, uint32_t bufIDSize = defaultBufIDSize>
 __aicore__ inline TBufPool();
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

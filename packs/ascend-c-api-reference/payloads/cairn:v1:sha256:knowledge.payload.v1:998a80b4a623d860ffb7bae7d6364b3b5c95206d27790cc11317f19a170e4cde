@@ -1,0 +1,40 @@
+# GetBaseM
+
+## 功能说明
+获取Tiling计算得到的baseM值。baseM参数的说明请参考表1。
+
+## 函数原型
+```
+int32_t GetBaseM() const
+```
+
+Declared in: adv_api/matmul/matmul_tiling_base.h.
+
+## 约束说明
+使用创建的Tiling对象调用该接口，且需在完成Tiling计算（GetTiling）后调用。
+
+## 返回值说明
+返回值为Tiling计算得到的baseM值。
+
+## 调用示例
+```
+auto ascendcPlatform = platform_ascendc::PlatformAscendC(context->GetPlatformInfo());
+matmul_tiling::MatmulApiTiling tiling(ascendcPlatform); 
+tiling.SetAType(matmul_tiling::TPosition::GM, matmul_tiling::CubeFormat::ND, matmul_tiling::DataType::DT_FLOAT16); 
+tiling.SetBType(matmul_tiling::TPosition::GM, matmul_tiling::CubeFormat::ND, matmul_tiling::DataType::DT_FLOAT16);   
+tiling.SetCType(matmul_tiling::TPosition::GM, matmul_tiling::CubeFormat::ND, matmul_tiling::DataType::DT_FLOAT);   
+tiling.SetBiasType(matmul_tiling::TPosition::GM, matmul_tiling::CubeFormat::ND, matmul_tiling::DataType::DT_FLOAT);   
+tiling.SetShape(1024, 1024, 1024);   
+tiling.SetOrgShape(1024, 1024, 1024);  
+tiling.SetBias(true);   
+tiling.SetBufferSpace(-1, -1, -1);
+
+optiling::TCubeTiling tilingData;   
+int ret = tiling.GetTiling(tilingData);
+int baseM = tiling.GetBaseM();  // 获取Tiling计算得到的baseM
+```
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/GetBaseM.md` (sha256 41c76e7bd88e4226). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

@@ -1,0 +1,25 @@
+# Reset
+
+## 功能说明
+完成自定义TbufPool资源的释放与eventId等变量的复位对消。
+
+## 函数原型
+```
+__aicore__ inline void Reset()
+```
+
+Include: kernel_operator.h.
+
+## 约束说明
+切换自定义TBufPool资源池时调用该接口，调用后对应资源池及资源池分配的Buffer不能继续使用。
+
+## 返回值说明
+无
+
+## 产品支持情况
+Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品; Kirin X90; Kirin 9030
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/Reset-12.md` (sha256 cc540ff210e54abb). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

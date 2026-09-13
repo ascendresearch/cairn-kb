@@ -8,6 +8,8 @@
 void SetStride(int64_t strideD, int64_t strideH, int64_t strideW)
 ```
 
+Declared in: adv_api/conv/conv3d/conv3d_tiling_base.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

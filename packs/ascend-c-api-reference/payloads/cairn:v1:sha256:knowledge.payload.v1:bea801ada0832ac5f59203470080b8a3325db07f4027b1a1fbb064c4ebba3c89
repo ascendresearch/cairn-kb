@@ -1,0 +1,69 @@
+# Gemm（废弃）
+
+## 功能说明
+**该接口废弃，并将在后续版本移除，请不要使用该接口。**
+根据输入的切分规则，将给定的两个输入张量做矩阵乘，输出至结果张量。将A和B两个输入矩阵乘法在一起，得到一个输出矩阵C。
+
+## 函数原型
+```
+template <typename T, typename U, typename S>
+__aicore__ inline void Gemm(const LocalTensor<T>& dst, const LocalTensor<U>& src0, const LocalTensor<S>& src1, const uint32_t m, const uint32_t k, const uint32_t n, GemmTiling tilling, bool partialsum = true, int32_t initValue = 0)
+```
+```
+template <typename T>
+__aicore__ inline GemmTiling GetGemmTiling(uint32_t m, uint32_t k, uint32_t n)
+```
+
+Include: kernel_operator.h.
+
+- 功能接口：
+- 切分方案计算接口：
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 接口参数说明 | dst |  | 目的操作数。 |
+| 接口参数说明 | src0 |  | 源操作数，TPosition为A1。 |
+| 接口参数说明 | src1 |  | 源操作数，TPosition为B1。 |
+| 接口参数说明 | m |  | 左矩阵Src0Local有效Height，范围：[1, 4096]。 注意：m可以不是16的倍数。 |
+| 接口参数说明 | k |  | 左矩阵Src0Local有效Width、右矩阵Src1Local有效Height。当输入张量Src0Local的数据类型为float时，范围：[1, 8192]当输入张量Src0Local的数据类型为half时，范围：[1, 16384]当输入张量Src0Local的数据类型为int8_t时，范围：[1, 32768] 注意：k可以不是16的倍数。 |
+| 接口参数说明 | n |  | 右矩阵Src1Local有效Width，范围：[1, 4096]。 注意：n可以不是16的倍数。 |
+| 接口参数说明 | tilling |  | 切分规则，类型为GemmTiling，结构体具体定义为： struct GemmTiling {  const uint32_t blockSize = 16;  LoopMode loopMode = LoopMode::MODE_NM;  uint32_t mNum = 0;  uint32_t nNum = 0;  uint32_t kNum = 0;  uint32_t roundM = 0;  uint32_t roundN = 0;  uint32_t roundK = 0;  uint32_t c0Size = 32;  uint32_t dtypeSize = 1;  uint32_t mBlockNum = 0;  uint32_t nBlockNum = 0;  uint32_t kBlockNum = 0;  uint32_t mIterNum = 0;  uint32_t nIterNum = 0;  uint32_t kIterNum = 0;  uint32_t mTileBlock = 0;  uint32_t nTileBlock = 0;  uint32_t kTileBlock = 0;  uint32_t kTailBlock = 0;  uint32_t mTailBlock = 0;  uint32_t nTailBlock = 0;  bool kHasTail = false;  bool mHasTail = false;  bool nHasTail = false;  bool kHasTailEle = false;  uint32_t kTailEle = 0; }; 参数说明请参考表3。 |
+| 接口参数说明 | partialsum |  | 当dst参数所在的TPosition为CO2时，通过该参数控制计算结果是否搬出。取值0：搬出计算结果取值1：不搬出计算结果，可以进行后续计算 |
+| 接口参数说明 | initValue |  | 表示dst是否需要初始化。取值0: dst需要初始化，dst初始矩阵保存有之前结果，新计算结果会累加前一次conv2d计算结果。取值1: dst不需要初始化，dst初始矩阵中数据无意义，计算结果直接覆盖dst中的数据。 |
+| GemmTiling结构内参数说明 | blockSize |  | 固定值，恒为16，一个维度内存放的元素个数。 |
+| GemmTiling结构内参数说明 | loopMode |  | 遍历模式，结构体具体定义为： enum class LoopMode {  MODE_NM = 0,  MODE_MN = 1,  MODE_KM = 2,  MODE_KN = 3 }; |
+| GemmTiling结构内参数说明 | mNum |  | M轴等效数据长度参数值，范围：[1, 4096]。 |
+| GemmTiling结构内参数说明 | nNum |  | N轴等效数据长度参数值，范围：[1, 4096]。 |
+| GemmTiling结构内参数说明 | kNum |  | K轴等效数据长度参数值。当输入张量Src0Local的数据类型为float时，范围：[1, 8192]当输入张量Src0Local的数据类型为half时，范围：[1, 16384]当输入张量Src0Local的数据类型为int8_t时，范围：[1, 32768] |
+| GemmTiling结构内参数说明 | roundM |  | M轴等效数据长度参数值且以blockSize为倍数向上取整，范围：[1, 4096] |
+| GemmTiling结构内参数说明 | roundN |  | N轴等效数据长度参数值且以blockSize为倍数向上取整，范围：[1, 4096] |
+| GemmTiling结构内参数说明 | roundK |  | K轴等效数据长度参数值且以c0Size为倍数向上取整。当输入张量Src0Local的数据类型为float时，范围：[1, 8192]当输入张量Src0Local的数据类型为half时，范围：[1, 16384]当输入张量Src0Local的数据类型为int8_t时，范围：[1, 32768] |
+| GemmTiling结构内参数说明 | c0Size |  | 一个block的字节长度，范围：[16或者32]。 |
+| GemmTiling结构内参数说明 | dtypeSize |  | 传入的数据类型的字节长度，范围：[1, 2]。 |
+| GemmTiling结构内参数说明 | mBlockNum |  | M轴Block个数，mBlockNum = mNum / blockSize。 |
+| GemmTiling结构内参数说明 | nBlockNum |  | N轴Block个数，nBlockNum = nNum / blockSize。 |
+| GemmTiling结构内参数说明 | kBlockNum |  | K轴Block个数，kBlockNum = kNum / blockSize。 |
+| GemmTiling结构内参数说明 | mIterNum |  | 遍历维度数量，范围：[1, 4096]。 |
+| GemmTiling结构内参数说明 | nIterNum |  | 遍历维度数量，范围：[1, 4096]。 |
+| GemmTiling结构内参数说明 | kIterNum |  | 遍历维度数量，范围：[1, 4096]。 |
+| GemmTiling结构内参数说明 | mTileBlock |  | M轴切分块个数，范围：[1, 4096]。 |
+| GemmTiling结构内参数说明 | nTileBlock |  | N轴切分块个数，范围：[1, 4096]。 |
+| GemmTiling结构内参数说明 | kTileBlock |  | K轴切分块个数，范围：[1, 4096]。 |
+| GemmTiling结构内参数说明 | kTailBlock |  | K轴尾块个数，范围：[1, 4096]。 |
+| GemmTiling结构内参数说明 | mTailBlock |  | M轴尾块个数，范围：[1, 4096]。 |
+| GemmTiling结构内参数说明 | nTailBlock |  | N轴尾块个数，范围：[1, 4096]。 |
+| GemmTiling结构内参数说明 | kHasTail |  | K轴是否存在尾块。 |
+| GemmTiling结构内参数说明 | mHasTail |  | M轴是否存在尾块。 |
+| GemmTiling结构内参数说明 | nHasTail |  | N轴是否存在尾块。 |
+| GemmTiling结构内参数说明 | kHasTailEle |  | 是否存在尾块元素。 |
+| GemmTiling结构内参数说明 | kTailEle |  | K轴尾块元素，范围：[1, 4096]。 |
+
+## 约束说明
+- 参数m，k，n可以不是16对齐，但因硬件原因，操作数dst，Src0Local和Src1Local的shape需满足对齐要求，即m方向，n方向要求向上16对齐，k方向根据操作数数据类型按16或32向上对齐。
+- 操作数地址对齐要求请参见通用地址对齐约束。
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/Gemm（废弃）.md` (sha256 33d40f1ee0acfb83). Header check at the same tag: 2 of 2 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

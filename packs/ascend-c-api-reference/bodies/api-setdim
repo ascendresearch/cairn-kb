@@ -13,6 +13,8 @@
 int32_t SetDim(int32_t dim)
 ```
 
+Declared in: adv_api/matmul/bmm_tiling.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

@@ -13,6 +13,8 @@ template <typename T, GatherMaskMode mode = defaultGatherMaskMode>
 __aicore__ inline void GatherMask(const LocalTensor<T>& dst, const LocalTensor<T>& src0, const uint8_t src1Pattern, const bool reduceMode, const uint32_t mask, const GatherMaskParams& gatherMaskParams, uint64_t& rsvdCnt)
 ```
 
+Include: kernel_operator.h.
+
 - 用户自定义模式
 - 内置固定模式
 

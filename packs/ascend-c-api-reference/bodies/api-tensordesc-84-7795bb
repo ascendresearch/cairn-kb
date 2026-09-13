@@ -11,6 +11,8 @@ TensorDesc()
 ~TensorDesc()
 ```
 
+Declared in: basic_api/kernel_operator_list_tensor_intf.h.
+
 ## 约束说明
 无
 

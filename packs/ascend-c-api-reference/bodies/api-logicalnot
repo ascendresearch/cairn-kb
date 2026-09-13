@@ -9,6 +9,8 @@ template <const LogicalNotConfig& config = DEFAULT_LOGICAL_NOT_CONFIG, typename 
 __aicore__ inline void LogicalNot(const LocalTensor<T>& dst, const LocalTensor<U>& src, const uint32_t count)
 ```
 
+Declared in: adv_api/math/logical_not.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

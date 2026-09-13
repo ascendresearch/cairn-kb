@@ -31,6 +31,8 @@ public:
     static PlatformAscendC* GetInstance(const char *customSocVersion);
 ```
 
+Declared in: utils/tiling/platform/platform_ascendc.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

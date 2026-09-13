@@ -8,6 +8,8 @@
 __simt_callee__ inline half __ll2half_rn(const long long int x)
 ```
 
+Declared in: simt_api/asc_fp16.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

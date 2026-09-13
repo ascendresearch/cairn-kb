@@ -1,0 +1,25 @@
+# SetCurBufSize
+
+## 功能说明
+设置当前已经被自定义TBufPool分配的内存块个数。
+
+## 函数原型
+```
+__aicore__ inline void SetCurBufSize(uint8_t curBufSize)
+```
+
+Include: kernel_operator.h.
+
+## 约束说明
+无
+
+## 返回值说明
+无
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品; Kirin X90; Kirin 9030
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/SetCurBufSize.md` (sha256 facc37ea1979e47d). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1, before 9.2.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

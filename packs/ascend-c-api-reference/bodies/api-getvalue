@@ -9,6 +9,8 @@
 __aicore__ inline __inout_pipe__(S) PrimType GetValue(const uint32_t index) const
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

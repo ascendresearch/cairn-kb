@@ -14,6 +14,8 @@ __aicore__ inline void asc_set_deq_scale(float scale, int16_t offset, bool sign_
 __aicore__ inline void asc_set_deq_scale(half scale)
 ```
 
+Declared in: c_api/vector_compute/vector_compute.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

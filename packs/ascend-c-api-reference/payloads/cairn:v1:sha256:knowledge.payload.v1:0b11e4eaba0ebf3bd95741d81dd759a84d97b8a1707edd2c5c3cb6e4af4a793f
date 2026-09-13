@@ -1,0 +1,47 @@
+# nextafterf
+
+## 功能说明
+对于两个数据x、y：
+如果y大于x，返回比x大的下一个可表示的浮点值，即浮点数二进制最低位加1。
+如果y小于x，返回比x小的下一个可表示的浮点值，即浮点数二进制最低位减1。
+如果y等于x，返回x。
+
+## 函数原型
+```
+__simt_callee__ inline float nextafterf(float x, float y)
+```
+
+Include: simt_api/asc_simt.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | x | 输入 | 源操作数。 |
+| 参数说明 | y | 输入 | 源操作数。 |
+
+## 约束说明
+无
+
+## 返回值说明
+- x不等于y时，返回y方向上x之后下一个可表示的浮点值。
+- x等于y时，返回x。
+- 若x=+inf，y不为nan，返回3.4028235e+38。
+- 若x=-inf，y不为nan，返回-3.4028235e+38。
+- 若x、y任意一个为nan，返回nan。
+
+## 调用示例
+```
+__simt_vf__ __launch_bounds__(1024) inline void KernelNextAfter(__gm__ float* dst, __gm__ float* x, __gm__ float* y)
+{
+    int idx = threadIdx.x + blockIdx.x * blockDim.x;
+    dst[idx] = nextafterf(x[idx], y[idx]);
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/nextafterf.md` (sha256 1c006837c45ccf5e). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 9.0.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

@@ -29,6 +29,8 @@ template <typename T, typename U, bool isSetMask = true, typename Std::enable_if
 __aicore__ inline void Muls(const LocalTensor<T>& dst, const LocalTensor<T>& src, const U& scalarValue, uint64_t mask, const uint8_t repeatTime, const UnaryRepeatParams& repeatParams)
 ```
 
+Include: kernel_operator.h.
+
 - Tensor前n个数据计算
 - Tensor高维切分计算
  - mask逐bit模式

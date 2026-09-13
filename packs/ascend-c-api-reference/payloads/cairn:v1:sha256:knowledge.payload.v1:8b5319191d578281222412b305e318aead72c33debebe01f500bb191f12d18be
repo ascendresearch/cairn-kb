@@ -1,0 +1,25 @@
+# GetQueueNum
+
+## 功能说明
+获取BatchWrite通信任务的通信队列数量。
+
+## 函数原型
+```
+__aicore__ inline uint16_t GetQueueNum()
+```
+
+Declared in: adv_api/hccl/hccl.h.
+
+## 约束说明
+无
+
+## 返回值说明
+BatchWrite通信任务的通信队列数量。
+
+## 产品支持情况
+Atlas A3 训练系列产品/Atlas A3 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/GetQueueNum.md` (sha256 8a0eea228fa130a4). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

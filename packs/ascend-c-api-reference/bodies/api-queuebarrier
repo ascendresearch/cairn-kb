@@ -9,6 +9,8 @@ template <ScopeType type = ScopeType::ALL>
 __aicore__ inline void QueueBarrier(uint16_t queueID)
 ```
 
+Declared in: adv_api/hccl/hccl.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

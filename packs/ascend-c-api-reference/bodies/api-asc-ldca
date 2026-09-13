@@ -116,6 +116,8 @@ __simt_callee__ inline half asc_ldca(__gm__ half* address)
 __simt_callee__ inline half2 asc_ldca(__gm__ half2* address)
 ```
 
+Include: simt_api/asc_simt.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

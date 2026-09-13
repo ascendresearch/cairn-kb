@@ -1,0 +1,42 @@
+# ReserveLocalMemory
+
+## 功能说明
+该函数用于在Unified Buffer中预留指定大小的内存空间。调用该接口后，使用GetCoreMemSize可以获取实际可用的剩余Unified Buffer空间大小。
+
+## 函数原型
+```
+void ReserveLocalMemory(ReservedSize size)
+```
+
+Declared in: utils/tiling/platform/platform_ascendc.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | ReservedSize | 输入 | 需要预留的空间大小。 enum class ReservedSize {  RESERVED_SIZE_8K, // 预留8 * 1024B空间  RESERVED_SIZE_16K, // 预留16 * 1024B空间  RESERVED_SIZE_32K, // 预留32 * 1024B空间 }; |
+
+## 约束说明
+多次调用该函数时，仅保留最后一次调用的结果。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+ge::graphStatus TilingXXX(gert::TilingContext* context) {
+    auto ascendcPlatform = platform_ascendc::PlatformAscendC(context->GetPlatformInfo());
+    uint64_t ub_size, l1_size;
+    // 预留8KB的Unified Buffer内存空间
+    ascendcPlatform.ReserveLocalMemory(platform_ascendc::ReservedSize::RESERVED_SIZE_8K);
+    // 获取Unified Buffer和L1的实际可用内存大小
+    ascendcPlatform.GetCoreMemSize(platform_ascendc::CoreMemType::UB, ub_size);
+    ascendcPlatform.GetCoreMemSize(platform_ascendc::CoreMemType::L1, l1_size);
+    // ...
+    return ret;
+}
+```
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/ReserveLocalMemory.md` (sha256 4f4e2512e971d5e1). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

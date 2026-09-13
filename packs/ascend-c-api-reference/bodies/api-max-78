@@ -12,6 +12,8 @@ constexpr __aicore__ static inline T Max()
 __aicore__ static inline void Max(const LocalTensor<T>& dst, uint32_t count)
 ```
 
+Include: kernel_operator.h.
+
 - 标量接口，返回值为标量
 - 矢量接口，为dst前count个元素赋最大有限值
 

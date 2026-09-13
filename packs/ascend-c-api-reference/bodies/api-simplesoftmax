@@ -22,6 +22,8 @@ template <typename T, bool isReuseSource = false, bool isBasicBlock = false, boo
 __aicore__ inline void SimpleSoftMax(const LocalTensor<half>& dstTensor, const LocalTensor<float>& inSumTensor, const LocalTensor<float>& inMaxTensor, const LocalTensor<half>& srcTensor, const LocalTensor<uint8_t>& sharedTmpBuffer, const SoftMaxTiling& tiling, const SoftMaxShapeInfo& softmaxShapeInfo = {})
 ```
 
+Declared in: adv_api/activation/simplesoftmax.h.
+
 - 接口框架申请临时空间
  - LocalTensor的数据类型相同
  - LocalTensor的数据类型不同

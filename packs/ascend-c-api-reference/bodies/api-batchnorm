@@ -16,6 +16,8 @@ template <typename T, bool isReuseSource = false, bool isBasicBlock = false>
 __aicore__ inline void BatchNorm(const LocalTensor<T>& output, const LocalTensor<T>& outputMean, const LocalTensor<T>& outputVariance, const LocalTensor<T>& inputX, const LocalTensor<T>& gamm, const LocalTensor<T>& beta, const LocalTensor<uint8_t>& sharedTmpBuffer, const T epsilon, BatchNormTiling& tiling)
 ```
 
+Declared in: adv_api/normalization/batchnorm.h.
+
 - 接口框架申请临时空间
 - 通过sharedTmpBuffer入参传入临时空间
 

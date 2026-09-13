@@ -1,0 +1,49 @@
+# asc_atomic_dec
+
+## 功能说明
+对Unified Buffer或Global Memory上address的数值进行原子减1操作，如果address上的数值等于0或大于指定数值val，则对address赋值为val，否则将address上数值减1。
+
+## 函数原型
+```
+__simt_callee__ inline uint32_t asc_atomic_dec(__ubuf__ uint32_t *address, uint32_t val)
+```
+```
+__simt_callee__ inline uint32_t asc_atomic_dec(__gm__ uint32_t *address, uint32_t val)
+```
+```
+__simt_callee__ inline uint64_t asc_atomic_dec(__gm__ uint64_t *address, uint64_t val)
+```
+
+Include: simt_api/asc_simt.h.
+
+- Unified Buffer数据的原子减1操作
+- Global Memory数据的原子减1操作
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | address | 输出 | Unified Buffer或Global Memory的地址。 |
+| 参数说明 | val | 输入 | 源操作数。 |
+
+## 约束说明
+无
+
+## 返回值说明
+Unified Buffer或Global Memory上的初始数据。
+
+## 调用示例
+```
+__simt_vf__ __launch_bounds__(1024) inline void KernelAtomicDec(__gm__ uint32_t* dst, __gm__ uint32_t* src)
+{
+    int idx = threadIdx.x + blockIdx.x * blockDim.x;
+    asc_atomic_dec(dst + idx, src[idx]);
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/asc_atomic_dec.md` (sha256 5dfb2619b14e1ae6). Header check at the same tag: 3 of 3 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 9.0.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

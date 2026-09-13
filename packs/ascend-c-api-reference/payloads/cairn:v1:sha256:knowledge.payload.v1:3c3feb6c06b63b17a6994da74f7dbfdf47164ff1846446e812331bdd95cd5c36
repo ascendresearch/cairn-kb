@@ -1,0 +1,45 @@
+# asc_sync_block_arrive
+
+## 功能说明
+和asc_sync_block_wait配合使用（通过flagID关联），用于向核间同步寄存器发送同步信号，标识当前pipeline已到达flagID对应的同步点。每个flagID对应一个初始值为0的计数器，执行asc_sync_block_arrive后flagID对应的计数器增加1；执行asc_sync_block_wait时如果对应的计数器数值为0则阻塞不执行；如果对应的计数器大于0，则计数器减一，同时后续指令开始执行。
+
+## 函数原型
+```
+__aicore__ inline void asc_sync_block_arrive(pipe_t pipe, int64_t flag_id)
+```
+
+Declared in: c_api/sync/sync.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | pipe | 输入 | 设置这条指令所在的流水类型。 |
+|  | flag_id | 输入 | 事件标号，用于标识同一组同步信号。取值范围为[0,10]。 |
+
+## 约束说明
+- 使用该同步接口时，需要按照如下规则设置Kernel类型：
+ - 在纯Vector/Cube场景下，需设置Kernel类型为KERNEL_TYPE_MIX_AIV_1_0或KERNEL_TYPE_MIX_AIC_1_0。
+ - 对于Vector和Cube混合场景，需根据实际情况灵活配置Kernel类型。
+- 不建议开发者同时使用该接口和Matmul高阶API，否则会有flagID冲突的风险。
+- 同一flagID的计数器最多设置15次。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+// Host侧调用接口aclrtGetHardwareSyncAddr获取核间同步基地址ffts_addr
+uint64_t config = *(__gm__ uint64_t*)ffts_addr;
+asc_set_ffts_base_addr(config);
+int64_t flag_id = 1;
+asc_sync_block_arrive(PIPE_S, flag_id);
+asc_sync_block_wait(PIPE_S, flag_id);
+```
+
+## 产品支持情况
+Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品; Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/c_api/sync/asc_sync_block_arrive.md` (sha256 a2d5e88d5c0b8037). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 9.0.0-beta.2
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

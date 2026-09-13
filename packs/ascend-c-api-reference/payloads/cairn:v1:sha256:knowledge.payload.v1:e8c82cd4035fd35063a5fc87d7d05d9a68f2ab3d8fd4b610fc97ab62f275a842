@@ -1,0 +1,40 @@
+# GetCoreMemSize
+
+## 功能说明
+获取硬件平台存储空间的内存大小，例如L1、L0_A、L0_B、L2等，支持的存储空间类型定义如下：
+
+## 函数原型
+```
+void GetCoreMemSize(const CoreMemType &memType, uint64_t &size) const
+```
+
+Declared in: utils/tiling/platform/platform_ascendc.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | memType | 输入 | 硬件存储空间类型。 |
+|  | size | 输出 | 对应类型的存储空间大小，单位：字节。 |
+
+## 约束说明
+无
+
+## 返回值说明
+无
+
+## 调用示例
+```
+ge::graphStatus TilingXXX(gert::TilingContext* context) {
+    auto ascendcPlatform = platform_ascendc::PlatformAscendC(context->GetPlatformInfo());
+    uint64_t ub_size, l1_size;
+    ascendcPlatform.GetCoreMemSize(platform_ascendc::CoreMemType::UB, ub_size);
+    ascendcPlatform.GetCoreMemSize(platform_ascendc::CoreMemType::L1, l1_size);
+    // ...
+    return ret;
+}
+```
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/GetCoreMemSize.md` (sha256 9333b234f70a32d6). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

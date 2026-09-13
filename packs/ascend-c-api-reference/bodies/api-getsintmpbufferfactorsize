@@ -19,6 +19,8 @@ void GetSinTmpBufferFactorSize(const uint32_t typeSize, uint32_t& maxLiveNodeCou
 void GetSinTmpBufferFactorSize(const SinConfig& config, const uint32_t typeSize, uint32_t& maxLiveNodeCount, uint32_t& extraBuf)
 ```
 
+Declared in: adv_api/math/sin_tiling.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

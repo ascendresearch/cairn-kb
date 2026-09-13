@@ -1,0 +1,32 @@
+# QueueBarrier
+
+## 功能说明
+阻塞服务端上指定队列的BatchWrite通信任务，直到指定范围内所有队列上的任务完成执行，从而实现指定范围内队列的同步。
+
+## 函数原型
+```
+template <ScopeType type = ScopeType::ALL>
+__aicore__ inline void QueueBarrier(uint16_t queueID)
+```
+
+Declared in: adv_api/hccl/hccl.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | type | 输入 | 表示阻塞服务端的通信任务范围。类型为ScopeType，默认值为ScopeType::ALL。当前参数仅支持取值为ScopeType::ALL。 ScopeType的定义如下： enum class ScopeType: uint8_t {  ALL, // 阻塞所有队列上的通信任务  QUEUE, // 暂不支持  BLOCK, // 暂不支持  INVALID_TYPE // 暂不支持 }; |
+| 接口参数说明 | queueID | 输入 | 表示队列ID。 |
+
+## 约束说明
+无
+
+## 返回值说明
+无
+
+## 产品支持情况
+Atlas A3 训练系列产品/Atlas A3 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/QueueBarrier.md` (sha256 467a226d19c61582). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

@@ -53,6 +53,8 @@ __simd_callee__ inline void asc_intlv(vector_uint32_t& dst0, vector_uint32_t& ds
 __simd_callee__ inline void asc_intlv(vector_float& dst0, vector_float& dst1, vector_float src0, vector_float src1)
 ```
 
+Declared in: c_api/reg_compute/reg_vector.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

@@ -13,6 +13,8 @@ template <typename T, typename U>
 __aicore__ inline void DataCopy(const LocalTensor<T>& dst, const LocalTensor<U>& src, const DataCopyCO12DstParams& intriParams)
 ```
 
+Include: kernel_operator.h.
+
 - Local Memory -> Global Memory，支持量化和Relu激活等操作，同时支持NZ到ND格式的转换
 - Local Memory -> Local Memory，支持量化和Relu激活等操作
 > [!NOTE]说明 

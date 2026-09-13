@@ -1,0 +1,48 @@
+# IterateAll
+
+## 功能说明
+调用一次IterateAll，会计算出singleCoreM * singleCoreN大小的C矩阵。迭代顺序可通过tiling参数iterateOrder调整。
+
+## 函数原型
+```
+template <bool sync = true> __aicore__ inline void IterateAll(const GlobalTensor<DstT>& gm, uint8_t enAtomic = 0, bool enSequentialWrite = false, bool waitIterateAll = false, bool fakeMsg = false)
+```
+```
+template <bool sync = true> __aicore__ inline void IterateAll(const LocalTensor<DstT>& ubCmatrix, uint8_t enAtomic = 0)
+```
+
+Declared in: adv_api/conv/conv3d/conv3d_intf.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | sync |  | 获取C矩阵过程分为同步和异步两种模式： 同步：需要同步等待IterateAll执行结束异步：不需要同步等待IterateAll执行结束 通过该参数设置同步或者异步模式：同步模式设置为true；异步模式设置为false，默认为同步模式。 |
+| 接口参数说明 | gm | 输出 | C矩阵。类型为GlobalTensor。 Ascend 950PR/Ascend 950DT，支持的数据类型为：half/float/bfloat16_t/int32_t/int8_t/fp8_e4m3fn_t/hifloat8_t Atlas A3 训练系列产品/Atlas A3 推理系列产品，支持的数据类型为：half/float/bfloat16_t/int32_t/int8_t Atlas A2 训练系列产品/Atlas A2 推理系列产品，支持的数据类型为：half/float/bfloat16_t/int32_t/int8_t Kirin X90，支持的数据类型位：half/int8_t/int32_t |
+| 接口参数说明 | ubCmatrix | 输出 | C矩阵。类型为LocalTensor，支持的TPosition为TSCM、VECIN，输出到VECIN Tensor时建议使用Iterate接口。 Ascend 950PR/Ascend 950DT，支持的数据类型为：half/float/bfloat16_t/int32_t/int8_t/fp8_e4m3fn_t/hifloat8_t Atlas A3 训练系列产品/Atlas A3 推理系列产品，支持的数据类型为：half/float/bfloat16_t/int32_t/int8_t Atlas A2 训练系列产品/Atlas A2 推理系列产品，支持的数据类型为：half/float/bfloat16_t/int32_t/int8_t Kirin X90，支持的数据类型位：half/int8_t/int32_t |
+| 接口参数说明 | enAtomic | 输入 | 是否开启Atomic操作，默认值为0。 参数取值： 0：不开启Atomic操作 1：开启AtomicAdd累加操作 2：开启AtomicMax求最大值操作 3：开启AtomicMin求最小值操作 |
+| 接口参数说明 | enSequentialWrite | 输入 | 是否开启连续写模式（连续写，写入[baseM, baseN]；非连续写，写入[singleCoreM, singleCoreN]中对应的位置），默认值false（非连续写模式）。 |
+| 接口参数说明 | waitIterateAll | 输入 | 仅在异步场景下使用，是否需要通过WaitIterateAll接口等待IterateAll执行结束。 true：需要通过WaitIterateAll接口等待IterateAll执行结束。 false：不需要通过WaitIterateAll接口等待IterateAll执行结束，开发者自行处理等待IterateAll执行结束的过程。 |
+| 接口参数说明 | fakeMsg | 输入 | 仅在IBShare场景（模板参数中开启了doIBShareNorm开关）和IntraBlockPartSum场景（模板参数中开启了intraBlockPartSum开关）使用。 IBShare场景该场景复用L1上相同的A矩阵或B矩阵数据，要求AIV分核调用IterateAll的次数必须匹配，此时需要调用IterateAll并设置fakeMsg为true，不执行真正的计算，仅用来保证IterateAll调用成对出现。默认值为false，表示执行真正的计算。 IntraBlockPartSum场景用于分离模式下的Vector计算、Cube计算融合，实现多个AIV核的一次Matmul计算结果（baseM * baseN大小的矩阵分片）在L0C Buffer上累加。默认值为false，表示执行各AIV核的Matmul计算结果在L0C Buffer上累加。 |
+
+## 约束说明
+传入的C矩阵地址空间大小需要保证不小于singleCoreM * singleCoreN个元素。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+REGIST_MATMUL_OBJ(&pipe, GetSysWorkSpacePtr(), mm, &tiling);
+mm.SetTensorA(gm_a);
+mm.SetTensorB(gm_b);
+mm.SetBias(gm_bias);
+mm.IterateAll(gm_c);    // 计算
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品; Kirin X90
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/IterateAll.md` (sha256 d2db9891b5849ef3). Header check at the same tag: 2 of 2 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

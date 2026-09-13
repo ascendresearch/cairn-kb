@@ -55,6 +55,8 @@ __aicore__ inline void asc_float2float_rna_sync(__ubuf__ float* dst, __ubuf__ fl
 __aicore__ inline void asc_float2float_rz_sync(__ubuf__ float* dst, __ubuf__ float* src, const uint32_t count)
 ```
 
+Declared in: c_api/vector_compute/vector_compute.h.
+
 - 前n个数据计算
 - 高维切分计算
 - 同步模式

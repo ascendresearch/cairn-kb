@@ -9,6 +9,8 @@ template <HighLowPart part = HighLowPart::LOWEST>
 __simd_callee__ inline void UnPack(MaskReg& dst, MaskReg& src);
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

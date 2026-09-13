@@ -17,6 +17,8 @@ __simt_callee__ inline float asc_reduce_add(float val)
 __simt_callee__ inline half asc_reduce_add(half val)
 ```
 
+Include: simt_api/asc_simt.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

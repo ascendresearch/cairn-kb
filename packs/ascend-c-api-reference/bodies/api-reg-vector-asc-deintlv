@@ -53,6 +53,8 @@ __simd_callee__ inline void asc_deintlv_b16(vector_bool& dst0, vector_bool& dst1
 __simd_callee__ inline void asc_deintlv_b32(vector_bool& dst0, vector_bool& dst1, vector_bool src0, vector_bool src1)
 ```
 
+Declared in: c_api/reg_compute/reg_vector.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

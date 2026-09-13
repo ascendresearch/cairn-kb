@@ -95,6 +95,8 @@ __aicore__ inline void asc_copy_gm2l1_pad7_sync(__cbuf__ void* dst, __gm__ void*
 __aicore__ inline void asc_copy_gm2l1_pad8_sync(__cbuf__ void* dst, __gm__ void* src, uint32_t size)
 ```
 
+Declared in: c_api/cube_datamove/cube_datamove.h.
+
 - 前n个数据搬运
 - 高维切分搬运
 - 同步搬运

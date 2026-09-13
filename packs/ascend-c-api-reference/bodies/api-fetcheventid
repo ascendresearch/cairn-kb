@@ -12,6 +12,8 @@ __aicore__ inline TEventID FetchEventID()
 __aicore__ inline TEventID FetchEventID(HardEvent evt)
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

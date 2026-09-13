@@ -53,6 +53,8 @@ __aicore__ inline void asc_copy_gm2l0b_sync(__cb__ uint32_t* dst, __gm__ uint32_
 __aicore__ inline void asc_copy_gm2l0b_sync(__cb__ float* dst, __gm__ float* src, uint16_t base_idx, uint8_t repeat, uint16_t src_stride, uint16_t dst_stride)
 ```
 
+Declared in: c_api/cube_datamove/cube_datamove.h.
+
 - 常规计算
 - 同步计算
 

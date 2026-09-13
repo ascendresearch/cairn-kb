@@ -9,6 +9,8 @@ template <typename T>
 __aicore__ inline void DataCopy(const GlobalTensor<T>& dst, const LocalTensor<T>& src, const Nz2NdParamsFull& intriParams)
 ```
 
+Include: kernel_operator.h.
+
 > [!NOTE]说明 
 >各原型支持的具体数据通路和数据类型，请参考支持的通路和数据类型。
 

@@ -32,6 +32,8 @@ __simd_callee__ inline void asc_scatter(vector_half& dst, __ubuf__ half* src, ve
 __simd_callee__ inline void asc_scatter(vector_float& dst, __ubuf__ float* src, vector_uint32_t index, vector_bool mask)
 ```
 
+Declared in: c_api/reg_compute/reg_load.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

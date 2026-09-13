@@ -1,0 +1,43 @@
+# asc_set_cmp_mask
+
+## 功能说明
+为asc_select操作设置作用于选择的Mask掩码。
+
+## 函数原型
+```
+__aicore__ inline void asc_set_cmp_mask(__ubuf__ void* sel_mask)
+```
+
+Declared in: c_api/vector_compute/vector_compute.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | sel_mask | 输出 | 用于选择的Mask掩码的起始地址。 |
+
+## 约束说明
+需和asc_select操作配合使用。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+constexpr uint32_t total_length = 256;
+constexpr uint32_t sel_length = 8;
+__ubuf__ uint8_t sel_mask[sel_length];
+__ubuf__ float dst[total_length];
+__ubuf__ float src0[total_length];
+__ubuf__ float src1[total_length];
+asc_set_cmp_mask(sel_mask);
+asc_sync_pipe(PIPE_V);
+asc_select(dst, src0, src1, total_length);
+```
+
+## 产品支持情况
+Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/c_api/vector_compute/asc_set_cmp_mask.md` (sha256 59dfd6b2664bfb40). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

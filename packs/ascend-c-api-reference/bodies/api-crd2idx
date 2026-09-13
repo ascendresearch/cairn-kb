@@ -20,6 +20,8 @@ template <typename CoordType, typename ShapeType, typename StrideType>
 __aicore__ inline constexpr auto Crd2Idx(const CoordType& coord, const ShapeType& shape, const StrideType& stride)
 ```
 
+Declared in: experimental/tensor_api/tensor/layout.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

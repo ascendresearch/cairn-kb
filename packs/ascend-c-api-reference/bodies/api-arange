@@ -9,6 +9,8 @@ template <typename T = DefaultType, IndexOrder order = IndexOrder::INCREASE_ORDE
 __simd_callee__ inline void Arange(S& dstReg, U scalarValue);
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

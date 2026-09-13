@@ -8,6 +8,8 @@
 void SetOrgInputShape(int64_t orgCi, int64_t orgDi, int64_t orgHi, int64_t orgWi)
 ```
 
+Declared in: adv_api/conv/conv3d/conv3d_intf.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

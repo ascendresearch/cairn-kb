@@ -9,6 +9,8 @@ Reg计算宏函数内不同流水线之间的同步指令。该同步指令指�
 __simd_callee__ inline void asc_mem_bar(MEM_TYPE mem_type)
 ```
 
+Declared in: c_api/reg_compute/reg_vector.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

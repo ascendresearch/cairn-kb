@@ -386,6 +386,8 @@ __simd_callee__ inline void asc_loadalign_deintlv_postupdate(vector_float& dst0,
 __simd_callee__ inline void asc_loadalign_deintlv_postupdate(vector_int4x2_t& dst0, vector_int4x2_t& dst1, __ubuf__ int4b_t*& src, int32_t offset)
 ```
 
+Declared in: c_api/reg_compute/reg_load.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

@@ -1,0 +1,36 @@
+# GetCoreNumAiv
+
+## 功能说明
+获取当前硬件平台AI Core中Vector核数。若AI Core的架构为Cube、Vector分离模式，返回Vector Core的核数；耦合模式返回AI Core的核数。
+
+## 函数原型
+```
+uint32_t GetCoreNumAiv(void) const
+```
+
+Declared in: utils/tiling/platform/platform_ascendc.h.
+
+## 约束说明
+无
+
+## 返回值说明
+Atlas A2 训练系列产品/Atlas A2 推理系列产品，分离模式，返回Vector Core的核数
+Atlas A3 训练系列产品/Atlas A3 推理系列产品，分离模式，返回Vector Core的核数
+Ascend 950PR/Ascend 950DT，分离模式，返回Vector Core的核数
+
+## 调用示例
+```
+ge::graphStatus TilingXXX(gert::TilingContext* context) {
+    auto ascendcPlatform = platform_ascendc::PlatformAscendC(context->GetPlatformInfo());
+    auto aicNum = ascendcPlatform.GetCoreNumAic();
+    auto aivNum = ascendcPlatform.GetCoreNumAiv();
+    // ...按照aivNum切分
+    context->SetBlockDim(ascendcPlatform.CalcTschBlockDim(aivNum, aicNum, aivNum));
+    return ret;
+}
+```
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/GetCoreNumAiv.md` (sha256 95a9247e54e0d0e4). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

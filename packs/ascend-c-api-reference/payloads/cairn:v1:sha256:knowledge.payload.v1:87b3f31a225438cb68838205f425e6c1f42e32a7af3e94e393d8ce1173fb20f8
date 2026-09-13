@@ -1,0 +1,78 @@
+# Cast
+
+## 功能说明
+数据类型精度转换，将U类型的源操作数根据指定的转换模式，转换成T类型的目的操作数类型。
+
+## 函数原型
+```
+template <typename T = DefaultType, typename U = DefaultType, const CastTrait& trait = castTrait, typename S, typename V>
+__simd_callee__ inline void Cast(S& dstReg, V& srcReg, MaskReg& mask)
+```
+
+Include: kernel_operator.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | T |  | 目的操作数数据类型。 |
+| 模板参数说明 | U |  | 源操作数数据类型。 |
+| 模板参数说明 | trait |  | 类型转换模式结构体。 包括RegLayout、SatMode、MaskMergeMode、RoundMode。 使能SatMode生效需与SetCtrlSpr(ISASI)配合使用。 |
+| 模板参数说明 | S |  | srcReg类型，例如RegTensor<float>，由编译器自动推导，用户不需要填写。 |
+| 模板参数说明 | V |  | dstReg类型，例如RegTensor<int32_t>，由编译器自动推导，用户不需要填写。 |
+| 参数说明 | dstReg | 输出 | 目的操作数。 类型为RegTensor。 Ascend 950PR/Ascend 950DT支持的数据类型参考表3、表4、表5、表6。 |
+| 参数说明 | srcReg | 输入 | 源操作数。 类型为RegTensor。 Ascend 950PR/Ascend 950DT支持的数据类型参考表3、表4、表5、表6。 |
+| 参数说明 | mask | 输入 | 源操作数元素操作的有效指示，详细说明请参考MaskReg。 注意：数据类型转换的mask会按照输入和输出类型中sizeof(dtype)较大的来筛选。 |
+
+## 约束说明
+- 该指令需配合SetCtrlSpr(ISASI).md) 指令使用，通过设置寄存器的值控制Cast的饱和和非饱和模式。
+- 浮点数转整数：
+ - 非饱和模式：输入数据超过输出类型最值时，结果被截断为目标格式的数据宽度，例如输入half值为257, 输出uint8_t值为1，输入为+/-inf，则返回输出类型的对应最值，输入nan时，返回0。
+ - 饱和模式：输入数据超过输出类型最值时，返回输出类型的对应最值，例如输入half值为257, 输出uint8值为255，输入half值为-inf，输出uint8_t值为0，输入nan时，返回0。
+- 浮点数转浮点数：
+ - 当前浮点数转浮点数支持饱和模式和非饱和模式，非饱和模式下，输入数据为nan时，输出为nan，输入+/-inf时，输出为+/-inf；饱和模式下，输入为nan时，输出为0，输入数据超过输出类型最值时，返回输出类型的对应最值。
+ - 当输出类型float32时，只支持不饱和模式。
+ - 当输出类型为fp8_e4m3fn_t时，由于fp8_e4m3fn_t没有inf表示格式，所以输出为nan。
+ - 当输出类型为fp8_e5m2_t/fp8_e4m3fn_t时，输入nan，默认输出为0。
+ - 对于bfloat16 to float4类型，输入bfloat16 inf或超出fp4x2_e2m1_t/fp4x2_e1m2_t数据最值范围时，会返回对应符号的fp4x2_e2m1_t/fp4x2_e1m2_t最值；输入nan时，fp4x2_e2m1_t/fp4x2_e1m2_t输出0。
+ - 对于fp4x2_e2m1_t/fp4x2_e1m2_t类型，cast读写会每2个元素为一对进行读写，mask b16有效位以偶数位为准，例如
+ 256bit 01 01 00 00 01 00 00 01 等效于 01 01 00 00 01 01 00 00
+ - 对于fp8_e8m0_t类型：
+ 输入bfloat16_t +/-inf或绝对值超出fp8_e8m0_t类型最值，则返回fp8_e8m0_t最大值0b11111110；
+ 输入bfloat16_t nan 输出fp8_e8m0_t nan = 0b11111111。
+- 整数转整数
+ 不饱和模式：输入数据会截断为目标数据格式，例如，输入int32_t值为256, 输出uint8_t值为0
+ 饱和模式：输入数据超出目标数据范围，会饱和为目标数据最值
+ 对于窄数据类型例如int16_t(2Byte)转宽数据类型uint32_t(4Byte),只支持饱和模式，输入负数会被饱和成0
+
+## 返回值说明
+无
+
+## 调用示例
+```
+__simd_vf__ inline void CastVF(__ubuf__ int16_t* dstAddr, __ubuf__ float* srcAddr, uint32_t count, uint32_t srcRepeatSize, uint32_t dstRepeatSize, uint16_t repeatTimes)
+{
+    // castTrait 类变量时需要加static
+    static constexpr AscendC::Reg::CastTrait castTrait = 
+    {AscendC::Reg::RegLayout::ZERO, AscendC::Reg::SatMode::NO_SAT,AscendC::Reg::MaskMergeMode::ZEROING,AscendC::RoundMode::CAST_RINT};
+   
+   
+    
+    AscendC::Reg::RegTensor<float> srcReg;
+    AscendC::Reg::RegTensor<int16_t> dstReg;
+    AscendC::Reg::MaskReg mask;
+    for (uint16_t i = 0; i < repeatTimes; i++) {
+        AscendC::Reg::LoadAlign(srcReg, srcAddr + i * srcRepeatSize);
+        mask = AscendC::Reg::UpdateMask<float>(count);
+        AscendC::Reg::Cast<int16_t, float, castTrait>(dstReg, srcReg, mask);
+        AscendC::Reg::StoreAlign(dstAddr + i * dstRepeatSize, dstReg, mask);
+    }
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/Cast-46.md` (sha256 09147d1676e70b8b). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

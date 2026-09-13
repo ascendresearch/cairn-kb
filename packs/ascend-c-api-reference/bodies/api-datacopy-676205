@@ -13,6 +13,8 @@ template <typename T>
 __aicore__ inline void DataCopy(const GlobalTensor<T> &dst, const LocalTensor<T> &src, const SliceInfo dstSliceInfo[], const SliceInfo srcSliceInfo[], const uint32_t dimValue = 1)
 ```
 
+Include: kernel_operator.h.
+
 - Global Memory -> Local Memory
 - Local Memory -> Global Memory
 > [!NOTE]说明 

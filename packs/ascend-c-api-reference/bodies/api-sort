@@ -54,6 +54,8 @@ template <typename T, typename U, bool isReuseSource = false, const SortConfig& 
 __aicore__ inline void Sort(LocalTensor<T>& dstTensor, LocalTensor<U>& dstIndexTensor, const LocalTensor<T>& srcTensor, const LocalTensor<U>& srcIndexTensor, const LocalTensor<uint8_t>& sharedTmpBuffer, const uint32_t calCount)
 ```
 
+Include: kernel_operator.h.
+
 - 不带SortConfig
 - 带SortConfig
  - 接口框架申请临时空间

@@ -17,6 +17,8 @@ __simd_callee__ inline void asc_int4x22half_v3(vector_half& dst, vector_int4x2_t
 __simd_callee__ inline void asc_int4x22half_v4(vector_half& dst, vector_int4x2_t src, vector_bool mask)
 ```
 
+Declared in: c_api/reg_compute/reg_convert.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

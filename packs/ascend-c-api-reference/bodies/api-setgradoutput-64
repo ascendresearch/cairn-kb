@@ -8,6 +8,8 @@
 __aicore__ inline void SetGradOutput(const AscendC::GlobalTensor<SrcT> &gradOutput)
 ```
 
+Declared in: adv_api/conv_backprop/conv3d_bp_filter_intf.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

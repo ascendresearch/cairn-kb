@@ -9,6 +9,8 @@ template <const LogicalAndsConfig& config = DEFAULT_LOGICAL_ANDS_CONFIG, typenam
 __aicore__ inline void LogicalAnds(const LocalTensor<T>& dst, const U& src0, const S& src1, const uint32_t count)
 ```
 
+Declared in: adv_api/math/logical_ands.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

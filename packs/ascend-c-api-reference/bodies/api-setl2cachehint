@@ -9,6 +9,8 @@ template<CacheRwMode rwMode = CacheRwMode::RW>
 __aicore__ inline void SetL2CacheHint(CacheMode mode);
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

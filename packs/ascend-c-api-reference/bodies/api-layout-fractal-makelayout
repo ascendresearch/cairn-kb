@@ -9,6 +9,8 @@ template <typename ShapeType, typename StrideType>
 __aicore__ inline constexpr auto MakeLayout(const ShapeType& shape, const StrideType& stride)
 ```
 
+Declared in: experimental/tensor_api/tensor/layout.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

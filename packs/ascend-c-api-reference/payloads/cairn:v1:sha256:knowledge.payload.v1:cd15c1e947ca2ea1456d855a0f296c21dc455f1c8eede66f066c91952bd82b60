@@ -1,0 +1,41 @@
+# cospif
+
+## 功能说明
+获取输入数据与π相乘的余弦值。
+
+## 函数原型
+```
+__simt_callee__ inline float cospif(float x)
+```
+
+Include: simt_api/asc_simt.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | x | 输入 | 源操作数。 |
+
+## 约束说明
+使用本接口时，线程配置最大不超过1024，否则有栈溢出风险。
+
+## 返回值说明
+输入数据与π相乘的余弦值。
+- 当x*π超出float最大范围，返回值为nan。
+- 当x*π超出float最小范围，返回值为nan。
+- 当x为inf时，返回值为nan。
+- 当x为-inf时，返回值为nan。
+- 当x为nan时，返回值为nan。
+
+## 调用示例
+```
+float x = 0;
+float result = cospif(x); // 返回值为1
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/cospif.md` (sha256 817ac7411733b11f). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 9.0.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

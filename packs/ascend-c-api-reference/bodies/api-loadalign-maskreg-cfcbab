@@ -21,6 +21,8 @@ template <typename T = DefaultType, int16_t offset, typename U>
 __simd_callee__ inline void MaskGenWithRegTensor(MaskReg& dst, U& srcReg);
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

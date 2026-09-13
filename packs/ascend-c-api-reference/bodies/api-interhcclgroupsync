@@ -8,6 +8,8 @@
 __aicore__ inline void InterHcclGroupSync(int8_t srcGroupID, HcclHandle srcHandleID)
 ```
 
+Declared in: adv_api/hccl/hccl.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

@@ -138,6 +138,8 @@ __simd_callee__ inline void asc_half2int4x2_rz_v4(vector_int4x2_t& dst, vector_h
 __simd_callee__ inline void asc_half2int4x2_rz_sat_v4(vector_int4x2_t& dst, vector_half src, vector_bool mask)
 ```
 
+Declared in: c_api/reg_compute/reg_convert.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

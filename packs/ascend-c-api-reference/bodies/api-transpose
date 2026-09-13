@@ -13,6 +13,8 @@ template <typename T>
 __aicore__ inline void Transpose(const LocalTensor<T>& dst, const LocalTensor<T> &src, const LocalTensor<uint8_t> &sharedTmpBuffer, const TransposeParamsExt &transposeParams)
 ```
 
+Include: kernel_operator.h.
+
 - 普通转置，支持16*16的二维矩阵数据块进行转置
 - 增强转置，支持16*16的二维矩阵数据块转置，支持[N,C,H,W]与[N,H,W,C]互相转换
 

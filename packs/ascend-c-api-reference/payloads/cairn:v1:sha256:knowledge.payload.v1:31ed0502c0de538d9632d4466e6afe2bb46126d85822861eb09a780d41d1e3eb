@@ -1,0 +1,31 @@
+# GetSpr
+
+## 功能说明
+获取指定特殊寄存器的值，当前仅为预留接口。
+
+## 函数原型
+```
+template <SpecialPurposeReg spr>
+__aicore__ inline int64_t GetSpr()
+```
+
+Include: kernel_operator.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | spr |  | 特殊寄存器，类型为SpecialPurposeReg枚举类，具体的取值请参考表2，当前暂不支持任何SpecialPurposeReg类型的取值。 |
+
+## 约束说明
+无
+
+## 返回值说明
+返回int64_t类型的特殊寄存器中的数值。
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/GetSpr.md` (sha256 e8f4d9b2c0451482). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

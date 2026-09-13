@@ -8,6 +8,8 @@
 int32_t SetBiasType(TPosition pos, CubeFormat type, DataType dataType)
 ```
 
+Declared in: adv_api/conv/conv3d/conv3d_tiling_base.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

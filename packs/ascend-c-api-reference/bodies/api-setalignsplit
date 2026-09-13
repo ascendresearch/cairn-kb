@@ -8,6 +8,8 @@
 int32_t SetAlignSplit(int32_t alignM, int32_t alignN, int32_t alignK)
 ```
 
+Declared in: adv_api/matmul/bmm_tiling.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

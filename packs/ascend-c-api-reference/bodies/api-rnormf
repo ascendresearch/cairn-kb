@@ -8,6 +8,8 @@
 __simt_callee__ inline float rnormf(int n, __gm__ float* a)
 ```
 
+Include: simt_api/asc_simt.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

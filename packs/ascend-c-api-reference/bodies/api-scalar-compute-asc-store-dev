@@ -30,6 +30,8 @@ __aicore__ inline void asc_store_dev(__gm__ int64_t* addr, int64_t value)
 __aicore__ inline void asc_store_dev(__gm__ uint64_t* addr, uint64_t value)
 ```
 
+Declared in: c_api/scalar_compute/scalar_compute.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

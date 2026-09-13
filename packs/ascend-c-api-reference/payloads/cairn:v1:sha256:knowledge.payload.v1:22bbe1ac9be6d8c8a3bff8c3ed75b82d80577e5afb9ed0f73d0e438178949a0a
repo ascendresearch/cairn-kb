@@ -1,0 +1,37 @@
+# WaitGetTensorC
+
+## 功能说明
+当使用GetTensorC异步接口将结果矩阵从GM拷贝到UB，且UB后续需要进行Vector计算时，需要调用WaitGetTensorC进行同步。
+
+## 函数原型
+```
+__aicore__ inline void WaitGetTensorC()
+```
+
+Declared in: adv_api/matmul/matmul_client.h.
+
+## 约束说明
+当使能MixDualMaster（双主模式）场景时，即模板参数enableMixDualMaster设置为true，不支持使用该接口。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+// 异步模式样例
+mm.template Iterate<false>();
+// 其他操作
+for (int i = 0; i < singleCoreM/baseM * singleCoreN/baseN; ++i) {   
+    mm.template GetTensorC<false>(ubCmatrix); 
+    mm.WaitGetTensorC();
+    // Vector 操作 
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/WaitGetTensorC.md` (sha256 7167cf61023ae5e1). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

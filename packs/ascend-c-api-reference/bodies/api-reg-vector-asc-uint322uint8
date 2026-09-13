@@ -33,6 +33,8 @@ __simd_callee__ inline void asc_uint322uint8_v4(vector_uint8_t& dst, vector_uint
 __simd_callee__ inline void asc_uint322uint8_sat_v4(vector_uint8_t& dst, vector_uint32_t src, vector_bool mask)
 ```
 
+Declared in: c_api/reg_compute/reg_convert.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

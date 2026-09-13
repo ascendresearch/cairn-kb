@@ -24,6 +24,8 @@ template <typename T0 = BinaryDefaultType, typename T1 = BinaryDefaultType, bool
 __aicore__ inline void Compares(const T2& dst, const T3& src0, const T4& src1, CMPMODE cmpMode, const uint64_t mask, uint8_t repeatTime, const UnaryRepeatParams& repeatParams)
 ```
 
+Include: kernel_operator.h.
+
 - tensor前n个数据计算
 - tensor高维切分计算
  - mask逐bit模式

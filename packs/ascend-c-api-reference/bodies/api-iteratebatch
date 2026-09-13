@@ -25,6 +25,8 @@ __aicore__ inline void IterateBatch(const LocalTensor<DstT>& ubCmatrix, uint32_t
 __aicore__ inline void IterateBatch(const GlobalTensor<DstT>& gm, bool enPartialSum, uint8_t enAtomic, bool enSequentialWrite, const uint32_t matrixStrideA = 0, const uint32_t matrixStrideB = 0, const uint32_t matrixStrideC = 0)
 ```
 
+Declared in: adv_api/matmul/matmul.h.
+
 - mix模式
  - 输出至GM
  - 输出至VECIN

@@ -17,6 +17,8 @@ template <typename T, bool isSetMask = true, const ExpConfig& config = DEFAULT_E
 __aicore__ inline void Exp(const LocalTensor<T>& dst, const LocalTensor<T>& src, uint64_t mask, const uint8_t repeatTime, const UnaryRepeatParams& repeatParams)
 ```
 
+Include: kernel_operator.h.
+
 - tensor前n个数据计算
 - tensor高维切分计算
  - mask逐bit模式

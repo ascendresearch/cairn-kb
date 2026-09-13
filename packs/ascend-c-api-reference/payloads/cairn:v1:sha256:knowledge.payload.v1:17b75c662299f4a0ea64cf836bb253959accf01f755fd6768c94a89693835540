@@ -1,0 +1,33 @@
+# Inputs
+
+## 功能说明
+将void* 指针的vector设置为KernelContext的inputs
+
+## 函数原型
+```
+ContextBuilder &Inputs(std::vector<void *> inputs)
+```
+
+Declared in: utils/context/context_builder.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | inputs | 输入 | 保存输入的void*指针vector |
+
+## 约束说明
+无
+
+## 返回值说明
+当前ContextBuilder的对象。
+
+## 调用示例
+```
+PlatformInfo platformInfo;
+auto contextBuilder = context_ascendc::ContextBuilder().Inputs({nullptr, reinterpret_cast<void *>(&platformInfo)});
+```
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/Inputs.md` (sha256 91b9e50b811bf8c6). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

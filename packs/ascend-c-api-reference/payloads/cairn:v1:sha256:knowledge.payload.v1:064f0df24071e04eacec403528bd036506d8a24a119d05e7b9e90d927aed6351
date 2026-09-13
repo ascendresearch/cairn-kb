@@ -1,0 +1,101 @@
+# TopK
+
+## 功能说明
+获取最后一个维度的前k个最大值或最小值及其对应的索引。
+如果输入是向量，则在向量中找到前k个最大值或最小值及其对应的索引；如果输入是矩阵，则沿最后一个维度计算每行中前k个最大值或最小值及其对应的索引。**本接口最多支持输入为二维数据，不支持更高维度的输入。**
+如下图所示，对shape为(4, 32)的二维矩阵进行排序，k设置为1，输出结果为[[32] [32] [32] [32]]。
+- **必备概念**
+ 基于如上样例，我们引入一些必备概念：行数称之为**外轴长度（outter）**，每行实际的元素个数称之为**内轴的实际长度（n）**。本接口要求输入的内轴长度为32的整数倍，所以当n不是32的整数倍时，需要开发者将其向上补齐到32的整数倍，补齐后的长度称之为**内轴长度（inner）**。比如，如下的样例中，每行的实际长度n为31，不是32的整数倍，向上补齐后得到inner为32，图中的padding代表补齐操作。n和inner的关系如下：当n是32的整数倍时，inner=n；否则，inner > n。
+- **接口模式**
+ 本接口支持两种模式：**Normal模式**和**Small模式**。Normal模式是通用模式；Small模式是为内轴长度固定为32（单位：元素个数）的场景提供的高性能模式。因为Small模式inner固定为32，可以进行更有针对性的处理，所以相关的约束较少，性能较高。内轴长度inner为32时建议使用Small模式。
+- **附加功能**：本接口支持开发者指定某些行的排序是无效排序。通过传入finishLocal参数值来控制，finishLocal对应行的值为true时，表示该行排序无效，此时排序后输出的dstIndexLocal的k个索引值会全部被置为无效索引n。
+
+## 函数原型
+```
+template <typename T, bool isInitIndex = false, bool isHasfinish = false, bool isReuseSrc = false, enum TopKMode topkMode = TopKMode::TOPK_NORMAL>
+__aicore__ inline void TopK(const LocalTensor<T>& dstValueLocal, const LocalTensor<int32_t>& dstIndexLocal, const LocalTensor<T>& srcLocal, const LocalTensor<int32_t>& srcIndexLocal, const LocalTensor<bool>& finishLocal, const int32_t k, const TopkTiling& tilling, const TopKInfo& topKInfo, const bool isLargest = true)
+```
+```
+template <typename T, bool isInitIndex = false, bool isHasfinish = false, bool isReuseSrc = false, enum TopKMode topkMode = TopKMode::TOPK_NORMAL, const TopKConfig& config = defaultTopKConfig>
+__aicore__ inline void TopK(const LocalTensor<T>& dstValueLocal, const LocalTensor<int32_t>& dstIndexLocal, const LocalTensor<T>& srcLocal, const LocalTensor<int32_t>& srcIndexLocal, const LocalTensor<bool>& finishLocal, const int32_t k, const TopkTiling& tilling, const TopKInfo& topKInfo, const bool isLargest = true)
+```
+```
+template <typename T, bool isInitIndex = false, bool isHasfinish = false, bool isReuseSrc = false, enum TopKMode topkMode = TopKMode::TOPK_NORMAL>
+__aicore__ inline void TopK(const LocalTensor<T>& dstValueLocal, const LocalTensor<int32_t>& dstIndexLocal, const LocalTensor<T>& srcLocal, const LocalTensor<int32_t>& srcIndexLocal, const LocalTensor<bool>& finishLocal, const LocalTensor<uint8_t>& tmpLocal, const int32_t k, const TopkTiling& tilling, const TopKInfo& topKInfo, const bool isLargest = true)
+```
+```
+template <typename T, bool isInitIndex = false, bool isHasfinish = false, bool isReuseSrc = false, enum TopKMode topkMode = TopKMode::TOPK_NORMAL, const TopKConfig& config = defaultTopKConfig>
+__aicore__ inline void TopK(const LocalTensor<T>& dstValueLocal, const LocalTensor<int32_t>& dstIndexLocal, const LocalTensor<T>& srcLocal, const LocalTensor<int32_t>& srcIndexLocal, const LocalTensor<bool>& finishLocal, const LocalTensor<uint8_t>& tmpLocal, const int32_t k, const TopkTiling& tilling, const TopKInfo& topKInfo, const bool isLargest = true)
+```
+
+Declared in: adv_api/sort/topk.h.
+
+- API内部申请临时空间
+- 通过tmpLocal入参传入临时空间
+由于该接口的内部实现中涉及复杂的逻辑计算，需要额外的临时空间来存储计算过程中的中间变量。临时空间支持**API接口申请**和开发者**通过tmpLocal入参传入**两种方式。
+- API接口内部申请临时空间，开发者无需申请，但是需要预留临时空间的大小。
+- 通过tmpLocal入参传入，使用该tensor作为临时空间进行处理，API接口内部不再申请。该方式开发者可以自行管理tmpLocal内存空间，并在接口调用完成后，复用该部分内存，内存不会反复申请释放，灵活性较高，内存利用率也较高。临时空间大小tmpLocal的BufferSize的获取方式如下：通过TopK Tiling中提供的GetTopKMaxMinTmpSize接口获取所需最大和最小临时空间大小。
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | T |  | 待排序数据的数据类型。 Ascend 950PR/Ascend 950DT，MERGE_SORT算法当前支持的数据类型为half、float。RADIX_SELECT算法当前支持的数据类型为uint8_t、int8_t、uint16_t、int16_t、uint32_t、int32_t、bfloat16_t、half、float、uint64_t、int64_t。 Atlas A3 训练系列产品/Atlas A3 推理系列产品，支持的数据类型为：half、float。 Atlas A2 训练系列产品/Atlas A2 推理系列产品，支持的数据类型为：half、float。 Kirin X90，支持的数据类型为：half。 Kirin 9030，支持的数据类型为：half。 |
+| 模板参数说明 | isInitIndex |  | 是否传入输入数据的索引。 true表示传入，设置为true时，需要通过srcIndexLocal参数传入输入数据的索引，具体规则请参考表2中的srcIndexLocal参数说明。false表示不传入，TopK API输出的索引不可用。 |
+| 模板参数说明 | isHasfinish |  | Topk接口支持开发者通过finishLocal参数来指定某些行的排序是无效排序。该模板参数用于控制是否启用上述功能，true表示启用，false表示不启用。 Normal模式支持的取值：true / false。 Small模式支持的取值：false。 isHasfinish参数和finishLocal的配套使用方法请参考表2中的finishLocal参数说明。 Ascend 950PR/Ascend 950DT，对于RADIX_SELECT算法，该参数为预留参数，暂未启用，为后续的功能扩展做保留，保持默认值即可。 |
+| 模板参数说明 | isReuseSrc |  | 是否允许修改源操作数，默认值为false。 Ascend 950PR/Ascend 950DT，该参数仅在输入的数据类型为float时生效，取值如下： true：开发者允许源操作数被改写，可以使能该参数，使能后本接口内部计算时复用srcTensor的内存空间，节省部分内存空间；false：本接口内部计算时不复用srcTensor的内存空间。 Atlas A3 训练系列产品/Atlas A3 推理系列产品，该参数预留，传入默认值false即可。 Atlas A2 训练系列产品/Atlas A2 推理系列产品，该参数预留，传入默认值false即可。 Kirin X90，该参数预留，传入默认值false即可。 Kirin 9030，该参数预留，传入默认值false即可。 |
+| 模板参数说明 | topkMode |  | Topk的模式选择，数据结构如下： enum class TopKMode {  TOPK_NORMAL, // Normal模式  TOPK_NSMALL, // Small模式 }; |
+| 模板参数说明 | config |  | TopK计算的相关配置，包括算法选择、取最大值或最小值、是否对结果排序。此参数可选配，TopKConfig类型，具体定义如下： algo：选择的排序算法。默认为MERGE_SORT算法，当前仅支持RADIX_SELECT算法，用户需要显式指定algo为TopKAlgo::RADIX_SELECT。order：表示获取前k个最大值或者获取前k个最小值，取值如下：UNSET：默认值，按照函数参数isLargest的配置实现。isLargest为true时，取前k个最大值及其对应的索引，isLargest为false，取前k个最小值及其对应的索引。LARGEST：表示取前k个最大值及其对应的索引。取值为LARGEST时，函数参数isLargest的配置不生效。SMALLEST：表示取前k个最小值及其对应的索引。取值为SMALLEST时，函数参数isLargest的配置不生效。 sorted：表示是否对输出结果进行排序。取值为true，对输出结果进行排序；取值为false，不对输出结果进行排序。 struct TopKConfig {  TopKAlgo algo = TopKAlgo::MERGE_SORT;  TopKOrder order = TopKOrder::UNSET;  bool sorted = true; }; enum class TopKAlgo {  RADIX_SELECT,  MERGE_SORT }; enum class TopKOrder {  UNSET,  LARGEST,  SMALLEST }; 该参数的默认值defaultTopKConfig的取值如下： constexpr TopKConfig defaultTopKConfig ={   TopKAlgo::MERGE_SORT,   TopKOrder::UNSET,   true }; |
+| 接口参数说明 | dstValueLocal | 输出 | 目的操作数。用于保存排序出的k个值。 类型为LocalTensor，支持的TPosition为VECIN/VECCALC/VECOUT。 Normal模式： 输出shape为outter * k_pad，即输出outter条数据，每条数据的长度是k_pad。k_pad是根据输入的数据类型将k向上32Byte对齐后的值。开发者需要为dstValueLocal开辟k_pad * outter * sizeof(T)大小的空间。输出每条数据的前k个值就是该条的前k个最大值/最小值。每条数据的k+1~k_pad个元素不填值，是一些随机值。k_pad计算方式如下：if (sizeof(T) == sizeof(float)) {  // 当输入的srcLocal和dstValueLocal的类型是float时，float是4字节，因此将k向上取整设置为8的倍数k_pad，即可满足32Byte对齐  k_pad = (k + 7) / 8 * 8; } else {  // 当输入的srcLocal和dstValueLocal的类型是half时，half是2字节，因此将k向上取整设置为16的倍数k_pad，即可满足32Byte对齐  k_pad = (k + 15) / 16 * 16; } Small模式： 输出shape为outter * k，即输出outter条数据，每条数据的长度是k。输出值需要k * outter * sizeof(T)大小的空间来进行保存。开发者要根据该大小和框架的对齐要求来为dstValueLocal分配实际的内存空间。 说明： 此处需要注意：遵循框架对内存申请的要求（开辟内存的大小满足32Byte对齐），即k * outter * sizeof(T)不是32Byte对齐时，需要向上进行32Byte对齐。为了对齐而多开辟的内存空间不填值，为一些随机值。 |
+| 接口参数说明 | dstIndexLocal | 输出 | 目的操作数。用于保存排序出的k个值对应的索引。 类型为LocalTensor，支持的TPosition为VECIN/VECCALC/VECOUT。 Normal模式： 输出shape为outter *kpad_index，即输出outter条数据，每条数据的长度是kpad_index。kpad_index是根据输入的索引类型将k向上32Byte对齐后的值。开发者需要为dstIndexLocal开辟kpad_index * outter * sizeof(int32_t)大小的空间。其中每条数据的前k个值就是该条的前k个最大值/最小值对应的索引。每条数据的k+1~kpad_index个索引不填值，是一些随机值。k_pad计算方式如下：// 由于dstIndexLocal是int32_t类型，是4字节。因此将k向上取整设置为8的倍数kpad_index，即可满足32Byte对齐 kpad_index = (k + 7) / 8 * 8; Small模式： 输出shape为outter *k，即输出outter条数据，每条数据的长度是k。输出索引需要k * outter * sizeof(int32_t)大小的空间来进行保存。开发者要根据该大小和框架的对齐要求来为dstIndexLocal分配实际的内存空间。 说明： 注意：遵循框架对内存开辟的要求（开辟内存的大小满足32Byte对齐），即k * outter * sizeof(int32_t)不是32Byte对齐时，需要向上进行32Byte对齐。为了对齐而多开辟的内存空间不填值，为一些随机值。 |
+| 接口参数说明 | srcLocal | 输入 | 源操作数。用于保存待排序的值。 类型为LocalTensor，支持的TPosition为VECIN/VECCALC/VECOUT。 |
+| 接口参数说明 | srcIndexLocal | 输入 | 源操作数。用于保存待排序的值对应的索引。 类型为LocalTensor，支持的TPosition为VECIN/VECCALC/VECOUT。 该参数和模板参数isInitIndex配合使用，isInitIndex为false时，srcIndexLocal只需进行定义，不需要赋值，将定义后的srcIndexLocal传入接口即可；isInitIndex为true时，开发者需要通过srcIndexLocal参数传入索引值。srcIndexLocal参数设置的规则如下： Normal模式： 输入索引数据的shape为1 * inner， 此处outter条数据都使用相同的索引。开发者需要为其开辟inner * sizeof(int32_t)大小的空间。 当n < inner时，开发者需要对索引数据进行补齐操作，将该条数据从n补齐到inner长度。补齐的规则：要求填充的索引不能影响整体排序。建议使用如下的填充方法：填充的值在原始索引的基础上递增。例如，原始索引为0，1，2，...，n-1，填充后的索引为 0，1，2，...， n ，n + 1，...，inner-1。 Small模式： 输入索引数据的shape为outter * inner。开发者需要为其开辟outter * inner * sizeof(int32_t)大小的空间。当n < 32时，开发者需要对outter条数据进行补齐操作，每条数据都需要从n补齐到32的长度。补齐的规则：要求填充的数据不能影响整体排序。建议使用如下的填充方法：填充的值在原始索引的基础上递增例如，原始索引为0，1，2，...，n-1，填充后的索引为0， 1，2，...， n ，n + 1，...，inner-1。 |
+| 接口参数说明 | finishLocal | 输入 | 源操作数。用于指定某些行的排序是无效排序，其shape为(outter, 1)。 类型为LocalTensor，支持的TPosition为VECIN/VECCALC/VECOUT。 针对Ascend 950PR/Ascend 950DT，该参数为预留参数，暂未启用，为后续的功能扩展做保留，取值为false。 该参数和模板参数isHasfinish配合使用，Normal模式下支持isHasfinish配置为true/false，Small模式下仅支持isHasfinish配置为false。 isHasfinish配置为truefinishLocal对应的outter行的值为true时，该行排序无效，排序后输出的dstIndexLocal的k个索引值会全部被置为n。finishLocal对应的outter行的值为false时，该行排序有效。 isHasfinish配置为false时，finishLocal只需进行定义，不需要赋值，将定义后的finishLocal传入接口即可。定义样例如下：LocalTensor<bool> finishLocal; |
+| 接口参数说明 | tmpLocal | 输入 | 临时空间。接口内部复杂计算时用于存储中间变量，由开发者提供，临时空间大小的获取方式请参考TopK Tiling。数据类型固定uint8_t。 类型为LocalTensor，逻辑位置仅支持VECCALC，不支持其他逻辑位置。 |
+| 接口参数说明 | k | 输入 | 获取前k个最大值或最小值及其对应的索引。数据类型为int32_t。 k的大小应该满足：1 <= k <= n。 |
+| 接口参数说明 | tilling | 输入 | Topk计算所需Tiling信息，Tiling信息的获取请参考TopK Tiling。 |
+| 接口参数说明 | topKInfo | 输入 | srcLocal的shape信息。TopKInfo类型，具体定义如下： struct TopKInfo {  int32_t outter = 1; // 表示输入待排序数据的外轴长度  int32_t inner; // 表示输入待排序数据的内轴长度，inner必须是32的整数倍  int32_t n; // 表示输入待排序数据的内轴的实际长度 }; topKInfo.inner必须是32的整数倍。topKInfo.inner是topKInfo.n进行32的整数倍向上补齐的值，因此topKInfo.n的大小应该满足：1 <= topKInfo.n <= topKInfo.inner。Small模式下，topKInfo.inner必须设置为32。Normal模式下，topKInfo.inner最大值为4096。 |
+| 接口参数说明 | isLargest | 输入 | 类型为bool。取值为true时默认降序排列，获取前k个最大值；取值为false时进行升序排列，获取前k个最小值。 |
+
+## 约束说明
+- 操作数地址偏移对齐要求请参见通用说明和约束。
+- **不支持源操作数与目的操作数地址重叠。**
+- 当存在srcLocal[i]与srcLocal[j]相同时，如果i>j，则srcLocal[j]将首先被选出来，排在前面。
+- inf在Topk中被认为是极大值。
+- nan在topk中排序时无论是降序还是升序，均被排在前面。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+if (!tmpLocal) {  // 是否通过tmpLocal入参传入临时空间
+    if (isSmallMode) { // Small模式
+        AscendC::TopK<T, isInitIndex, isHasfinish, isReuseSrc, AscendC::TopKMode::TOPK_NSMALL>(dstLocalValue,
+            dstLocalIndex, srcLocalValue, srcLocalIndex, srcLocalFinish, k, topKTilingData, topKInfo, isLargest);
+    } else {
+        AscendC::TopK<T, isInitIndex, isHasfinish, isReuseSrc, AscendC::TopKMode::TOPK_NORMAL>(dstLocalValue,
+            dstLocalIndex, srcLocalValue, srcLocalIndex, srcLocalFinish, k, topKTilingData, topKInfo, isLargest);
+    }
+} else {
+    if (tmplocalBytes % 32 != 0) {
+        tmplocalBytes = (tmplocalBytes + 31) / 32 * 32;
+    }
+    pipe.InitBuffer(tmplocalBuf, tmplocalBytes);
+    AscendC::LocalTensor<uint8_t> tmplocalTensor = tmplocalBuf.Get<uint8_t>();
+    if (isSmallMode) {
+        AscendC::TopK<T, isInitIndex, isHasfinish, isReuseSrc, AscendC::TopKMode::TOPK_NSMALL>(dstLocalValue,
+            dstLocalIndex, srcLocalValue, srcLocalIndex, srcLocalFinish, tmplocalTensor, k, topKTilingData, topKInfo, isLargest);
+    } else {
+        AscendC::TopK<T, isInitIndex, isHasfinish, isReuseSrc, AscendC::TopKMode::TOPK_NORMAL>(dstLocalValue,
+            dstLocalIndex, srcLocalValue, srcLocalIndex, srcLocalFinish, tmplocalTensor, k, topKTilingData, topKInfo, isLargest);
+    }
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品; Kirin X90; Kirin 9030
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/TopK.md` (sha256 157a2c823d4925ed). Header check at the same tag: 4 of 4 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

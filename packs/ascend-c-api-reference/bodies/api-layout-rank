@@ -17,6 +17,8 @@ auto rank1 = Rank(layout); //rank1 = 2
 auto rank2 = Rank<0, 0>(layout); //rank2 = 1
 ```
 
+Declared in: experimental/tensor_api/tensor/layout.h.
+
 ### 参数说明
 **表 1** 模板参数说明
  | 参数名 | 类型 | 描述 |

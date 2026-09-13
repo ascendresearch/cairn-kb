@@ -9,6 +9,8 @@
 __aicore__ inline void SetAntiQuantScalar(const SrcT offsetScalar, const SrcT scaleScalar)
 ```
 
+Declared in: adv_api/matmul/matmul.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

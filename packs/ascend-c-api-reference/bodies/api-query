@@ -8,6 +8,8 @@
 __aicore__ inline int32_t Query(HcclHandle handleId)
 ```
 
+Declared in: adv_api/hccl/hccl.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

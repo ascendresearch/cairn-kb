@@ -13,6 +13,8 @@ template <typename T>
 __aicore__ inline void DeInterleave(const LocalTensor<T>& dst0, const LocalTensor<T>& dst1, const LocalTensor<T>& src, const int32_t srcCount)
 ```
 
+Include: kernel_operator.h.
+
 - 两个输入
 - 一个输入
 

@@ -1,0 +1,77 @@
+# asc_atomic_cas
+
+## 功能说明
+对Unified Buffer或Global Memory上address的数值进行原子比较赋值操作，如果address上的数值等于指定数值compare，则对address赋值为指定数值val，否则address的数值不变。
+
+## 函数原型
+```
+__simt_callee__ inline float asc_atomic_cas(__ubuf__ float *address, float compare, float val)
+```
+```
+__simt_callee__ inline int32_t asc_atomic_cas(__ubuf__ int32_t *address, int32_t compare, int32_t val)
+```
+```
+__simt_callee__ inline uint32_t asc_atomic_cas(__ubuf__ uint32_t *address, uint32_t compare, uint32_t val)
+```
+```
+__simt_callee__ inline half2 asc_atomic_cas(__ubuf__ half2 *address, half2 compare, half2 val)
+```
+```
+__simt_callee__ inline bfloat16x2_t asc_atomic_cas(__ubuf__ bfloat16x2_t *address, bfloat16x2_t compare, bfloat16x2_t val)
+```
+```
+__simt_callee__ inline float asc_atomic_cas(__gm__ float *address, float compare, float val)
+```
+```
+__simt_callee__ inline int32_t asc_atomic_cas(__gm__ int32_t *address, int32_t compare, int32_t val)
+```
+```
+__simt_callee__ inline uint32_t asc_atomic_cas(__gm__ uint32_t *address, uint32_t compare, uint32_t val)
+```
+```
+__simt_callee__ inline int64_t asc_atomic_cas(__gm__ int64_t *address, int64_t compare, int64_t val)
+```
+```
+__simt_callee__ inline uint64_t asc_atomic_cas(__gm__ uint64_t *address, uint64_t compare, uint64_t val)
+```
+```
+__simt_callee__ inline half2 asc_atomic_cas(__gm__ half2 *address, half2 compare, half2 val)
+```
+```
+__simt_callee__ inline bfloat16x2_t asc_atomic_cas(__gm__ bfloat16x2_t *address, bfloat16x2_t compare, bfloat16x2_t val)
+```
+
+Include: simt_api/asc_simt.h.
+
+- Unified Buffer数据的原子比较赋值操作
+- Global Memory数据的原子比较赋值操作
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | address | 输出 | Unified Buffer或Global Memory的地址。 |
+| 参数说明 | compare | 输入 | 源操作数，做比较的值。 |
+| 参数说明 | val | 输入 | 源操作数，用于赋值的值。 |
+
+## 约束说明
+无
+
+## 返回值说明
+Unified Buffer或Global Memory上的初始数据。
+
+## 调用示例
+```
+__simt_vf__ __launch_bounds__(1024) inline void KernelAtomicCas(__gm__ int32_t* dst, __gm__ int32_t* src0, __gm__ int32_t* src1)
+{
+    int idx = threadIdx.x + blockIdx.x * blockDim.x;
+    asc_atomic_cas(dst + idx, src0[idx], src1[idx]);
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/asc_atomic_cas.md` (sha256 3cbf9755f4782163). Header check at the same tag: 12 of 12 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 9.0.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

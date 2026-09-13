@@ -14,6 +14,8 @@ __simd_callee__ inline iter_reg asc_create_iter_reg_b16(uint32_t offset)
 __simd_callee__ inline iter_reg asc_create_iter_reg_b8(uint32_t offset)
 ```
 
+Declared in: c_api/reg_compute/reg_vector.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

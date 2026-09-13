@@ -1,0 +1,36 @@
+# asc_create_iter_reg
+
+## 功能说明
+地址寄存器通过该接口初始化，然后在循环之中使用地址寄存器存储地址偏移量。
+
+## 函数原型
+```
+__simd_callee__ inline iter_reg asc_create_iter_reg_b32(uint32_t offset)
+```
+```
+__simd_callee__ inline iter_reg asc_create_iter_reg_b16(uint32_t offset)
+```
+```
+__simd_callee__ inline iter_reg asc_create_iter_reg_b8(uint32_t offset)
+```
+
+Declared in: c_api/reg_compute/reg_vector.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | offset | 输入 | 地址偏移量。 |
+
+## 约束说明
+无
+
+## 返回值说明
+地址寄存器。
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/c_api/reg/reg_vector/asc_create_iter_reg.md` (sha256 4bb4723569269a0c). Header check at the same tag: 3 of 3 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 9.0.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

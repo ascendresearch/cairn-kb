@@ -8,6 +8,8 @@
 __aicore__ inline void SetCurAddr(uint32_t curAddr)
 ```
 
+Include: kernel_operator.h.
+
 **表 1** 参数说明
 
 ## 约束说明

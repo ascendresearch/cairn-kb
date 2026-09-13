@@ -8,6 +8,8 @@
 __aicore__ inline int64_t asc_get_system_cycle()
 ```
 
+Declared in: c_api/sys_var/sys_var.h.
+
 ## 约束说明
 该接口是PIPE_S流水，若需要测试其他流水的指令时间，需要在调用该接口前插入对应流水的同步。
 

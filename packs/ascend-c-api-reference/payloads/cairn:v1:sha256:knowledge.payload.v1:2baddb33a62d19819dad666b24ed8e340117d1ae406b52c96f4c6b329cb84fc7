@@ -1,0 +1,44 @@
+# Max
+
+## 功能说明
+返回指定数据类型的最大有限值。
+Ascend 950PR/Ascend 950DT，支持的数据类型为：uint8_t/int8_t/uint16_t/int16_t/half/bfloat16_t/uint32_t/int32_t/float。
+
+## 函数原型
+```
+constexpr __aicore__ static inline T Max()
+```
+```
+__aicore__ static inline void Max(const LocalTensor<T>& dst, uint32_t count)
+```
+
+Include: kernel_operator.h.
+
+- 标量接口，返回值为标量
+- 矢量接口，为dst前count个元素赋最大有限值
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | dst | 输出 | 目的操作数。 类型为LocalTensor，支持的TPosition为VECIN/VECCALC/VECOUT。 LocalTensor的起始地址需要32字节对齐。 |
+| 参数说明 | count | 输入 | 输入数据元素个数。 |
+
+## 约束说明
+无。
+
+## 返回值说明
+标量接口返回值为对应数据类型的最大有限值。
+矢量接口无返回值。
+
+## 调用示例
+```
+int32_t value = AscendC::NumericLimits<int32_t>::Max();
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/Max-78.md` (sha256 bb5a954047808f7e). Header check at the same tag: 2 of 2 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

@@ -68,6 +68,8 @@ __aicore__ inline void asc_gather_sync(__ubuf__ uint32_t* dst, __ubuf__ uint32_t
 __aicore__ inline void asc_gather_sync(__ubuf__ float* dst, __ubuf__ float* src, __ubuf__ uint32_t* src_offset, uint32_t count)
 ```
 
+Declared in: c_api/reg_compute/reg_load.h.
+
 - 前n个数据计算
 - 高维切分计算
 - 同步计算

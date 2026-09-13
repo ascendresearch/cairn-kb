@@ -22,6 +22,8 @@ template<class T, int constRank=-1, uint32_t* constDstShape = nullptr, uint32_t*
 __aicore__ inline void GetBroadcastTilingInfo(uint32_t rank, const uint32_t* dstShape, const uint32_t* srcShape, bool srcInnerPad, BroadcastTiling& tiling)
 ```
 
+Declared in: adv_api/pad/broadcast.h.
+
 - 通过sharedTmpBuffer入参传入临时空间
 - 接口框架申请临时空间
 - 支持动态shape

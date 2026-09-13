@@ -12,6 +12,8 @@ __aicore__ inline void DataCopy(const LocalTensor<T>& dst, const GlobalTensor<T>
 __aicore__ inline void NdDmaDci()
 ```
 
+Include: kernel_operator.h.
+
 - Global Memory-> Local Memory ，支持多维度搬运
 - NdDma DataCache刷新，在使用DataCopy接口进行数据搬运前，需要使用NdDmaDci接口刷新缓存保证DataCache为最新状态。
 

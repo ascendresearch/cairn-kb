@@ -8,6 +8,8 @@
 ContextBuilder &PlatformInfo(void *platformInfo)
 ```
 
+Declared in: adv_api/conv_backprop/conv3d_bp_tiling_base.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

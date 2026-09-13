@@ -9,6 +9,8 @@ template <typename T, typename U>
 __aicore__ inline T max(const T src0, const U src1)
 ```
 
+Declared in: utils/std/algorithm.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

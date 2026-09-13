@@ -14,6 +14,8 @@ __simt_callee__ inline uint32_t asc_atomic_inc(__gm__ uint32_t *address, uint32_
 __simt_callee__ inline uint64_t asc_atomic_inc(__gm__ uint64_t *address, uint64_t val)
 ```
 
+Include: simt_api/asc_simt.h.
+
 - Unified Buffer数据的原子加1操作
 - Global Memory数据的原子加1操作
 

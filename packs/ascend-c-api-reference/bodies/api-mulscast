@@ -9,6 +9,8 @@ template <typename T0 = DefaultType, typename T1 = DefaultType, typename T2, Reg
 __simd_callee__ inline void MulsCast(T3& dstReg, T4& srcReg, T2 scalarValue, MaskReg& mask)
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

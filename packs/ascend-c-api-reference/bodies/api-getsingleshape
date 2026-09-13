@@ -8,6 +8,8 @@
 int32_t GetSingleShape(int32_t &shapeM, int32_t &shapeN, int32_t &shapeK)
 ```
 
+Declared in: adv_api/matmul/bmm_tiling.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

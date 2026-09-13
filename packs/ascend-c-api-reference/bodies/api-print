@@ -11,6 +11,8 @@ inline void Print()
 inline void Print(uint32_t len)
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

@@ -9,6 +9,8 @@ template <AtomicDtype type, AtomicOp op>
 __aicore__ inline void SetStoreAtomicConfig()
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

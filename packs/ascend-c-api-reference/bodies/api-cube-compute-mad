@@ -13,6 +13,8 @@ template <typename T, typename... Params>
 __aicore__ inline void Mad(const MmadAtom<T>& atomMmad, const Params& ...params)
 ```
 
+Declared in: experimental/tensor_api/algorithm/mad.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

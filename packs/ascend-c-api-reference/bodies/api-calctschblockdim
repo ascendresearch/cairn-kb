@@ -9,6 +9,8 @@
 uint32_t CalcTschBlockDim(uint32_t sliceNum, uint32_t aicCoreNum, uint32_t aivCoreNum) const
 ```
 
+Declared in: utils/tiling/platform/platform_ascendc.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

@@ -20,6 +20,8 @@ template <TPosition pos, class DataType> LocalTensor<DataType> __aicore__ inline
 template <class DataType> LocalTensor<DataType> __aicore__ inline Alloc()
 ```
 
+Include: kernel_operator.h.
+
 - 原型1：tileSize为模板参数
 - 原型2：tileSize为接口入参
 - 原型3：使用TensorTrait时使用此接口

@@ -1,0 +1,151 @@
+# 连续对齐搬出
+
+## 功能说明
+Reg矢量计算数据搬运接口，适用于从RegTensor连续对齐搬出到UB。
+
+## 函数原型
+```
+template <typename T = DefaultType, StoreDist dist = StoreDist::DIST_NORM, typename U>
+__simd_callee__ inline void StoreAlign(__ubuf__ T* dstAddr, U& srcReg, MaskReg& mask);
+```
+```
+template <typename T = DefaultType, PostLiteral postMode, StoreDist dist = StoreDist::DIST_NORM, typename U>
+__simd_callee__ inline void StoreAlign(__ubuf__ T*& dstAddr, U& srcReg, int32_t postUpdateStride, MaskReg& mask);
+```
+```
+template <typename T = DefaultType, StoreDist dist = StoreDist::DIST_NORM, typename U>
+__simd_callee__ inline void StoreAlign(__ubuf__ T* dstAddr, U& srcReg, AddrReg offset, MaskReg& mask);
+```
+```
+template <typename T = DefaultType, StoreDist dist, typename U>
+__simd_callee__ inline void StoreAlign(__ubuf__ T* dstAddr, U& srcReg0, U& srcReg1, MaskReg& mask);
+```
+```
+template <typename T = DefaultType, StoreDist dist, typename U>
+__simd_callee__ inline void StoreAlign(__ubuf__ T* dstAddr, U& srcReg0, U& srcReg1, AddrReg offset, MaskReg& mask);
+```
+
+Include: kernel_operator.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 单搬出模式POST_MODE_NORMAL场景参数说明 | T | 输入 | 模板参数，支持的数据类型为b8/b16/b32/b64。 |
+| 单搬出模式POST_MODE_NORMAL场景参数说明 | dist | 输入 | StoreDist模板参数，enum class类型，具体的取值请参考表1。 |
+| 单搬出模式POST_MODE_NORMAL场景参数说明 | U | 输入 | RegTensor类型， 例如RegTensor<half>，由编译器自动推导，用户不需要填写。 |
+| 单搬出模式POST_MODE_NORMAL场景参数说明 | dstAddr | 输出 | 目的操作数在UB上的起始地址。 |
+| 单搬出模式POST_MODE_NORMAL场景参数说明 | srcReg | 输入 | 源操作数，类型为RegTensor。 |
+| 单搬出模式POST_MODE_NORMAL场景参数说明 | mask | 输入 | MaskReg类型，指示在搬运过程中哪些元素有效。 |
+| 单搬出模POST_MODE_UPDATE场景参数说明 | T | 输入 | 模板参数，支持的数据类型为b8/b16/b32/b64。 |
+| 单搬出模POST_MODE_UPDATE场景参数说明 | postMode | 输入 | 用于控制是否使能post update，PostLiteral类型。 |
+| 单搬出模POST_MODE_UPDATE场景参数说明 | dist | 输入 | StoreDist模板参数，enum class类型，具体的取值请参考表1。 |
+| 单搬出模POST_MODE_UPDATE场景参数说明 | U | 输入 | RegTensor类型， 例如RegTensor<half>，由编译器自动推导，用户不需要填写。 |
+| 单搬出模POST_MODE_UPDATE场景参数说明 | dstAddr | 输入/输出 | 目的操作数在UB上的起始地址。 |
+| 单搬出模POST_MODE_UPDATE场景参数说明 | srcReg | 输入 | 源操作数，类型为RegTensor。 |
+| 单搬出模POST_MODE_UPDATE场景参数说明 | postUpdateStride | 输入 | 实际搬运UB起始地址为dstAddr，搬运后自动执行地址更新：dstAddr += postUpdateStride。 |
+| 单搬出模POST_MODE_UPDATE场景参数说明 | mask | 输入 | MaskReg类型，指示在搬运过程中哪些元素有效。 |
+| 单搬出模式使用AddrReg存储偏移量场景参数说明 | T | 输入 | 模板参数，支持的数据类型为b8/b16/b32/b64。 |
+| 单搬出模式使用AddrReg存储偏移量场景参数说明 | dist | 输入 | StoreDist模板参数，enum class类型，具体的取值请参考表1。 |
+| 单搬出模式使用AddrReg存储偏移量场景参数说明 | U | 输入 | RegTensor类型， 例如RegTensor<half>，由编译器自动推导，用户不需要填写。 |
+| 单搬出模式使用AddrReg存储偏移量场景参数说明 | dstAddr | 输入/输出 | 目的操作数。 |
+| 单搬出模式使用AddrReg存储偏移量场景参数说明 | srcReg | 输入 | 源操作数，类型为RegTensor。 |
+| 单搬出模式使用AddrReg存储偏移量场景参数说明 | offset | 输入 | 实际搬运地址UB为dstAddr + offset。 |
+| 单搬出模式使用AddrReg存储偏移量场景参数说明 | mask | 输入 | MaskReg类型，指示在搬运过程中哪些元素有效。 |
+| 双搬出模式POST_MODE_NORMAL场景参数说明 | T | 输入 | 模板参数，支持的数据类型为b8/b16/b32/b64。 |
+| 双搬出模式POST_MODE_NORMAL场景参数说明 | dist | 输入 | StoreDist模板参数，enum class类型，具体的取值请参考表2。 |
+| 双搬出模式POST_MODE_NORMAL场景参数说明 | U | 输入 | RegTensor类型， 例如RegTensor<half>，由编译器自动推导，用户不需要填写。 |
+| 双搬出模式POST_MODE_NORMAL场景参数说明 | dstAddr | 输出 | 目的操作数在UB上的起始地址。 |
+| 双搬出模式POST_MODE_NORMAL场景参数说明 | srcReg0 | 输入 | 第一个源操作数，类型为RegTensor。 |
+| 双搬出模式POST_MODE_NORMAL场景参数说明 | srcReg1 | 输入 | 第二个源操作数，类型为RegTensor。 |
+| 双搬出模式POST_MODE_NORMAL场景参数说明 | mask | 输入 | MaskReg类型，指示在搬运过程中哪些元素有效。 |
+| 双搬出模式使用AddrReg存储偏移量场景参数说明 | T | 输入 | 模板参数，支持的数据类型为b8/b16/b32。 |
+| 双搬出模式使用AddrReg存储偏移量场景参数说明 | dist | 输入 | StoreDist模板参数，enum class类型，具体的取值请参考表2。 |
+| 双搬出模式使用AddrReg存储偏移量场景参数说明 | U | 输入 | RegTensor类型， 例如RegTensor<half>，由编译器自动推导，用户不需要填写。 |
+| 双搬出模式使用AddrReg存储偏移量场景参数说明 | dstAddr | 输出 | 目的操作数在UB上的起始地址。 |
+| 双搬出模式使用AddrReg存储偏移量场景参数说明 | srcReg0 | 输入 | 第一个源操作数，类型为RegTensor。 |
+| 双搬出模式使用AddrReg存储偏移量场景参数说明 | srcReg1 | 输入 | 第二个源操作数，类型为RegTensor。 |
+| 双搬出模式使用AddrReg存储偏移量场景参数说明 | offset | 输入 | 实际搬运地址UB为dstAddr + offset。 |
+| 双搬出模式使用AddrReg存储偏移量场景参数说明 | mask | 输入 | MaskReg类型，指示在搬运过程中哪些元素有效。 |
+
+## 约束说明
+b64数据类型只支持StoreDist中的DIST_NORM模式。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+// 单搬入/单搬出 POST_MODE_NORMAL 场景
+__simd_vf__ inline void ComputeMode01(__ubuf__ T* dstAddr, __ubuf__ T* srcAddr, uint32_t dstSize,
+    uint32_t oneRepeatSize, uint16_t repeatTimes)
+{
+    AscendC::Reg::RegTensor<T> dstReg;
+    AscendC::Reg::MaskReg mask;
+    for (uint16_t i = 0; i < repeatTimes; ++i) {
+        mask = AscendC::Reg::UpdateMask<T>(dstSize);
+        AscendC::Reg::LoadAlign(dstReg, srcAddr + i * oneRepeatSize);
+        AscendC::Reg::StoreAlign(dstAddr + i * oneRepeatSize, dstReg, mask);
+    }
+}
+
+// 单搬入/单搬出 POST_MODE_UPDATE 场景
+__simd_vf__ inline void ComputeMode02(__ubuf__ T* dstAddr, __ubuf__ T* srcAddr, uint32_t dstSize,
+    uint32_t oneRepeatSize, uint16_t repeatTimes)
+{
+    AscendC::Reg::RegTensor<T> dstReg;
+    AscendC::Reg::MaskReg mask;
+    for (uint16_t i = 0; i < repeatTimes; ++i) {
+        mask = AscendC::Reg::UpdateMask<T>(dstSize);
+        AscendC::Reg::LoadAlign<T, AscendC::Reg::PostLiteral::POST_MODE_UPDATE>(dstReg, srcAddr, oneRepeatSize);
+        AscendC::Reg::StoreAlign<T, AscendC::Reg::PostLiteral::POST_MODE_UPDATE>(dstAddr, dstReg, oneRepeatSize, mask);
+    }
+}
+
+// 单搬入/单搬出使用 AddrReg 存储偏移量场景
+__simd_vf__ inline void ComputeMode03(__ubuf__ T* dstAddr, __ubuf__ T* srcAddr, uint32_t oneRepeatSize, uint16_t repeatTimes)
+{
+    AscendC::Reg::RegTensor<T> dstReg;
+    AscendC::Reg::MaskReg mask = AscendC::Reg::CreateMask<T>();
+    AscendC::Reg::AddrReg aReg;
+    for (uint16_t i = 0; i < repeatTimes; ++i) {
+        aReg = AscendC::Reg::CreateAddrReg<T>(i, oneRepeatSize);
+        AscendC::Reg::LoadAlign(dstReg, srcAddr, aReg);
+        AscendC::Reg::StoreAlign(dstAddr, dstReg, aReg, mask);
+    }
+}
+
+// 双搬入/双搬出 POST_MODE_NORMAL 场景
+__simd_vf__ inline void ComputeMode04(__ubuf__ T* dstAddr, __ubuf__ T* srcAddr, uint32_t oneRepeatSize,
+    uint16_t repeatTimes)
+{
+    AscendC::Reg::RegTensor<T> srcReg0;
+    AscendC::Reg::RegTensor<T> srcReg1;
+    AscendC::Reg::MaskReg mask = AscendC::Reg::CreateMask<uint8_t, AscendC::Reg::MaskPattern::ALL>();
+    for (uint16_t i = 0; i < repeatTimes; ++i) {
+        AscendC::Reg::LoadAlign<T, AscendC::Reg::LoadDist::DIST_DINTLV_B8>(srcReg0, srcReg0, srcAddr + i * oneRepeatSize);
+        AscendC::Reg::StoreAlign<T, AscendC::Reg::StoreDist::DIST_INTLV_B8>(dstAddr + i * oneRepeatSize, srcReg0, srcReg1, mask);
+    }
+}
+
+// 双搬入/双搬出使用 AddrReg 存储偏移量场景
+__simd_vf__ inline void ComputeMode05(__ubuf__ T* dstAddr, __ubuf__ T* srcAddr, uint32_t oneRepeatSize, uint16_t repeatTimes)
+{
+    AscendC::Reg::RegTensor<T> srcReg0;
+    AscendC::Reg::RegTensor<T> srcReg1;
+    AscendC::Reg::MaskReg mask = AscendC::Reg::CreateMask<T>();
+    AscendC::Reg::AddrReg aReg;
+    for (uint16_t i = 0; i < repeatTimes; ++i) {
+        aReg = AscendC::Reg::CreateAddrReg<T>(i, oneRepeatSize);
+        AscendC::Reg::LoadAlign<T, AscendC::Reg::LoadDist::DIST_DINTLV_B8>(srcReg0, srcReg1, srcAddr, aReg);
+        AscendC::Reg::StoreAlign<T, AscendC::Reg::StoreDist::DIST_INTLV_B8>(dstAddr, srcReg0, srcReg1, aReg, mask);
+    }
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/连续对齐搬出.md` (sha256 af1ecbb4d02f5de6). Header check at the same tag: 5 of 5 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

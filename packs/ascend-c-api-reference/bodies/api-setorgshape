@@ -11,6 +11,8 @@ __aicore__ inline void SetOrgShape(int orgM, int orgN, int orgK)
 __aicore__ inline void SetOrgShape(int orgM, int orgN, int orgKa, int orgKb, int orgKc = 0)
 ```
 
+Declared in: adv_api/matmul/matmul.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

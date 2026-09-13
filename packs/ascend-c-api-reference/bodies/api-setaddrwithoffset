@@ -9,6 +9,8 @@ template <typename S>
 __aicore__ inline void SetAddrWithOffset(LocalTensor<S> &src, uint32_t offset)
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

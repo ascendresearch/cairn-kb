@@ -41,6 +41,8 @@ __simt_callee__ inline half2 asc_atomic_exch(__gm__ half2 *address, half2 val)
 __simt_callee__ inline bfloat16x2_t asc_atomic_exch(__gm__ bfloat16x2_t *address, bfloat16x2_t val)
 ```
 
+Include: simt_api/asc_simt.h.
+
 - Unified Buffer数据的原子赋值操作
 - Global Memory数据的原子赋值操作
 

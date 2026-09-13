@@ -34,6 +34,8 @@ template <typename T, typename U, typename S, typename V>
 __aicore__ inline void Mmad(const LocalTensor<T>& dst, const LocalTensor<U>& fm, const LocalTensor<S>& filter, const LocalTensor<V>& bias, const MmadBitModeParams& mmadParams)
 ```
 
+Include: kernel_operator.h.
+
 - 不传入bias
 - 传入bias
 

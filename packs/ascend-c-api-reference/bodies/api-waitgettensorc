@@ -8,6 +8,8 @@
 __aicore__ inline void WaitGetTensorC()
 ```
 
+Declared in: adv_api/matmul/matmul_client.h.
+
 ## 约束说明
 当使能MixDualMaster（双主模式）场景时，即模板参数enableMixDualMaster设置为true，不支持使用该接口。
 

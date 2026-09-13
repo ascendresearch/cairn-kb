@@ -113,6 +113,8 @@ __aicore__ inline void asc_copy_ub2gm_align_sync(__gm__ int64_t* dst, __ubuf__ i
 __aicore__ inline void asc_copy_ub2gm_align_sync(__gm__ uint64_t* dst, __ubuf__ uint64_t* src, uint32_t size)
 ```
 
+Declared in: c_api/vector_datamove/vector_datamove.h.
+
 - 前n个数据搬运
 - 高维切分搬运
 - 同步计算

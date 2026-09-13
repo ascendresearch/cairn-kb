@@ -209,6 +209,8 @@ __simd_callee__ inline void asc_storealign_pack(__ubuf__ uint16_t *dst,  vector_
 __simd_callee__ inline void asc_storealign_pack(__ubuf__ uint8_t *dst,  vector_bool src,  iter_reg offset)
 ```
 
+Declared in: c_api/reg_compute/reg_store.h.
+
 - 从矢量数据寄存器连续对齐搬出到UB的场景
 - 从掩码寄存器连续对齐搬出到UB的场景
 

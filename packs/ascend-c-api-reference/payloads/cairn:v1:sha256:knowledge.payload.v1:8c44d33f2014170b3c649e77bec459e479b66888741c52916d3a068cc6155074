@@ -1,0 +1,30 @@
+# SetMMRowMajor
+
+## 功能说明
+设置Mmad计算时优先通过M方向，CUBE将首先通过M方向，然后通过N方向生成结果。
+
+## 函数原型
+```
+__aicore__ inline void SetMMRowMajor()
+```
+
+Include: kernel_operator.h.
+
+## 约束说明
+无
+
+## 返回值说明
+无
+
+## 调用示例
+```
+AscendC::SetMMRowMajor();// 设置Mmad优先计算输出矩阵的M方向，再计算N方向。
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/SetMMRowMajor.md` (sha256 52b427fc7fa3385f). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 9.0.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

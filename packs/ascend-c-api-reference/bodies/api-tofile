@@ -8,6 +8,8 @@
 int32_t ToFile(const std::string& fileName) const
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

@@ -9,6 +9,8 @@ template <typename T>
 __aicore__ inline LocalTensor<T> DeQue()
 ```
 
+Include: kernel_operator.h.
+
 ## 约束说明
 无
 

@@ -14,6 +14,8 @@ __aicore__ inline void asc_copy_ub2ub(__ubuf__ void* dst, __ubuf__ void* src, ui
 __aicore__ inline void asc_copy_ub2ub_sync(__ubuf__ void* dst, __ubuf__ void* src, uint32_t size)
 ```
 
+Declared in: c_api/vector_datamove/vector_datamove.h.
+
 - 前n个数据搬运
 - 高维切分搬运
 - 同步计算

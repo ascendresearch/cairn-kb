@@ -1,0 +1,34 @@
+# ShapeInfo
+
+## 功能说明
+ShapeInfo用来存放LocalTensor或GlobalTensor的shape信息。
+
+## 函数原型
+```
+struct ShapeInfo {
+public:
+    __aicore__ inline ShapeInfo();
+```
+```
+    __aicore__ inline ShapeInfo(const uint8_t inputShapeDim, const uint32_t inputShape[],
+        const uint8_t inputOriginalShapeDim, const uint32_t inputOriginalShape[], const DataFormat inputFormat);
+```
+```
+    __aicore__ inline ShapeInfo(const uint8_t inputShapeDim, const uint32_t inputShape[], const DataFormat inputFormat);
+```
+```
+    __aicore__ inline ShapeInfo(const uint8_t inputShapeDim, const uint32_t inputShape[]);
+```
+```
+__aicore__ inline int GetShapeSize(const ShapeInfo& shapeInfo)
+```
+
+Include: kernel_operator.h.
+
+- ShapeInfo结构定义
+- 获取Shape中所有dim的累乘结果
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/ShapeInfo.md` (sha256 55876bf940ad631f). Header check at the same tag: 2 of 5 prototypes match a declaration by name and parameter count; parameter counts differ for ShapeInfo (page 5 parameters, headers [0]), ShapeInfo (page 3 parameters, headers [0]), ShapeInfo (page 2 parameters, headers [0])
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

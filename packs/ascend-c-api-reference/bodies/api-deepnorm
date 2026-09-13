@@ -17,6 +17,8 @@ template <typename T, bool isReuseSrc = false, bool isBasicBlock = false>
 __aicore__ inline void DeepNorm(const LocalTensor<T>& dstLocal, const LocalTensor<T>& meanLocal, const LocalTensor<T>& rstdLocal, const LocalTensor<T>& srcLocal, const LocalTensor<T>& gxLocal, const LocalTensor<T>& betaLocal, const LocalTensor<T>& gammaLocal, const T alpha, const T epsilon, DeepNormTiling& tiling)
 ```
 
+Declared in: adv_api/normalization/deepnorm.h.
+
 - 通过sharedTmpBuffer入参传入临时空间
 - 接口框架申请临时空间
 

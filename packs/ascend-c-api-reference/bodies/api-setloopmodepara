@@ -10,6 +10,8 @@ DataCopy、DataCopyPad过程中通过该接口使能loop mode并且设置loop mo
 __aicore__ inline void SetLoopModePara(const LoopModeParams& loopParams, DataCopyMVType type)
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

@@ -11,6 +11,8 @@ __aicore__ inline void SetGlobalBuffer(__gm__ PrimType* buffer, uint64_t bufferS
 __aicore__ inline void SetGlobalBuffer(__gm__ PrimType* buffer)
 ```
 
+Include: kernel_operator.h.
+
 - 传入全局数据的指针，并设置存储大小（通过元素个数表达）。
 - 仅传入全局数据的指针，此时通过GetSize获取到的元素个数为0。
 

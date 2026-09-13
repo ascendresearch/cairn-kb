@@ -1,0 +1,35 @@
+# GetBaseAddr
+
+## 功能说明
+根据传入的logicPos（逻辑抽象位置），获取该位置的基础地址，只在CPU调试场景下此接口生效。通常用于计算Tensor在logicPos的偏移地址即Tensor地址减去GetBaseAddr返回值。
+
+## 函数原型
+```
+inline uint8_t* GetBaseAddr(int8_t logicPos)
+```
+
+Include: kernel_operator.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | logicPos | 输入 | 逻辑位置类型。该类型具体说明请参考TPosition。 |
+
+## 约束说明
+NA
+
+## 返回值说明
+逻辑位置对应的基地址。
+
+## 调用示例
+```
+auto absAddr = GetTPipePtr()->GetBaseAddr(static_cast<int8_t>(pos));
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品; Kirin X90; Kirin 9030
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/GetBaseAddr.md` (sha256 dc8f14980cfa8f34). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

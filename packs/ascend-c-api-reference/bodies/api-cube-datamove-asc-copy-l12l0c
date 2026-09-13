@@ -54,6 +54,8 @@ __aicore__ inline void asc_copy_l12l0c_sync(__cc__ int32_t* dst, __cbuf__ int32_
 __aicore__ inline void asc_copy_l12l0c_sync(__cc__ uint32_t* dst, __cbuf__ uint32_t* src, uint16_t n_burst, uint16_t len_burst, uint16_t src_stride, uint16_t dst_stride)
 ```
 
+Declared in: c_api/cube_datamove/cube_datamove.h.
+
 - 常规搬运
 - 同步搬运
 

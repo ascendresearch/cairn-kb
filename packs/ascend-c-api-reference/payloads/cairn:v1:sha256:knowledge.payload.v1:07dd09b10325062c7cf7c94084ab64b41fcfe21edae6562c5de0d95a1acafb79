@@ -1,0 +1,44 @@
+# REGIST_MATMUL_OBJ
+
+## 功能说明
+初始化Matmul对象。
+
+## 函数原型
+```
+REGIST_MATMUL_OBJ(tpipe, workspace, ...)
+```
+
+Declared in: adv_api/matmul/matmul_intf.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | tpipe | 输入 | Tpipe对象。 |
+| 参数说明 | workspace | 输入 | 系统workspace指针。 |
+| 参数说明 | ... | 输入 | 可变参数，传入Matmul对象和与之对应的Tiling结构，要求Tiling结构的数据类型为TCubeTiling结构。 Tiling参数可以通过Host侧GetTiling接口获取，并传递到kernel侧使用。 |
+
+## 约束说明
+- 在分离模式中，本接口必须在InitBuffer接口前调用。
+- 在程序中，最多支持定义4个Matmul对象。
+- 当代码中只有一个Matmul对象时，本接口可以不传入tiling参数，通过Init接口单独传入tiling参数。
+- 当代码中有多个Matmul对象时，必须满足Matmul对象与其tiling参数一一对应，依次传入，具体方式请参考调用示例。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+Tpipe pipe;
+// 推荐：初始化单个matmul对象，传入tiling参数
+REGIST_MATMUL_OBJ(&pipe, GetSysWorkSpacePtr(), mm, &tiling);
+// 推荐：初始化多个matmul对象，传入对应的tiling参数
+REGIST_MATMUL_OBJ(&pipe, GetSysWorkSpacePtr(), mm1, mm1tiling, mm2, mm2tiling, mm3, mm3tiling, mm4, mm4tiling);
+// 初始化单个matmul对象，未传入tiling参数。注意，该场景下需要使用Init接口单独传入tiling参数。这种方式将matmul对象的初始化和tiling的设置分离，比如，Tiling可变的场景，可通过这种方式多次对Tiling进行重新设置
+REGIST_MATMUL_OBJ(&pipe, GetSysWorkSpacePtr(), mm);
+mm.Init(&tiling);
+```
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/REGIST_MATMUL_OBJ.md` (sha256 3f85e57967daa674). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

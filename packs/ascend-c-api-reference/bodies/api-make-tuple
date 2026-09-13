@@ -9,6 +9,8 @@ template <typename ...Tps>
 __aicore__ inline constexpr tuple<unwrap_decay_t<Tps>...> make_tuple(Tps&& ...args)
 ```
 
+Declared in: utils/std/tuple.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

@@ -8,6 +8,8 @@
 __aicore__ inline void SetUserTag(const TTagType tag)
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

@@ -8,6 +8,8 @@ HCCL客户端初始化接口。该接口默认在所有核上工作，用户也�
 __aicore__ inline void Init(GM_ADDR context, __gm__ void *initTiling = nullptr)
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

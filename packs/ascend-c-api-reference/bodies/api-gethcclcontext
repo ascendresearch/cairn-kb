@@ -9,6 +9,8 @@ template <uint32_t index>
 __aicore__ inline __gm__ uint8_t* __gm__ GetHcclContext(void)
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

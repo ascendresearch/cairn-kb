@@ -8,6 +8,8 @@
 void SetShapeAddr(uint64_t* shapePtr)
 ```
 
+Declared in: basic_api/kernel_operator_list_tensor_intf.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

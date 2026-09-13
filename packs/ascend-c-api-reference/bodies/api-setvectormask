@@ -17,6 +17,8 @@ template <typename T, MaskMode mode = MaskMode::NORMAL>
 __aicore__ static inline void SetVectorMask(int32_t len)
 ```
 
+Include: kernel_operator.h.
+
 - 适用于Normal模式下mask逐比特模式和Counter模式
 - 适用于Normal模式下mask连续模式和Counter模式
 

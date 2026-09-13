@@ -35,6 +35,8 @@ __simd_callee__ inline void asc_unpack_upper(vector_bool& dst, vector_bool src)
 __simd_callee__ inline void asc_unpack_lower(vector_bool& dst, vector_bool src)
 ```
 
+Declared in: c_api/reg_compute/reg_vector.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

@@ -80,6 +80,8 @@ __simd_callee__ inline void asc_bfloat162int32_rz_v2(vector_int32_t& dst, vector
 __simd_callee__ inline void asc_bfloat162int32_rz_sat_v2(vector_int32_t& dst, vector_bfloat16_t src, vector_bool mask)
 ```
 
+Declared in: c_api/reg_compute/reg_convert.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

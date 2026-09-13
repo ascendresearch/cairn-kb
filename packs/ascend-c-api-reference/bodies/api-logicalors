@@ -9,6 +9,8 @@ template <const LogicalOrsConfig& config = DEFAULT_LOGICAL_ORS_CONFIG, typename 
 __aicore__ inline void LogicalOrs(const LocalTensor<T>& dst, const U& src0, const S& src1, const uint32_t count)
 ```
 
+Declared in: adv_api/math/logical_ors.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

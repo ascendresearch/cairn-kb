@@ -8,6 +8,8 @@ Init主要用于对Conv3D对象中的Tiling数据进行初始化，根据Tiling�
 __aicore__ inline void Init(const void* __restrict cubeTiling)
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

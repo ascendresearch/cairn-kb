@@ -13,6 +13,8 @@ template <typename T>
 __aicore__ inline LocalTensor<T> Get(uint32_t len)
 ```
 
+Include: kernel_operator.h.
+
 - 获取全部长度的Tensor
 - 获取指定长度的Tensor
 

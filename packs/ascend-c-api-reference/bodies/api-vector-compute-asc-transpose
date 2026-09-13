@@ -17,6 +17,8 @@
   __aicore__ inline void asc_transpose_sync(__ubuf__ uint16_t* dst, __ubuf__ uint16_t* src)
 ```
 
+Declared in: c_api/vector_compute/vector_compute.h.
+
 - 同步计算
 
 ## 参数说明

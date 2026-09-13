@@ -1,0 +1,62 @@
+# Histograms
+
+## 功能说明
+对直方图数据进行统计，在目的操作数dstReg的基础数据上加上源操作数srcReg数据的统计结果，包括数据的频率统计和累计统计。
+- 频率统计
+ 如下图所示，dst0和dst1分别统计[0-127]和[128-255]区间内的数据，dst数据中的第n位数据代表src中n出现的频率，并在dst源数据基础上累加所统计出的数据。
+ **图 1** 频率统计 
+- 累计统计
+ 如下图所示，dst0和dst1分别统计[0-127]和[128-255]区间内的数据，dst数据中的第n位数据代表src中0-n内所有数据出现的频率，并在dst源数据基础上累加所统计出的数据。
+ **图 2** 累计统计
+
+## 函数原型
+```
+template <typename T = DefaultType, typename U = DefaultType, HistogramsBinType mode, HistogramsType type, typename S, typename V>
+__simd_callee__ inline void Histograms(V& dstReg, S& srcReg, MaskReg& mask)
+```
+
+Include: kernel_operator.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | T |  | 源操作数的数据类型。 Ascend 950PR/Ascend 950DT，支持的数据类型为：uint8_t |
+| 模板参数说明 | U |  | 目的操作数的数据类型。 Ascend 950PR/Ascend 950DT，支持的数据类型为：uint16_t |
+| 模板参数说明 | mode |  | HistogramsBinType枚举类型，用于控制统计src前半部分还是后半部分的数据。VL长度为256Byte，dst数据类型为uint16_t，一个dst可以存储128个数据，因此需要两个dst。 BIN0表示低位模式，统计src中[0-127]范围内的数据写入dst0。BIN1表示高位模式，统计src中[128-255]范围内的数据写入dst1。 |
+| 模板参数说明 | type |  | HistogramsType 枚举类型，表示统计模式。FREQUENCY：频率统计模式，统计src中[0, 255]每个数的数量。每个dst有128个元素，其中dst0中每个元素对应src中[0, 127]每个元素的累加个数，dst1中每个元素对应src中[128,255]每个元素的累加个数。ACCUMULATE：累计统计模式，统计src中x<=0、x<=1、x<=2、x<=3......x<=254、x<=255每个区间的元素个数。每个dst有128个元素，其中dst0中每个元素对应src中[0, 127]每个元素区间累加个数，dst1中每个元素对应src中[128，255]每个元素区间累加个数。 |
+| 模板参数说明 | S |  | 目的操作数RegTensor类型，由编译器自动推导，用户不需要填写。 |
+| 模板参数说明 | V |  | 源操作数RegTensor类型，由编译器自动推导，用户不需要填写。 |
+| 参数说明 | dstReg | 输出 | 目的操作数。 类型为RegTensor。 |
+| 参数说明 | srcReg | 输入 | 源操作数。 类型为RegTensor。 |
+| 参数说明 | mask | 输入 | 源操作数元素操作的有效指示，详细说明请参考MaskReg。 |
+
+## 约束说明
+无
+
+## 返回值说明
+无
+
+## 调用示例
+```
+template <typename T, typename U>
+__simd_vf__ inline void HistogramsVF(__ubuf__ U* dstAddr, __ubuf__ T* srcAddr, uint32_t oneRepeatSize, uint16_t repeatTimes, AscendC::Reg::HistogramsBinType mode, AscendC::Reg::HistogramsType type)
+{
+    AscendC::Reg::RegTensor<T> srcReg;
+    AscendC::Reg::RegTensor<U> dstReg;
+    AscendC::Reg::MaskReg mask0 = AscendC::Reg::CreateMask<T>();
+    AscendC::Reg::MaskReg mask1 = AscendC::Reg::CreateMask<T>();
+    for (uint16_t i = 0; i < repeatTimes; ++i){
+        AscendC::Reg::LoadAlign(srcReg, srcAddr + oneRepeatSize * i);
+        AscendC::Reg::Histograms<T, U, mode, type>(dstReg, srcReg, mask0);
+        AscendC::Reg::StoreAlign(dstAddr, dstReg, mask1);
+    }
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/Histograms.md` (sha256 a04acc1e67e864ba). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

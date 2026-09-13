@@ -1,0 +1,43 @@
+# y0f
+
+## 功能说明
+获取输入数据x的0阶第二类贝塞尔函数y0的值。
+
+## 函数原型
+```
+__simt_callee__ inline float y0f(float x)
+```
+
+Include: simt_api/asc_simt.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | x | 输入 | 源操作数。 |
+
+## 约束说明
+使用本接口时，配置的线程数不应超过256，否则有栈溢出风险。
+
+## 返回值说明
+输入数据x的0阶第二类贝塞尔函数y0的值。
+- 当x<0时，返回值为nan。
+- 当x=0时，返回值为-inf。
+- 当x=inf时，返回值为0。
+- 当x=nan时，返回值为nan。
+
+## 调用示例
+```
+__simt_vf__ __launch_bounds__(256) inline void KernelY0(__gm__ float* dst, __gm__ float* x)
+{
+    int idx = threadIdx.x + blockIdx.x * blockDim.x;
+    dst[idx] = y0f(x[idx]);
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/y0f.md` (sha256 e7e3dc0621e59029). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 9.0.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

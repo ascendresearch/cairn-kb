@@ -37,6 +37,8 @@ __simd_callee__ inline void asc_pack_v2(vector_uint16_t& dst, vector_int32_t src
 __simd_callee__ inline void asc_pack_v2(vector_bool& dst, vector_bool src)
 ```
 
+Declared in: c_api/reg_compute/reg_vector.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

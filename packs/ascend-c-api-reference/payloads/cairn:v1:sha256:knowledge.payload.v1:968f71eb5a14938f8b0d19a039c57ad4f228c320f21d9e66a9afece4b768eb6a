@@ -1,0 +1,39 @@
+# AllocMessage
+
+## 功能说明
+AIV从消息队列里申请消息空间，用于存放消息结构体，返回当前申请的消息空间的地址。消息队列的深度固定为4，申请消息空间的顺序为自上而下，然后循环。当消息队列指针指向的消息空间为FREE状态时，AllocMessage返回空间的地址，否则循环等待，直到当前空间的状态为FREE。
+**图 1** AllocMessage示意图
+
+## 函数原型
+```
+template <PipeMode pipeMode = PipeMode::SCALAR_MODE>             
+__aicore__ inline __gm__ CubeMsgType *AllocMessage()
+```
+
+Include: kernel_operator.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | pipeMode |  | 用于配置发送消息的执行单元。PipeMode类型，其定义如下： enum class PipeMode : uint8_t {   SCALAR_MODE = 0, // Scalar执行单元往GM上写消息。  MTE3_MODE = 1, // 使用MTE3单元往GM上写消息。  MAX  } 注意，pipeMode为MTE3_MODE时，后续只能使用PostMessage接口发送消息。同时两个接口AllocMessage与PostMessage的模板参数pipeMode需要相同。 |
+
+## 约束说明
+无
+
+## 返回值说明
+当前申请的消息空间的地址。
+
+## 调用示例
+```
+auto queIdx = AscendC::GetBlockIdx();
+handle.AssignQueue(queIdx);
+auto msgPtr = handle.AllocMessage();        // 绑定队列后，从该队列中申请消息空间，消息空间地址为msgPtr。
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/AllocMessage.md` (sha256 a8cfa2df94216815). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

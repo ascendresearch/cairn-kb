@@ -11,6 +11,8 @@ __aicore__ inline void asc_set_l0c2gm_lrelu_alpha(half& config)
 __aicore__ inline void asc_set_l0c2gm_lrelu_alpha(float& config)
 ```
 
+Declared in: c_api/cube_datamove/cube_datamove.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

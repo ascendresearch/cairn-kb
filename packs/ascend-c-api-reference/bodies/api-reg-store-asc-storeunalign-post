@@ -162,6 +162,8 @@ __simd_callee__ inline void asc_storeunalign_post(__ubuf__ float* dst, vector_st
 __simd_callee__ inline void asc_storeunalign_post(__ubuf__ int64_t* dst, vector_store_unalign src, iter_reg offset)
 ```
 
+Declared in: c_api/reg_compute/reg_store.h.
+
 - 不指定偏移量，配合asc_storeunalign_postupdate使用不指定存储偏移量的接口。
 - 使用int32_t作为偏移量，配合asc_storeunalign接口。
 - 使用iter_reg作为偏移量，配合asc_storeunalign_postupdate使用iter_reg作为存储偏移量的接口。

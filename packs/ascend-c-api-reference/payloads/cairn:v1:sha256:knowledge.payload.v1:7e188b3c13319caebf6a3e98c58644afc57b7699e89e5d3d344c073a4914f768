@@ -1,0 +1,34 @@
+# SetCcTiling（废弃）
+
+## 功能说明
+用于设置HCCL客户端通信算法的Tiling地址。
+
+## 函数原型
+```
+__aicore__ inline int32_t SetCcTiling(__gm__ void *ccOpTilingData)
+```
+
+Declared in: adv_api/hccl/hccl.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 接口参数说明 | ccOpTilingData | 输入 | 通信算法的Mc2CcTiling参数的地址。Mc2CcTiling在Host侧计算得出，具体请参考表2 Mc2CcTiling参数说明，由框架传递到Kernel函数中使用，完整示例请参考8.13.1.2-调用示例。 |
+
+## 约束说明
+- 参数相同的同一种通信算法在调用Prepare接口前只需要调用一次本接口，否则需要多次调用本接口。
+- 同一种通信算法只支持设置一个ccOpTilingData地址；对于同一种通信算法，重复调用本接口会覆盖该通信算法的ccOpTilingData地址。
+- 若调用本接口，必须与传initTiling地址的Init接口配合使用，且Init接口在本接口前被调用。
+- 若调用本接口，必须使用标准C++语法定义TilingData结构体的开发方式。
+
+## 返回值说明
+- HCCL_SUCCESS，表示成功。
+- HCCL_FAILED，表示失败。
+
+## 产品支持情况
+Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/SetCcTiling（废弃）.md` (sha256 a2bbc694d2365842). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

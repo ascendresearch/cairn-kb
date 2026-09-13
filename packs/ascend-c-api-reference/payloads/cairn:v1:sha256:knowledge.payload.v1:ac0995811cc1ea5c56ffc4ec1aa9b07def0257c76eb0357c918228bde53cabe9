@@ -1,0 +1,60 @@
+# asc_load_image_to_cbuf
+
+## 功能说明
+将图像数据从Global Memory搬运到L1 Buffer。
+
+## 函数原型
+```
+__aicore__ inline void asc_load_image_to_cbuf(__cbuf__ int8_t* dst, uint16_t hor_size, uint16_t ver_size, uint16_t hor_start_pos, uint16_t ver_start_pos, uint16_t src_hor_size, uint8_t top_pad_size, uint8_t bot_pad_size, uint16_t left_pad_size, uint16_t right_pad_size)
+```
+```
+__aicore__ inline void asc_load_image_to_cbuf(__cbuf__ half* dst, uint16_t hor_size, uint16_t ver_size, uint16_t hor_start_pos, uint16_t ver_start_pos, uint16_t src_hor_size, uint8_t top_pad_size, uint8_t bot_pad_size, uint16_t left_pad_size, uint16_t right_pad_size)
+```
+```
+__aicore__ inline void asc_load_image_to_cbuf_sync(__cbuf__ int8_t* dst, uint16_t hor_size, uint16_t ver_size, uint16_t hor_start_pos, uint16_t ver_start_pos, uint16_t src_hor_size, uint8_t top_pad_size, uint8_t bot_pad_size, uint16_t left_pad_size, uint16_t right_pad_size)
+```
+```
+__aicore__ inline void asc_load_image_to_cbuf_sync(__cbuf__ half* dst, uint16_t hor_size, uint16_t ver_size, uint16_t hor_start_pos, uint16_t ver_start_pos, uint16_t src_hor_size, uint8_t top_pad_size, uint8_t bot_pad_size, uint16_t left_pad_size, uint16_t right_pad_size)
+```
+
+Declared in: c_api/cube_datamove/cube_datamove.h.
+
+- 常规计算
+- 同步计算
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | dst | 输出 | 目的操作数（矢量）的起始地址。 |
+|  | hor_size | 输入 | 从源图中加载图片的水平宽度，单位为像素。取值范围：[1, 4094]。 |
+|  | ver_size | 输入 | 从源图中加载图片的垂直高度，单位为像素。取值范围：[1, 4094]。 |
+|  | hor_start_pos | 输入 | 加载图片在源图片上的水平起始地址，单位为像素。取值范围：[0, 4095]。 |
+|  | ver_start_pos | 输入 | 加载图片在源图片上的垂直起始地址，单位为像素。取值范围：[0, 4095]。 |
+|  | src_hor_size | 输入 | 源图片水平宽度，单位为像素。取值范围：[1, 4094]。 |
+|  | top_pad_size | 输入 | 目的图片顶部填充的像素数。取值范围：[0, 32]。 |
+|  | bot_pad_size | 输入 | 目的图片底部填充的像素数。取值范围：[0, 32]。 |
+|  | left_pad_size | 输入 | 目的图片左边填充的像素数。取值范围：[0, 32]。 |
+|  | right_pad_size | 输入 | 目的图片右边填充的像素数。取值范围：[0, 32]。 |
+
+## 约束说明
+- dst的起始地址需要32字节对齐。
+- 操作数地址重叠约束请参考通用地址重叠约束。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+constexpr uint64_t total_length = 128;    // total_length指参与搬运的数据总长度
+__ca__ half dst[total_length];
+// 加载图片时的高度与宽度均为1，起始地址为(0,0)，源图片水平宽度为1，不做padding
+asc_load_image_to_cbuf(dst, 1, 1, 0, 0, 1, 0, 0, 0, 0);
+```
+
+## 产品支持情况
+Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/c_api/cube_datamove/asc_load_image_to_cbuf.md` (sha256 631cdbd9721517b8). Header check at the same tag: 4 of 4 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 9.0.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

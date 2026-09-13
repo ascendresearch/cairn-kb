@@ -8,6 +8,8 @@
 _simt_callee__ inline int __float2int_rz(const float x)
 ```
 
+Include: simt_api/asc_simt.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

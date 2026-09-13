@@ -29,6 +29,8 @@ void GetConfusionTransposeTilingInfo(const ge::Shape& srcShape, const uint32_t s
 void GetConfusionTransposeTilingInfo(const ge::Shape& srcShape, const uint32_t stackBufferSize, const uint32_t typeSize, const uint32_t transposeTypeIn, AscendC::tiling::ConfusionTransposeTiling& tiling)
 ```
 
+Declared in: adv_api/transpose/confusion_transpose_tiling.h.
+
 > [!NOTE]说明 
 >GetConfusionTransposeMaxMinTmpSize、GetConfusionTransposeTilingInfo、GetConfusionTransposeOnlyTilingInfo接口废弃，并将在后续版本移除，请不要使用该接口。请使用GetTransposeMaxMinTmpSize、GetTransposeTilingInfo接口。
 - 获取最小临时空间大小

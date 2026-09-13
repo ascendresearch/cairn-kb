@@ -8,6 +8,8 @@
 __aicore__ inline int64_t asc_clz(uint64_t value_in)
 ```
 
+Declared in: c_api/scalar_compute/scalar_compute.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

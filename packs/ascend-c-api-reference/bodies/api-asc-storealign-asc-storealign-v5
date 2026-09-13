@@ -83,6 +83,8 @@ __simd_callee__ inline void asc_storealign_postupdate(__ubuf__ uint32_t* dst_ali
 __simd_callee__ inline void asc_storealign_postupdate(__ubuf__ float* dst_align32b, vector_float src, uint16_t block_stride, uint16_t repeat_stride, vector_bool mask)
 ```
 
+Declared in: c_api/reg_compute/reg_store.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

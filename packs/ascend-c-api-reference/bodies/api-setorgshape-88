@@ -11,6 +11,8 @@ int32_t SetOrgShape(int32_t orgMIn, int32_t orgNIn, int32_t orgKIn)
 int32_t SetOrgShape(int32_t orgMIn, int32_t orgNIn, int32_t orgKaIn, int32_t orgKbIn)
 ```
 
+Declared in: adv_api/matmul/matmul.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

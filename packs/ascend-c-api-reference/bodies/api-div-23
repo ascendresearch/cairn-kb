@@ -9,6 +9,8 @@ template <typename T = DefaultType, auto mode = MaskMergeMode::ZEROING, typename
 __simd_callee__ inline void Div(U& dstReg, U& srcReg0, U& srcReg1, MaskReg& mask)
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

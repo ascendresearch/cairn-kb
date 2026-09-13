@@ -53,6 +53,8 @@ template <typename T, bool isReuseSource = false, const PowerConfig& config = de
 __aicore__ inline void Power(const LocalTensor<T>& dstTensor, const T& src0Scalar, const LocalTensor<T>& src1Tensor)
 ```
 
+Declared in: adv_api/math/power.h.
+
 - Power(dstTensor, src0Tensor, src1Tensor)
  - 通过sharedTmpBuffer入参传入临时空间
  - 源操作数Tensor全部/部分参与计算

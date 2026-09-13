@@ -74,6 +74,8 @@ template <typename dstT, typename srcT, typename scaleT, const AscendAntiQuantCo
 __aicore__ inline void AscendAntiQuant(const LocalTensor<dstT>& dstTensor, const LocalTensor<srcT>& srcTensor, const LocalTensor<scaleT>& scaleTensor, const LocalTensor<scaleT>& offsetTensor,const AscendAntiQuantParam& para)
 ```
 
+Declared in: adv_api/quantization/ascend_antiquant.h.
+
 - 通过sharedTmpBuffer入参传入临时空间
  - PER_CHANNEL场景（按通道量化）
  - PER_CHANNEL场景（按通道量化，不带offset）

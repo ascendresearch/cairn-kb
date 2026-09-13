@@ -11,6 +11,8 @@ __simt_callee__ inline half __hmax(half x, half y)
 __simt_callee__ inline bfloat16_t __hmax(bfloat16_t x, bfloat16_t y)
 ```
 
+Declared in: simt_api/asc_bf16.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

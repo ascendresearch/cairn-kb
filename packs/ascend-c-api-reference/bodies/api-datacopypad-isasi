@@ -45,6 +45,8 @@ template<typename T>
 __aicore__ inline void DataCopyPad(const LocalTensor<T>& dst, const LocalTensor<T>& src, const DataCopyParams& dataCopyParams, const Nd2NzParams& nd2nzParams)
 ```
 
+Include: kernel_operator.h.
+
 - dataCopyParams为DataCopyExtParams类型，相比于DataCopyParams类型，支持的操作数步长等参数取值范围更大
  - 通路：Global Memory->Local Memory
  - 通路：Local Memory->Global Memory

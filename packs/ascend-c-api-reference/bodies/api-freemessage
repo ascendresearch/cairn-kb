@@ -11,6 +11,8 @@ __aicore__ inline uint16_t FreeMessage(__gm__ CubeMsgType *msg);
 __aicore__ inline uint16_t FreeMessage(__gm__ CubeMsgType *msg, CubeMsgState waitState);
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

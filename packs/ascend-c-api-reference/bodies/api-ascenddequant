@@ -62,6 +62,8 @@ template <typename dstT, typename scaleT, DeQuantMode mode = DeQuantMode::DEQUAN
 __aicore__ inline void AscendDequant(const LocalTensor<dstT>& dstTensor, const LocalTensor<int32_t>& srcTensor, const LocalTensor<scaleT>& deqScale)
 ```
 
+Declared in: adv_api/quantization/ascend_dequant.h.
+
 - 反量化参数deqScale为矢量
  - 通过sharedTmpBuffer入参传入临时空间
  - 接口框架申请临时空间

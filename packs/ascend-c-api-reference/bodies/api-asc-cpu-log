@@ -20,6 +20,8 @@
 #define ASC_CPU_LOG_DEBUG(format, ...)
 ```
 
+Declared in: utils/log/asc_cpu_log.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

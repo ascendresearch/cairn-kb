@@ -17,6 +17,8 @@ template <TPosition bufPos>
 __aicore__ inline bool InitBuffer(TBuf<bufPos>& buf, uint32_t len)
 ```
 
+Include: kernel_operator.h.
+
 - 为TQue等队列分配内存
 - 为TBuf分配内存
 

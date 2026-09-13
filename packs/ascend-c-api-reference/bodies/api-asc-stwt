@@ -116,6 +116,8 @@ __simt_callee__ inline void asc_stwt(__gm__ half* address, half2 val)
 __simt_callee__ inline void asc_stwt(__gm__ half2* address, half2 val)
 ```
 
+Include: simt_api/asc_simt.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

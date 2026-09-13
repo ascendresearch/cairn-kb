@@ -9,6 +9,8 @@ template <const LogicalAndConfig& config = DEFAULT_LOGICAL_AND_CONFIG, typename 
 __aicore__ inline void LogicalAnd(const LocalTensor<T>& dst, const LocalTensor<U>& src0, const LocalTensor<U>& src1, const uint32_t count)
 ```
 
+Declared in: adv_api/math/logical_and.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

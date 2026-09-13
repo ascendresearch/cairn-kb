@@ -9,6 +9,8 @@ template <typename T, typename U, RoundMode roundMode>
 __aicore__ inline U Cast(T valueIn)
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

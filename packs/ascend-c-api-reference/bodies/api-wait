@@ -9,6 +9,8 @@ template <bool sync = true>
 __aicore__ inline bool Wait(uint16_t offset)
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

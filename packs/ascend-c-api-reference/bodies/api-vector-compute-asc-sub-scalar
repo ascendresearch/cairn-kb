@@ -48,6 +48,8 @@ __aicore__ inline void asc_sub_scalar_sync(__ubuf__ int32_t* dst, __ubuf__ int32
 __aicore__ inline void asc_sub_scalar_sync(__ubuf__ float* dst, __ubuf__ float* src, float value, uint32_t count)
 ```
 
+Declared in: c_api/vector_compute/vector_compute.h.
+
 - 前n个数据连续计算
 - 非连续数据计算
 - 数据同步计算

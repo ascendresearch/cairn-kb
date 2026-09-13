@@ -9,6 +9,8 @@ template <Hardware hard>
 __aicore__ inline uint32_t LocalMemAllocator<hard>::GetCurAddr() const
 ```
 
+Include: kernel_operator.h.
+
 ## 约束说明
 无
 

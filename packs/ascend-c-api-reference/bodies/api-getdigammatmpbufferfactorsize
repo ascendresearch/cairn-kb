@@ -14,6 +14,8 @@ kernel侧Digamma接口的计算需要开发者预留/申请临时空间，最大
 void GetDigammaTmpBufferFactorSize(const uint32_t typeSize, uint32_t& maxLiveNodeCount, uint32_t& extraBuffer)
 ```
 
+Declared in: adv_api/math/digamma_tiling.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

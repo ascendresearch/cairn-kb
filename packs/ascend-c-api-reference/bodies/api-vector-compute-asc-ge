@@ -48,6 +48,8 @@ __aicore__ inline void asc_ge_sync(__ubuf__ float* dst, __ubuf__ float* src0, __
     int8_t src0_repeat_stride, int8_t src1_repeat_stride);
 ```
 
+Declared in: c_api/reg_compute/reg_vector.h.
+
 - 高维切分计算
 - 同步计算
 

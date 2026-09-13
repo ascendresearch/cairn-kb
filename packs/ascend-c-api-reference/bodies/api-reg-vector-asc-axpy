@@ -15,6 +15,8 @@ __simd_callee__ inline void asc_axpy(vector_half& dst, vector_half src, half val
 __simd_callee__ inline void asc_axpy(vector_float& dst, vector_float src, float value, vector_bool mask)
 ```
 
+Declared in: c_api/reg_compute/reg_vector.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

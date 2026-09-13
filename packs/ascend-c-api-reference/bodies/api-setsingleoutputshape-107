@@ -8,6 +8,8 @@
 void SetSingleOutputShape(int64_t singleCo, int64_t singleDo, int64_t singleM)
 ```
 
+Declared in: adv_api/conv/conv3d/conv3d_intf.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

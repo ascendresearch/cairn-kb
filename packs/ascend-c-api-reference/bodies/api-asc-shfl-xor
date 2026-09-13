@@ -29,6 +29,8 @@ __simt_callee__ inline half asc_shfl_xor(half var, int32_t lane_mask, int32_t wi
 __simt_callee__ inline half2 asc_shfl_xor(half2 var, int32_t lane_mask, int32_t width = warpSize)
 ```
 
+Include: simt_api/asc_simt.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

@@ -9,6 +9,8 @@ template <typename Iterator>
 __aicore__ inline constexpr auto MakeGMmemPtr(Iterator iter)
 ```
 
+Declared in: experimental/tensor_api/tensor/pointer.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

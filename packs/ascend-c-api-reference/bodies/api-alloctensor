@@ -13,6 +13,8 @@ template <typename T>
 __aicore__ inline void AllocTensor(LocalTensor<T>& tensor)
 ```
 
+Include: kernel_operator.h.
+
 - non-inplace接口：构造新的Tensor作为内存管理的对象
 - inplace接口：直接使用传入的Tensor作为内存管理的对象，可以减少Tensor反复创建的开销。
 

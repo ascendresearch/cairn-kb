@@ -1,0 +1,38 @@
+# SetOrgWeightShape
+
+## 功能说明
+设置权重矩阵Weight的原始形状。
+
+## 函数原型
+```
+void SetOrgWeightShape(int64_t orgCo, int64_t orgKd, int64_t orgKh, int64_t orgKw)
+```
+
+Declared in: adv_api/conv/conv3d/conv3d_intf.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | orgCo | 输入 | 原始输出通道的大小。 |
+|  | orgKd | 输入 | 原始Weight D维度大小。 |
+|  | orgKh | 输入 | 原始Weight H维度大小。 |
+|  | orgKw | 输入 | 原始Weight W维度大小。 |
+
+## 约束说明
+无
+
+## 返回值说明
+无
+
+## 调用示例
+```
+// 实例化Conv3D Api
+auto ascendcPlatform = platform_ascendc::PlatformAscendC(context->GetPlatformInfo());
+Conv3dTilingApi::Conv3dTiling conv3dApiTiling(ascendcPlatform);
+conv3dApiTiling.SetOrgWeightShape(cout, kd, kh, kw);
+```
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/SetOrgWeightShape.md` (sha256 3b0f537bb935548f). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

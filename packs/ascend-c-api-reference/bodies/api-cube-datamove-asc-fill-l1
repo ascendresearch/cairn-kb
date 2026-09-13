@@ -95,6 +95,8 @@ __aicore__ inline void asc_fill_l1_sync(__cbuf__ bfloat16_t* dst, half value,con
 __aicore__ inline void asc_fill_l1_sync(__cbuf__ bfloat16_t* dst, uint32_t value, const asc_fill_value_config& config)
 ```
 
+Declared in: c_api/cube_datamove/cube_datamove.h.
+
 - 常规计算
 - 同步计算
 

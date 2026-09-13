@@ -8,6 +8,8 @@ float类型标量数据转换成bfloat16_t类型标量数据。
 __aicore__ inline bfloat16_t Cast(const float& fVal)
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

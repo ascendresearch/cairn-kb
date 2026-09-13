@@ -38,6 +38,8 @@ __simd_callee__ inline void asc_copy(vector_bool& dst, vector_uint16_t src, int1
 __simd_callee__ inline void asc_copy(vector_bool& dst, vector_uint32_t src, int16_t part)
 ```
 
+Declared in: c_api/reg_compute/reg_vector.h.
+
 - 由矢量数据寄存器搬运至矢量数据寄存器
 - 由矢量数据寄存器搬运至掩码数据寄存器
 

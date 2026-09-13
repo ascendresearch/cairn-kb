@@ -8,6 +8,8 @@
 void SetOrgWeightShape(int64_t orgCo, int64_t orgKd, int64_t orgKh, int64_t orgKw)
 ```
 
+Declared in: adv_api/conv/conv3d/conv3d_intf.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

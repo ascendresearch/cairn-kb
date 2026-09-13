@@ -8,6 +8,8 @@
 __aicore__ inline void asc_set_ffts_base_addr(uint64_t config)
 ```
 
+Declared in: c_api/sys_var/sys_var.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

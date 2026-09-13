@@ -13,6 +13,8 @@ Matmul量化场景：在Matmul计算时，左、右矩阵的输入为half或bflo
 int32_t SetDequantType(DequantType dequantType)
 ```
 
+Declared in: adv_api/matmul/matmul_tiling_base.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

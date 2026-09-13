@@ -11,6 +11,8 @@ __simd_callee__ inline void Move(MaskReg& dst, MaskReg& src, MaskReg& mask)
 __simd_callee__ inline void Move(MaskReg& dst, MaskReg& src)
 ```
 
+Include: kernel_operator.h.
+
 - 有输入mask
 - 无输入mask
 

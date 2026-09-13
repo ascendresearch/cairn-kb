@@ -23,6 +23,8 @@ public:
 __aicore__ inline int GetShapeSize(const ShapeInfo& shapeInfo)
 ```
 
+Include: kernel_operator.h.
+
 - ShapeInfo结构定义
 - 获取Shape中所有dim的累乘结果
 

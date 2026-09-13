@@ -129,6 +129,8 @@ template <typename dstT, typename srcT, typename scaleT, bool isReuseSource = fa
 __aicore__ inline void AscendQuant(const LocalTensor<dstT>& dstTensor, const LocalTensor<srcT>& srcTensor, const LocalTensor<scaleT>& scaleTensor, const scaleT offset, const AscendQuantParam& para)
 ```
 
+Declared in: adv_api/quantization/ascend_quant.h.
+
 - dstTensor为int8_t数据类型
  - PER_TENSOR量化：
  - 通过sharedTmpBuffer入参传入临时空间

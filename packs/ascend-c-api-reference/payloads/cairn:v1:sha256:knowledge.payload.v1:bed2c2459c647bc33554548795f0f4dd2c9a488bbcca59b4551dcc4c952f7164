@@ -1,0 +1,46 @@
+# asc_syncthreads
+
+## 功能说明
+等待当前线程块内所有线程代码都执行到该函数位置。
+
+## 函数原型
+```
+__simt_callee__ inline void asc_syncthreads()
+```
+
+Include: simt_api/asc_simt.h.
+
+## 约束说明
+无
+
+## 返回值说明
+无
+
+## 调用示例
+```
+__simt_vf__ __launch_bounds__(1024) inline void KernelSyncThreads(__gm__ float* dst, int count)
+{
+     int idx = threadIdx.x;
+     if (idx > 0 && idx < count) {
+         dst[idx] = 1;
+     }
+     
+     // 等待block内所有thread都执行到当前代码
+     asc_syncthreads();
+        
+     if (idx == 0) {
+         dst[0] = 0;
+         for(int i = 1023; i > 0; i--) {
+             dst[0] += dst[i];
+         }
+     }
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/asc_syncthreads.md` (sha256 f3a601a384503b94). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 9.0.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

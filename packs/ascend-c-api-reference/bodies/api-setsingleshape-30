@@ -8,6 +8,8 @@
 int32_t SetSingleShape(int32_t singleMIn = -1, int32_t singleNIn = -1, int32_t singleKIn = -1)
 ```
 
+Declared in: adv_api/conv_backprop/conv3d_bp_filter_intf.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

@@ -8,6 +8,8 @@
   __aicore__ inline void asc_enable_hf32_trans(uint32_t mode);
 ```
 
+Declared in: c_api/cube_compute/cube_compute.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

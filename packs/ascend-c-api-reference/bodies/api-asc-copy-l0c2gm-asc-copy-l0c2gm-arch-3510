@@ -259,6 +259,8 @@ __aicore__ inline void asc_copy_l0c2gm_sync(__gm__ void* dst_addr, __cc__ int32_
                     bool NZ2ND_en, uint64_t quant_post, uint8_t relu_post, bool clip_relu_post, uint8_t eltwise_op, bool eltwise_antq_en, bool C0_pad_en, bool broadcast_en, bool NZ2DN_en)
 ```
 
+Declared in: c_api/cube_datamove/cube_datamove.h.
+
 - 常规搬运
 - 同步搬运
 

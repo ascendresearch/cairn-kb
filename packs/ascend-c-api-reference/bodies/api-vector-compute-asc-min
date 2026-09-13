@@ -52,6 +52,8 @@ __aicore__ inline void asc_min(__ubuf__ int32_t* dst, __ubuf__ int32_t* src0, __
 __aicore__ inline void asc_min(__ubuf__ float* dst, __ubuf__ float* src0, __ubuf__ float* src1, uint32_t count)
 ```
 
+Declared in: c_api/reg_compute/reg_vector.h.
+
 - 前n个数据计算
 - 高维切分计算
 - 同步计算

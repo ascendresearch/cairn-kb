@@ -9,6 +9,8 @@ DisableBias接口与该接口的功能相同，建议使用DisableBias。
 __aicore__ inline void ClearBias()
 ```
 
+Declared in: adv_api/matmul/matmul.h.
+
 ## 约束说明
 无
 

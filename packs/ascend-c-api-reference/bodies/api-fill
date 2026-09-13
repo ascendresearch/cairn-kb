@@ -9,6 +9,8 @@ template <typename T, typename U = PrimT<T>, typename Std::enable_if<Std::is_sam
 __aicore__ inline void Fill(const LocalTensor<T>& dst, const InitConstValueParams<U>& initConstValueParams)
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

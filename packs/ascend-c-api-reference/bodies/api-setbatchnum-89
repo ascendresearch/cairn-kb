@@ -8,6 +8,8 @@
 int32_t SetBatchNum(int32_t batch)
 ```
 
+Declared in: adv_api/matmul/matmul.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

@@ -295,6 +295,8 @@ __aicore__ inline void asc_copy_l0c2ub_sync(__ubuf__ void* dst_addr, __cc__ int3
                         bool C0_pad_en, bool broadcast_en, bool NZ2DN_en)
 ```
 
+Declared in: c_api/cube_datamove/cube_datamove.h.
+
 - 常规搬运
 - 同步搬运
 

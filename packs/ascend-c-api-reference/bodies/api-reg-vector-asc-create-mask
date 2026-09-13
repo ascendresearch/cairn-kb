@@ -14,6 +14,8 @@ asc_create_mask_b16(pat_mode)
 asc_create_mask_b32(pat_mode)
 ```
 
+Declared in: c_api/reg_compute/reg_vector.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

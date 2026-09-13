@@ -1,0 +1,57 @@
+# UnPack
+
+## 功能说明
+对于无符号整型，将源操作数srcReg中低半部分或高半部分的元素以高位填0扩充位宽的方式写入dstReg。对于有符号整型，将源操作数srcReg中低半部分或高半部分的元素以保持符号位扩充位宽的方式写入dstReg。
+
+## 函数原型
+```
+template <typename T = DefaultType, typename U = DefaultType, HighLowPart part = HighLowPart::LOWEST, typename S, typename V>
+__simd_callee__ inline void UnPack(S& dstReg, V& srcReg)
+```
+
+Include: kernel_operator.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | T |  | 目的操作数数据类型。 Ascend 950PR/Ascend 950DT，支持的数据类型为：int16_t/uint16_t/int32_t/uint32_t/int64_t/uint64_t 源操作数和目的操作数的数据类型约束参见表3。 |
+| 模板参数说明 | U |  | 源操作数数据类型。 Ascend 950PR/Ascend 950DT，支持的数据类型为：int8_t/uint8_t/int16_t/uint16_t/int32_t/uint32_t |
+| 模板参数说明 | part |  | 枚举类型，用于控制读取srcReg的低半部分还是高半部分。 HighLowPart::LOWEST，低位模式，读取srcReg的低半部分。HighLowPart::HIGHEST，高位模式，读取srcReg的高半部分。 注：RegTraitNumTwo只支持LOWEST模式。 |
+| 模板参数说明 | S |  | 目的操作数RegTensor类型。 |
+| 模板参数说明 | V |  | 源操作数RegTensor类型。 |
+| 函数参数说明 | dstReg |  | 目的操作数。 类型为RegTensor。 |
+| 函数参数说明 | srcReg |  | 源操作数。 类型为RegTensor。 |
+
+## 约束说明
+无
+
+## 返回值说明
+无
+
+## 调用示例
+```
+template<typename T, typename U, int32_t mode>
+__simd_vf__ inline void UnPackVF(__ubuf__ T* dstAddr, __ubuf__ U* srcAddr, uint32_t oneDstRepSize, uint16_t repeatTimes, uint32_t oneSrcRepSize)
+{
+    AscendC::Reg::RegTensor<U> srcReg;
+    AscendC::Reg::RegTensor<T> dstReg;
+    AscendC::Reg::MaskReg mask = AscendC::Reg::CreateMask<T, AscendC::Reg::MaskPattern::ALL>();
+    for (uint16_t i = 0; i < repeatTimes; i++) {
+        AscendC::Reg::LoadAlign(srcReg, srcAddr + i * oneSrcRepSize);
+        if constexpr (mode == 0) {
+            AscendC::Reg::UnPack<T, U, AscendC::Reg::HighLowPart::LOWEST>(dstReg, srcReg);
+        } else if constexpr (mode == 1) {
+            AscendC::Reg::UnPack<T, U, AscendC::Reg::HighLowPart::HIGHEST>(dstReg, srcReg);
+        }
+        AscendC::Reg::StoreAlign(dstAddr + i * oneDstRepSize, dstReg, mask);
+    }
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/UnPack-55.md` (sha256 90ac507a808df399). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

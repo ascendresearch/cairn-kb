@@ -10,6 +10,8 @@ template <typename T0 = BinaryDefaultType, typename T1 = BinaryDefaultType, cons
 __aicore__ inline void MulsCast(const T2 &dst, const T3 &src0, const T4 &src1, const uint32_t count)
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

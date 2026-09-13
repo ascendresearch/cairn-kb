@@ -11,6 +11,8 @@ template <class T> __aicore__ inline bool InitBuffer(T& que, uint8_t num, uint32
 template <TPosition pos> __aicore__ inline bool InitBuffer(TBuf<pos>& buf, uint32_t len)
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

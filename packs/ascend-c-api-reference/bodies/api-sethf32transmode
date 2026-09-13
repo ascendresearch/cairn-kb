@@ -8,6 +8,8 @@
 __aicore__ inline void SetHF32TransMode(HF32TransMode mode)
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

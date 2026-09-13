@@ -116,6 +116,8 @@ __aicore__ inline void asc_mmad_sync(__cc__ float* c_matrix, __ca__ float* a_mat
 __aicore__ inline void asc_mmad_sync(__cc__ int32_t* c_matrix, __ca__ int8_t* a_matrix, __cb__ int8_t* b_matrix, uint16_t left_height, uint16_t n_dim, uint16_t right_width, uint8_t unit_flag, bool disable_gemv, bool c_matrix_source, bool c_matrix_init_val);
 ```
 
+Declared in: c_api/cube_compute/cube_compute.h.
+
 - 常规计算
 - 同步计算
 

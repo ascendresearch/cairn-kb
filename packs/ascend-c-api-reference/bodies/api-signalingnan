@@ -12,6 +12,8 @@ constexpr __aicore__ static inline T SignalingNaN()
 __aicore__ static inline void SignalingNaN(const LocalTensor<T>& dstLocal, uint32_t count)
 ```
 
+Include: kernel_operator.h.
+
 - 标量接口，返回值为标量
 - 矢量接口，为dstLocal前count个元素赋发信NaN值
 

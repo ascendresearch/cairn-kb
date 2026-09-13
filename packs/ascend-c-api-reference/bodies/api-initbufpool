@@ -17,6 +17,8 @@ template <class T, class U>
 __aicore__ inline bool InitBufPool(T& bufPool, uint32_t len, U& shareBuf)
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

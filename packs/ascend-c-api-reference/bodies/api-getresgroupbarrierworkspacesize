@@ -8,6 +8,8 @@
 uint32_t GetResGroupBarrierWorkSpaceSize(void) const
 ```
 
+Declared in: utils/tiling/platform/platform_ascendc.h.
+
 ## 约束说明
 无。
 

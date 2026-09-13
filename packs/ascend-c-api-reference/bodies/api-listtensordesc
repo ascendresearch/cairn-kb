@@ -24,6 +24,8 @@ class ListTensorDesc {
     uint32_t GetSize();
 ```
 
+Include: kernel_operator.h.
+
 ## 调用示例
 ```
 AscendC::ListTensorDesc listTensorDesc(reinterpret_cast<__gm__ void *>(srcGm)); // srcGm为待解析的gm地址

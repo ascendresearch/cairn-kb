@@ -8,6 +8,8 @@
 bool EnableL1BankConflictOptimise()
 ```
 
+Declared in: adv_api/matmul/bmm_tiling.h.
+
 ## 约束说明
 使用创建的Tiling对象调用本接口，且需在完成Tiling计算（GetTiling）后调用本接口。
 

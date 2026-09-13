@@ -16,6 +16,8 @@ ascendc_assert(expr)
 ascendc_assert(expr, __gm__ const char *fmt, Args&&... args)
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

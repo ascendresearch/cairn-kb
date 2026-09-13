@@ -14,6 +14,8 @@ template <bool sync = true> __aicore__ inline bool Iterate(bool enPartialSum = f
 template <bool sync = true, typename T> __aicore__ inline bool Iterate(bool enPartialSum, const LocalTensor<T>& localCmatrix)
 ```
 
+Declared in: adv_api/conv/conv3d/conv3d_intf.h.
+
 - 接口内部管理CO1
 - 用户自主管理CO1
 

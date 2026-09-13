@@ -13,6 +13,8 @@ template <const MmadTrait& trait = DEFAULT_MMAD_TRAIT, typename T, typename U, t
 Mmad(const T& dst, const U& fm, const S& filter, const V& bias, const Params& params)
 ```
 
+Include: kernel_operator.h.
+
 - 不支持偏置的矩阵乘加接口
 - 支持偏置的矩阵乘加接口
 

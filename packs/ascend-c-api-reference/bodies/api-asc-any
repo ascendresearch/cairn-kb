@@ -9,6 +9,8 @@
 __simt_callee__ inline int32_t asc_any(int32_t predicate)
 ```
 
+Include: simt_api/asc_simt.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

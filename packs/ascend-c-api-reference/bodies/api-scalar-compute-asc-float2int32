@@ -22,6 +22,8 @@ __aicore__ inline int32_t asc_float2int32_rd(float value)
 __aicore__ inline int32_t asc_float2int32_ru(float value)
 ```
 
+Declared in: c_api/reg_compute/reg_convert.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

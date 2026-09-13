@@ -23,6 +23,8 @@ __aicore__ inline void asc_set_atomic_min_int()
 __aicore__ inline void asc_set_atomic_min_float()
 ```
 
+Declared in: c_api/atomic/atomic.h.
+
 ## 约束说明
 使用结束后，建议通过asc_set_atomic_none关闭原子最小操作，以免影响后续相关指令功能。
 

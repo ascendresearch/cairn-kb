@@ -9,6 +9,8 @@ arcsin(x)为反正弦函数的计算。
 __simt_callee__ inline float asinf(float x)
 ```
 
+Include: simt_api/asc_simt.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

@@ -11,6 +11,8 @@
 __aicore__ inline void asc_set_vector_mask(uint64_t mask1, uint64_t mask0)
 ```
 
+Declared in: c_api/vector_compute/vector_compute.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

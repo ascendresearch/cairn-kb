@@ -93,6 +93,8 @@ __simd_callee__ inline void asc_float2half_ro_v2(vector_half& dst, vector_float 
 __simd_callee__ inline void asc_float2half_ro_sat_v2(vector_half& dst, vector_float src, vector_bool mask)
 ```
 
+Declared in: c_api/reg_compute/reg_convert.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

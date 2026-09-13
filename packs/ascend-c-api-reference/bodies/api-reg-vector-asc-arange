@@ -37,6 +37,8 @@ __simd_callee__ inline void asc_arange_descend(vector_int32_t& dst, int32_t valu
 __simd_callee__ inline void asc_arange_descend(vector_float& dst, float value)
 ```
 
+Declared in: c_api/reg_compute/reg_vector.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

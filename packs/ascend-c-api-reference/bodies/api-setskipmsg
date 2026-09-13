@@ -9,6 +9,8 @@ AIC跳过指定个数假消息的处理，仅在回调函数中调用。下图�
  __aicore__ inline void SetSkipMsg(uint8_t skipCnt)
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

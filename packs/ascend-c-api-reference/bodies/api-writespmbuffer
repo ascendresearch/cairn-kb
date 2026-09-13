@@ -13,6 +13,8 @@ template <typename T>
 __aicore__ inline void WriteSpmBuffer(const LocalTensor<T>& writeBuffer, const int32_t writeSize, int32_t writeOffset = 0)
 ```
 
+Include: kernel_operator.h.
+
 - 适用于连续和不连续的数据暂存：
 - 适用于连续的数据暂存：
 

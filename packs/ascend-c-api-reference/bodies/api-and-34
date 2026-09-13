@@ -16,6 +16,8 @@ __simd_callee__ inline void And(U& dstReg, U& srcReg0, U& srcReg1, MaskReg& mask
 __simd_callee__ inline void And(MaskReg& dst, MaskReg& src0, MaskReg& src1, MaskReg& mask)
 ```
 
+Include: kernel_operator.h.
+
 - 对RegTensor操作
 - 对MaskReg操作
 

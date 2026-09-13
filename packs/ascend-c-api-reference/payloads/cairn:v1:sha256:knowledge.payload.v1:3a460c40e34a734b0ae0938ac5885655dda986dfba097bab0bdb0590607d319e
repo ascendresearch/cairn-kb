@@ -1,0 +1,56 @@
+# asc_vf_call
+
+## 功能说明
+在SIMD与SIMT混合编程场景，启动SIMT VF（Vector Function）子任务，通过参数配置，启动指定数目的线程，执行指定的SIMT核函数。
+> [!NOTE]说明 
+>asc_vf_call启动SIMT VF子任务时，子任务函数不能是类的成员函数，推荐使用普通函数或类静态函数，且入口函数必须使用__simt_vf__修饰宏。
+>asc_vf_call启动SIMT VF子任务时，传递的参数只支持裸指针，常见基本数据类型。不支持传递结构体，数组等。
+
+## 函数原型
+```
+template <auto funcPtr, typename... Args>
+__aicore__ inline void asc_vf_call(dim3 threadNums, Args &&...args)
+```
+
+Include: kernel_operator.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | funcPtr |  | 用于指定SIMT入口核函数。 |
+| 模板参数说明 | Args |  | 定义可变参数，用于传递实参到SIMT入口核函数。 |
+| 参数说明 | threadNums | 输入 | dim3结构，定义为{dimx，dimy，dimz}，用于指定SIMT线程块内线程数量。线程总数为dimx * dimy * dimz，该值的大小必须小于等于2048。 |
+| 参数说明 | args | 输入 | 可变参数，用于传递实参到SIMT入口核函数。 |
+
+## 返回值说明
+无
+
+## 调用示例
+```
+__simt_vf__ __launch_bounds__(2048) inline void SimtCompute(
+    __gm__ float* dst, __gm__ float* src0, __gm__ float* src1, int count) const
+{
+    // simt 代码
+    for(int idx = threadIdx.x + blockIdx.x * blockDim.x; idx < count; idx += gridDim.x * blockDim.x)
+    {
+        dst[idx] = src0[idx] + src1[idx];
+    }
+}
+
+__global__ __aicore__ void SimtComputeShell(__gm__ float* x, __gm__ float* y, __gm__ float* z, const int size)
+{
+    __gm__ float* dst = x;
+    __gm__ float* src0 = y;
+    __gm__ float* src1 = z;
+    // asc_vf_call启动SIMT VF子任务
+    asc_vf_call<SimtCompute>(dim3{1024, 1, 1}, dst, src0, src1, size);
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/asc_vf_call.md` (sha256 3fe214122071ca3d). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 9.0.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

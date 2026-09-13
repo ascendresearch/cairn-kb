@@ -9,6 +9,8 @@
 __aicore__ inline MatrixOffset GetOffsetC()
 ```
 
+Declared in: adv_api/matmul/matmul.h.
+
 ## 约束说明
 无
 

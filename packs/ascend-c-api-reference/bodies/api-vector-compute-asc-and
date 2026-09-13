@@ -26,6 +26,8 @@ __aicore__ inline void asc_and_sync(_ubuf__ int16_t* dst, _ubuf__ int16_t* src0,
 __aicore__ inline void asc_and_sync(_ubuf__ uint16_t* dst, _ubuf__ uint16_t* src0, _ubuf__ uint16_t* src1, uint32_t count)
 ```
 
+Declared in: c_api/reg_compute/reg_vector.h.
+
 - 前n个数据计算
 - 高维切分计算
 - 同步计算

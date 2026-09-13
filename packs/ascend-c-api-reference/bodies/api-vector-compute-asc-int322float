@@ -64,6 +64,8 @@ __aicore__ inline void asc_int322float_ru_sync(__ubuf__ float* dst, __ubuf__ int
 __aicore__ inline void asc_int322float_rz_sync(__ubuf__ float* dst, __ubuf__ int32_t* src, uint32_t count)
 ```
 
+Declared in: c_api/reg_compute/reg_convert.h.
+
 - 前n个数据计算
 - 高维切分计算
 - 同步计算

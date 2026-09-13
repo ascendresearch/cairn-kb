@@ -1,0 +1,44 @@
+# SetHF32
+
+## 功能说明
+在纯Cube模式（只有矩阵计算）下，设置是否使能HF32（矩阵乘计算时可采用的数据类型）模式。使能后，在矩阵乘计算时，float32数据类型会转换为hf32数据类型，可提升计算性能，但同时也会带来精度损失。
+
+## 函数原型
+```
+__aicore__ inline void SetHF32(bool enableHF32 = false, int32_t transMode = 0)
+```
+
+Declared in: adv_api/conv/conv3d/conv3d_tiling_base.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | enableHF32 | 输入 | 配置是否开启HF32模式，默认值false(不开启)。 |
+|  | transMode | 输入 | 配置在开启HF32模式时，float转换为hf32时所采用的ROUND模式。默认值0。 0：就近舍入，距离相等时向偶数进位。 1：就近舍入，距离相等时向远离0方向进位。 |
+
+## 约束说明
+本接口仅支持在纯Cube模式下调用。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+//纯Cube模式
+#define ASCENDC_CUBE_ONLY
+REGIST_MATMUL_OBJ(&pipe, GetSysWorkSpacePtr(), mm, &tiling);    //  A/B/C/BIAS类型是float
+mm.SetTensorA(gm_a);
+mm.SetTensorB(gm_b);
+mm.SetBias(gm_bias);
+mm.SetHF32(true);
+mm.IterateAll(gm_c);
+mm.SetHF32(false);
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/SetHF32.md` (sha256 177b207ac4615488). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

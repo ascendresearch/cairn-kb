@@ -1,0 +1,37 @@
+# asc_activemask
+
+## 功能说明
+查看Warp内所有线程是否为活跃状态。
+返回一个32bit的无符号整数，若Warp内某个线程是活跃（已结束线程是非活跃状态）的，则返回值中与线程LaneId对应的bit位为1，否则为0。Warp内所有活跃线程返回相同的结果。
+
+## 函数原型
+```
+__simt_callee__ inline uint32_t asc_activemask()
+```
+
+Include: simt_api/asc_simt.h.
+
+## 约束说明
+无
+
+## 返回值说明
+32bit的无符号整数：若Warp内某个线程是活跃的，则返回值中与线程LaneId对应的bit位为1，否则为0。
+
+## 调用示例
+```
+__simt_vf____launch_bounds__(1024) inline void KernelActiveMask(__gm__ uint32_t* dst)
+{
+    int idx = threadIdx.x + blockIdx.x * blockDim.x;
+    // asc_vf_call参数：dim3{1024, 1, 1}
+    uint32_t result = asc_activemask(); // 返回值为0xffffffff
+    dst[idx] = result;
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/asc_activemask.md` (sha256 6ae9c2b1f70e8543). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 9.0.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

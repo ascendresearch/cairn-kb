@@ -14,6 +14,8 @@ __simd_callee__ inline vector_bool asc_update_mask_b16(uint32_t& value)
 __simd_callee__ inline vector_bool asc_update_mask_b32(uint32_t& value)
 ```
 
+Declared in: c_api/reg_compute/reg_vector.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

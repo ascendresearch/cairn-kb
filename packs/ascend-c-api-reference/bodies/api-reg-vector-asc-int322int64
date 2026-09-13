@@ -13,6 +13,8 @@ __simd_callee__ inline void asc_int322int64(vector_int64_t& dst, vector_int32_t 
 __simd_callee__ inline void asc_int322int64_v2(vector_int64_t& dst, vector_int32_t src, vector_bool mask)
 ```
 
+Declared in: c_api/reg_compute/reg_convert.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

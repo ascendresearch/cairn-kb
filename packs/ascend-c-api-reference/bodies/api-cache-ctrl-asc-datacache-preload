@@ -8,6 +8,8 @@
 __aicore__ inline void asc_datacache_preload(__gm__ uint64_t* address, int64_t offset)
 ```
 
+Declared in: c_api/cache_ctrl/cache_ctrl.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

@@ -17,6 +17,8 @@ void SoftMaxFlashV2TilingFunc(const ge::Shape& srcShape, const uint32_t dataType
 void SoftMaxFlashV2TilingFunc(const ge::Shape& srcShape, const uint32_t dataTypeSize1, const uint32_t dataTypeSize2, const uint32_t localWorkSpaceSize, AscendC::tiling::SoftMaxTiling& softmaxFlashTiling, const bool isUpdate, const bool isBasicBlock = false, const bool isFlashOutputBrc = false)
 ```
 
+Declared in: adv_api/activation/softmax_tiling.h.
+
 - 获取Kernel接口计算所需最小/最大临时空间的接口
 - Tiling计算接口
  - AscendC::optiling命名空间下的计算接口

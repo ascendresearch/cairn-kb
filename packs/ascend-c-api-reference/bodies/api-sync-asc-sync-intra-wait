@@ -11,6 +11,8 @@ __aicore__ inline void asc_sync_intra_wait(pipe_t pipe, uint8_t sync_id)
 __aicore__ inline void asc_sync_intra_wait(pipe_t pipe, uint64_t sync_id)
 ```
 
+Declared in: c_api/sync/sync.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

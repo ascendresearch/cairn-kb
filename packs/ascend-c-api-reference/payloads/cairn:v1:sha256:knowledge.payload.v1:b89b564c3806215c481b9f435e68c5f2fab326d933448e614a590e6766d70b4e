@@ -1,0 +1,36 @@
+# SetOutputPadding
+
+## 功能说明
+构建Conv3DTranspose算子时，设置输出的Padding大小，用于推导输出的形状。在构建Conv3DBackpropInput算子时，此接口无实际意义，请勿使用。
+
+## 函数原型
+```
+bool SetOutputPadding(int64_t outputPadD, int64_t outputPadH, int64_t outputPadW)
+```
+
+Declared in: adv_api/conv_backprop/conv3d_bp_input_tiling_base.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | outputPadD | 输入 | 输出在Depth方向的Padding值。 |
+| 参数说明 | outputPadH | 输入 | 输出在Height方向的Padding值。 |
+| 参数说明 | outputPadW | 输入 | 输出在Width方向的Padding值。 |
+
+## 约束说明
+无
+
+## 返回值说明
+true表示设置成功，false表示设置失败。
+
+## 调用示例
+```
+auto ascendcPlatform = platform_ascendc::PlatformAscendCManager::GetInstance();
+ConvBackpropApi::Conv3DBpInputTiling conv3DBpDxTiling(*ascendcPlatform);
+conv3DBpDxTiling.SetOutputPadding(outputPadD, outputPadH, outputPadW);
+```
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/SetOutputPadding.md` (sha256 e7e145fbe19c9d4e). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

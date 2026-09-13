@@ -13,6 +13,8 @@ template <class T, class U>
 __aicore__ inline bool InitBufPool(T& bufPool, uint32_t len, U& shareBuf)
 ```
 
+Include: kernel_operator.h.
+
 - 非共享模式
 - 共享模式
 

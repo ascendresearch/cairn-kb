@@ -25,6 +25,8 @@ __aicore__ inline void asc_reduce_sync(__ubuf__ uint16_t* dst, __ubuf__ uint16_t
 __aicore__ inline void asc_reduce_sync(__ubuf__ uint32_t* dst, __ubuf__ uint32_t* src0, __ubuf uint32_t* src1, uint32_t count)
 ```
 
+Declared in: c_api/vector_compute/vector_compute.h.
+
 - 前n个数据计算
 - 高维切分计算
 - 同步计算

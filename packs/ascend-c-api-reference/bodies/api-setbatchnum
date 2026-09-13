@@ -8,6 +8,8 @@
 __aicore__ inline void SetBatchNum(int32_t batchA, int32_t batchB)
 ```
 
+Declared in: adv_api/matmul/matmul.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

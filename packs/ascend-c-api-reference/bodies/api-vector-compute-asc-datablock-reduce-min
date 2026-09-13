@@ -23,6 +23,8 @@ __aicore__ inline void asc_datablock_reduce_min_sync(__ubuf__ half* dst, __ubuf_
 __aicore__ inline void asc_datablock_reduce_min_sync(__ubuf__ float* dst, __ubuf__ float* src, uint32_t count)
 ```
 
+Declared in: c_api/vector_compute/vector_compute.h.
+
 - 前n个数据连续计算
 - 高维切分计算
 - 同步计算

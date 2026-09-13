@@ -8,6 +8,8 @@ check设定范围内的UB读写行为，如果有设定范围的读写行为则�
 __aicore__ inline void CheckLocalMemoryIA(const CheckLocalMemoryIAParam& checkParams)
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

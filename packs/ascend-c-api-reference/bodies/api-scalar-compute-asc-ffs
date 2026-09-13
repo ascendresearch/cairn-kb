@@ -8,6 +8,8 @@ FindFirstSet接口，输入数据的二进制表示中从最低位向最高位�
 __aicore__ inline int64_t asc_ffs(uint64_t value)
 ```
 
+Declared in: c_api/scalar_compute/scalar_compute.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

@@ -47,6 +47,8 @@ __aicore__ inline void asc_vdeq_int162b8_l_sync(__ubuf__ int8_t* dst, __ubuf__ i
 __aicore__ inline void asc_vdeq_int162b8_l_sync(__ubuf__ uint8_t* dst, __ubuf__ int16_t* src, uint32_t count)
 ```
 
+Declared in: c_api/vector_compute/vector_compute.h.
+
 - 前n个数据计算
 - 高维切分计算
 - 同步计算

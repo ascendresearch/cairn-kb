@@ -32,6 +32,8 @@ ContextBuilder &AddAttr(const std::string& attrName, const std::vector<std::stri
 ContextBuilder &AddAttr(const std::string& attrName, const std::vector<std::vector<int64_t>>& attrValue)
 ```
 
+Declared in: utils/context/context_builder.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

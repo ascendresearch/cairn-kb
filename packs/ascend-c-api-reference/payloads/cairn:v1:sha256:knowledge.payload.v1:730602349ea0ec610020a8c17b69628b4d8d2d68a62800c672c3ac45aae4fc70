@@ -1,0 +1,238 @@
+# AscendQuant
+
+## 功能说明
+按元素做量化计算，比如将half/float数据类型量化为int8_t数据类型。计算公式如下，round表示四舍六入五成双取整，cast表示舍入模式：
+- PER_TENSOR量化：整个srcTensor对应一个量化参数，量化参数的shape为[1]。
+- PER_CHANNEL量化：srcTensor的shape为[m, n], 每个channel维度对应一个量化参数，量化参数的shape为[n]。
+- PER_TOKEN量化：srcTensor的每组token（token为n方向，共有m组token）中的元素共享一组scale和offset参数，srcTensor的shape为[m, n]时，scale和offset的shape为[m, 1]。offset是可选输入。
+- 
+- PER_GROUP量化：这里定义group的计算方向为k方向，srcTensor在k方向上每groupSize个元素共享一组scale和offset。srcTensor的shape为[m, n]时，如果kDim=0，表示k是m方向，scale和offset的shape为[(m + groupSize - 1) / groupSize, n]；如果kDim=1，表示k是n方向，scale和offset的shape为[m，(n + groupSize - 1) / groupSize]。offset是可选输入。
+ 根据输出数据类型的不同，当前PER_GROUP分为两种场景：fp4x2_e2m1_t/fp4x2_e1m2_t场景（后续内容中简称为float4场景）和int8_t/hifloat8_t/fp8_e5m2_t/fp8_e4m3fn_t场景（后续内容中简称为b8场景）。
+ - fp4x2_e2m1_t/float4_e1m2场景（float4场景）
+ - kDim = 0:****
+ - kDim = 1:
+ - int8_t/hifloat8_t/fp8_e5m2_t/fp8_e4m3fn_t场景（b8场景）
+ - kDim=0：
+ - kDim=1：
+
+## 函数原型
+```
+template <typename T, bool isReuseSource = false, const AscendQuantConfig& config = ASCEND_QUANT_DEFAULT_CFG>
+__aicore__ inline void AscendQuant(const LocalTensor<int8_t>& dstTensor, const LocalTensor<T>& srcTensor, const LocalTensor<uint8_t>& sharedTmpBuffer, const float scale, const float offset, const uint32_t calCount)
+```
+```
+template <typename T, bool isReuseSource = false, const AscendQuantConfig& config = ASCEND_QUANT_DEFAULT_CFG>
+__aicore__ inline void AscendQuant(const LocalTensor<int8_t>& dstTensor, const LocalTensor<T>& srcTensor, const LocalTensor<uint8_t>& sharedTmpBuffer, const float scale, const float offset)
+```
+```
+template <typename T, bool isReuseSource = false, const AscendQuantConfig& config = ASCEND_QUANT_DEFAULT_CFG>
+__aicore__ inline void AscendQuant(const LocalTensor<int8_t>& dstTensor, const LocalTensor<T>& srcTensor, const float scale, const float offset, const uint32_t calCount)
+```
+```
+template <typename T, bool isReuseSource = false, const AscendQuantConfig& config = ASCEND_QUANT_DEFAULT_CFG>
+__aicore__ inline void AscendQuant(const LocalTensor<int8_t>& dstTensor, const LocalTensor<T>& srcTensor, const float scale, const float offset)
+```
+```
+template <typename T, bool isReuseSource = false, const AscendQuantConfig& config = ASCEND_QUANT_DEFAULT_CFG>
+__aicore__ inline void AscendQuant(const LocalTensor<int8_t>& dstTensor, const LocalTensor<T>& srcTensor, const LocalTensor<uint8_t>& sharedTmpBuffer, const LocalTensor<T>& scaleTensor, const T offset, const uint32_t scaleCount, const uint32_t calCount)
+```
+```
+template <typename T, bool isReuseSource = false, const AscendQuantConfig& config = ASCEND_QUANT_DEFAULT_CFG>
+__aicore__ inline void AscendQuant(const LocalTensor<int8_t>& dstTensor, const LocalTensor<T>& srcTensor, const LocalTensor<uint8_t>& sharedTmpBuffer, const LocalTensor<T>& scaleTensor, const LocalTensor<T>& offsetTensor, const uint32_t scaleCount, const uint32_t offsetCount, const uint32_t calCount)
+```
+```
+template <typename T, bool isReuseSource = false, const AscendQuantConfig& config = ASCEND_QUANT_DEFAULT_CFG>
+__aicore__ inline void AscendQuant(const LocalTensor<int8_t>& dstTensor, const LocalTensor<T>& srcTensor, const LocalTensor<uint8_t>& sharedTmpBuffer, const LocalTensor<T>& scaleTensor, const T offset)
+```
+```
+template <typename T, bool isReuseSource = false, const AscendQuantConfig& config = ASCEND_QUANT_DEFAULT_CFG>
+__aicore__ inline void AscendQuant(const LocalTensor<int8_t>& dstTensor, const LocalTensor<T>& srcTensor, const LocalTensor<uint8_t>& sharedTmpBuffer, const LocalTensor<T>& scaleTensor, const LocalTensor<T>& offsetTensor)
+```
+```
+template <typename T, bool isReuseSource = false, const AscendQuantConfig& config = ASCEND_QUANT_DEFAULT_CFG>
+__aicore__ inline void AscendQuant(const LocalTensor<int8_t>& dstTensor, const LocalTensor<T>& srcTensor, const LocalTensor<T>& scaleTensor, const T offset, const uint32_t scaleCount, const uint32_t calCount)
+```
+```
+template <typename T, bool isReuseSource = false, const AscendQuantConfig& config = ASCEND_QUANT_DEFAULT_CFG>
+__aicore__ inline void AscendQuant(const LocalTensor<int8_t>& dstTensor, const LocalTensor<T>& srcTensor, const LocalTensor<T>& scaleTensor, const LocalTensor<T>& offsetTensor, const uint32_t scaleCount, const uint32_t offsetCount, const uint32_t calCount)
+```
+```
+template <typename T, bool isReuseSource = false, const AscendQuantConfig& config = ASCEND_QUANT_DEFAULT_CFG>
+__aicore__ inline void AscendQuant(const LocalTensor<int8_t>& dstTensor, const LocalTensor<T>& srcTensor, const LocalTensor<T>& scaleTensor, const T offset)
+```
+```
+template <typename T, bool isReuseSource = false, const AscendQuantConfig& config = ASCEND_QUANT_DEFAULT_CFG>
+__aicore__ inline void AscendQuant(const LocalTensor<int8_t>& dstTensor, const LocalTensor<T>& srcTensor, const LocalTensor<T>& scaleTensor, const LocalTensor<T>& offsetTensor)
+```
+```
+template <typename dstT, typename srcT, bool isReuseSource = false>
+__aicore__ inline void AscendQuant(const LocalTensor<dstT>& dstTensor, const LocalTensor<srcT>& srcTensor, const LocalTensor<uint8_t>& sharedTmpBuffer, const float scale, const float offset, const uint32_t calCount)
+```
+```
+template <typename dstT, typename srcT, bool isReuseSource = false>
+__aicore__ inline void AscendQuant(const LocalTensor<dstT>& dstTensor, const LocalTensor<srcT>& srcTensor, const LocalTensor<uint8_t>& sharedTmpBuffer, const float scale, const float offset)
+```
+```
+template <typename dstT, typename srcT, bool isReuseSource = false>
+__aicore__ inline void AscendQuant(const LocalTensor<dstT>& dstTensor, const LocalTensor<srcT>& srcTensor, const float scale, const float offset, const uint32_t calCount)
+```
+```
+template <typename dstT, typename srcT, bool isReuseSource = false>
+__aicore__ inline void AscendQuant(const LocalTensor<dstT>& dstTensor, const LocalTensor<srcT>& srcTensor, const float scale, const float offset)
+```
+```
+template <typename dstT, typename srcT, bool isReuseSource = false>
+__aicore__ inline void AscendQuant(const LocalTensor<dstT>& dstTensor, const LocalTensor<srcT>& srcTensor, const LocalTensor<uint8_t>& sharedTmpBuffer, const LocalTensor<srcT>& scaleTensor, const srcT offset, const uint32_t scaleCount, const uint32_t calCount)
+```
+```
+template <typename dstT, typename srcT, bool isReuseSource = false>
+__aicore__ inline void AscendQuant(const LocalTensor<dstT>& dstTensor, const LocalTensor<srcT>& srcTensor, const LocalTensor<uint8_t>& sharedTmpBuffer, const LocalTensor<srcT>& scaleTensor, const LocalTensor<srcT>& offsetTensor, const uint32_t scaleCount, const uint32_t offsetCount, const uint32_t calCount)
+```
+```
+template <typename dstT, typename srcT, bool isReuseSource = false>
+__aicore__ inline void AscendQuant(const LocalTensor<dstT>& dstTensor, const LocalTensor<srcT>& srcTensor, const LocalTensor<uint8_t>& sharedTmpBuffer, const LocalTensor<srcT>& scaleTensor, const srcT offset)
+```
+```
+template <typename dstT, typename srcT, bool isReuseSource = false>
+__aicore__ inline void AscendQuant(const LocalTensor<dstT>& dstTensor, const LocalTensor<srcT>& srcTensor, const LocalTensor<uint8_t>& sharedTmpBuffer, const LocalTensor<srcT>& scaleTensor, const LocalTensor<srcT>& offsetTensor)
+```
+```
+template <typename dstT, typename srcT, bool isReuseSource = false>
+__aicore__ inline void AscendQuant(const LocalTensor<dstT>& dstTensor, const LocalTensor<srcT>& srcTensor, const LocalTensor<srcT>& scaleTensor, const srcT offset, const uint32_t scaleCount, const uint32_t calCount)
+```
+```
+template <typename dstT, typename srcT, bool isReuseSource = false>
+__aicore__ inline void AscendQuant(const LocalTensor<dstT>& dstTensor, const LocalTensor<srcT>& srcTensor, const LocalTensor<srcT>& scaleTensor, const LocalTensor<srcT>& offsetTensor, const uint32_t scaleCount, const uint32_t offsetCount, const uint32_t calCount)
+```
+```
+template <typename dstT, typename srcT, bool isReuseSource = false>
+__aicore__ inline void AscendQuant(const LocalTensor<dstT>& dstTensor, const LocalTensor<srcT>& srcTensor, const LocalTensor<srcT>& scaleTensor, const srcT offset)
+```
+```
+template <typename dstT, typename srcT, bool isReuseSource = false>
+__aicore__ inline void AscendQuant(const LocalTensor<dstT>& dstTensor, const LocalTensor<srcT>& srcTensor, const LocalTensor<srcT>& scaleTensor, const LocalTensor<srcT>& offsetTensor)
+```
+```
+template <typename dstT, typename srcT, typename scaleT, bool isReuseSource = false, const AscendQuantConfig& config, const AscendQuantPolicy& policy>
+__aicore__ inline void AscendQuant(const LocalTensor<dstT>& dstTensor, const LocalTensor<srcT>& srcTensor, const LocalTensor<uint8_t>& sharedTmpBuffer, const LocalTensor<scaleT>& scaleTensor, const LocalTensor<scaleT>& offsetTensor, const AscendQuantParam& para)
+```
+```
+template <typename dstT, typename srcT, typename scaleT, bool isReuseSource = false, const AscendQuantConfig& config, const AscendQuantPolicy& policy>
+__aicore__ inline void AscendQuant(const LocalTensor<dstT>& dstTensor, const LocalTensor<srcT>& srcTensor, const LocalTensor<uint8_t>& sharedTmpBuffer, const LocalTensor<scaleT>& scaleTensor,const scaleT offset, const AscendQuantParam& para)
+```
+```
+template <typename dstT, typename srcT, typename scaleT, bool isReuseSource = false, const AscendQuantConfig& config, const AscendQuantPolicy& policy>
+__aicore__ inline void AscendQuant(const LocalTensor<dstT>& dstTensor, const LocalTensor<srcT>& srcTensor, const LocalTensor<scaleT>& scaleTensor, const LocalTensor<scaleT>& offsetTensor, const AscendQuantParam& para)
+```
+```
+template <typename dstT, typename srcT, typename scaleT, bool isReuseSource = false, const AscendQuantConfig& config, const AscendQuantPolicy& policy>
+__aicore__ inline void AscendQuant(const LocalTensor<dstT>& dstTensor, const LocalTensor<srcT>& srcTensor, const LocalTensor<scaleT>& scaleTensor, const scaleT offset, const AscendQuantParam& para)
+```
+
+Declared in: adv_api/quantization/ascend_quant.h.
+
+- dstTensor为int8_t数据类型
+ - PER_TENSOR量化：
+ - 通过sharedTmpBuffer入参传入临时空间
+ - 源操作数Tensor全部/部分参与计算
+ - 源操作数Tensor全部参与计算
+ - 接口框架申请临时空间
+ - 源操作数Tensor全部/部分参与计算
+ - 源操作数Tensor全部参与计算
+ - PER_CHANNEL量化：
+ - 通过sharedTmpBuffer入参传入临时空间
+ - 源操作数Tensor全部/部分参与计算
+ - 源操作数Tensor全部参与计算
+ - 接口框架申请临时空间
+ - 源操作数Tensor全部/部分参与计算
+ - 源操作数Tensor全部参与计算
+- dstTensor非固定数据类型
+ - PER_TENSOR量化：
+ - 通过sharedTmpBuffer入参传入临时空间
+ - 源操作数Tensor全部/部分参与计算
+ - 源操作数Tensor全部参与计算
+ - 接口框架申请临时空间
+ - 源操作数Tensor全部/部分参与计算
+ - 源操作数Tensor全部参与计算
+ - PER_CHANNEL量化：
+ - 通过sharedTmpBuffer入参传入临时空间
+ - 源操作数Tensor全部/部分参与计算
+ - 源操作数Tensor全部参与计算
+ - 接口框架申请临时空间
+ - 源操作数Tensor全部/部分参与计算
+ - 源操作数Tensor全部参与计算
+ - PER_TOKEN/PER_GROUP量化：
+ - 通过sharedTmpBuffer入参传入临时空间
+ - offset操作数类型为Tensor
+ - offset操作数类型为scalar
+ - 接口框架申请临时空间
+ - offset操作数类型为Tensor
+ - offset操作数类型为scalar
+由于该接口的内部实现中涉及复杂的数学计算，需要额外的临时空间来存储计算过程中的中间变量。临时空间支持**接口框架申请**和开发者**通过sharedTmpBuffer入参传入**两种方式。
+- 接口框架申请临时空间，开发者无需申请，但是需要预留临时空间的大小。
+- 通过sharedTmpBuffer入参传入，使用该tensor作为临时空间进行处理，接口框架不再申请。该方式开发者可以自行管理sharedTmpBuffer内存空间，并在接口调用完成后，复用该部分内存，内存不会反复申请释放，灵活性较高，内存利用率也较高。
+接口框架申请的方式，开发者需要预留临时空间；通过sharedTmpBuffer传入的情况，开发者需要为sharedTmpBuffer申请空间。临时空间大小BufferSize的获取方式如下：通过GetAscendQuantMaxMinTmpSize中提供的GetAscendQuantMaxMinTmpSize接口获取需要预留空间的范围大小。
+需要注意的是，在PER_TOKEN/PER_GROUP量化场景，内部实现不需要临时空间Buffer，对应的接口中sharedTempBuffer为预留参数。
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | T |  | 操作数的数据类型。 Atlas A3 训练系列产品/Atlas A3 推理系列产品，支持的数据类型为：half、float。 Atlas A2 训练系列产品/Atlas A2 推理系列产品，支持的数据类型为：half、float。 Kirin X90，支持的数据类型为：half、float。 Kirin 9030，支持的数据类型为：half、float。 |
+| 模板参数说明 | isReuseSource |  | 是否允许修改源操作数。该参数预留，传入默认值false即可。 |
+| 模板参数说明 | config |  | 结构体模板参数，此参数可选配，AscendQuantConfig类型，具体定义如下。 struct AscendQuantConfig{ uint32_t calcCount = 0; uint32_t offsetCount = 0; uint32_t scaleCount = 0; uint32_t workLocalSize = 0; }; calcCount：实际计算数据元素个数。calcCount∈[0, srcTensor.GetSize()]，在调用带有scaleCount入参的接口时，calcCount若取非零值则必须是scaleCount的整数倍。offsetCount：实际量化参数元素个数。offsetCount∈[0, offsetTensor.GetSize()]，offsetCount与scaleCount的取值必须相等，要求是32的整数倍。若调用的接口不含offsetCount入参，取值为0即可。scaleCount：实际量化参数元素个数。scaleCount∈[0, scaleTensor.GetSize()]，要求是32的整数倍。若调用的接口不含scaleCount入参，取值为0即可。workLocalSize：临时缓存sharedTmpBuffer的大小，sharedTmpBuffer的大小/workLocalSize的获取方式请参考GetAscendQuantMaxMinTmpSize。该参数取值不能大于sharedTmpBuffer的大小。若调用的接口不含sharedTmpBuffer入参，取值为0即可。 当上述参数的取值满足如下任一种场景，将使能参数常量化，即编译过程中使用常量化的相关参数，从而减少Scalar计算。 若调用的接口不含scaleCount入参，calcCount和workLocalSize取值为非0时，使能参数常量化。若调用的接口带有scaleCount入参，scaleCount、calcCount和workLocalSize取值为非0时，使能参数常量化。 默认参数的配置示例如下。 constexpr AscendQuantConfig ASCEND_QUANT_DEFAULT_CFG = {0, 0, 0, 0}; |
+| dstTensor非固定数据类型的模板参数说明 | dstT |  | 目的操作数的数据类型。 Ascend 950PR/Ascend 950DT，支持的数据类型为：int8_t、fp8_e4m3fn_t、fp8_e5m2_t、hifloat8_t、fp4x2_e1m2_t、fp4x2_e2m1_t。注意，对于fp4x2_e1m2_t、fp4x2_e2m1_t数据类型，仅在PER__GROUP场景下支持。 |
+| dstTensor非固定数据类型的模板参数说明 | srcT |  | 源操作数的数据类型。 Ascend 950PR/Ascend 950DT，支持的数据类型为：half、bfloat16_t、float。 |
+| dstTensor非固定数据类型的模板参数说明 | isReuseSource |  | 是否允许修改源操作数。该参数预留，传入默认值false即可。 |
+| PER_TOKEN/PER__GROUP场景特有模板参数说明 | scaleT |  | 量化参数scale和offset的数据类型。 Ascend 950PR/Ascend 950DT，支持的数据类型为：half、bfloat16_t、float。 |
+| PER_TOKEN/PER__GROUP场景特有模板参数说明 | config |  | 量化接口配置参数，AscendQuantConfig类型，具体定义如下： struct AscendQuantConfig {  bool hasOffset;  int32_t kDim = 1;  RoundMode roundMode = RoundMode::CAST_RINT; } hasOffset：量化参数offset是否参与计算。True：表示offset参数参与计算。False：表示offset参数不参与计算。 kDim：group的计算方向，即k方向。仅在PER__GROUP场景有效，支持的取值如下：0：k轴是第0轴，即m方向为group的计算方向；1：k轴是第1轴，即n方向为group的计算方向。 roundMode：量化过程中，数据由高精度数据类型转换为低精度数据类型的舍入模式，支持的取值有：CAST_NONE、CAST_RINT、CAST_ROUND、CAST_FLOOR、CAST_CEIL、CAST_TRUNC、CAST_HYBRID，各个舍入模式的详细介绍请参考精度转换规则。不同数据类型的量化支持不同的舍入模式，当量化过程中使用了不支持的舍入模式时，将回退到默认的舍入模式；例如，bfloat16_t数据类型量化为hifloat8_t数据类型时，如果配置的roundMode为不支持的CAST_RINT，实际执行量化时将回退到默认的roundMode（CAST_ROUND）。不同数据类型支持的舍入模式请见表4 PER_TOKEN/PER__GROUP场景支持的数据类型组合。 |
+| PER_TOKEN/PER__GROUP场景特有模板参数说明 | policy |  | 量化策略配置参数，枚举类型，可取值如下： enum class AscendQuantPolicy : int32_t {  PER_TENSOR, // 预留参数，暂不支持  PER_CHANNEL, // 预留参数，暂不支持  PER_TOKEN, // 配置为PER_TOKEN场景  PER_GROUP, // 配置为PER__GROUP场景  PER_CHANNEL_PER_GROUP, // 预留参数，暂不支持  PER_TOKEN_PER_GROUP // 预留参数，暂不支持 } |
+| PER_TENSOR接口参数说明 | dstTensor | 输出 | 目的操作数。 类型为LocalTensor，支持的TPosition为VECIN/VECCALC/VECOUT。 |
+| PER_TENSOR接口参数说明 | srcTensor | 输入 | 源操作数。 类型为LocalTensor，支持的TPosition为VECIN/VECCALC/VECOUT。 |
+| PER_TENSOR接口参数说明 | sharedTmpBuffer | 输入 | 临时缓存。 类型为LocalTensor，支持的TPosition为VECIN/VECCALC/VECOUT。 临时空间大小BufferSize的获取方式请参考GetAscendQuantMaxMinTmpSize。 |
+| PER_TENSOR接口参数说明 | scale | 输入 | 量化参数。 类型为Scalar，支持的数据类型为float。 |
+| PER_TENSOR接口参数说明 | offset | 输入 | 量化参数。 类型为Scalar，支持的数据类型为float。 |
+| PER_TENSOR接口参数说明 | calCount | 输入 | 参与计算的元素个数。 |
+| PER_CHANNEL接口参数说明 | dstTensor | 输出 | 目的操作数。 类型为LocalTensor，支持的TPosition为VECIN/VECCALC/VECOUT。 |
+| PER_CHANNEL接口参数说明 | srcTensor | 输入 | 源操作数。 类型为LocalTensor，支持的TPosition为VECIN/VECCALC/VECOUT。 |
+| PER_CHANNEL接口参数说明 | sharedTmpBuffer | 输入 | 临时缓存。 类型为LocalTensor，支持的TPosition为VECIN/VECCALC/VECOUT。 临时空间大小BufferSize的获取方式请参考GetAscendQuantMaxMinTmpSize。 |
+| PER_CHANNEL接口参数说明 | scaleTensor | 输入 | 量化参数。 类型为LocalTensor，支持的TPosition为VECIN/VECCALC/VECOUT。 |
+| PER_CHANNEL接口参数说明 | offsetTensor | 输入 | 量化参数。 类型为LocalTensor，支持的TPosition为VECIN/VECCALC/VECOUT。 |
+| PER_CHANNEL接口参数说明 | scaleCount | 输入 | 实际量化参数元素个数，且scaleCount∈[0, min(scaleTensor.GetSize(),dstTensor.GetSize())]，要求是32的整数倍。 |
+| PER_CHANNEL接口参数说明 | offsetCount | 输入 | 实际量化参数元素个数，且offsetCount∈[0, min(offsetTensor.GetSize(),dstTensor.GetSize())]，并且和scaleCount必须相等，要求是32的整数倍。 |
+| PER_CHANNEL接口参数说明 | calCount | 输入 | 参与计算的元素个数。calCount必须是scaleCount的整数倍。 |
+| PER_TOKEN/PER_GROUP接口参数说明 | dstTensor | 输出 | 目的操作数。 类型为LocalTensor，支持的TPosition为VECIN/VECCALC/VECOUT。 |
+| PER_TOKEN/PER_GROUP接口参数说明 | srcTensor | 输入 | 源操作数。 类型为LocalTensor，支持的TPosition为VECIN/VECCALC/VECOUT。 |
+| PER_TOKEN/PER_GROUP接口参数说明 | sharedTmpBuffer | 输入 | 临时缓存。 类型为LocalTensor，支持的TPosition为VECIN/VECCALC/VECOUT。 临时空间大小BufferSize的获取方式请参考GetAscendQuantMaxMinTmpSize。 |
+| PER_TOKEN/PER_GROUP接口参数说明 | scaleTensor | 输入 | 量化参数scale。 类型为LocalTensor，支持的TPosition为VECIN/VECCALC/VECOUT。 |
+| PER_TOKEN/PER_GROUP接口参数说明 | offsetTensor/offset | 输入 | 量化参数offset。 offsetTensor：类型为LocalTensor，支持的TPosition为VECIN/VECCALC/VECOUT。 offset：类型为Scalar。 Ascend 950PR/Ascend 950DT，数据类型和scaleTensor保持一致。对于float4场景，offsetTensor/offset不生效。 |
+| PER_TOKEN/PER_GROUP接口参数说明 | para | 输入 | 量化接口的参数，AscendQuantParam类型，具体定义如下： struct AscendQuantParam {  uint32_t m;  uint32_t n;   uint32_t calCount;   uint32_t groupSize = 0; } m：m方向元素个数。n：n方向元素个数。n值对应的数据大小需满足32B对齐的要求，即shape最后一维为n的输入输出均需要满足该维度上32B对齐的要求。calCount:参与计算的元素个数。calCount必须是n的整数倍。groupSize：PER_GROUP场景有效，表示groupSize行/列数据共用一个scale/offset。groupSize的取值必须大于0且是32的整倍数。 |
+
+## 约束说明
+- 源操作数与目的操作数可以复用。
+- 操作数地址对齐要求请参见通用地址对齐约束。
+- 输入输出操作数参与计算的数据长度要求32B对齐。
+- 当Scale为float类型时，其取值范围仍为half类型的取值范围。
+- PER_TOKEN/PER_GROUP场景，连续计算方向（即n方向）的数据量要求32B对齐。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+// 输入shape为1024
+uint32_t dataSize = 1024; 
+// 输入类型为float/half, scale=2.0, offset=0.9，预留临时空间
+AscendC::AscendQuant<srcType>(dstLocal, srcLocal, 2.0f, 0.9f, dataSize);
+// 使用模板参数使能参数常量化的示例
+// static constexpr AscendC::AscendQuantConfig static_config = {1024, 0, 0, 0};
+// 使用AscendQuantConfig类型的参数static_config，传入模板参数将参数常量化
+// AscendC::AscendQuant<srcType, false, static_config>(dstLocal, srcLocal, 2.0f, 0.9f, dataSize);
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品; Kirin X90; Kirin 9030
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/AscendQuant.md` (sha256 73f2d0a89529152c). Header check at the same tag: 28 of 28 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

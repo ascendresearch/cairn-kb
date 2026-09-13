@@ -9,6 +9,8 @@ Matmul::GetSubBlockIdx()与基础API接口AscendC::GetSubBlockIdx().md)的区别
 __aicore__  inline uint8_t GetSubBlockIdx()
 ```
 
+Include: kernel_operator.h.
+
 ## 约束说明
 - 该接口仅支持在分离架构下使用，否则返回随机值。
 - 在分离架构中，AIV核的ID会在REGIST_MATMUL_OBJ()接口内部自动初始化和赋值。因此，需要在调用REGIST_MATMUL_OBJ()接口之后，再调用本接口，以获取正确的ID。

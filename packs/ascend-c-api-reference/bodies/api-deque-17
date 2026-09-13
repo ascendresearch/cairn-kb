@@ -13,6 +13,8 @@ template <typename T>
 __aicore__ inline void DeQue(LocalTensor<T>& tensor)
 ```
 
+Include: kernel_operator.h.
+
 - non-inplace接口：将入队的LocalTensor地址从队列中取出赋值给新创建的Tensor并返回
 - inplace接口：通过出参的方式返回，可以减少Tensor反复创建的开销。
 

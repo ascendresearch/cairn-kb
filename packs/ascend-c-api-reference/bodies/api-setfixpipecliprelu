@@ -9,6 +9,8 @@ ClipRelu计算公式为min(clipReluMaxVal，srcData)，clipReluMaxVal为通过�
 __aicore__ inline void SetFixPipeClipRelu(uint64_t config)
 ```
 
+Include: kernel_operator.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

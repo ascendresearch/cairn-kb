@@ -110,6 +110,8 @@ __simd_callee__ inline void asc_gather_datablock(vector_hifloat8_t& dst, __ubuf_
 __simd_callee__ inline void asc_gather_datablock(vector_int4x2_t& dst, __ubuf__ int4b_t* src, vector_uint32_t index)
 ```
 
+Declared in: c_api/reg_compute/reg_load.h.
+
 - 支持掩码控制，允许选择性收集数据
 - 无掩码控制，默认收集所有索引对应的数据块
 

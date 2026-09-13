@@ -13,6 +13,8 @@ __simd_callee__ inline vector_bool asc_get_mask_spr_b16()
 __simd_callee__ inline vector_bool asc_get_mask_spr_b32()
 ```
 
+Declared in: c_api/reg_compute/reg_load.h.
+
 ## 约束说明
 无
 

@@ -32,6 +32,8 @@ template <const DataCopyTrait& trait = DEFAULT_DATA_COPY_TRAIT, typename T, type
 __aicore__ inline void DataCopy(const T& dst, const U& src, const Coord& coord)
 ```
 
+Include: kernel_operator.h.
+
 - 不支持坐标偏移的接口
 - 支持坐标偏移的接口
 

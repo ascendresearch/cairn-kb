@@ -11,6 +11,8 @@ __simd_callee__ inline void asc_half2float(vector_float& dst, vector_half src, v
 __simd_callee__ inline void asc_half2float_v2(vector_float& dst, vector_half src, vector_bool mask)
 ```
 
+Declared in: c_api/reg_compute/reg_convert.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

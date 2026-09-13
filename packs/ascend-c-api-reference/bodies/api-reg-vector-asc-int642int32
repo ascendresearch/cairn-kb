@@ -21,6 +21,8 @@ __simd_callee__ inline void asc_int642int32_v2(vector_int32_t& dst, vector_int64
 __simd_callee__ inline void asc_int642int32_sat_v2(vector_int32_t& dst, vector_int64_t src, vector_bool mask)
 ```
 
+Declared in: c_api/reg_compute/reg_convert.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

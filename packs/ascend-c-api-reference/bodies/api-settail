@@ -8,6 +8,8 @@
 __aicore__ inline void SetTail(int tailM = -1, int tailN = -1, int tailK = -1)
 ```
 
+Declared in: adv_api/matmul/matmul.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

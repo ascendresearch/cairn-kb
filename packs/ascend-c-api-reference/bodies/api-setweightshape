@@ -8,6 +8,8 @@
 bool SetWeightShape(int64_t cout, int64_t cin, int64_t d, int64_t h, int64_t w)
 ```
 
+Declared in: adv_api/conv_backprop/conv3d_bp_filter_tiling_base.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

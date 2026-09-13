@@ -1,0 +1,51 @@
+# asc_get_reduce_max_cnt
+
+## 功能说明
+此接口用于获取执行asc_repeat_reduce_max操作后的最大值，以及第一个最大值时的索引。
+
+## 函数原型
+```
+__aicore__ inline void asc_get_reduce_max_cnt(half& val, uint32_t& index)
+```
+```
+__aicore__ inline void asc_get_reduce_max_cnt(float& val, uint32_t& index)
+```
+
+Declared in: c_api/vector_compute/vector_compute.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | val | 输出 | 最大值。 |
+|  | index | 输出 | 第一个最大值时的索引。 |
+
+## 约束说明
+- 需和asc_repeat_reduce_max操作配合使用。
+- 需通过同步操作确保asc_repeat_reduce_max执行完成后再调用本接口获取结果。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+// 示例计算256个half的最大值和索引，分2次迭代完成，计算结果为2组value_index
+constexpr uint32_t total_length = 256;
+__ubuf__ half src[total_length];
+constexpr uint32_t dst_length = 4;
+__ubuf__ half dst[dst_length];
+
+asc_repeat_reduce_max_value_index(dst, src, total_length);
+asc_sync();
+
+half maxValue;
+uint32_t maxIndex;
+asc_get_reduce_max_cnt(maxValue, maxIndex);
+```
+
+## 产品支持情况
+Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/c_api/vector_compute/asc_get_reduce_max_cnt.md` (sha256 10b50a6a3ef2d8db). Header check at the same tag: 2 of 2 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 9.0.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

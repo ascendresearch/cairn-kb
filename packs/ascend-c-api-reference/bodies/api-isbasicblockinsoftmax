@@ -11,6 +11,8 @@ bool IsBasicBlockInSoftMax(optiling::SoftMaxTiling& tiling, const uint32_t dataT
 bool IsBasicBlockInSoftMax(AscendC::tiling::SoftMaxTiling& tiling, const uint32_t dataTypeSize = 2)
 ```
 
+Declared in: adv_api/activation/softmax_tiling.h.
+
 - AscendC::optiling命名空间下的计算接口
 - AscendC命名空间下的计算接口
 

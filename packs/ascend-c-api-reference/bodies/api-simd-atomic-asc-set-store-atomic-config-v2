@@ -8,6 +8,8 @@
 __aicore__ inline void asc_set_store_atomic_config_v2(uint16_t type, uint16_t op)
 ```
 
+Declared in: c_api/atomic/atomic.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

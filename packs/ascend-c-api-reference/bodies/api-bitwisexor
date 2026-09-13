@@ -9,6 +9,8 @@ template <const BitwiseXorConfig& config = DEFAULT_BITWISE_XOR_CONFIG, typename 
 __aicore__ inline void BitwiseXor(const LocalTensor<T>& dst, const LocalTensor<T>& src0, const LocalTensor<T>& src1, const uint32_t count)
 ```
 
+Declared in: adv_api/math/bitwise_xor.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

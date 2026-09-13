@@ -9,6 +9,8 @@ EnableMultiCoreSplitK接口功能与该接口相同，建议使用EnableMultiCor
 void SetSplitK(bool flag)
 ```
 
+Declared in: adv_api/matmul/bmm_tiling.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

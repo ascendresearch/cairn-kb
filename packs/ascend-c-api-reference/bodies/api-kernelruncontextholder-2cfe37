@@ -28,6 +28,8 @@ struct KernelRunContextHolder {
         return reinterpret_cast<gert::ComputeNodeInfo *>(computeNodeExtendHolder.get());
 ```
 
+Declared in: utils/context/context_builder.h.
+
 ## 约束说明
 无
 

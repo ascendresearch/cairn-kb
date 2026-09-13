@@ -1,0 +1,43 @@
+# SetSparseIndex
+
+## 功能说明
+设置稀疏矩阵稠密化过程生成的索引矩阵。
+索引矩阵在稠密化中的作用请参考MmadWithSparse。
+
+## 函数原型
+```
+__aicore__ inline void SetSparseIndex(const GlobalTensor<uint8_t>& indexGlobal)
+```
+
+Declared in: adv_api/matmul/matmul.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | indexGlobal | 输入 | 索引矩阵在Global Memory上的首地址，类型为GlobalTensor。 索引矩阵的数据类型为int2，需要由用户拼成int8的数据类型，再传入本接口。索引矩阵的Format格式只支持NZ格式。 |
+
+## 约束说明
+- 索引矩阵的Format格式要求为NZ格式。
+- 本接口仅支持在纯Cube模式（只有矩阵计算）且MDL模板的场景使用。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+#define ASCENDC_CUBE_ONLY // 使能纯Cube模式(只有矩阵计算)
+REGIST_MATMUL_OBJ(&pipe, GetSysWorkSpacePtr(), mm, &tiling);
+mm.SetTensorA(gm_a);
+mm.SetTensorB(gm_b);
+mm.SetSparseIndex(gm_index); //设置索引矩阵
+mm.SetBias(gm_bias);  
+mm.IterateAll(gm_c);
+```
+
+## 产品支持情况
+Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/SetSparseIndex.md` (sha256 43cc8b955e46a867). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

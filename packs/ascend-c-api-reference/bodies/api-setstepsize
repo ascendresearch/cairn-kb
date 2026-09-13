@@ -8,6 +8,8 @@
 uint32_t SetStepSize(uint8_t stepSize)
 ```
 
+Declared in: adv_api/hccl/hccl_tiling.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

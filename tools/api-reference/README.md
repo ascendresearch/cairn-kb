@@ -7,8 +7,9 @@ regenerate it, run these from a working directory holding a clone of asc-devkit:
 python3 extract.py REPO v9.1.0-beta.1 records.jsonl        # pages to records, deterministic
 python3 headers.py REPO headers.json                         # declarations and header hashes, every tag
 python3 lineage.py headers.json records.jsonl v9.1.0-beta.1 lineage.json   # CANN windows, header check
+python3 umbrellas.py REPO v9.1.0-beta.1 umbrellas.json                    # which umbrella header reaches each declaring header
 python3 model_extract.py REPO v9.1.0-beta.1 records.jsonl model.jsonl --sample 30   # pages that do not clean
-python3 assemble_api_pack.py records.jsonl lineage.json model.jsonl LICENSE ../../packs/ascend-c-api-reference CAIRN_CLI
+python3 assemble_api_pack.py records.jsonl lineage.json umbrellas.json model.jsonl LICENSE ../../packs/ascend-c-api-reference CAIRN_CLI
 ```
 
 - **Pages.** One record per page under the tag's API documentation. Code fences are kept verbatim
@@ -21,6 +22,8 @@ python3 assemble_api_pack.py records.jsonl lineage.json model.jsonl LICENSE ../.
   the name the page's declarations define most often (`基础数据搬运` is DataCopy). A class page without a
   function prototype takes its template declaration. A page with a prototype section and no identifier is
   a `guide` and is skipped by name. Ids of Chinese-named pages lead with the API and end in the page hash.
+- **Headers.** Each statement says what to include: the umbrella (`kernel_operator.h`, `simt_api/asc_simt.h`) whose
+  own `#include` lines reach the declaring header at the tag, else the declaring header itself.
 - **Windows.** A name's CANN window is the run of versions, in version order and not tag date,
   whose `include/` or `impl/` declares it. `.pre` snapshot tags are not versions.
 - **The check.** Every declaration on a page is matched by name and parameter count against the

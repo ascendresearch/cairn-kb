@@ -8,6 +8,8 @@
 __aicore__ inline void InitSocState()
 ```
 
+Include: kernel_operator.h.
+
 ## 约束说明
 不调用该接口，在部分场景下可能导致计算结果出现精度错误或者卡死等问题。
 

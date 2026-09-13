@@ -62,6 +62,8 @@ __aicore__ inline void asc_sub_relu_sync(_ubuf__ half* dst, _ubuf__ float* src0,
 __aicore__ inline void asc_sub_relu_sync(_ubuf__ int8_t* dst, _ubuf__ int16_t* src0, _ubuf__ int16_t* src1, uint32_t count)
 ```
 
+Declared in: c_api/vector_compute/vector_compute.h.
+
 - 前n个数据计算
 - 高维切分计算
 - 同步计算

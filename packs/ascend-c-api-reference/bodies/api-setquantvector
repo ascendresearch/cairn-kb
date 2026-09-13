@@ -13,6 +13,8 @@ __aicore__ inline void SetQuantVector(const GlobalTensor<uint64_t>& quantTensor)
 __aicore__ inline void SetQuantVector(const LocalTensor<uint64_t>& quantTensor)
 ```
 
+Declared in: adv_api/matmul/matmul.h.
+
 - 量化参数的存储位置为GM
 - 量化参数的存储位置为L1 Buffer
  - Kirin X90暂不支持量化参数的存储位置为L1 Buffer。

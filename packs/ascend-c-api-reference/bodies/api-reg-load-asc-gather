@@ -92,6 +92,8 @@ __simd_callee__ inline void asc_gather(vector_fp8_e8m0_t& dst, vector_fp8_e8m0_t
 __simd_callee__ inline void asc_gather(vector_hifloat8_t& dst, vector_hifloat8_t src, vector_uint8_t index)
 ```
 
+Declared in: c_api/reg_compute/reg_load.h.
+
 - 收集UB中的元素
 - 收集矢量数据寄存器中的元素
 

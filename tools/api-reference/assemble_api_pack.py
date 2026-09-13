@@ -5,11 +5,11 @@ One entry per documented API page. Every value in an entry is read from the vend
 headers at the documented tag or derived by lineage; nothing is written by hand. An entry is a
 Platform-tier reference: derived from the toolchain by machine, regenerable, never edited.
 
-usage: assemble_api_pack.py RECORDS.jsonl LINEAGE.json MODEL.jsonl LICENSE_TEXT OUT_PACK_DIR CAIRN_CLI
+usage: assemble_api_pack.py RECORDS.jsonl LINEAGE.json UMBRELLAS.json MODEL.jsonl LICENSE_TEXT OUT_PACK_DIR CAIRN_CLI
 """
 import hashlib, json, os, re, shutil, subprocess, sys
 
-RECORDS, LINEAGE, MODEL, LICENSE, OUT, CLI = sys.argv[1:7]
+RECORDS, LINEAGE, UMBRELLAS, MODEL, LICENSE, OUT, CLI = sys.argv[1:8]
 PACK = 'ascend-c-api-reference'
 STATEMENT_BYTES = 1_900
 BOUNDARY_BYTES = 1_900
@@ -91,11 +91,13 @@ def merge_model(rec, model):
     return rec, filled or None
 
 
-def body(rec, window, check_line):
+def body(rec, window, check_line, where):
     lines = [f"# {rec['title']}", '']
     if rec['description']:
         lines += ['## 功能说明', rec['description'], '']
     lines += ['## 函数原型'] + [f"```\n{p}\n```" for p in rec['prototypes']] + ['']
+    if where:
+        lines += [where.strip(), '']
     if rec['prototype_notes']:
         lines += [rec['prototype_notes'], '']
     if rec['parameters']:
@@ -120,6 +122,7 @@ def body(rec, window, check_line):
 
 def main():
     lineage = json.load(open(LINEAGE))
+    reached = json.load(open(UMBRELLAS))['reached']
     pages = {p['page']: p for p in lineage['pages']}
     models = {}
     if os.path.exists(MODEL):
@@ -153,6 +156,8 @@ def main():
             print(f"counterpart left out, not both documented: {simt} / {vec}")
     simt_of = {vec: simt for simt, vec in pairs.items()}
     stats['cross_referenced'] = 0
+    stats['include_named'] = 0
+    stats['declared_in_named'] = 0
 
     def route_note(api):
         if api in pairs:
@@ -212,7 +217,16 @@ def main():
         # A page with more overloads than fit keeps whole prototypes and says how many more the
         # body lists, rather than being cut in the middle of a signature.
         declared = [' '.join(p.split()) for p in rec['prototypes']]
-        kept, room = [], STATEMENT_BYTES - len(f"{rec['api']}: Prototypes: ".encode()) - 120
+        # What to include comes before the prototypes: the first build of a SIMT kernel failed on an
+        # undeclared expf because its page named no header, and SIMT math is not reached through
+        # kernel_operator.h. The umbrella is the one whose own includes reach the declaring header.
+        declaring = checked['declaring_headers']
+        umbrella = next((reached[h] for h in declaring if h in reached), None)
+        where = (f"Include: {umbrella}. " if umbrella else
+                 f"Declared in: {declaring[0].removeprefix('include/')}. " if declaring else '')
+        stats['include_named'] += bool(umbrella)
+        stats['declared_in_named'] += bool(declaring and not umbrella)
+        kept, room = [], STATEMENT_BYTES - len(f"{rec['api']}: {where}Prototypes: ".encode()) - 120
         for proto in declared:
             if len(' || '.join(kept + [proto]).encode()) > room:
                 break
@@ -222,7 +236,7 @@ def main():
             if len(kept) < len(declared) else '')
         note = route_note(rec['api'])
         stats['cross_referenced'] += bool(note)
-        statement = clip(f"{rec['api']}: {note}Prototypes: {protos}"
+        statement = clip(f"{rec['api']}: {note}{where}Prototypes: {protos}"
                          + (f" Parameters: {params}" if params else '')
                          + f" Description: {' '.join(rec['description'].split())[:500]}", STATEMENT_BYTES)
         constraints = ' '.join(rec['constraints'].split())
@@ -249,7 +263,7 @@ def main():
             'topics': [family(header)],
         }
         json.dump(entry, open(f"{OUT}/entries/{eid}.json", 'w'), ensure_ascii=False, indent=1)
-        open(f"{OUT}/bodies/{eid}", 'w').write(body(rec, window, check_line))
+        open(f"{OUT}/bodies/{eid}", 'w').write(body(rec, window, check_line, where))
         stats['entries'] += 1
     pack = {
         'schema_version': 1,

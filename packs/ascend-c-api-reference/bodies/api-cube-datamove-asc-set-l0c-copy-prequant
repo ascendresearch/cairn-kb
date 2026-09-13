@@ -8,6 +8,8 @@
 __aicore__ inline void asc_set_l0c_copy_prequant(uint64_t config)
 ```
 
+Declared in: c_api/cube_datamove/cube_datamove.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

@@ -8,6 +8,8 @@
 __aicore__ inline void asc_set_gm2l1_pad(uint32_t pad_val)
 ```
 
+Declared in: c_api/cube_datamove/cube_datamove.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

@@ -1,0 +1,111 @@
+# Transpose
+
+## 功能说明
+用于实现16*16的二维矩阵数据块转置或者[N,C,H,W]与[N,H,W,C]数据格式互相转换。
+
+## 函数原型
+```
+template <typename T>
+__aicore__ inline void Transpose(const LocalTensor<T>& dst, const LocalTensor<T>& src)
+```
+```
+template <typename T>
+__aicore__ inline void Transpose(const LocalTensor<T>& dst, const LocalTensor<T> &src, const LocalTensor<uint8_t> &sharedTmpBuffer, const TransposeParamsExt &transposeParams)
+```
+
+Include: kernel_operator.h.
+
+- 普通转置，支持16*16的二维矩阵数据块进行转置
+- 增强转置，支持16*16的二维矩阵数据块转置，支持[N,C,H,W]与[N,H,W,C]互相转换
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | T |  | 操作数的数据类型。 普通转置:Ascend 950PR/Ascend 950DT，支持的数据类型为：uint16_t/int16_t/half Atlas A3 训练系列产品/Atlas A3 推理系列产品，支持的数据类型为：uint16_t/int16_t/half Atlas A2 训练系列产品/Atlas A2 推理系列产品，支持的数据类型为：uint16_t/int16_t/half Kirin X90，支持的数据类型为：uint16_t/int16_t/half Kirin 9030，支持的数据类型为：uint16_t/int16_t/half 增强转置:transposeType为TRANSPOSE_ND2ND_B16：Ascend 950PR/Ascend 950DT，支持的数据类型为：uint16_t/int16_t/half Atlas A3 训练系列产品/Atlas A3 推理系列产品，支持的数据类型为：uint16_t Atlas A2 训练系列产品/Atlas A2 推理系列产品，支持的数据类型为：uint16_t transposeType为TRANSPOSE_NCHW2NHWC或TRANSPOSE_NHWC2NCHW：Ascend 950PR/Ascend 950DT，支持的数据类型为：int8_t/uint8_t/fp4x2_e2m1_t/fp4x2_e1m2_t/hifloat8_t/fp8_e5m2_t/fp8_e4m3fn_t/fp8_e8m0_t//int4x2_t/int16_t/uint16_t/half/bfloat16_t/int32_t/uint32_t/float/complex32 Atlas A3 训练系列产品/Atlas A3 推理系列产品，支持的数据类型为：int8_t/uint8_t/int16_t/uint16_t/half/int32_t/uint32_t/float Atlas A2 训练系列产品/Atlas A2 推理系列产品，支持的数据类型为：int8_t/uint8_t/int16_t/uint16_t/half/int32_t/uint32_t/float Kirin X90，支持的数据类型为：int8_t/uint8_t/int16_t/uint16_t/half/int32_t/uint32_t/float Kirin 9030，支持的数据类型为：int8_t/uint8_t/int16_t/uint16_t/half/int32_t/uint32_t/float |
+| 接口参数说明 | dst | 输出 | 目的操作数。 类型为LocalTensor，支持的TPosition为VECIN/VECCALC/VECOUT。 LocalTensor的起始地址需要32字节对齐。 |
+| 接口参数说明 | src | 输入 | 源操作数。 类型为LocalTensor，支持的TPosition为VECIN/VECCALC/VECOUT。 LocalTensor的起始地址需要32字节对齐。 数据类型需要与dst保持一致。 |
+| 接口参数说明 | sharedTmpBuffer | 输入 | 共享的临时Buffer，sharedTmpBuffer的大小参考表4。 |
+| 接口参数说明 | transposeParams | 输入 | 控制Transpose的数据结构。结构体内包含：输入的shape信息和transposeType参数。该数据结构的定义请参考表3。 struct TransposeParamsExt {  __aicore__ TransposeParamsExt() {}  __aicore__ TransposeParamsExt(const uint16_t nSizeIn, const uint16_t cSizeIn, const uint16_t hSizeIn,  const uint16_t wSizeIn, const TransposeType transposeTypeIn)  : nSize(nSizeIn),  cSize(cSizeIn),  hSize(hSizeIn),  wSize(wSizeIn),  transposeType(transposeTypeIn)  {}  uint16_t nSize = 0;  uint16_t cSize = 0;  uint16_t hSize = 0;  uint16_t wSize = 0;  TransposeType transposeType = TransposeType::TRANSPOSE_ND2ND_B16; }; |
+| TransposeParamsExt结构体内参数说明 | nSize |  | n轴长度。默认值为0。 二维矩阵数据块转置，无需传入，传入数值无效。[N,C,H,W]与[N,H,W,C]数据格式互相转换，取值范围：nSize∈[0, 65535]。 |
+| TransposeParamsExt结构体内参数说明 | cSize |  | c轴长度。默认值为0。 二维矩阵数据块转置，无需传入，传入数值无效。 [N,C,H,W]与[N,H,W,C]数据格式互相转换，取值范围：cSize∈[0, 4095] |
+| TransposeParamsExt结构体内参数说明 | hSize |  | h轴长度。默认值为0。 二维矩阵数据块转置，固定传入16。 [N,C,H,W]与[N,H,W,C]数据格式互相转换，取值范围：hSize * wSize ∈[0, 4095]，hSize * wSize * sizeof(T)需要保证32B对齐。 |
+| TransposeParamsExt结构体内参数说明 | wSize |  | w轴长度。默认值为0。 二维矩阵数据块转置，固定传入16。 [N,C,H,W]与[N,H,W,C]数据格式互相转换，取值范围：hSize * wSize ∈[0, 4095]，hSize * wSize * sizeof(T)需要保证32B对齐。 |
+| TransposeParamsExt结构体内参数说明 | transposeType |  | 数据排布及reshape的类型，类型为TransposeType枚举类。默认值为TRANSPOSE_ND2ND_B16。 enum class TransposeType : uint8_t {  TRANSPOSE_TYPE_NONE, // API不做任何处理  TRANSPOSE_NZ2ND_0213, // 当前不支持  TRANSPOSE_NZ2NZ_0213, // 当前不支持  TRANSPOSE_NZ2NZ_012_WITH_N, // 当前不支持  TRANSPOSE_NZ2ND_012_WITH_N, // 当前不支持  TRANSPOSE_NZ2ND_012_WITHOUT_N, // 当前不支持  TRANSPOSE_NZ2NZ_012_WITHOUT_N, // 当前不支持  TRANSPOSE_ND2ND_ONLY, // 当前不支持  TRANSPOSE_ND_UB_GM, // 当前不支持  TRANSPOSE_GRAD_ND_UB_GM, // 当前不支持  TRANSPOSE_ND2ND_B16, // [16,16]二维矩阵转置  TRANSPOSE_NCHW2NHWC, // [N,C,H,W]->[N,H,W,C]，  TRANSPOSE_NHWC2NCHW // [N,H,W,C]->[N,C,H,W] }; |
+
+## 约束说明
+- 操作数地址对齐要求请参见通用地址对齐约束。
+- 普通转置接口支持src和dst复用。
+- 增强转置接口，transposeType为TRANSPOSE_ND2ND_B16时支持src和dst复用，transposeType为TRANSPOSE_NCHW2NHWC、TRANSPOSE_NHWC2NCHW时不支持src和dst复用。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+#include "kernel_operator.h"
+
+class KernelTranspose {
+public:
+    __aicore__ inline KernelTranspose() {}
+    __aicore__ inline void Init(__gm__ uint8_t* src, __gm__ uint8_t* dstGm)
+    {
+        srcGlobal.SetGlobalBuffer((__gm__ half*)src);
+        dstGlobal.SetGlobalBuffer((__gm__ half*)dstGm);
+
+        pipe.InitBuffer(inQueueSrc, 1, srcDataSize * sizeof(half));
+        pipe.InitBuffer(outQueueDst, 1, dstDataSize * sizeof(half));
+    }
+    __aicore__ inline void Process()
+    {
+        CopyIn();
+        Compute();
+        CopyOut();
+    }
+private:
+    __aicore__ inline void CopyIn()
+    {
+        AscendC::LocalTensor<half> srcLocal = inQueueSrc.AllocTensor<half>();
+        AscendC::DataCopy(srcLocal, srcGlobal, srcDataSize);
+        inQueueSrc.EnQue(srcLocal);
+    }
+    __aicore__ inline void Compute()
+    {
+        AscendC::LocalTensor<half> srcLocal = inQueueSrc.DeQue<half>();
+        AscendC::LocalTensor<half> dstLocal = outQueueDst.AllocTensor<half>();
+
+        AscendC::Transpose<half>(dstLocal, srcLocal);
+
+        outQueueDst.EnQue<half>(dstLocal);
+        inQueueSrc.FreeTensor(srcLocal);
+    }
+    __aicore__ inline void CopyOut()
+    {
+        AscendC::LocalTensor<half> dstLocal = outQueueDst.DeQue<half>();
+        AscendC::DataCopy(dstGlobal, dstLocal, dstDataSize);
+        outQueueDst.FreeTensor(dstLocal);
+    }
+private:
+    AscendC::TPipe pipe;
+    AscendC::TQue<AscendC::TPosition::VECIN, 1> inQueueSrc;
+    AscendC::TQue<AscendC::TPosition::VECOUT, 1> outQueueDst;
+
+    AscendC::GlobalTensor<half> srcGlobal, dstGlobal;
+    int srcDataSize = 256;
+    int dstDataSize = 256;
+};
+
+extern "C" __global__ __aicore__ void transpose_kernel(__gm__ uint8_t* src, __gm__ uint8_t* dstGm)
+{
+    KernelTranspose op;
+    op.Init(src, dstGm);
+    op.Process();
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品; Kirin X90; Kirin 9030
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/Transpose.md` (sha256 63ca15f3bc266397). Header check at the same tag: 2 of 2 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

@@ -8,6 +8,8 @@
 __aicore__ inline void asc_sync_data_barrier(mem_dsb_t arg)
 ```
 
+Declared in: c_api/sync/sync.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

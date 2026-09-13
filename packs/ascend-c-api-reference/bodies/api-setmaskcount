@@ -8,6 +8,8 @@
 __aicore__ inline void SetMaskCount()
 ```
 
+Include: kernel_operator.h.
+
 ## 约束说明
 设置为Counter模式的场景需要在矢量计算使用完之后调用SetMaskNorm将mask模式恢复为Normal模式。
 

@@ -1,0 +1,39 @@
+# GetCoreMemBw
+
+## 功能说明
+获取硬件平台存储空间的带宽大小。硬件存储空间类型定义如下：
+
+## 函数原型
+```
+void GetCoreMemBw(const CoreMemType &memType, uint64_t &bwSize) const
+```
+
+Declared in: utils/tiling/platform/platform_ascendc.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | memType | 输入 | 硬件存储空间类型。 |
+|  | bwSize | 输出 | 对应硬件的存储空间的带宽大小。单位是Byte/cycle，cycle代表时钟周期。 |
+
+## 约束说明
+无
+
+## 返回值说明
+无
+
+## 调用示例
+```
+ge::graphStatus TilingXXX(gert::TilingContext* context) {
+    auto ascendcPlatform = platform_ascendc::PlatformAscendC(context->GetPlatformInfo());
+    uint64_t l2_bw;
+    ascendcPlatform.GetCoreMemBw(platform_ascendc::CoreMemType::L2, l2_bw);
+    // ...
+    return ret;
+}
+```
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/GetCoreMemBw.md` (sha256 cda9193b5a2f6c31). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

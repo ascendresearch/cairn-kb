@@ -1,0 +1,35 @@
+# ClearBias
+
+## 功能说明
+DisableBias接口与该接口的功能相同，建议使用DisableBias。
+清除Bias标志位，表示Matmul计算时没有Bias参与。如果在调用Init时配置了TCubeTiling结构中的isBias参数来使能Bias，调用该接口后，会清除Bias标志位，不再使能Bias。
+
+## 函数原型
+```
+__aicore__ inline void ClearBias()
+```
+
+Declared in: adv_api/matmul/matmul.h.
+
+## 约束说明
+无
+
+## 返回值说明
+无
+
+## 调用示例
+```
+REGIST_MATMUL_OBJ(&pipe, GetSysWorkSpacePtr(), mm, &tiling);
+mm.SetTensorA(gm_a);
+mm.SetTensorB(gm_b);
+mm.ClearBias();    //清除tiling中的Bias标志位
+mm.IterateAll(gm_c);
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品; Kirin X90
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/ClearBias.md` (sha256 18665f5a39d6ce05). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

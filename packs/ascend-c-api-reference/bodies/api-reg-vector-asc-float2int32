@@ -48,6 +48,8 @@ __simd_callee__ inline void asc_float2int32_rz(vector_int32_t& dst, vector_float
 __simd_callee__ inline void asc_float2int32_rz_sat(vector_int32_t& dst, vector_float src, vector_bool mask)
 ```
 
+Declared in: c_api/reg_compute/reg_convert.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|

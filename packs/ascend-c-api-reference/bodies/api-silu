@@ -9,6 +9,8 @@ template <typename T, bool isReuseSource = false>
 __aicore__ inline void Silu(const LocalTensor<T>& dstLocal, const LocalTensor<T>& srcLocal, uint32_t dataSize)
 ```
 
+Declared in: adv_api/activation/silu.h.
+
 ## 参数说明
 | 表 | 参数 | 输入/输出 | 含义 |
 |---|---|---|---|
