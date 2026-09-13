@@ -1,0 +1,83 @@
+# Choosing the route of an Ascend C kernel on dav-3510
+
+Choose before writing, from the source you are migrating, not from whichever code shape is in front of you.
+
+## 1. Three questions about the source
+
+1. **Access.** Does each element's work read and write contiguous runs of global memory, a fixed stride, or
+   addresses computed from data (a gather, a scatter, an index table)?
+2. **Control flow.** Does the per-element path depend on the data: branches that split lanes, early exits,
+   loops whose length varies with element values?
+3. **Instructions.** Does it need an operation the vector instruction set lacks (integer division or modulo
+   is the vendor's example), or a long chain of compare and select?
+
+## 2. The route the answers point to
+
+| access | control flow | route | why |
+|---|---|---|---|
+| contiguous or strided | uniform, or a few selects | SIMD | copies move whole blocks between GM and UB and vector instructions process a tile per instruction: the route that reaches the memory bandwidth |
+| indexed | any | SIMT | per-thread addresses; the vector unit has no gather of arbitrary indices |
+| contiguous | heavily data-dependent, or missing instructions | hybrid | stage the contiguous data through UB with SIMD copies and run the per-element SIMT function over the UB tile |
+| any | any, while getting a first correct result | SIMT over GM | the simplest to write correctly; for contiguous data the slowest of the three |
+
+The vendor's guide states the rule: regular element-wise work gets its bandwidth and compute utilisation
+from SIMD; irregular or branching work suits SIMT; one operator may use both. The vendor's own measured case
+is `apitpl-arch35-hybrid-simd-simt-route-choice`: SIMT reading GM directly was its slowest variant, and SIMT
+over MTE-staged UB tiles its fastest for branchy integer logic.
+
+Whatever the route, the block count is how many cores run the kernel: a vector-only kernel runs one block per
+vector core at a time (the run cards in your environment state how many the card has), and a launch of one
+block leaves the rest idle.
+
+## 3. The three shapes
+
+SIMD, one tile at a time through queues (double-buffer by giving each queue two buffers):
+
+```cpp
+for (uint32_t off = start; off < end; off += TILE) {
+    uint32_t n = end - off < TILE ? end - off : TILE;
+    LocalTensor<float> x = inQ.AllocTensor<float>();
+    DataCopyPad(x, xGm[off], {1, n * sizeof(float), 0, 0, 0}, {false, 0, 0, 0});
+    inQ.EnQue(x);
+    LocalTensor<float> xin = inQ.DeQue<float>();
+    LocalTensor<float> y = outQ.AllocTensor<float>();
+    // vector instructions over n elements: y = f(xin)
+    outQ.EnQue(y);
+    inQ.FreeTensor(xin);
+    LocalTensor<float> yout = outQ.DeQue<float>();
+    DataCopyPad(yGm[off], yout, {1, n * sizeof(float), 0, 0, 0});
+    outQ.FreeTensor(yout);
+}
+```
+
+SIMT, a function started from the kernel, each thread striding over the elements:
+
+```cpp
+#include "simt_api/asc_simt.h"
+__simt_vf__ __launch_bounds__(1024) inline void per_element(__gm__ float *y, __gm__ float *x, uint32_t count)
+{
+    for (uint32_t i = threadIdx.x + blockIdx.x * blockDim.x; i < count; i += gridDim.x * blockDim.x) {
+        // y[i] = f(x[i])
+    }
+}
+extern "C" __global__ __aicore__ void kernel(GM_ADDR y, GM_ADDR x, uint32_t count)
+{
+    KERNEL_TASK_TYPE_DEFAULT(KERNEL_TYPE_AIV_ONLY);
+    asc_vf_call<per_element>(dim3{1024, 1, 1}, (__gm__ float *)y, (__gm__ float *)x, count);
+}
+```
+
+Hybrid: the SIMD loop above copies each tile into UB, and instead of vector instructions the kernel starts
+the SIMT function over the tile's UB addresses (`(__ubuf__ float *)tile.GetPhyAddr()`). The vendor's
+`simt_gather_and_simd_adds` and `simt_gather_with_ub` examples at v9.1.0-beta.1 show it whole.
+
+## 4. Say what you chose
+
+The submission asks for the answers to the three questions and the route. Choosing SIMT over GM to get a first
+correct result is a legitimate answer; say so, and say what the source's access pattern would gain from SIMD.
+
+Evidence:
+- gitcode.com/cann/asc-devkit docs/zh/api/SIMT-API/SIMD_SIMT_hybrid_programming_intro/programming_model.md, 适用场景 (规则的逐元素 elementwise 操作通过 SIMD 获得高带宽和高算力利用率，不规则或包含分支的计算通过 SIMT 来缓解发散和控制复杂度)
+- gitcode.com/cann/asc-devkit docs/zh/asc_how_to_choose_api.md, 如何快速选择对应层级API (离散/不规则矢量计算场景推荐 SIMT API；规整向量化计算与极致性能调优推荐 SIMD)
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1 docs/api/context/asc_vf_call.md (asc_vf_call<fn>(dim3{x, y, z}, args...) starts a __simt_vf__ function from an AI Core kernel; at most 2048 threads per block; arguments are raw pointers and basic types)
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1 examples/01_simd_cpp_api/00_introduction/03_fusion_operation/simt_gather_and_simd_adds and 04_best_practices/03_fusion_compute_practices/simt_gather_with_ub (vendor kernels that move contiguous data with SIMD copies and run the per-element SIMT function over the UB tile)

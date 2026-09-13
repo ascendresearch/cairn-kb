@@ -2682,6 +2682,35 @@
    "must_not_surface": [
     "api-countleadingzero"
    ]
+  },
+  {
+   "name": "an explorer about to write a kernel on dav-3510 is shown how to choose its route from the source",
+   "request": {
+    "kind": "stage",
+    "stages": [
+     "authoring"
+    ]
+   },
+   "must_surface": [
+    "skill-arch35-kernel-route-choice"
+   ]
+  },
+  {
+   "name": "and an explorer on dav-2201, which has no SIMT route, is not",
+   "target": {
+    "architecture": "dav-2201",
+    "cann": "9.1.0-beta.1",
+    "soc": "ascend-910b"
+   },
+   "request": {
+    "kind": "stage",
+    "stages": [
+     "authoring"
+    ]
+   },
+   "must_not_surface": [
+    "skill-arch35-kernel-route-choice"
+   ]
   }
  ]
 }
