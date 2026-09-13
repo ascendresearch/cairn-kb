@@ -1,0 +1,34 @@
+# Cast（float转bfloat16_t）
+
+## 功能说明
+float类型标量数据转换成bfloat16_t类型标量数据。
+
+## 函数原型
+```
+__aicore__ inline bfloat16_t Cast(const float& fVal)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 接口参数说明 | fVal | 输入 | float类型标量数据。 |
+
+## 约束说明
+无
+
+## 返回值说明
+转换后的bfloat16_t类型标量数据。
+
+## 调用示例
+```
+float m = 3.0f;
+bfloat16_t n = AscendC::Cast(m);  // n = 3.0  bfloat16_t和 float指数和尾数表达不同，可以通过截断进行转换
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/Cast（float转bfloat16_t）.md` (sha256 4367fdbb223ae072). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

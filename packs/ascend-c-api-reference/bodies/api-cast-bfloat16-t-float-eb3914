@@ -1,0 +1,60 @@
+# Cast（bfloat16_t转float）
+
+## 功能说明
+将输入数据转换为float类型。
+
+## 函数原型
+```
+__aicore__ inline float Cast(const bfloat16_t& bVal)
+```
+```
+template <typename T>
+__aicore__ constexpr inline float Cast(const T& bVal)
+```
+
+- bfloat16_t类型转换为float类型
+- 支持多种数据类型转换为float类型
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | T |  | 操作数数据类型。 Ascend 950PR/Ascend 950DT，支持的数据类型为：fp4x2_e2m1_t、fp4x2_e1m2_t、hifloat8_t、fp8_e5m2_t、fp8_e4m3fn_t、bfloat16_t。 fp4x2_e1m2_t和fp4x2_e2m1_t类型为了满足1byte数据大小，构造时由两个四位标量数据拼接生成。转换时，被转换的是fp4x2_e1m2_t和fp4x2_e2m1_t标量数据中低位4bit的值，即[0:3]位。 |
+| 接口参数说明 | bVal | 输入 | 待转换的标量数据。 |
+
+## 约束说明
+无
+
+## 返回值说明
+转换后的float类型标量数据。
+
+## 调用示例
+```
+void CalcFunc(bfloat16_t n)
+{
+	int dataLen = 32;
+	AscendC::TPipe pipe;
+	AscendC::TQue<AscendC::TPosition::VECIN, 1> inQueueSrcVecIn;
+	AscendC::TQue<AscendC::TPosition::VECOUT, 1> inQueueDstVecIn;
+	pipe.InitBuffer(inQueueDstVecIn, 1, dataLen * sizeof(bfloat16_t));
+	pipe.InitBuffer(inQueueSrcVecIn, 1, dataLen * sizeof(float));
+	AscendC::LocalTensor<bfloat16_t> dstLocal = inQueueDstVecIn.AllocTensor<bfloat16_t>();
+	AscendC::LocalTensor<float> srcLocal = inQueueSrcVecIn.AllocTensor<float>();
+	float t = AscendC::Cast(n);// 对标量进行加法，不支持bfloat16_t，需要先转换成float
+	PipeBarrier<PIPE_ALL>();
+	AscendC::Duplicate(srcLocal, float(4.0f), dataLen);
+	PipeBarrier<PIPE_ALL>();
+	Adds(srcLocal, srcLocal, t, dataLen);
+	PipeBarrier<PIPE_ALL>();
+	// 做加法运算后，输出bfloat16_t类型tensor
+	Cast(dstLocal, srcLocal, AscendC::RoundMode::CAST_ROUND, dataLen);
+	// ……
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/Cast（bfloat16_t转float）.md` (sha256 930c10ff112dee86). Header check at the same tag: 2 of 2 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

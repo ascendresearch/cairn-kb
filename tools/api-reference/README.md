@@ -13,6 +13,14 @@ python3 assemble_api_pack.py records.jsonl lineage.json model.jsonl LICENSE ../.
 
 - **Pages.** One record per page under the tag's API documentation. Code fences are kept verbatim
   (entities unescaped) and split into individual declarations; tables are read whether HTML or pipe.
+- **Listing.** Pages are listed NUL-separated: git quotes a path holding non-ASCII bytes, and a quoted
+  path no longer ends in `.md`, which once dropped 304 of 2,181 pages (DataCopy, TQue and TPipe among them).
+- **Subjects.** The subject is the identifier a lookup is asked for, never a Chinese title. An ASCII title
+  keeps its name less an ASCII qualifier such as `(ISASI)`; a Chinese title yields its leading identifier
+  when the page declares it or the rest is 简介, 接口 or 构造函数 (`TQue简介`, `Adds（灵活标量位置）`), else
+  the name the page's declarations define most often (`基础数据搬运` is DataCopy). A class page without a
+  function prototype takes its template declaration. A page with a prototype section and no identifier is
+  a `guide` and is skipped by name. Ids of Chinese-named pages lead with the API and end in the page hash.
 - **Windows.** A name's CANN window is the run of versions, in version order and not tag date,
   whose `include/` or `impl/` declares it. `.pre` snapshot tags are not versions.
 - **The check.** Every declaration on a page is matched by name and parameter count against the

@@ -1,0 +1,43 @@
+# SetReduceDataTypeAbility（废弃）
+
+## 功能说明
+设置Reduce操作类型、目的数据类型和源数据类型，仅对有归约操作的通信任务生效。
+
+## 函数原型
+```
+__aicore__ inline bool SetReduceDataTypeAbility(HcclReduceOp op, HcclDataType dstDataType, HcclDataType srcDataType)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 接口参数说明 | op | 输入 | 归约操作类型，仅对有归约操作的通信任务生效。uint32_t类型，取值详见表2参数说明。 |
+| 接口参数说明 | dstDataType | 输入 | 通信任务中输出数据的数据类型。uint8_t类型，该参数的取值范围请参考表1。 不同通信任务支持的输出数据类型不同，具体为： 对于AllReduce、AllGather、AlltoAllV、AlltoAllvWrite通信任务：输出的数据类型必须与输入的数据类型一致。各通信任务支持的输入数据类型请参考srcDataType。对于ReduceScatter通信任务，当输入的数据类型为int16_t、int32_t、half、float、bfloat16_t时，输出的数据类型必须与其一致；当输入的数据类型为int8_t、hifloat8_t、fp8_e5m2_t、fp8_e4m3fn_t时，输出的数据类型必须为half、bfloat16_t、float三者之一。 |
+| 接口参数说明 | srcDataType | 输入 | 通信任务中输入数据的数据类型。uint8_t类型，该参数的取值范围请参考表1。 不同通信任务支持的输入数据类型如下： AllReduce通信任务：支持的输入类型为int16_t、half、bfloat16_t、int32_t、float。AllGather、AlltoAllV通信任务：支持的输入类型为int8_t、uint8_t、hifloat8_t、fp8_e5m2_t、fp8_e4m3fn_t、int16_t、uint16_t、half、bfloat16_t、int32_t、uint32_t、float、int64_t、double。ReduceScatter通信任务：支持的输入类型为int8_t、hifloat8_t、fp8_e5m2_t、fp8_e4m3fn_t、int16_t、half、bfloat16_t、int32_t、float。AlltoAllvWrite通信任务：支持的输入类型为int8_t、uint8_t、hifloat8_t、fp8_e5m2_t、fp8_e4m3fn_t、int16_t、uint16_t、half、bfloat16_t、int32_t、uint32_t、float、int64_t、double。 |
+
+## 约束说明
+无
+
+## 返回值说明
+返回是否设置成功。
+
+## 调用示例
+```
+Hccl<HcclServerType::HCCL_SERVER_TYPE_CCU> hccl;
+GM_ADDR contextGM = GetHcclContext<HCCL_GROUP_ID_0>();
+hccl.InitV2(contextGM, &tilingData);
+auto ret = hccl.SetCcTilingV2(offsetof(AllReduceCustomTilingData, mc2CcTiling));
+if (ret) {
+    return;
+}
+
+hccl.SetReduceDataTypeAbility(HcclReduceOp::HCCL_REDUCE_RESERVED, AscendC::HcclDataType::HCCL_DATA_TYPE_BFP16, AscendC::HcclDataType::HCCL_DATA_TYPE_BFP16);
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/SetReduceDataTypeAbility（废弃）.md` (sha256 ab250e649aa5bb90). Header check at the same tag: 0 of 1 prototypes match a declaration by name and parameter count; not declared in the tag's sources: SetReduceDataTypeAbility
+CANN window from the headers: since 8.5.0-beta.1, before 9.1.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

@@ -34,10 +34,17 @@ def slug(text):
     return re.sub(r'-+', '-', text).strip('-')
 
 
-def entry_id(page):
+def entry_id(page, api):
     name = page.rsplit('/', 1)[1][:-3]
     sub = page.split('/')[-2]
     prefix = 'api-' + (slug(sub) + '-' if sub not in ('context', 'api') else '')
+    if not name.isascii():
+        # A Chinese file name keeps only its ASCII in a slug (基础数据搬运 keeps nothing), so the id
+        # leads with the API the page is the reference for, and the page's hash keeps apart the
+        # pages of one API; the ids of the ASCII-named pages do not move.
+        named, api_slug = slug(name), slug(api)
+        stem = named if named.startswith(api_slug) else '-'.join(x for x in (api_slug, named) if x)
+        return (prefix + stem)[:110].strip('-') + '-' + hashlib.sha256(page.encode()).hexdigest()[:6]
     return (prefix + slug(name))[:120].strip('-')
 
 
@@ -126,7 +133,7 @@ def main():
     os.makedirs(f'{OUT}/bodies')
     shutil.copy(LICENSE, f'{OUT}/LICENSE')
     records = [json.loads(line) for line in open(RECORDS)]
-    ids, stats = set(), {'entries': 0, 'model_filled': 0, 'skipped_overview': 0, 'no_window': 0}
+    ids, stats = set(), {'entries': 0, 'model_filled': 0, 'skipped_overview': 0, 'skipped_guide': 0, 'no_window': 0}
     # Counterparts across routes, noted on both pages so a lookup of either names the other and
     # neither route is favoured. Only functions whose vector instruction computes the same function;
     # the rounding functions are left out because their rounding rules may differ between the two.
@@ -139,7 +146,7 @@ def main():
         'fmaf': 'Fma',
     }
     SCALAR_ACCESS = {'GetValue', 'SetValue'}
-    documented = {r['api'] for r in records if r['status'] != 'overview'}
+    documented = {r['api'] for r in records if r['status'] not in ('overview', 'guide')}
     pairs = {simt: vec for simt, vec in VECTOR_COUNTERPARTS.items() if simt in documented and vec in documented}
     for simt, vec in sorted(VECTOR_COUNTERPARTS.items()):
         if (simt, vec) not in pairs.items():
@@ -162,6 +169,10 @@ def main():
     for rec in records:
         if rec['status'] == 'overview':
             stats['skipped_overview'] += 1
+            continue
+        if rec['status'] == 'guide':
+            stats['skipped_guide'] += 1
+            print(f"guide page, not one API's reference: {rec['page']} ({rec['title']})")
             continue
         rec, filled = merge_model(rec, models.get(rec['page']))
         stats['model_filled'] += bool(filled)
@@ -188,7 +199,7 @@ def main():
         supported = socs(rec['products'])
         if supported:
             applies.append({'dimension': 'soc', 'comparator': {'kind': 'one-of', 'values': supported} if len(supported) > 1 else {'kind': 'is', 'value': supported[0]}})
-        eid = entry_id(rec['page'])
+        eid = entry_id(rec['page'], rec['api'])
         while eid in ids:
             eid = (eid[:110] + '-' + hashlib.sha256(rec['page'].encode()).hexdigest()[:6])
         ids.add(eid)

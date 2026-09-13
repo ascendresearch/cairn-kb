@@ -1,0 +1,122 @@
+# 多维数据搬运（ISASI）
+
+## 功能说明
+多维数据搬运接口，相比于基础数据搬运接口，可更加自由配置搬入的维度信息以及对应的Stride。
+
+## 函数原型
+```
+template <typename T, uint8_t dim, const NdDmaConfig& config = kDefaultNdDmaConfig>
+__aicore__ inline void DataCopy(const LocalTensor<T>& dst, const GlobalTensor<T>& src, const NdDmaParams<T, dim>& params)
+```
+```
+__aicore__ inline void NdDmaDci()
+```
+
+- Global Memory-> Local Memory ，支持多维度搬运
+- NdDma DataCache刷新，在使用DataCopy接口进行数据搬运前，需要使用NdDmaDci接口刷新缓存保证DataCache为最新状态。
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | T |  | 源操作数或者目的操作数的数据类型。 |
+| 模板参数说明 | dim |  | 搬运的数据维度, 数据类型为uint8_t，支持的维度为[1, 5]。 |
+| 模板参数说明 | config |  | 搬运配置选项，NdDmaConfig类型，定义如下，具体参数说明请参考表 NdDmaConfig结构体参数定义。 struct NdDmaConfig {  static constexpr uint16_t unsetPad = 0xffff;  bool isNearestValueMode = false;  uint16_t loopLpSize = unsetPad; // Left padding size of all dimensions, must be less than 256.  uint16_t loopRpSize = unsetPad; // Right padding size of all dimensions, must be less than 256.  bool ascOptimize = false; // used for Ascend C optimization on special senario. }; |
+| 参数说明 | dst | 输出 | 目的操作数，类型为LocalTensor。 |
+| 参数说明 | src | 输入 | 源操作数，类型为GlobalTensor。 |
+| 参数说明 | params | 输入 | 搬运参数 NdDmaParams类型，定义如下，具体参数说明请参考表 NdDmaParams结构体参数定义。 template <typename T, uint8_t dim> struct NdDmaParams {  NdDmaLoopInfo<dim> loopInfo;  T constantValue; // 若有左右Padding，且不使能NearestValueMode时，该值将作为Padding值填充。 }; NdDmaLoopInfo类型，定义如下，具体参数说明请参考表 NdDmaLoopInfo结构体参数定义。 template <uint8_t dim> struct NdDmaLoopInfo {  uint64_t loopSrcStride[dim] = {0}; // src stride info per loop.  uint32_t loopDstStride[dim] = {0}; // dst stride info per loop.  uint32_t loopSize[dim] = {0}; // Loop size per loop.  uint8_t loopLpSize[dim] = {0}; // Left padding size per loop.  uint8_t loopRpSize[dim] = {0}; // Right padding size per loop. }; // 注意: dim的有效范围为[1,5] |
+| NdDmaConfig结构体参数定义 | unsetPad |  | 表示不设置PaddingSize，固定为0xFFFF。 |
+| NdDmaConfig结构体参数定义 | isNearestValueMode |  | 表示Padding值填取方式，类型为bool。 True：使能最近值填充方式，即左右Padding值会选取当前维度最左或最右的值进行填充，可参考图1。 False：使能常数填充方式，即所有Padding值填充为固定值NdDmaParams::constantValue。 当数据类型为b64时，参数isNearestValueMode的值应为False。 |
+| NdDmaConfig结构体参数定义 | loopLpSize |  | 表示每个维度内的PaddingSize，当该值不为unsetPad时，则表示所有循环里的左PaddingSize为该值，且会使NdDmaLoopInfo::loopLpSize不生效。默认值为unsetPad，开发者可填的范围为默认值或[0,255]。 |
+| NdDmaConfig结构体参数定义 | loopRpSize |  | 表示每个维度内的PaddingSize，当该值不为unsetPad时，则表示所有循环里的右PaddingSize为该值，且会使NdDmaLoopInfo::loopRpSize不生效。默认值为unsetPad，开发者可填的范围为默认值或[0,255]。 |
+| NdDmaConfig结构体参数定义 | ascOptimize |  | 预留参数，暂不支持。 |
+| NdDmaParams结构体参数定义 | loopInfo |  | 每维进行搬运的信息，类型为NdDmaLoopInfo<dim>。 NdDmaLoopInfo结构中数组类型的参数，其数组索引值对应实际维度信息，索引0 - 4对应1 - 5维。具体参数介绍可参考表 NdDmaLoopInfo结构体参数定义。 |
+| NdDmaParams结构体参数定义 | constantValue |  | 数据类型为T的数值，当存在维度左右Padding，且不使能NearestValueMode时，该值将作为Padding值填充。 当数据类型为b64时，参数constantValue的值应为0。 |
+| NdDmaLoopInfo结构体参数定义 | loopSrcStride |  | 表示每个维度内，该源操作数元素与下一个元素间的间隔。 单位为元素个数。数据类型为uint64_t，srcStride需在[0, 240)。 |
+| NdDmaLoopInfo结构体参数定义 | loopDstStride |  | 表示每个维度内，该目的操作数元素与下一个元素间的间隔。 单位为元素个数。数据类型为uint32_t，dstStride需在[0, 220)。 |
+| NdDmaLoopInfo结构体参数定义 | loopSize |  | 表示每个维度内，处理的元素个数（不包含Padding元素）。 单位为元素个数。数据类型为uint32_t，dstStride需在[0, 220)。 |
+| NdDmaLoopInfo结构体参数定义 | loopLpSize |  | 表示每个维度内，左侧需要补齐的元素个数。 单位为元素个数。数据类型为uint8_t，srcStride不要超出该数据类型的取值范围。 |
+| NdDmaLoopInfo结构体参数定义 | loopRpSize |  | 表示每个维度内，右侧需要补齐的元素个数。 单位为元素个数。数据类型为uint8_t，srcStride不要超出该数据类型的取值范围。 |
+
+## 约束说明
+- 一条指令所能获取的所有数据的地址范围宽度不能超过40位（1TB），即：
+ 源操作数的每一次循环的大小为：(loopLpSize + loopSize + loopRpSize -1 ) * loopSrcSize，目的操作数的每一次循环的大小为：(loopLpSize + loopSize + loopRpSize -1 ) * loopDstSize，所有的循环的大小加起来不超过2的40次方位。
+- 当每层循环的dstStride为升序序列，则不同循环间的地址空间不能交织或者重叠。以一个2D Padding场景为例，loopSrcStride、loopDstStride第二个维度的stride值最小是3，数据3不能落在维度1的循环中。
+- 该接口通过NDDMA进行数据搬运，对应的NDDMA Cache大小为32KB，在使用DataCopy接口进行数据搬运前，需要使用NdDmaDci接口刷新缓存，否则多核场景下读写同一块GM地址可能会导致部分核读取数据错误。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+
+#include "kernel_operator.h"
+template <typename T>
+class Kernel {
+public:
+    __aicore__ inline Kernel() = default;
+    __aicore__ inline void Init(GM_ADDR x, GM_ADDR y, uint32_t count, AscendC::TPipe* pipeIn)
+    {
+        this->pipe = pipeIn;
+        this->count = count;
+        this->xGm.SetGlobalBuffer(reinterpret_cast<__gm__ T*>(x));
+        this->yGm.SetGlobalBuffer(reinterpret_cast<__gm__ T*>(y));
+        this->pipe->InitBuffer(inQueueX, 1, sizeof(T) * count);
+        this->pipe->InitBuffer(outQueueY, 1, sizeof(T) * count);
+    }
+    // 使用nddma搬运二维数据
+    __aicore__ inline void CopyIn()
+    {
+        AscendC::LocalTensor<T> xLocal = inQueueX.AllocTensor<T>();
+        AscendC::Duplicate<T>(xLocal, 0, count);
+        AscendC::NdDmaLoopInfo<2> loopInfo{{1, 8}, {1, 16}, {8, 2}, {3, 1}, {5, 1}};
+        AscendC::NdDmaParams<T, 2> params = {loopInfo, 0};
+        // 刷新cache
+        AscendC::NdDmaDci();
+        // 使用默认参数即可
+        static constexpr AscendC::NdDmaConfig config;
+        AscendC::DataCopy<T, 2, config>(xLocal, xGm, params);
+        inQueueX.EnQue<T>(xLocal);
+    }
+    __aicore__ inline void Compute()
+    {
+        AscendC::LocalTensor<T> xLocal = inQueueX.DeQue<T>();
+        AscendC::LocalTensor<T> yLocal = outQueueY.AllocTensor<T>();
+        AscendC::DataCopy(yLocal, xLocal, count);
+        outQueueY.EnQue<T>(yLocal);
+    }
+    __aicore__ inline void CopyOut()
+    {
+        AscendC::LocalTensor<T> yLocal = outQueueY.DeQue<T>();
+        AscendC::DataCopy(yGm, yLocal, count);
+    }
+    __aicore__ inline void Process()
+    {
+        CopyIn();
+        Compute();
+        CopyOut();
+    }
+private:
+    AscendC::TPipe* pipe = nullptr;
+    uint32_t count;
+    AscendC::GlobalTensor<T> xGm;
+    AscendC::GlobalTensor<T> yGm;
+    AscendC::TQue<AscendC::TPosition::VECIN, 1> inQueueX;
+    AscendC::TQue<AscendC::TPosition::VECOUT, 1> outQueueY;
+};
+extern "C" __global__ __aicore__ void kernel_nddma(GM_ADDR x, GM_ADDR y)
+{
+    KERNEL_TASK_TYPE_DEFAULT(KERNEL_TYPE_AIV_ONLY);
+    AscendC::TPipe pipe;
+    Kernel<float> kernel;
+    kernel.Init(x, y, 1024, &pipe);
+    kernel.Process();
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/多维数据搬运（ISASI）.md` (sha256 5ec49bc94fe2e53f). Header check at the same tag: 2 of 2 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

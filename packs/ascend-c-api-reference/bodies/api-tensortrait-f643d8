@@ -1,0 +1,75 @@
+# TensorTrait构造函数
+
+## 功能说明
+根据输入的Layout对象，实例化TensorTrait对象。
+
+## 函数原型
+```
+__aicore__ inline TensorTrait(const LayoutType& t = {})
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | t | 输入 | 输入的Layout对象。输入的数据类型LayoutType，需满足约束说明。 |
+
+## 约束说明
+无
+
+## 返回值说明
+无
+
+## 调用示例
+```
+// TensorTrait使用示例为基于googletest的UT示例
+
+// MakeTensorTrait方法创建TensorTrait
+AscendC::Shape<int,int,int> shape = AscendC::MakeShape(10, 20, 30);
+AscendC::Stride<int,int,int> stride = AscendC::MakeStride(1, 100, 200);
+auto layoutMake = AscendC::MakeLayout(shape, stride);    
+auto tensorTraitMake = AscendC::MakeTensorTrait<float, AscendC::TPosition::VECIN>(layoutMake);
+
+EXPECT_EQ(AscendC::Std::get<0>(tensorTraitMake.GetLayout().GetShape()), 10);
+EXPECT_EQ(AscendC::Std::get<1>(tensorTraitMake.GetLayout().GetShape()), 20);
+EXPECT_EQ(AscendC::Std::get<2>(tensorTraitMake.GetLayout().GetShape()), 30);
+EXPECT_EQ(AscendC::Std::get<0>(tensorTraitMake.GetLayout().GetStride()), 1);
+EXPECT_EQ(AscendC::Std::get<1>(tensorTraitMake.GetLayout().GetStride()), 100);
+EXPECT_EQ(AscendC::Std::get<2>(tensorTraitMake.GetLayout().GetStride()), 200);
+
+// 构造函数方法创建TensorTrait
+using TensorTraitType = AscendC::TensorTrait<half, AscendC::TPosition::VECCALC, AscendC::Layout<AscendC::Shape<int, int, int>, AscendC::Stride<int, int, int>>>;
+TensorTraitType tensorTraitInit(layoutMake);
+
+EXPECT_EQ(AscendC::Std::get<0>(tensorTraitInit.GetLayout().GetShape()), 10);
+EXPECT_EQ(AscendC::Std::get<1>(tensorTraitInit.GetLayout().GetShape()), 20);
+EXPECT_EQ(AscendC::Std::get<2>(tensorTraitInit.GetLayout().GetShape()), 30);
+EXPECT_EQ(AscendC::Std::get<0>(tensorTraitInit.GetLayout().GetStride()), 1);
+EXPECT_EQ(AscendC::Std::get<1>(tensorTraitInit.GetLayout().GetStride()), 100);
+EXPECT_EQ(AscendC::Std::get<2>(tensorTraitInit.GetLayout().GetStride()), 200);
+
+EXPECT_EQ(AscendC::Std::get<0>(tensorTraitInit.GetShape()), 10);
+EXPECT_EQ(AscendC::Std::get<1>(tensorTraitInit.GetShape()), 20);
+EXPECT_EQ(AscendC::Std::get<2>(tensorTraitInit.GetShape()), 30);
+EXPECT_EQ(AscendC::Std::get<0>(tensorTraitInit.GetStride()), 1);
+EXPECT_EQ(AscendC::Std::get<1>(tensorTraitInit.GetStride()), 100);
+EXPECT_EQ(AscendC::Std::get<2>(tensorTraitInit.GetStride()), 200);
+
+// SetLayout方法设置TensorTrait
+TensorTraitType tensorTraitSet;
+tensorTraitSet.SetLayout(layoutMake);
+
+EXPECT_EQ(AscendC::Std::get<0>(tensorTraitSet.GetLayout().GetShape()), 10);
+EXPECT_EQ(AscendC::Std::get<1>(tensorTraitSet.GetLayout().GetShape()), 20);
+EXPECT_EQ(AscendC::Std::get<2>(tensorTraitSet.GetLayout().GetShape()), 30);
+EXPECT_EQ(AscendC::Std::get<0>(tensorTraitSet.GetLayout().GetStride()), 1);
+EXPECT_EQ(AscendC::Std::get<1>(tensorTraitSet.GetLayout().GetStride()), 100);
+EXPECT_EQ(AscendC::Std::get<2>(tensorTraitSet.GetLayout().GetStride()), 200);
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/TensorTrait构造函数.md` (sha256 855b65f3076e9931). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

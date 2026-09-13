@@ -1,0 +1,111 @@
+# 连续非对齐搬出
+
+## 功能说明
+Reg矢量计算数据搬运接口，适用于从RegTensor连续非对齐搬出到UB。
+
+## 函数原型
+```
+template <typename T = DefaultType, PostLiteral postMode = PostLiteral::POST_MODE_UPDATE, typename U>
+__simd_callee__ inline void StoreUnAlign(__ubuf__ T*& dstAddr, U& srcReg, UnalignRegForStore& ureg, uint32_t postUpdateStride); 
+```
+```
+template <typename T, PostLiteral postMode = PostLiteral::POST_MODE_UPDATE>
+__simd_callee__ inline void StoreUnAlignPost(__ubuf__ T*& dstAddr, UnalignRegForStore& ureg, int32_t postUpdateStride);
+```
+```
+template <typename T = DefaultType, PostLiteral postMode = PostLiteral::POST_MODE_UPDATE, typename U>
+__simd_callee__ inline void StoreUnAlign(__ubuf__ T*& dstAddr, U& srcReg, UnalignRegForStore& ureg, AddrReg& areg);
+```
+```
+template <typename T>
+__simd_callee__ inline void StoreUnAlignPost(__ubuf__ T*& dstAddr, UnalignRegForStore& ureg, AddrReg& areg);
+```
+```
+template <typename T = DefaultType, PostLiteral postMode = PostLiteral::POST_MODE_UPDATE, typename U>
+__simd_callee__ inline void StoreUnAlign(__ubuf__ T* dstAddr, U& srcReg, UnalignRegForStore& ureg);
+```
+```
+template <typename T>
+__simd_callee__ inline void StoreUnAlignPost(__ubuf__ T* dstAddr, UnalignRegForStore& ureg);
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 连续非对齐搬出使用int32_t存储偏移量场景 | T | 输入 | 模板参数，支持的数据类型为b8/b16/b32/b64。 |
+| 连续非对齐搬出使用int32_t存储偏移量场景 | postMode | 输入 | 用于控制是否使能post update，PostLiteral类型。 |
+| 连续非对齐搬出使用int32_t存储偏移量场景 | U | 输入 | 模板参数，模板参数T支持的数据类型对应的RegTensor类型。 |
+| 连续非对齐搬出使用int32_t存储偏移量场景 | ureg | 输出/输入 | UnalignRegForStore，非对齐寄存器，用于保存非对齐数据，长度32B。StoreUnAlign函数中作为输入/输出，StoreUnAlignPost函数中作为输入。 |
+| 连续非对齐搬出使用int32_t存储偏移量场景 | srcReg | 输入 | 源操作数，类型为RegTensor。 |
+| 连续非对齐搬出使用int32_t存储偏移量场景 | dstAddr | 输入/输出 | 目的操作数在UB上的起始地址。 |
+| 连续非对齐搬出使用int32_t存储偏移量场景 | postUpdateStride | 输入 | POST_MODE_NORMAL与POST_MODE_UPDATE场景下postUpdateStride含义不一致。 POST_MODE_NORMAL场景：实际搬运UB起始地址为dstAddr，搬运数量为postUpdateStride。POST_MODE_UPDATE场景：实际搬运UB起始地址为dstAddr，搬运数量为postUpdateStride，搬运后执行地址更新dstAddr += postUpdateStride。 |
+| 连续非对齐搬出使用AddrReg存储偏移量场景 | ureg | 输出/输入 | UnalignRegForStore，非对齐寄存器，用于保存非对齐数据，长度32B。StoreUnAlign函数中作为输入/输出，StoreUnAlignPost函数中作为输入。 |
+| 连续非对齐搬出使用AddrReg存储偏移量场景 | srcReg | 输入 | 源操作数，类型为RegTensor。 |
+| 连续非对齐搬出使用AddrReg存储偏移量场景 | dstAddr | 输入/输出 | 目的操作数在UB上的起始地址。 |
+| 连续非对齐搬出使用AddrReg存储偏移量场景 | areg | 输入 | 实际搬运UB起始地址为 AddrReg数据类型，存储地址偏移量offset。实际搬运UB起始地址为srcAddr + offset。 |
+| 配合Squeeze使用，连续非对齐搬出，使用AR寄存器中效元素个数作为存储偏移量场景 | dstAddr | 输入/输出 | 目的操作数在UB上的起始地址。 |
+| 配合Squeeze使用，连续非对齐搬出，使用AR寄存器中效元素个数作为存储偏移量场景 | ureg | 输出/输入 | UnalignRegForStore，非对齐寄存器，用于保存非对齐数据，长度32B。StoreUnAlign函数中作为输入/输出，StoreUnAlignPost函数中作为输入。 |
+| 配合Squeeze使用，连续非对齐搬出，使用AR寄存器中效元素个数作为存储偏移量场景 | srcReg | 输入 | 源操作数，类型为RegTensor。 |
+
+## 约束说明
+- 该接口中的dstAddr不需要32B对齐。
+- StoreUnAlign与StoreUnAlignPost接口组合使用。
+
+## 调用示例
+```
+// 连续非对齐搬出使用 uint32_t 存储偏移量场景
+template <typename T>
+__simd_vf__ inline void StoreUnAlignVF(__ubuf__ T* dstAddr, __ubuf__ T* srcAddr, uint32_t postUpdateStride, uint16_t repeatTimes)
+{
+    AscendC::Reg::RegTensor<T> srcReg;
+    AscendC::Reg::UnalignRegForLoad ureg0;
+    AscendC::Reg::UnalignRegForStore ureg1;
+    for (uint16_t i = 0; i < repeatTimes; ++i) {
+        AscendC::Reg::LoadUnAlignPre(ureg0, srcAddr + i * postUpdateStride);
+        AscendC::Reg::LoadUnAlign(srcReg, ureg0, srcAddr + i * postUpdateStride);
+        AscendC::Reg::StoreUnAlign(dstAddr, srcReg, ureg1, postUpdateStride);
+    }
+    AscendC::Reg::StoreUnAlignPost(dstAddr, ureg1, 0);
+}
+
+// 连续非对齐搬出使用 AddrReg 存储偏移量场景
+template <typename T>
+__simd_vf__ inline void StoreUnAlignVF(__ubuf__ T* dstAddr, __ubuf__ T* srcAddr, uint32_t oneRepeatSize, uint16_t repeatTimes)
+{
+    AscendC::Reg::RegTensor<T> srcReg;    
+    AscendC::Reg::UnalignRegForLoad ureg0;
+    AscendC::Reg::UnalignRegForStore ureg1;
+    AscendC::Reg::AddrReg aReg;
+    for (uint16_t i = 0; i < (uint16_t)repeatTimes; ++i) {
+        aReg = AscendC::Reg::CreateAddrReg<T>(i, oneRepeatSize);
+        AscendC::Reg::LoadUnAlignPre(ureg0, srcAddr, aReg);
+        AscendC::Reg::LoadUnAlign(srcReg, ureg0, srcAddr, aReg, 0);
+        AscendC::Reg::StoreUnAlign(dstAddr, srcReg, ureg1, aReg);
+    }
+    AscendC::Reg::StoreUnAlignPost(dstAddr, ureg1, aReg);
+}
+
+// 配合Squeeze使用，连续非对齐搬出，SqueezeReg矢量计算API会存储有效元素的总字节数到AR寄存器，使用AR寄存器中效元素个数作为存储偏移量
+template <typename T>
+__aicore__ inline void SqueezeVF(__ubuf__ T* dstAddr, __ubuf__ T* srcAddr, uint32_t oneRepeatSize, uint16_t repeatTimes)
+{
+    AscendC::Reg::RegTensor<T> srcReg0;
+    AscendC::Reg::RegTensor<T> srcReg1;
+    AscendC::Reg::UnalignRegForStore ureg;
+    AscendC::Reg::MaskReg mask = AscendC::Reg::CreateMask<T, AscendC::Reg::MaskPattern::H>();
+    for (uint16_t i = 0; i < repeatTimes; ++i) {
+        AscendC::Reg::LoadAlign<T, AscendC::Reg::PostLiteral::POST_MODE_UPDATE>(srcReg0, srcAddr, oneRepeatSize);
+        AscendC::Reg::Squeeze<T, AscendC::Reg::GatherMaskMode::STORE_REG>(srcReg1, srcReg0, mask);
+        AscendC::Reg::StoreUnAlign<T, AscendC::Reg::PostLiteral::POST_MODE_UPDATE>(dstAddr, srcReg1, ureg);
+     }
+     AscendC::Reg::StoreUnAlignPost(dstAddr, ureg);
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/连续非对齐搬出.md` (sha256 9dc0a81f97285371). Header check at the same tag: 6 of 6 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

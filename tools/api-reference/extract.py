@@ -17,7 +17,7 @@ DOC_ROOTS = ['docs/api/context', 'docs/api', 'docs/zh/api']
 SECTION = {
     '产品支持情况': 'products', '功能说明': 'description', '函数原型': 'prototype',
     '参数说明': 'parameters', '约束说明': 'constraints', '返回值说明': 'returns',
-    '调用示例': 'example', '注意事项': 'constraints',
+    '调用示例': 'example', '注意事项': 'constraints', '模板参数': 'template',
 }
 
 
@@ -26,7 +26,10 @@ def git(*args):
 
 
 def pages():
-    listing = git('ls-tree', '-r', '--name-only', TAG, 'docs').decode().splitlines()
+    # NUL-separated, because git quotes a path holding non-ASCII bytes and a quoted path no longer
+    # ends in `.md`: that silently dropped 304 of 2,181 pages at v9.1.0-beta.1 (the basic DataCopy,
+    # TQue and TPipe pages among them, whose file names are Chinese).
+    listing = [p for p in git('ls-tree', '-r', '-z', '--name-only', TAG, 'docs').decode().split('\0') if p]
     root = next(r for r in DOC_ROOTS if any(p.startswith(r + '/') for p in listing))
     return [p for p in listing if p.startswith(root + '/') and p.endswith('.md')
             and not p.endswith('README.md')]
@@ -177,6 +180,42 @@ def parameters(table_list):
     return out
 
 
+def declared_names(prototypes):
+    """The names a page's declarations define: the function before the first parenthesis, or the
+    class or struct a type declaration opens."""
+    names = []
+    for proto in prototypes:
+        typed = re.search(r'\b(?:class|struct)\s+([A-Za-z_]\w*)', proto)
+        called = re.search(r'([A-Za-z_]\w*)\s*\(', proto)
+        if typed:
+            names.append(typed.group(1))
+        elif called:
+            names.append(called.group(1))
+    return names
+
+
+def api_of(title, prototypes):
+    """The identifier a page is the reference for, or None when it is not one API's reference.
+
+    Most titles are the API's own name, perhaps with an ASCII qualifier such as (ISASI), and keep the
+    name they always had. A title written in Chinese carries the identifier with a full-width
+    qualifier or a suffix (Adds（灵活标量位置）, Acosh接口, TQue简介, TPipe构造函数), or names only the
+    operation (基础数据搬运): then the identifier is the one the page's own declarations define. A
+    lookup is by the name the headers spell, so a Chinese title is never a subject.
+    """
+    name = re.sub(r'\s*\((ISASI|[^)]*)\)$', '', title).strip()
+    if name.isascii():
+        return name
+    names = declared_names(prototypes)
+    lead = re.match(r'[A-Za-z_][A-Za-z0-9_]*', re.sub(r'\s*（[^）]*）$', '', name))
+    if lead and (lead.group(0) in names or name[lead.end():] in ('简介', '接口', '构造函数')):
+        return lead.group(0)
+    if names:
+        counts = {n: names.count(n) for n in names}
+        return max(names, key=lambda n: counts[n])
+    return None
+
+
 def record(path):
     raw = git('show', f'{TAG}:{path}').decode('utf-8', errors='replace')
     lines = raw.splitlines()
@@ -194,6 +233,11 @@ def record(path):
         if current:
             sections[current].append(line)
     text = {name: '\n'.join(body) for name, body in sections.items()}
+    # A class is documented by its template parameters (TQue简介 declares
+    # `template <TPosition pos, int32_t depth, auto mask = 0> class TQue`), not by a function
+    # prototype; that declaration is its prototype when the page has no function prototype.
+    if 'prototype' not in text and re.search(r'\b(class|struct)\b', text.get('template', '')):
+        text['prototype'] = text['template']
     proto = text.get('prototype', '')
     product_rows = [r for t in tables(text.get('products', '')) for r in t['rows'][1:]]
     rec = {
@@ -202,7 +246,7 @@ def record(path):
         'page_sha256': hashlib.sha256(raw.encode()).hexdigest(),
         'topic_anchor': topic.group(0) if topic else None,
         'title': title,
-        'api': re.sub(r'\s*\((ISASI|[^)]*)\)$', '', title).strip(),
+        'api': None,
         'description': prose(text.get('description', '')),
         'prototypes': [d for f in fences(proto) for d in declarations_in(f)],
         'prototype_notes': prose(proto),
@@ -215,8 +259,17 @@ def record(path):
         'bytes': len(raw.encode()),
     }
     if 'prototype' not in text:
+        rec['api'] = re.sub(r'\s*\((ISASI|[^)]*)\)$', '', title).strip()
         rec['missing'] = []
         rec['status'] = 'overview'
+        return rec
+    rec['api'] = api_of(title, rec['prototypes'])
+    if rec['api'] is None:
+        # A page with a prototype section but no identifier in its title or its declarations is a
+        # guide, not one API's reference; it is counted and named, not keyed by its title.
+        rec['api'] = title
+        rec['missing'] = []
+        rec['status'] = 'guide'
         return rec
     missing = [name for name in ('prototypes', 'description') if not rec[name]]
     if 'parameters' in text and not rec['parameters'] and rec['parameter_tables'] == 0 and '无' not in prose(text['parameters'])[:20]:
@@ -229,7 +282,7 @@ def record(path):
 def main():
     listed = pages()
     with open(OUT, 'w') as out:
-        stats = {'pages': 0, 'clean': 0, 'incomplete': 0, 'overview': 0, 'missing': {}}
+        stats = {'pages': 0, 'clean': 0, 'incomplete': 0, 'overview': 0, 'guide': 0, 'missing': {}}
         for path in listed:
             rec = record(path)
             out.write(json.dumps(rec, ensure_ascii=False) + '\n')

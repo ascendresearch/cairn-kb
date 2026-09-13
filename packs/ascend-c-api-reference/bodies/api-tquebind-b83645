@@ -1,0 +1,13 @@
+# TQueBind简介
+
+## 函数原型
+```
+template <TPosition src, TPosition dst, int32_t depth, auto mask = 0> class TQueBind {...};
+```
+
+**表 2** 模板参数说明
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/TQueBind简介.md` (sha256 c806a0abc79d6c73). Header check at the same tag: 0 of 0 prototypes match a declaration by name and parameter count
+CANN window from the headers: since unknown
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

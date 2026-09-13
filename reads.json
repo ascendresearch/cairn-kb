@@ -2711,6 +2711,36 @@
    "must_not_surface": [
     "skill-arch35-kernel-route-choice"
    ]
+  },
+  {
+   "name": "a lookup of DataCopy returns the reference for copying between GM and UB, whose page has a Chinese file name",
+   "request": {
+    "kind": "subject",
+    "name": "DataCopy"
+   },
+   "must_surface": [
+    "api-datacopy-c27b02"
+   ]
+  },
+  {
+   "name": "a lookup of TQue returns its class reference, which a template declaration documents",
+   "request": {
+    "kind": "subject",
+    "name": "TQue"
+   },
+   "must_surface": [
+    "api-tque-c6f261"
+   ]
+  },
+  {
+   "name": "a lookup of TPipe returns its constructor reference",
+   "request": {
+    "kind": "subject",
+    "name": "TPipe"
+   },
+   "must_surface": [
+    "api-tpipe-8d0b57"
+   ]
   }
  ]
 }

@@ -1,0 +1,19 @@
+# TensorTrait简介
+
+## 函数原型
+
+**表 1** 模板参数说明
+
+## 约束说明
+- 同一接口不支持同时输入TensorTrait类型的GlobalTensor/LocalTensor和非TensorTrait类型的GlobalTensor/LocalTensor。
+- 非TensorTrait类型和TensorTrait类型的GlobalTensor/LocalTensor相互之间不支持拷贝构造和赋值运算符。
+- TensorTrait特性当前仅支持如下接口：
+ > [!NOTE]说明 
+ >- 和API配合使用时，当前暂不支持TensorTrait结构配置pos、LayoutType模板参数，需要使用构造函数构造TensorTrait，pos、LayoutType保持默认值即可。
+ >- DataCopy切片数据搬运接口需要ShapeInfo信息，不支持输入TensorTrait类型的GlobalTensor/LocalTensor。
+ **表 2** TensorTrait特性支持的接口列表
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/TensorTrait简介.md` (sha256 a3601c188a771b3f). Header check at the same tag: 0 of 0 prototypes match a declaration by name and parameter count
+CANN window from the headers: since unknown
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

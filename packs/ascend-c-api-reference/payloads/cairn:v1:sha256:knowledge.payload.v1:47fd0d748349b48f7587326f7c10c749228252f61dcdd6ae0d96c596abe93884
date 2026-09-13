@@ -1,0 +1,118 @@
+# 切片数据搬运
+
+## 功能说明
+支持数据的切片搬运，提取多维Tensor数据的子集进行搬运。
+
+## 函数原型
+```
+template <typename T>
+__aicore__ inline void DataCopy(const LocalTensor<T>& dst, const GlobalTensor<T>& src, const SliceInfo dstSliceInfo[], const SliceInfo srcSliceInfo[], const uint32_t dimValue = 1)
+```
+```
+template <typename T>
+__aicore__ inline void DataCopy(const GlobalTensor<T> &dst, const LocalTensor<T> &src, const SliceInfo dstSliceInfo[], const SliceInfo srcSliceInfo[], const uint32_t dimValue = 1)
+```
+
+- Global Memory -> Local Memory
+- Local Memory -> Global Memory
+> [!NOTE]说明 
+>各原型支持的具体数据通路和数据类型，请参考支持的通路和数据类型。
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | T |  | 源操作数和目的操作数的数据类型。支持的数据类型请参考支持的通路和数据类型。 |
+| 切片数据搬运接口参数说明 | dst | 输出 | 目的操作数，类型为LocalTensor或GlobalTensor。 |
+| 切片数据搬运接口参数说明 | src | 输入 | 源操作数，类型为LocalTensor或GlobalTensor。 |
+| 切片数据搬运接口参数说明 | srcSliceInfo/dstSliceInfo | 输入 | 目的操作数/源操作数切片信息，SliceInfo类型。 具体定义请参考${INSTALL_DIR}/include/ascendc/basic_api/interface/kernel_struct_data_copy.h，${INSTALL_DIR}请替换为CANN软件安装后文件存储路径。 |
+| 切片数据搬运接口参数说明 | dimValue | 输入 | 操作数维度信息，默认值为1。 |
+| SliceInfo结构参数说明 | startIndex |  | 切片的起始元素位置。 |
+| SliceInfo结构参数说明 | endIndex |  | 切片的终止元素位置。 |
+| SliceInfo结构参数说明 | stride |  | 切片的间隔元素个数。 |
+| SliceInfo结构参数说明 | burstLen |  | 横向切片，每一片数据的长度，仅在维度为1时生效，超出1维的情况下，必须配置为1，不支持配置成其他值。单位为datablock（32B）。比如，srcSliceInfo的List为 {{16, 70, 7, 3, 87}, {0, 2, 1, 1, 3}}，{16, 70, 7, 3, 87}表示第一维的切片信息，burstLen设置为3，表示一个切片数据段大小为3个datablock； {0, 2, 1, 1, 3}为第二维的切片信息，burstLen仅能设置为1。 |
+| SliceInfo结构参数说明 | shapeValue |  | 当前维度的原始长度。单位为元素个数。 |
+
+## 约束说明
+- 切片数据搬运中的横向burstLen大小设置，需要用户自己通过计算：横向切片元素个数* sizeof(T)/32byte。横向切片元素个数* sizeof(T)的大小必须是32byte的倍数。
+- 切片数据搬运中的SliceInfo结构体数组大小和dimValue需要保持一致，并且不超过8。
+- 切片数据搬运中的srcSliceInfo数组大小的和dstSliceInfo的大小需要保持一致，两者的结构体中的burstLen需要相等（srcSliceInfo[i].burstLen = dstSliceInfo[i].burstLen）。
+- 切片数据搬运对参数有一定要求，建议使用者参考调用示例，并在CPU上仿真结果无误后，再到NPU侧执行。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+#include "kernel_operator.h"
+// 本样例中tensor数据类型为float
+template <typename T>
+class KernelDataCopySliceGM2UB {
+public:
+    __aicore__ inline KernelDataCopySliceGM2UB()
+    {}
+    __aicore__ inline void Init(__gm__ uint8_t* dstGm, __gm__ uint8_t* srcGm)
+    {
+        AscendC::SliceInfo srcSliceInfoIn[] = {{16, 70, 7, 3, 87}, {0, 2, 1, 1, 3}};// 如输入数据示例：startIndex为16，endIndex为70，burstLen为3，stride为7, shapeValue为87。
+        AscendC::SliceInfo dstSliceInfoIn[] = {{0, 47, 0, 3, 48}, {0, 1, 0, 1, 2}};// UB空间相对紧张，建议设置stride为0。
+        uint32_t dimValueIn = 2;
+        uint32_t dstDataSize = 96;
+        uint32_t srcDataSize = 261;
+        dimValue = dimValueIn;
+        for (uint32_t i = 0; i < dimValueIn; i++) {
+            srcSliceInfo[i].startIndex = srcSliceInfoIn[i].startIndex;
+            srcSliceInfo[i].endIndex = srcSliceInfoIn[i].endIndex;
+            srcSliceInfo[i].stride = srcSliceInfoIn[i].stride;
+            srcSliceInfo[i].burstLen = srcSliceInfoIn[i].burstLen;
+            srcSliceInfo[i].shapeValue = srcSliceInfoIn[i].shapeValue;
+            dstSliceInfo[i].startIndex = dstSliceInfoIn[i].startIndex;
+            dstSliceInfo[i].endIndex = dstSliceInfoIn[i].endIndex;
+            dstSliceInfo[i].stride = dstSliceInfoIn[i].stride;
+            dstSliceInfo[i].burstLen = dstSliceInfoIn[i].burstLen;
+            dstSliceInfo[i].shapeValue = dstSliceInfoIn[i].shapeValue;
+        }
+        srcGlobal.SetGlobalBuffer((__gm__ T *)srcGm);
+        dstGlobal.SetGlobalBuffer((__gm__ T *)dstGm);
+        pipe.InitBuffer(inQueueSrcVecIn, 1, dstDataSize * sizeof(T));
+    }
+    __aicore__ inline void Process()
+    {
+        CopyIn();
+        CopyOut();
+    }
+private:
+    __aicore__ inline void CopyIn()
+    {
+        AscendC::LocalTensor<T> srcLocal = inQueueSrcVecIn.AllocTensor<T>();
+        AscendC::DataCopy(srcLocal, srcGlobal,  dstSliceInfo, srcSliceInfo, dimValue);
+        inQueueSrcVecIn.EnQue(srcLocal);
+    }
+    __aicore__ inline void CopyOut()
+    {
+        AscendC::LocalTensor<T> srcOutLocal = inQueueSrcVecIn.DeQue<T>();
+        AscendC::DataCopy(dstGlobal, srcOutLocal, dstSliceInfo, dstSliceInfo, dimValue);
+        inQueueSrcVecIn.FreeTensor(srcOutLocal);
+    }
+private:
+    AscendC::TPipe pipe;
+    AscendC::TQue<AscendC::TPosition::VECIN, 1> inQueueSrcVecIn;
+    AscendC::GlobalTensor<T> srcGlobal;
+    AscendC::GlobalTensor<T> dstGlobal;
+    AscendC::SliceInfo dstSliceInfo[K_MAX_DIM];
+    AscendC::SliceInfo srcSliceInfo[K_MAX_DIM]; // K_MAX_DIM = 8
+    uint32_t dimValue;
+};
+extern "C" __global__ __aicore__ void kernel_data_copy_slice_out2ub(__gm__ uint8_t* src_gm, __gm__ uint8_t* dst_gm)
+{
+    KernelDataCopySliceGM2UB<TYPE> op;
+    op.Init(dst_gm, src_gm);
+    op.Process();
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/切片数据搬运.md` (sha256 c8036e9b250754fd). Header check at the same tag: 2 of 2 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).
