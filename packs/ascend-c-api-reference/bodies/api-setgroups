@@ -1,0 +1,33 @@
+# SetGroups
+
+## 功能说明
+设置分组卷积的分组大小。分组大小为1表示普通卷积。**当前Conv3D 高阶API不支持分组卷积**。
+
+## 函数原型
+```
+void SetGroups(int64_t groups)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | groups | 输入 | 当前仅支持取值为1，暂不支持分组卷积。 |
+
+## 约束说明
+在调用GetTiling接口前，本接口可选调用。若未调用本接口，默认groups=1，当前仅支持输入groups值配置为1，group>1的卷积能力暂不支持。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+// 实例化Conv3D Api
+auto ascendcPlatform = platform_ascendc::PlatformAscendC(context->GetPlatformInfo());
+Conv3dTilingApi::Conv3dTiling conv3dApiTiling(ascendcPlatform);
+conv3dApiTiling.SetGroups(groups);
+```
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/SetGroups.md` (sha256 1a3ab543306aad92). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

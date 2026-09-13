@@ -1,0 +1,65 @@
+# is_same
+
+## 功能说明
+is_same是定义在头文件里的一个类型特征工具，它能够在程序编译时判断两个类型是否完全相同。本接口可应用在模板元编程、类型检查、条件编译等场景，用于在编译阶段确定类型信息，避免运行时可能出现的类型不匹配问题。
+
+## 函数原型
+```
+template <typename Tp, typename Up>
+struct is_same;
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | Tp |  | 需要比较两个类型是否完全相同的第一个类型。 |
+| 模板参数说明 | Up |  | 需要比较两个类型是否完全相同的第二个类型。 |
+
+## 约束说明
+无
+
+## 返回值说明
+is_same的静态常量成员value用于获取返回的布尔值，is_same::value取值如下：
+- true：Tp和Up是完全相同的类型。
+- false：Tp和Up不是相同的类型。
+
+## 调用示例
+```
+// 定义两个不同的类
+class ClassA {};
+class ClassB {};
+
+// 定义相同的类两次
+class ClassC {};
+using ClassC_alias = ClassC;
+
+// 定义一个简单的模板类
+template <typename T>
+class TemplateClass {};
+
+// 比较相同的基本类型
+AscendC::PRINTF("Is int the same as int? %d\n", AscendC::Std::is_same<int, int>::value);
+
+// 比较不同的基本类型
+AscendC::PRINTF("Is int the same as double? %d\n", AscendC::Std::is_same<int, double>::value);
+
+// 比较不同的类类型
+AscendC::PRINTF("Is ClassA the same as ClassB? %d\n", AscendC::Std::is_same<ClassA, ClassB>::value);
+
+// 比较相同的类类型
+AscendC::PRINTF("Is ClassC the same as ClassC_alias? %d\n", AscendC::Std::is_same<ClassC, ClassC_alias>::value);
+
+// 比较相同模板实例化类型
+AscendC::PRINTF("Is TemplateClass<int> the same as TemplateClass<int>? %d\n", AscendC::Std::is_same<TemplateClass<int>, TemplateClass<int>>::value);
+
+// 比较不同模板实例化类型
+AscendC::PRINTF("Is TemplateClass<int> the same as TemplateClass<double>? %d\n", AscendC::Std::is_same<TemplateClass<int>, TemplateClass<double>>::value);
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/is_same.md` (sha256 0704e04d62bf8d11). Header check at the same tag: 0 of 0 prototypes match a declaration by name and parameter count
+CANN window from the headers: since unknown
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

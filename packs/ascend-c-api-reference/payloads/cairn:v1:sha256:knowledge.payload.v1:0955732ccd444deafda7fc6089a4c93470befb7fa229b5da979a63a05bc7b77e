@@ -1,0 +1,40 @@
+# normcdff
+
+## 功能说明
+获取输入数据x的标准正态分布的累积分布函数值。
+
+## 函数原型
+```
+__simt_callee__ inline float normcdff(float x)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | x | 输入 | 源操作数。 |
+
+## 约束说明
+无
+
+## 返回值说明
+输入数据的标准正态分布的累积分布函数值。
+- 当x为-inf，返回值为0。
+- 当x为inf，返回值为1。
+- 当x为nan，返回值为nan。
+
+## 调用示例
+```
+__simt_vf__ __launch_bounds__(1024) inline void KernelNormcdf(__gm__ float* dst, __gm__ float* x)
+{
+    int idx = threadIdx.x + blockIdx.x * blockDim.x;
+    dst[idx] = normcdff(x[idx]);
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/normcdff.md` (sha256 ad75b174d6abf21a). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 9.0.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

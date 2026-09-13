@@ -1,0 +1,42 @@
+# PipeBarrier(ISASI)
+
+## 功能说明
+阻塞相同流水，具有数据依赖的相同流水之间需要插入此同步。
+
+## 函数原型
+```
+template <pipe_t pipe>
+__aicore__ inline void PipeBarrier()
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | pipe |  | 模板参数，表示阻塞的流水类别。 支持的流水参考硬件流水类型。 如果不关注流水类别，希望阻塞所有流水，可以传入PIPE_ALL。 |
+
+## 约束说明
+Scalar流水之间的同步由硬件自动保证，调用PipeBarrier()会引发硬件错误。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+AscendC::LocalTensor<half> src0Local;
+AscendC::LocalTensor<half> src1Local;
+AscendC::LocalTensor<half> src2Local;
+AscendC::LocalTensor<half> dst0Local;
+AscendC::LocalTensor<half> dst1Local;
+
+AscendC::Add(dst0Local, src0Local, src1Local, 512);
+AscendC::PipeBarrier<PIPE_V>();
+AscendC::Mul(dst1Local, dst0Local, src2Local, 512);
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品; Kirin X90; Kirin 9030
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/PipeBarrier(ISASI).md` (sha256 075467d35a4ab0db). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

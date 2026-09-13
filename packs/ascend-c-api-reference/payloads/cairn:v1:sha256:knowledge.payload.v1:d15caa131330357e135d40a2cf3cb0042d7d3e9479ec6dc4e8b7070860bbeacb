@@ -1,0 +1,52 @@
+# is_convertible
+
+## 功能说明
+is_convertible是定义于头文件的一个类型转换检查工具，它提供了一种在程序编译时进行类型转换检查的机制：判断两个类型之间是否可以进行隐式转换并返回结果布尔值。本接口可应用在模板元编程、函数重载决议以及静态断言等场景，用于在程序编译阶段捕获潜在的类型转换错误，避免发生运行时错误。
+
+## 函数原型
+```
+template <typename From, typename To>
+struct is_convertible;
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | From |  | 源类型，即需要进行转换的原始类型。 |
+| 模板参数说明 | To |  | 目标类型，即需要转换到的目标类型。 |
+
+## 约束说明
+源类型和目标类型均不支持抽象类和多态类型。
+
+## 返回值说明
+is_convertible的静态常量成员value用于获取返回的布尔值，is_convertible::value取值如下：
+- true：From类型的对象可以隐式转换为To类型。
+- false：From类型的对象不能隐式转换为To类型。
+
+## 调用示例
+```
+class Base {};
+class Derived : public Base {};
+class Unrelated {};
+
+// 检查 int 是否可以隐式转换为 double
+AscendC::PRINTF("Is int convertible to double? %d\n", AscendC::Std::is_convertible<int, double>::value);
+
+// 检查 double 是否可以隐式转换为 int
+AscendC::PRINTF("Is double convertible to int? %d\n", AscendC::Std::is_convertible<double, int>::value);
+
+// 检查 Derived 是否可以转换为 Base
+AscendC::PRINTF("Is Derived callable with Base? %d\n", AscendC::Std::is_convertible<Derived, Base>::value);
+// 检查 Base 是否可以转换为 Derived
+AscendC::PRINTF("Is Base callable with Derived? %d\n", AscendC::Std::is_convertible<Base, Derived>::value);
+// 检查 Derived 是否可以转换为 Unrelated
+AscendC::PRINTF("Is Derived callable with Unrelated? %d\n", AscendC::Std::is_convertible<Derived, Unrelated>::value);
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/is_convertible.md` (sha256 804bd0a50e2ff8c3). Header check at the same tag: 0 of 0 prototypes match a declaration by name and parameter count
+CANN window from the headers: since unknown
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

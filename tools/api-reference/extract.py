@@ -1,0 +1,243 @@
+#!/usr/bin/env python3
+"""Extracts Ascend C API reference records from asc-devkit documentation pages at one tag.
+
+Deterministic cleaning only. Every page yields one record; a page that does not clean says which
+sections it lacks, so the pages handed to the runtime model are chosen by what is missing rather
+than by a guess. Code inside fences is kept verbatim (entities unescaped); tags are stripped only
+outside fences, because `template <typename T>` is code, not markup.
+
+usage: extract.py REPO TAG OUT.jsonl
+"""
+import hashlib, html, json, re, subprocess, sys
+from html.parser import HTMLParser
+
+REPO, TAG, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+
+DOC_ROOTS = ['docs/api/context', 'docs/api', 'docs/zh/api']
+SECTION = {
+    '产品支持情况': 'products', '功能说明': 'description', '函数原型': 'prototype',
+    '参数说明': 'parameters', '约束说明': 'constraints', '返回值说明': 'returns',
+    '调用示例': 'example', '注意事项': 'constraints',
+}
+
+
+def git(*args):
+    return subprocess.run(['git', '-C', REPO, *args], capture_output=True, check=True).stdout
+
+
+def pages():
+    listing = git('ls-tree', '-r', '--name-only', TAG, 'docs').decode().splitlines()
+    root = next(r for r in DOC_ROOTS if any(p.startswith(r + '/') for p in listing))
+    return [p for p in listing if p.startswith(root + '/') and p.endswith('.md')
+            and not p.endswith('README.md')]
+
+
+class Table(HTMLParser):
+    """Reads one HTML table into rows of cell text."""
+    def __init__(self):
+        super().__init__()
+        self.rows, self.row, self.cell = [], None, None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'tr':
+            self.row = []
+        elif tag in ('td', 'th'):
+            self.cell = []
+        elif tag == 'br' and self.cell is not None:
+            self.cell.append('\n')
+
+    def handle_endtag(self, tag):
+        if tag in ('td', 'th') and self.row is not None and self.cell is not None:
+            self.row.append(clean_inline(''.join(self.cell)))
+            self.cell = None
+        elif tag == 'tr' and self.row is not None:
+            self.rows.append(self.row)
+            self.row = None
+
+    def handle_data(self, data):
+        if self.cell is not None:
+            self.cell.append(data)
+
+
+def clean_inline(text):
+    text = re.sub(r'[ \t]+', ' ', text)
+    text = re.sub(r'\n\s*\n+', '\n', text)
+    return text.strip()
+
+
+def unescape_md(text):
+    return re.sub(r'\\([\\`*_{}\[\]()#+\-.!<>|])', r'\1', text)
+
+
+FENCE = re.compile(r'^([ \t]*)```[^\n]*\n(.*?)^[ \t]*```[ \t]*$', re.S | re.M)
+
+
+def split_fences(text):
+    """Yields (is_code, chunk) in order.
+
+    A fence may be indented, because the vendor's pages put each overload inside the list item that
+    names its data path; the code is dedented by its fence's own indentation.
+    """
+    position = 0
+    for match in FENCE.finditer(text):
+        yield False, text[position:match.start()]
+        indent = len(match.group(1).expandtabs())
+        code = '\n'.join(line[indent:] if line[:indent].strip() == '' else line.lstrip()
+                         for line in match.group(2).splitlines())
+        yield True, code
+        position = match.end()
+    yield False, text[position:]
+
+
+def prose(text):
+    """Markdown prose with tags stripped, tables removed, links reduced to their text."""
+    out = []
+    for is_code, chunk in split_fences(text):
+        if is_code:
+            continue
+        chunk = re.sub(r'<table.*?</table>', ' ', chunk, flags=re.S)
+        chunk = re.sub(r'<[^>]+>', '', chunk)
+        chunk = re.sub(r'^\|.*\|\s*$', '', chunk, flags=re.M)
+        chunk = re.sub(r'!\[[^\]]*\]\([^)]*\)', '', chunk)
+        chunk = re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', chunk)
+        chunk = unescape_md(html.unescape(chunk))
+        out.append(chunk)
+    return clean_inline('\n'.join(out))
+
+
+def fences(text):
+    return [html.unescape(chunk).rstrip() for is_code, chunk in split_fences(text) if is_code]
+
+
+def declarations_in(fence):
+    """The individual declarations one prototype fence holds.
+
+    A fence may list many overloads, one after another and each after its comment line:
+    asc_float2half's holds 24. A declaration ends at a line ending in `)`, `;` or `{`, or at a type
+    declaration's end; a fence that yields none is kept whole when it declares a type or macro.
+    """
+    found, current = [], []
+    for line in fence.splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith('//'):
+            continue
+        current.append(line)
+        if re.search(r'(\)|;|\{)\s*(const)?\s*;?\s*$', stripped) and '(' in ' '.join(current):
+            found.append('\n'.join(current))
+            current = []
+    if current and '(' in ' '.join(current):
+        found.append('\n'.join(current))
+    if not found and re.search(r'\b(class|struct|enum|using|#define)\b', fence):
+        found.append(fence)
+    return found
+
+
+def tables(text):
+    """Every table in a section with the caption that precedes it: HTML tables and pipe tables."""
+    found = []
+    for is_code, chunk in split_fences(text):
+        if is_code:
+            continue
+        for match in re.finditer(r'(\*\*表\s*\d+\*\*\s*([^\n]*))?\s*(?:<a name="[^"]*"></a>\s*)?(<table.*?</table>)', chunk, flags=re.S):
+            parser = Table()
+            parser.feed(match.group(3))
+            found.append({'caption': prose(match.group(2) or ''), 'rows': [r for r in parser.rows if r]})
+        for block in re.findall(r'((?:^\|.*\|\s*\n)+)', chunk, flags=re.M):
+            rows = [[prose(c) for c in line.strip().strip('|').split('|')] for line in block.strip().splitlines()]
+            rows = [r for r in rows if not all(re.fullmatch(r':?-+:?', c.strip()) for c in r)]
+            found.append({'caption': '', 'rows': rows})
+    return found
+
+
+def parameters(table_list):
+    """Rows of every parameter table: name, direction when stated, meaning."""
+    out = []
+    for table in table_list:
+        if not table['rows']:
+            continue
+        header = table['rows'][0]
+        # The vendor heads the name column 参数名称, 参数, 成员, 接口 or 名称, and the meaning column
+        # 含义, 说明, 描述 or 功能; GetSumMaxMinTmpSize uses 接口 and 功能.
+        names = ('参数', '成员', '接口', '名称')
+        if not any(any(n in cell for n in names) for cell in header):
+            continue
+        name_col = next(i for i, c in enumerate(header) if any(n in c for n in names))
+        dir_col = next((i for i, c in enumerate(header) if '输入' in c and '输出' in c), None)
+        meaning_col = next((i for i, c in enumerate(header)
+                            if i != name_col and any(m in c for m in ('含义', '说明', '描述', '功能'))), len(header) - 1)
+        for row in table['rows'][1:]:
+            if len(row) <= max(name_col, meaning_col):
+                continue
+            out.append({
+                'table': table['caption'],
+                'name': row[name_col],
+                'direction': row[dir_col] if dir_col is not None and dir_col < len(row) else None,
+                'meaning': row[meaning_col],
+            })
+    return out
+
+
+def record(path):
+    raw = git('show', f'{TAG}:{path}').decode('utf-8', errors='replace')
+    lines = raw.splitlines()
+    title_line = next((l for l in lines if l.startswith('# ')), '# ')
+    title = unescape_md(re.sub(r'<a name="[^"]*"></a>', '', title_line[2:])).strip()
+    topic = re.search(r'ZH-CN_TOPIC_\d+', title_line)
+    sections, current = {}, None
+    for line in lines:
+        heading = re.match(r'^##\s+([^<#]+)', line)
+        if heading and not line.startswith('###'):
+            current = SECTION.get(heading.group(1).strip())
+            if current and current not in sections:
+                sections[current] = []
+            continue
+        if current:
+            sections[current].append(line)
+    text = {name: '\n'.join(body) for name, body in sections.items()}
+    proto = text.get('prototype', '')
+    product_rows = [r for t in tables(text.get('products', '')) for r in t['rows'][1:]]
+    rec = {
+        'tag': TAG,
+        'page': path,
+        'page_sha256': hashlib.sha256(raw.encode()).hexdigest(),
+        'topic_anchor': topic.group(0) if topic else None,
+        'title': title,
+        'api': re.sub(r'\s*\((ISASI|[^)]*)\)$', '', title).strip(),
+        'description': prose(text.get('description', '')),
+        'prototypes': [d for f in fences(proto) for d in declarations_in(f)],
+        'prototype_notes': prose(proto),
+        'parameters': parameters(tables(text.get('parameters', ''))),
+        'parameter_tables': len(tables(text.get('parameters', ''))),
+        'constraints': prose(text.get('constraints', '')),
+        'returns': prose(text.get('returns', '')),
+        'example': (fences(text.get('example', '')) or [None])[0],
+        'products': [r[0] for r in product_rows if len(r) > 1 and '√' in r[1]],
+        'bytes': len(raw.encode()),
+    }
+    if 'prototype' not in text:
+        rec['missing'] = []
+        rec['status'] = 'overview'
+        return rec
+    missing = [name for name in ('prototypes', 'description') if not rec[name]]
+    if 'parameters' in text and not rec['parameters'] and rec['parameter_tables'] == 0 and '无' not in prose(text['parameters'])[:20]:
+        missing.append('parameters')
+    rec['missing'] = missing
+    rec['status'] = 'clean' if not missing else 'incomplete'
+    return rec
+
+
+def main():
+    listed = pages()
+    with open(OUT, 'w') as out:
+        stats = {'pages': 0, 'clean': 0, 'incomplete': 0, 'overview': 0, 'missing': {}}
+        for path in listed:
+            rec = record(path)
+            out.write(json.dumps(rec, ensure_ascii=False) + '\n')
+            stats['pages'] += 1
+            stats[rec['status']] += 1
+            for m in rec['missing']:
+                stats['missing'][m] = stats['missing'].get(m, 0) + 1
+    print(json.dumps(stats, ensure_ascii=False))
+
+
+main()

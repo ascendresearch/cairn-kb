@@ -1,0 +1,43 @@
+# ResetLoopModePara
+
+## 功能说明
+重置loop mode的参数。与SetLoopModePara搭配使用，在使能loop mode并且设置loop mode的参数的数据搬运场景下，数据搬运结束后需要调用该函数来重置loop mode参数。
+
+## 函数原型
+```
+__aicore__ inline void ResetLoopModePara(DataCopyMVType type)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | type | 输入 | 数据搬运模式。DataCopyMVType为枚举类型，定义如下，具体参数说明请参考表3。 enum class DataCopyMVType : uint8_t {  UB_TO_OUT = 0,  OUT_TO_UB = 1, }; |
+
+## 约束说明
+无
+
+## 返回值说明
+无
+
+## 调用示例
+```
+AscendC::LocalTensor<int8_t> srcLocal = inQueueSrc.AllocTensor<int8_t>();
+AscendC::DataCopyExtParams copyParams{2, 48 * sizeof(int8_t), 0, 0, 0}; // 结构体DataCopyExtParams最后一个参数是rsv保留位
+AscendC::DataCopyPadExtParams<half> padParams{false, 0, 0, 0};
+AscendC::LoopModeParams loopParam2Ub {2, 2, 96, 128, 192, 288};
+AscendC::SetLoopModePara(loopParam2Ub, DataCopyMVType::OUT_TO_UB);
+AscendC::DataCopyPad<int8_t, PaddingMode::Compact(srcLocal, srcGlobal, copyParams, padParams); // 从GM->VECIN搬运 48 * 2 * 2 * 2 = 384Bytes
+AscendC::ResetLoopModePara(DataCopyMVType::OUT_TO_UB);
+AscendC::LoopModeParams loopParam2Gm {2, 2, 128, 96, 288, 192};
+AscendC::SetLoopModePara(loopParams2Gm, DataCopyMVType::UB_TO_OUT);
+DataCopyPad<T, PaddingMode::Compact>(dstGlobal, srcLocal, copyParams);
+AscendC::ResetLoopModePara(DataCopyMVType::UB_TO_OUT);
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/ResetLoopModePara.md` (sha256 25862097195b1858). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

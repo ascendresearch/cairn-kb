@@ -1,0 +1,41 @@
+# asc_sync_block_wait
+
+## 功能说明
+和asc_sync_block_arrive配合使用（通过flagID关联），用于等待所有同步对象到达flagID对应的同步点。如果flagID所对应的计数器数值为0则阻塞不执行；如果对应的计数器大于0，则计数器减一，同时后续指令开始执行。
+
+## 函数原型
+```
+__aicore__ inline void asc_sync_block_wait(pipe_t pipe, uint8_t flag_id)
+```
+```
+__aicore__ inline void asc_sync_block_wait(pipe_t pipe, int64_t flag_id)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | pipe | 输入 | 需要执行同步指令的流水类型。 |
+|  | flagID | 输入 | 事件标号，取值范围[0,15]。 |
+
+## 约束说明
+- flagID的取值范围为0至15，每个flagID的计数器范围为0至15。
+- 必须保证每个flagID的四位计数器不溢出，否则将引发异常。
+- 必须保证相同的ID在同一时间仅被一条流水线使用。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+int64_t flagID = 1;
+asc_sync_block_arrive(PIPE_S, flagID);
+asc_sync_block_wait(PIPE_S, flagID);
+```
+
+## 产品支持情况
+Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品; Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/c_api/sync/asc_sync_block_wait.md` (sha256 fd47bd3749165c84). Header check at the same tag: 2 of 2 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 9.0.0-beta.2
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

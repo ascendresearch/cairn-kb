@@ -1,0 +1,37 @@
+# TilingData
+
+## 功能说明
+传入指向TilingData的void* 指针
+
+## 函数原型
+```
+ContextBuilder &TilingData(void *tilingData)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | tilingData | 输入 | 指向TilingData类的void*指针 |
+
+## 约束说明
+由于TilingContext与KernelContext、TilingParseContext内部数据排序不同，TilingData()只支持以调用BuildTilingContext()为前提来使用；其他场景建议用Outputs接口，否则发生未定义行为。
+
+## 返回值说明
+当前ContextBuilder的对象。
+
+## 调用示例
+```
+void AddTilingData(void *tilingData)
+{
+    ......
+    auto kernelContextHolder = context_ascendc::ContextBuilder()
+                                    .TilingData(tilingData)
+                                    .BuildTilingContext();
+    ......
+}
+```
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/TilingData.md` (sha256 a699c750ba85713b). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

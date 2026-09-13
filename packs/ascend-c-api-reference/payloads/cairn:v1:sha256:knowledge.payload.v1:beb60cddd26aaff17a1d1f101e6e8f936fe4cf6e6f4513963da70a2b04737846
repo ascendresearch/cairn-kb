@@ -1,0 +1,42 @@
+# FreeTensor
+
+## 功能说明
+释放Que中的指定Tensor。
+
+## 函数原型
+```
+template <typename T>
+__aicore__ inline void FreeTensor(LocalTensor<T>& tensor)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | T |  | Tensor的数据类型。 |
+| 参数说明 | tensor | 输入 | 待释放的Tensor。 |
+
+## 约束说明
+无
+
+## 返回值说明
+无
+
+## 调用示例
+```
+// 使用FreeTensor释放通过AllocTensor分配的Tensor，注意配对使用
+AscendC::TPipe pipe;
+AscendC::TQueBind<AscendC::TPosition::VECOUT, AscendC::TPosition::GM, 2> que;
+int num = 4;
+int len = 1024;
+pipe.InitBuffer(que, num, len);
+AscendC::LocalTensor<half> tensor1 = que.AllocTensor<half>();
+que.FreeTensor<half>(tensor1);
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/FreeTensor-66.md` (sha256 1dd6e35d56a42ec7). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

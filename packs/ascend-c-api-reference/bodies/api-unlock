@@ -1,0 +1,32 @@
+# Unlock
+
+## 功能说明
+直到前置当前流水指令退出后，根据MutexID释放对应Mutex。
+
+## 函数原型
+```
+template <pipe_t pipe>
+static __aicore__ inline void Unlock(MutexID id)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | pipe |  | 模板参数，表示流水类别。 支持的流水参考硬件流水类型。 |
+| 参数说明 | id | 输入 | 进行流水同步管理的MutexID。 该id可通过用户自定义（范围为0-27）或者通过AllocMutexID/ReleaseMutexID进行申请释放。 |
+
+## 约束说明
+- 用户在使用Lock/Unlock时且自定义MutexID情况时，禁止同时使用TQue、TQueBind、TBufPool中的相关接口。
+- 对于同一个MutexID，必须按照Lock/Unlock配套使用，且指定的pipe也需相同，即当且只有完成一个流水的Lock/Unlock之后，才能进行其余流水的操作。
+- 相同流水之间存在数据依赖的场景，这种情况建议使用PipeBarrier.md)接口。
+
+## 返回值说明
+无
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/Unlock.md` (sha256 e2f7feaf82179baa). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

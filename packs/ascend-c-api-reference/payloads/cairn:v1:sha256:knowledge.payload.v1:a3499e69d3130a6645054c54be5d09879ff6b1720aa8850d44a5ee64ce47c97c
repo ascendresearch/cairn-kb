@@ -1,0 +1,34 @@
+# SetInputStartPosition
+
+## 功能说明
+设置单核上特征矩阵Input载入数据的起始位置。
+
+## 函数原型
+```
+__aicore__ inline void SetInputStartPosition(int64_t diStartPos, int64_t mStartPos)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | diStartPos | 输入 | 单核上Din方向起始位置。 |
+|  | mStartPos | 输入 | 单核上M方向起始位置。 |
+
+## 约束说明
+无
+
+## 返回值说明
+无
+
+## 调用示例
+```
+conv3dApi.SetInputStartPosition(diIdxStart, mIdxStart);
+```
+
+## 产品支持情况
+Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/SetInputStartPosition.md` (sha256 ba00f00aa410718a). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

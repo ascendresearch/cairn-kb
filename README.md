@@ -63,6 +63,19 @@ stops surfacing a correction, or that brings back an entry that was withdrawn, f
   "not_found": [...], "closest": [...]}`; found and not-found are asked rather than counts, because a
   count is exact only until the next pack revision.
 
+## The API reference pack
+
+`packs/ascend-c-api-reference` is derived by machine from `gitcode.com/cann/asc-devkit` and is never
+edited by hand: one Platform-tier entry per documented API page, scoped to the CANN window in which the
+tag's headers declare it and to the products its page lists, with the page's prototypes, parameters
+and constraints in the statement and the whole cleaned page as its body. `tools/api-reference/` holds
+the scripts that regenerate it and says how. Its material is under the CANN Open Software License
+Agreement Version 2.0, whose full text is the pack's `LICENSE`.
+
+Cairn reaches it by name through `migration-lookup-api`; a read case asks the same with
+`{"kind": "subject", "name": "GetWithOffset"}`. A case may state its own `target`, which is how a
+version window is tested from the far side.
+
 ## Retrieval keys
 
 Besides `key` (what an entry asserts about, which is what contradiction is decided on), an entry

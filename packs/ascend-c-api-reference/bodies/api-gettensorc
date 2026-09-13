@@ -1,0 +1,87 @@
+# GetTensorC
+
+## 功能说明
+Iterate后，获取一块或者两块C矩阵片，可以直接输出到GM tensor中，也可以输出到VECIN tensor中。当MatmulConfig参数中的ScheduleType取值为ScheduleType::INNER_PRODUCT时，获取一块C矩阵片；当MatmulConfig参数中的ScheduleType取值为ScheduleType::OUTER_PRODUCT时，获取两块C矩阵片。
+该接口和Iterate接口配合使用，用于在调用Iterate完成迭代计算后，根据MatmulConfig参数中的ScheduleType取值获取一块或两块baseM * baseN大小的矩阵分片。
+迭代获取C矩阵分片的过程分为同步和异步两种模式：
+- **同步：**执行完一次Iterate后执行一次GetTensorC，需要同步等待C矩阵分片获取完成。
+- **异步：**调用Iterate后，无需立即调用GetTensorC同步等待，可以先执行其他逻辑，待需要获取结果时再调用GetTensorC。异步方式可以减少同步等待，提高并行度，开发者对计算性能要求较高时，可以选用该方式。
+
+## 函数原型
+```
+template <bool sync = true>
+__aicore__ inline void GetTensorC(const LocalTensor<DstT>& co2Local, uint8_t enAtomic = 0, bool enSequentialWrite = false)
+```
+```
+template <bool sync = true>
+__aicore__ inline void GetTensorC(const GlobalTensor<DstT>& gm, uint8_t enAtomic = 0, bool enSequentialWrite = false)
+```
+```
+template <bool sync = true>
+__aicore__ inline void GetTensorC(const GlobalTensor<DstT> &gm, const LocalTensor<DstT> &co2Local, uint8_t enAtomic = 0, bool enSequentialWrite = false)
+```
+```
+template <bool sync = true>
+__aicore__ inline GlobalTensor<DstT> GetTensorC(uint8_t enAtomic = 0, bool enSequentialWrite = false)
+```
+```
+template <bool sync = true, bool doPad = false>
+__aicore__ inline void GetTensorC(const LocalTensor<DstT>& c, uint8_t enAtomic = 0, bool enSequentialWrite = false, uint32_t height = 0, uint32_t width = 0, uint32_t srcGap = 0, uint32_t dstGap = 0)
+```
+
+- 获取C矩阵，输出至VECIN
+ - 支持同步模式
+ - 支持异步模式
+- 获取C矩阵，输出至GM
+ - 支持同步模式
+ - 支持异步模式
+- 获取C矩阵，同时输出至GM和VECIN
+ - 支持同步模式
+ - 支持异步模式
+ - 纯Cube模式（只有矩阵计算）模式暂不支持该接口
+- 获取异步场景用于缓存结果的Workspace上的C矩阵，后续使用过程由开发者自行控制
+ C矩阵输出到VECIN时，分配给VECIN的Unified Buffer的大小会影响Matmul计算的力度，分配给VECIN的大小过小时，无法充分利用硬件算力。提供该接口支持返回缓存在Workspace上的C矩阵，由开发者自行控制后续使用过程。
+ 注意，在初始化时，C矩阵的逻辑位置应设置为TPosition::VECIN，调用该接口获取缓存的C矩阵后，自行拷贝到Unified Buffer。
+ - 支持异步模式
+以下接口中的doPad、height、width、srcGap、dstGap参数待废弃，使用过程中无需传入，保持默认值即可；上文介绍的输出至VECIN的原型实际为不传入默认值的函数原型。
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | sync |  | 设置同步或者异步模式：同步模式设置为true；异步模式设置为false。 Ascend 950PR/Ascend 950DT支持异步模式。 Atlas A3 训练系列产品/Atlas A3 推理系列产品支持异步模式。 Atlas A2 训练系列产品/Atlas A2 推理系列产品支持异步模式。 Kirin X90支持异步模式。 |
+| 接口参数说明 | c/co2Local | 输出 | 取出C矩阵到VECIN，数据格式仅支持NZ。 Ascend 950PR/Ascend 950DT支持的数据类型为half、float、bfloat16_t、int32_t、int8_t、fp8_e4m3fn_t、hifloat8_t 针对Atlas A3 训练系列产品/Atlas A3 推理系列产品支持的数据类型为half、float、bfloat16_t、int32_t、int8_t 针对Atlas A2 训练系列产品/Atlas A2 推理系列产品支持的数据类型为half、float、bfloat16_t、int32_t、int8_t Kirin X90支持的数据类型为half、int8_t、int32_t Kirin 9030支持的数据类型为half |
+| 接口参数说明 | gm | 输出 | 取出C矩阵到GM，数据格式可以为ND或NZ。 Ascend 950PR/Ascend 950DT支持的数据类型为half、float、bfloat16_t、int32_t、int8_t、fp8_e4m3fn_t、hifloat8_t 针对Atlas A3 训练系列产品/Atlas A3 推理系列产品支持的数据类型为half、float、bfloat16_t、int32_t、int8_t 针对Atlas A2 训练系列产品/Atlas A2 推理系列产品支持的数据类型为half、float、bfloat16_t、int32_t、int8_t Kirin X90支持的数据类型为half、int8_t、int32_t Kirin 9030支持的数据类型为half |
+| 接口参数说明 | enAtomic | 输入 | 是否开启Atomic操作，默认值为0。 参数取值： 0：不开启Atomic操作 1：开启AtomicAdd累加操作 2：开启AtomicMax求最大值操作 3：开启AtomicMin求最小值操作 |
+| 接口参数说明 | enSequentialWrite | 输入 | 是否开启连续写模式（连续写，写入[baseM, baseN]；非连续写，写入[singleCoreM, singleCoreN]中对应的位置），默认值false（非连续写模式）。 注意：非连续写模式，内部会按照迭代顺序算好偏移，开发者不需要关注；如果开发者需要决定排布顺序，可以选择连续写模式，自行按照设定的偏移进行搬运操作。 |
+
+## 约束说明
+- 传入的C矩阵地址空间大小需要保证不小于baseM * baseN。
+- 异步场景时，需要使用一块临时空间来缓存Iterate计算结果，调用GetTensorC时会在该临时空间中获取C的矩阵分片。临时空间通过SetWorkspace接口进行设置。SetWorkspace接口需要在Iterate接口之前调用。
+- 当使能MixDualMaster（双主模式）场景时，即模板参数enableMixDualMaster设置为true，不支持使用该接口。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+// 同步模式样例
+while (mm.Iterate()) {   
+    mm.GetTensorC(ubCmatrix); 
+}
+
+// 异步模式样例
+mm.template Iterate<false>();
+// 其他操作
+for (int i = 0; i < singleM / baseM * singleN / baseN; ++i) {   
+    mm.template GetTensorC<false>(ubCmatrix); 
+    // 其他操作
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品; Kirin X90; Kirin 9030
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/GetTensorC.md` (sha256 9ca9ba6f674de368). Header check at the same tag: 5 of 5 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

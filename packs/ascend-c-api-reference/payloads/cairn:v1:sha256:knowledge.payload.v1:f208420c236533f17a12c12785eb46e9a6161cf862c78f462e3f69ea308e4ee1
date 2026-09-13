@@ -1,0 +1,28 @@
+# MakeScaleBNDLayout
+
+## 函数原型
+```
+template <typename T, typename U, typename S>
+__aicore__ inline decltype(auto) MakeScaleBNDLayout(U row, S column)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | T | 输入 | 数据类型，支持数据类型为`fp8_e8m0_t`。 |
+|  | U | 输入 | 行参数类型，可以是编译时常量或运行时变量。 |
+|  | S | 输入 | 列参数类型，可以是编译时常量或运行时变量。 |
+|  | row | 输入 | 矩阵的行数。 |
+|  | column | 输入 | 矩阵的列数。 |
+
+## 约束说明
+- 参数row和column需为size_t类型或Int整型常量。
+- 对于T为fp8_e8m0_t时，row需为2的倍数。
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/tensor_api/struct/layout/layout_fractal/MakeScaleBNDLayout.md` (sha256 86b2cf4f85d5dd16). Header check at the same tag: 0 of 1 prototypes match a declaration by name and parameter count; not declared in the tag's sources: MakeScaleBNDLayout
+CANN window from the headers: since unknown
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

@@ -1,0 +1,37 @@
+# Mull(ISASI)
+
+## 功能说明
+对前count个输入数据src0、src1按元素相乘操作，将结果写入dst0Local，溢出部分写入dst1Local。计算过程如下：
+
+## 函数原型
+```
+template <typename T>
+__aicore__ inline void Mull(const LocalTensor<T>& dst0, const LocalTensor<T>& dst1, const LocalTensor<T>& src0, const LocalTensor<T>& src1, const uint32_t count)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | T |  | 操作数数据类型。 Ascend 950PR/Ascend 950DT，支持的数据类型为：int32_t、uint32_t。 |
+| 参数说明 | dst0、dst1 | 输出 | 目的操作数。 类型为LocalTensor，支持的TPosition为VECIN/VECCALC/VECOUT。 LocalTensor的起始地址需要32字节对齐。 |
+| 参数说明 | src0、src1 | 输入 | 源操作数。 类型为LocalTensor，支持的TPosition为VECIN/VECCALC/VECOUT。 LocalTensor的起始地址需要32字节对齐。 两个源操作数的数据类型需要与目的操作数保持一致。 |
+| 参数说明 | count | 输入 | 参与计算的元素个数。 |
+
+## 约束说明
+- 操作数地址对齐要求请参见通用地址对齐约束。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+AscendC::Mull(dst0Local, dst1Local, src0Local, src1Local, 512);
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/Mull(ISASI).md` (sha256 ae991f3d53263032). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

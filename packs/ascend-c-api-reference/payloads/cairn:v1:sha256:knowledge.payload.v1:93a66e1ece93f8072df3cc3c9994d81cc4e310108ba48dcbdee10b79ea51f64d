@@ -1,0 +1,29 @@
+# asc_get_sys_virtual_base
+
+## 功能说明
+获取系统虚拟基地址。
+
+## 函数原型
+```
+ __aicore__ inline int64_t asc_get_sys_virtual_base()
+```
+
+## 约束说明
+无
+
+## 返回值说明
+系统虚拟基地址。
+
+## 调用示例
+```
+int64_t sys_virtual_base = asc_get_sys_virtual_base();
+printf("sys virtual base is %x", sys_virtual_base);// 需用%x将其打印成十六进制的数
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/c_api/sys_var/asc_get_sys_virtual_base.md` (sha256 40def0739eafca96). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 9.1.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

@@ -1,0 +1,43 @@
+# normf
+
+## 功能说明
+获取输入数据a中前n个元素的平方和a[0]^2 + a[1]^2 +...+ a[n-1]^2的平方根。
+
+## 函数原型
+```
+__simt_callee__ inline float normf(int n, __gm__ float* a)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | n | 输入 | 源操作数。输入数据a中连续计算的元素个数。 |
+| 参数说明 | a | 输入 | 源操作数。 |
+
+## 约束说明
+- 输入数据a的长度必须大于等于参数n。
+- 若n过大，接口性能无法保证。
+
+## 返回值说明
+a[0]^2 + a[1]^2 + ...+ a[n-1]^2的平方根。
+- 若a[0]^2 + a[1]^2 + ...+ a[n-1]^2的平方根超出float最大范围，返回值为inf。
+- 若a[0]、a[1] 、... 、a[n-1]任意一个或多个为±inf，返回值为inf。
+- 若a[0]、a[1] 、... 、a[n-1]任意一个或多个为nan同时不是±inf，返回值为nan。
+- 若n小于1，返回a[0]的绝对值。
+
+## 调用示例
+```
+__simt_vf__ __launch_bounds__(1024) inline void KernelNorm(__gm__ float* dst, __gm__ int* n, __gm__ float* a)
+{
+    int idx = threadIdx.x + blockIdx.x * blockDim.x;
+    dst[idx] = normf(n[idx], a);
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/normf.md` (sha256 4cf36cd9de0d07a4). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 9.0.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

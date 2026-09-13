@@ -1,0 +1,95 @@
+# BatchWrite
+
+## 功能说明
+集合通信BatchWrite的任务下发接口，返回该任务的标识handleId给用户。BatchWrite实现了一种点对点通信，这是一种直接传输数据的通信模式，能够同时将多份数据发送到不同的Global Memory地址上。
+对于Atlas A3 训练系列产品/Atlas A3 推理系列产品，BatchWrite通信支持在相同或不同的昇腾AI Server之间进行。
+对于Atlas A2 训练系列产品/Atlas A2 推理系列产品，BatchWrite通信必须在不同昇腾AI Server（通常是8卡或16卡的昇腾NPU设备组成的服务器形态的统称）之间进行。
+**图 1** BatchWrite示意图
+
+## 函数原型
+```
+template <bool commit = false>
+__aicore__ inline HcclHandle BatchWrite(GM_ADDR batchWriteInfo, uint32_t itemNum, uint16_t queueID = 0U)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | commit | 输入 | bool类型。参数取值如下： true：在调用Prepare接口时，Commit同步通知服务端可以执行该通信任务。false：在调用Prepare接口时，不通知服务端执行该通信任务。 |
+| 接口参数说明 | batchWriteInfo | 输入 | 通信任务信息的Global Memory地址。一组通信数据的相关信息必须按指定的格式保存，在执行通信任务时，可以同时指定多组通信任务信息，执行通信任务时批量发送数据。 对于Atlas A3 训练系列产品/Atlas A3 推理系列产品，格式如下： struct BatchWriteItem {  uint64_t type;  uint32_t res1[5];  uint32_t length;  uint32_t srcAddrLow;  uint32_t srcAddrHigh;  uint32_t dstAddrLow;  uint32_t dstAddrHigh;  uint32_t res2[4]; }; type：预留参数，取值为0。res1[5]：预留参数，无需填写该值。length：待拷贝数据的长度。srcAddrLow：待拷贝数据的源地址低32位。srcAddrHigh：待拷贝数据的源地址高32位。dstAddrLow：待拷贝数据的目的地址低32位。dstAddrHigh：待拷贝数据的目的地址高32位。res2[4]：预留参数，无需填写该值。 对于Atlas A2 训练系列产品/Atlas A2 推理系列产品，格式如下： struct BatchWriteItem {  uint64_t localBuf;  uint64_t remoteBuf;  uint64_t count;  uint32_t dataType;  uint32_t remoteRankId; }; localBuf：本端发送数据的window地址。remoteBuf：对端接收数据的window地址。count：该通信任务发送的数据个数。dataType：该通信任务发送的数据类型，支持的类型可参考HcclDataType参数说明。remoteRankId：该通信任务发送数据的目的卡卡号。 |
+| 接口参数说明 | itemNum | 输入 | 批量任务的个数。该参数取值必须与batchWriteInfo中通信任务信息的组数一致。 对于Atlas A3 训练系列产品/Atlas A3 推理系列产品，该参数取值不能大于等于2048。 |
+| 接口参数说明 | queueID | 输入 | 指定当前通信所在的队列ID，默认值为0。 Atlas A2 训练系列产品/Atlas A2 推理系列产品，该参数仅支持取值为0。 |
+
+## 约束说明
+- 调用本接口前确保已调用过InitV2和SetCcTilingV2接口。
+- 若HCCL对象的config模板参数未指定下发通信任务的核，该接口只能在AIC核或者AIV核两者之一上调用。若HCCL对象的config模板参数中指定了下发通信任务的核，则该接口可以在AIC核和AIV核上同时调用，接口内部会根据指定的核的类型，只在AIC核、AIV核二者之一下发该通信任务。
+- 一个通信域内，所有Prepare接口和InterHcclGroupSync接口的总调用次数不能超过63。
+- 对于Atlas A2 训练系列产品/Atlas A2 推理系列产品，当前接口仅支持不同AI Server间的通信，同时通信任务信息中指定的目的卡号不能是本卡号。
+- 通信任务信息写入batchWriteInfo前，必须通过调用DataCacheCleanAndInvalid接口，保证预期的数据成功刷新到Global Memory上。
+
+## 返回值说明
+返回该任务的标识handleId，handleId大于等于0。调用失败时，返回 -1。
+
+## 调用示例
+```
+struct BatchWriteItem {
+    uint64_t localBuf;     // 本端发送数据的window地址
+    uint64_t remoteBuf;    // 对端接收数据的window地址
+    uint64_t count;        // 发送的数据个数
+    uint32_t dataType;     // 发送的数据类型
+    uint32_t remoteRankId; // 发送数据的目的卡号 
+}; // 按接口的约定定义格式
+
+extern "C" __global__ __aicore__ void BatchWrite_custom(GM_ADDR inputGM, GM_ADDR workspace, GM_ADDR tilingGM) 
+{
+    GM_ADDR userWS = GetUserWorkspace(workspace);
+    if (userWS == nullptr) {
+        return;
+    }
+    REGISTER_TILING_DEFAULT(BatchWriteCustomTilingData); // BatchWriteCustomTilingData为对应算子头文件定义的结构体
+    GET_TILING_DATA_WITH_STRUCT(BatchWriteCustomTilingData, tilingData, tilingGM);
+    GM_ADDR contextGM = AscendC::GetHcclContext<0>();
+
+    if constexpr (g_coreType == AscendC::AIV) {
+        Hccl hccl;
+        hccl.InitV2(contextGM, &tilingData);
+        hccl.SetCcTilingV2(offsetof(BatchWriteCustomTilingData, mc2CcTiling));
+
+        __gm__ BatchWriteItem *sendInfo = reinterpret_cast<__gm__ BatchWriteItem *>(workspace);
+        
+        // 需要提前将待发送的数据从inputGM搬运到localBuf所填的window地址上
+        sendInfo->localBuf = hccl.GetWindowsOutAddr(hccl.GetRankId());
+        // 对端的接收地址也要是window地址，接收端需要考虑是否搬运到输出或者workspace上
+        sendInfo->remoteBuf = hccl.GetWindowsInAddr(2U);
+        sendInfo->count = 16U;
+        sendInfo->dataType = HcclDataType::HCCL_DATA_TYPE_FP16;
+        sendInfo->remoteRankId = 2U;
+        
+        // 可以组装多个通信任务，实现批量发送
+        (sendInfo + 1)->localBuf = hccl.GetWindowsOutAddr(hccl.GetRankId());
+        (sendInfo + 1)->remoteBuf = hccl.GetWindowsInAddr(3U);
+        (sendInfo + 1)->count = 32U;
+        (sendInfo + 1)->dataType = HcclDataType::HCCL_DATA_TYPE_BFP16;
+        (sendInfo + 1)->remoteRankId = 3U;
+         
+        // 确保cache中的数据已刷新到GM地址上
+        GlobalTensor<int64_t> tempTensor;
+        tempTensor.SetGlobalBuffer((__gm__ int64_t *)sendInfo);
+        DataCacheCleanAndInvalid<int64_t, CacheLine::SINGLE_CACHE_LINE, DcciDst::CACHELINE_OUT>(tempTensor);
+
+        auto handleId = hccl.BatchWrite<true>(sendInfo, 2U);
+        // wait仅表示本端发送完毕，对端是否接收到数据需要在对端判断
+        hccl.Wait(handleId);    
+        AscendC::SyncAll();
+        hccl.Finalize();
+    }
+}
+```
+
+## 产品支持情况
+Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/BatchWrite.md` (sha256 c653646b2ca1f990). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

@@ -1,0 +1,40 @@
+# SetSubBlockIdx
+
+## 功能说明
+设置当前AIV核的ID。分离架构下，一个AI Core由Cube Core（AIC）和Vector Core（AIV）按照一定比例1：N进行组合，其中N个AIV核的ID分别为0, 1, ..., N-1。
+
+## 函数原型
+```
+__aicore__ inline void SetSubBlockIdx(uint8_t subBlockIdx)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | subBlockIdx | 输入 | 当前AIV核的ID。 |
+
+## 约束说明
+- 该接口仅支持在分离架构下使用。
+- 在分离架构中，AIV核的ID会在REGIST_MATMUL_OBJ()接口内部自动初始化和赋值。如果在算子程序中使用了REGIST_MATMUL_OBJ()接口，则不建议调用此接口；若未使用REGIST_MATMUL_OBJ()接口，则请调用此接口并将子核ID设置为0。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+typedef AscendC::MatmulType<AscendC::TPosition::GM, CubeFormat::ND, half> aType; 
+typedef AscendC::MatmulType<AscendC::TPosition::GM, CubeFormat::ND, half> bType; 
+typedef AscendC::MatmulType<AscendC::TPosition::GM, CubeFormat::ND, float> cType; 
+typedef AscendC::MatmulType<AscendC::TPosition::GM, CubeFormat::ND, float> biasType; 
+
+MatmulImpl<aType, bType, cType, biasType, CFG_NORM> mm;
+mm.SetSubBlockIdx(0);
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/SetSubBlockIdx.md` (sha256 5374c2b52953e13e). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

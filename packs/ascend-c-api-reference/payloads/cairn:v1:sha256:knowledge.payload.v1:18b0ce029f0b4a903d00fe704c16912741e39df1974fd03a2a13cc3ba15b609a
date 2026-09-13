@@ -1,0 +1,36 @@
+# SetQuit
+
+## 功能说明
+通过AllocMessage接口获取到消息空间地址后，发送退出消息，告知该消息队列对应的AIC无需处理该队列的消息。如下图，Queue5对应的AIV发了退出消息后，Block1将不再处理Queue5的任何消息。
+**图 1** 消息队列退出示意图
+
+## 函数原型
+```
+__aicore__ inline void SetQuit(__gm__ CubeMsgType* msg)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 接口参数说明 | msg | 输入 | 该CubeResGroupHandle中的消息空间地址。 |
+
+## 约束说明
+无
+
+## 返回值说明
+无。
+
+## 调用示例
+```
+handle.AssignQueue(queIdx);  
+auto msgPtr = a.AllocMessage();        // 获取消息空间指针msgPtr
+handle.SetQuit(msgPtr);              // 发送退出消息
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/SetQuit.md` (sha256 df956e97d87b26f6). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

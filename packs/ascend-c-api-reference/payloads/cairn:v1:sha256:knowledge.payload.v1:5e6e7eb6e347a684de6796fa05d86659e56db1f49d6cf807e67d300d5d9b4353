@@ -1,0 +1,46 @@
+# is_layout
+
+## 功能说明
+判断输入的数据结构是否为Layout数据结构，可通过检查其成员常量value的值来判断。当value为true时，表示输入的数据结构是Layout类型；反之则为非Layout类型。
+
+## 函数原型
+```
+template <typename T> struct is_layout
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | T |  | 根据输入的数据类型，判断是否为Layout数据结构。 |
+
+## 约束说明
+无
+
+## 返回值说明
+无
+
+## 调用示例
+```
+using namespace AscendC::Te;
+
+// 初始化Layout数据结构并判断其类型
+auto shape = MakeShape(10, 20, 30);
+auto stride = MakeStride(1, 100, 200);
+
+auto layoutMake = MakeLayout(shape, stride);
+Layout<decltype(shape), decltype(stride)> layoutInit(shape, stride);
+
+bool value = is_layout<decltype(shape)>::value; // value = false
+value = is_layout<decltype(stride)>::value; // value = false
+
+value = is_layout<decltype(layoutMake)>::value; // value = true
+value = is_layout<decltype(layoutInit)>::value; // value = true
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/tensor_api/struct/layout/is_layout.md` (sha256 473a392a7a8ceeb3). Header check at the same tag: 0 of 0 prototypes match a declaration by name and parameter count
+CANN window from the headers: since unknown
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

@@ -1,0 +1,31 @@
+# NodeIoNum
+
+## 功能说明
+声明算子定义的输入与输出个数
+
+## 函数原型
+```
+ContextBuilder &NodeIoNum(size_t inputNum, size_t outputNum)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | inputNum | 输入 | 算子IR原型定义中的输入个数 |
+|  | outputNum | 输入 | 算子IR原型定义中的输出个数 |
+
+## 约束说明
+必须配合IrInstanceNum一同使用。
+
+## 返回值说明
+当前ContextBuilder的对象
+
+## 调用示例
+```
+auto builder = ContextBuilder().NodeIoNum(5, 3); // 该算子有5个输入，3个输出
+```
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/NodeIoNum.md` (sha256 a3011042f9ffed2d). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

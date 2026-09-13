@@ -1,0 +1,46 @@
+# fminf
+
+## 功能说明
+获取两个输入数据中的最小值。
+
+## 函数原型
+```
+__simt_callee__ inline float fminf(float x, float y)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | x | 输入 | 源操作数。 |
+| 参数说明 | y | 输入 | 源操作数。 |
+
+## 约束说明
+无
+
+## 返回值说明
+两个输入数据中的最小值。
+- x为-0，y为+0时，返回x。
+- x为+0，y为-0时，返回y。
+- x为nan时，返回值为y。
+- y为nan时，返回值为x。
+- x，y同时为nan时，返回值为nan。
+- x，y任意一个为-inf时，返回值为-inf。
+- x为inf时，返回值为y。
+- y为inf时，返回值为x。
+
+## 调用示例
+```
+__simt_vf__ __launch_bounds__(1024) inline void KernelMin(__gm__ float* dst, __gm__ float* x, __gm__ float* y)
+{
+    int idx = threadIdx.x + blockIdx.x * blockDim.x;
+    dst[idx] = fminf(x[idx], y[idx]);
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/fminf.md` (sha256 809d6e8789b05c4a). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 9.0.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

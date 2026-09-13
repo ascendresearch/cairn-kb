@@ -1,0 +1,35 @@
+# __trap
+
+## 功能说明
+在SIMT VF实现代码中调用此接口会中断算子的运行，适用于Kernel侧异常场景的调试。
+
+## 函数原型
+```
+__simt_callee__ inline void __trap()
+```
+
+## 约束说明
+无
+
+## 返回值说明
+无
+
+## 调用示例
+```
+__simt_vf__ __launch_bounds__(1024) inline void SimtKernel(__gm__ bool* dst, __gm__ float* x)
+{
+    int idx = threadIdx.x + blockIdx.x * blockDim.x;
+    if (isnan(x[idx])) {
+        __trap();
+    }
+    dst[idx] = x[idx];
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/__trap.md` (sha256 06733b99adba15b9). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 9.0.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

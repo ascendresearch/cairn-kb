@@ -1,0 +1,31 @@
+# Nop
+
+## 功能说明
+用户输入延迟的个数，实现延迟若干个cycle。
+
+## 函数原型
+```
+template <int count = 1>
+__aicore__ inline void Nop()
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | count | 输入 | 延迟count个cycle。 |
+
+## 约束说明
+无
+
+## 调用示例
+```
+Nop<10>();
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/Nop.md` (sha256 94f3072a7cc73de6). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

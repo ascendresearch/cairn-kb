@@ -1,0 +1,50 @@
+# UnPack
+
+## 功能说明
+根据所选的低位模式或高位模式，将输入MaskReg的低半部分或高半部分展开到输出MaskReg。展开方式为：将每bit展开为2bit，高位置零。
+
+## 函数原型
+```
+template <HighLowPart part = HighLowPart::LOWEST> 
+__simd_callee__ inline void UnPack(MaskReg& dst, MaskReg& src);
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | part |  | 枚举类型，低位模式或高位模式。 LOWEST 低位模式；HIGHEST 高位模式。 |
+| 参数说明 | dst |  | 目的操作数。 |
+| 参数说明 | src |  | 源操作数。 |
+
+## 约束说明
+无
+
+## 返回值说明
+无
+
+## 调用示例
+```
+template <typename T>
+__simd_vf__ inline void UnpackVF(__ubuf__ T* dstAddr, __ubuf__ T* srcAddr, uint32_t count, uint32_t oneRepeatSize, uint16_t repeatTimes)
+{
+    AscendC::Reg::RegTensor<T> srcReg;
+    AscendC::Reg::MaskReg maskFull = AscendC::Reg::CreateMask<T, AscendC::Reg::MaskPattern::ALL>();
+    AscendC::Reg::MaskReg mask0;
+    AscendC::Reg::MaskReg mask1;
+    AscendC::Reg::UnPack<AscendC::Reg::HighLowPart::LOWEST>(mask0, maskFull);
+    for (uint16_t i = 0; i < repeatTimes; ++i) {
+        mask1 = AscendC::Reg::UpdateMask<T>(count);
+        AscendC::Reg::LoadAlign(srcReg, srcAddr + i * oneRepeatSize);
+        AscendC::Reg::Adds(srcReg, srcReg, 0, mask0);
+        AscendC::Reg::StoreAlign(dstAddr + i * oneRepeatSize, srcReg, mask1);
+    }
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/UnPack.md` (sha256 6036b6add048644b). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

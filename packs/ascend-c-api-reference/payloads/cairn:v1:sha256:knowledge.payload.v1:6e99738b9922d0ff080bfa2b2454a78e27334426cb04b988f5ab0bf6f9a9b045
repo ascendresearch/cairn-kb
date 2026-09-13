@@ -1,0 +1,35 @@
+# SetStride
+
+## 功能说明
+设置Stride信息。
+
+## 函数原型
+```
+void SetStride(int64_t strideD, int64_t strideH, int64_t strideW)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | strideD | 输入 | D方向Stride大小。 |
+|  | strideH | 输入 | H方向Stride大小。 |
+|  | strideW | 输入 | W方向Stride大小。 |
+
+## 约束说明
+在调用GetTiling接口前，本接口可选调用。若未调用本接口，默认strideD=1, strideH=1, strideW=1。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+// 实例化Conv3D Api
+auto ascendcPlatform = platform_ascendc::PlatformAscendC(context->GetPlatformInfo());
+Conv3dTilingApi::Conv3dTiling conv3dApiTiling(ascendcPlatform);
+conv3dApiTiling.SetStride(strideD, strideH, strideW);
+```
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/SetStride.md` (sha256 deef6a9ec7107f4a). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

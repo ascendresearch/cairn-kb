@@ -1,0 +1,41 @@
+# assert
+
+## 功能说明
+本接口在SIMT VF调试场景下提供assert断言功能。在算子Kernel侧的SIMT VF实现代码中，如果assert的内部条件判断不为真，则会输出assert条件，并将输入的信息格式化打印在屏幕上，同时算子运行失败。
+在算子Kernel侧代码的适当位置使用assert进行断言检查，并格式化输出一些调试信息。示例如下：
+打印信息示例如下：
+请注意，assert接口的打印功能对算子的实际运行性能有影响。
+
+## 函数原型
+```
+assert(expr)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | expr | 输入 | assert断言是否终止程序的条件。条件为true则程序继续执行，条件为false则终止程序。 |
+
+## 约束说明
+该接口当前仅支持融合编译场景。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+__simt_vf__ __launch_bounds__(1024) inline void AddCustom(__gm__ bool* dst, __gm__ float* x)
+{
+    int idx = threadIdx.x + blockIdx.x * blockDim.x;
+    assert(!isnan(x[idx]));
+    dst[idx] = x[idx];
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/assert-148.md` (sha256 a0a7795dd7dec723). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

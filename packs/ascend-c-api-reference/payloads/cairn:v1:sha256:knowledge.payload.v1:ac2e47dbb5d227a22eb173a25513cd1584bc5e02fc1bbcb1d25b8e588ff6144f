@@ -1,0 +1,35 @@
+# GetCtrlSpr(ISASI)
+
+## 功能说明
+读取CTRL寄存器（控制寄存器）特定比特位上的值。
+
+## 函数原型
+```
+template <int8_t startBit, int8_t endBit>
+__aicore__ static inline int64_t GetCtrlSpr()
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | startBit |  | 起始比特位索引。 |
+| 模板参数说明 | endBit |  | 终止比特位索引。 |
+
+## 约束说明
+无
+
+## 返回值说明
+CTRL寄存器对应比特位上的值。
+
+## 调用示例
+```
+int64_t value = GetCtrlSpr<6, 8>();
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/GetCtrlSpr(ISASI).md` (sha256 398ea4ec89467b48). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

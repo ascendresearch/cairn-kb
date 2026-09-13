@@ -1,0 +1,42 @@
+# GetCmpMask(ISASI)
+
+## 功能说明
+此接口用于获取Compare（结果存入寄存器）指令的比较结果。
+Compare（结果存入寄存器）指令会将比较后的结果写入CmpMask寄存器中，使用GetCmpMask接口可以获取到CmpMask寄存器的值从而得到Compare的结果。
+
+## 函数原型
+```
+template<typename T>
+__aicore__ inline void GetCmpMask(const LocalTensor<T>& dst)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | T |  | 操作数的数据类型。 |
+| 参数说明 | dst | 输出 | Compare（结果存入寄存器）指令的比较结果。 类型为LocalTensor，支持的TPosition为VECIN/VECCALC/VECOUT。 LocalTensor的起始地址需要16字节对齐。 |
+
+## 约束说明
+dst的空间大小不能少于128字节。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+AscendC::LocalTensor<float> src0Local;
+AscendC::LocalTensor<float> src1Local;
+AscendC::LocalTensor<uint8_t> dstLocal;
+uint64_t mask = 256 / sizeof(float); // 256为每个迭代处理的字节数，结果为64
+AscendC::BinaryRepeatParams repeatParams = { 1, 1, 1, 8, 8, 8 };
+AscendC::Compare(src0Local, src1Local, AscendC::CMPMODE::LT, mask, repeatParams);
+AscendC::GetCmpMask(dstLocal); // mask为0x40, 比较数据类型为float，则每次迭代的32B里只有第7个float数字参与compare
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/GetCmpMask(ISASI).md` (sha256 866282e5c0e7c9ba). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

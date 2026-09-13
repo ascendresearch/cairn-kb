@@ -1,0 +1,35 @@
+# asc_set_l0c2gm_channel_para
+
+## 功能说明
+对通道步长参数的专用寄存器的比特位进行设置。需要配合接口asc_copy_l0c2l1或asc_copy_l0c2gm使用。
+仅当调用接口时开启NZ2DN模式时，此功能才有效。
+
+## 函数原型
+```
+__aicore__ inline void asc_set_l0c2gm_channel_para(uint64_t config)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | config | 输入 | 设置的寄存器值。常用通道步长寄存器比特位说明参考表2。 |
+
+## 约束说明
+需要在对应的数据搬运接口之前调用。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+uint64_t config = 0;
+asc_set_l0c2gm_channel_para(config);
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/c_api/sys_var/asc_set_l0c2gm_channel_para.md` (sha256 111dc6825df2b55a). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 9.1.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

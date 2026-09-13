@@ -1,0 +1,54 @@
+# ToFloat
+
+## 功能说明
+将输入数据转换为float类型。
+
+## 函数原型
+```
+__aicore__ inline float ToFloat(const bfloat16_t& bVal)
+```
+
+- bfloat16_t类型转换为float类型
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 接口参数说明 | bVal | 输入 | 待转换的标量数据。 |
+
+## 约束说明
+无
+
+## 返回值说明
+转换后的float类型标量数据。
+
+## 调用示例
+```
+void CalcFunc(bfloat16_t n)
+{
+	int dataLen = 32;
+	AscendC::TPipe pipe;
+	AscendC::TQue<AscendC::TPosition::VECIN, 1> inQueueSrcVecIn;
+	AscendC::TQue<AscendC::TPosition::VECOUT, 1> inQueueDstVecIn;
+	pipe.InitBuffer(inQueueDstVecIn, 1, dataLen * sizeof(bfloat16_t));
+	pipe.InitBuffer(inQueueSrcVecIn, 1, dataLen * sizeof(float));
+	AscendC::LocalTensor<bfloat16_t> dstLocal = inQueueDstVecIn.AllocTensor<bfloat16_t>();
+	AscendC::LocalTensor<float> srcLocal = inQueueSrcVecIn.AllocTensor<float>();
+	float t = AscendC::ToFloat(n);// 对标量进行加法，不支持bfloat16_t，需要先转换成float
+	PipeBarrier<PIPE_ALL>();
+	AscendC::Duplicate(srcLocal, float(4.0f), dataLen);
+	PipeBarrier<PIPE_ALL>();
+	Adds(srcLocal, srcLocal, t, dataLen);
+	PipeBarrier<PIPE_ALL>();
+	// 做加法运算后，输出bfloat16_t类型tensor
+	Cast(dstLocal, srcLocal, AscendC::RoundMode::CAST_ROUND, dataLen);
+	// ……
+}
+```
+
+## 产品支持情况
+Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/ToFloat.md` (sha256 a2d095cabbf3d4cf). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

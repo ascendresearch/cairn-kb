@@ -1,0 +1,39 @@
+# GetTensorC
+
+## 功能说明
+在完成Iterate操作后调用本接口，获取结果矩阵块，完成数据从L0C到GM的搬运。此接口与Iterate接口配合使用，用于在Iterate执行迭代计算后，获取结果矩阵。
+
+## 函数原型
+```
+template <bool sync = true>
+__aicore__ inline void GetTensorC(const AscendC::GlobalTensor<DstT> &output, uint8_t enAtomic = 1, bool enSequentialWrite = false)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | sync |  | 预留参数，用户无需感知。 |
+| 接口参数说明 | output | 输入 | 将计算结果搬至Global Memory的GM地址。 |
+| 接口参数说明 | enAtomic | 输入 | 预留参数，用户无需感知。 |
+| 接口参数说明 | enSequentialWrite | 输入 | 预留参数，用户无需感知。 |
+
+## 约束说明
+GetTensorC接口必须在Iterate后进行调用，完成卷积反向实现，调用顺序如下。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+while (gradWeight_.Iterate()) {
+    gradWeight_.GetTensorC(gradWeightGm_[offsetC_]);
+}
+```
+
+## 产品支持情况
+Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/GetTensorC-68.md` (sha256 4c9fddc29f405b1b). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

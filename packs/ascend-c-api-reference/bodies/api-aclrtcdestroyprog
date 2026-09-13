@@ -1,0 +1,34 @@
+# aclrtcDestroyProg
+
+## 功能说明
+销毁编译程序的实例。
+
+## 函数原型
+```
+aclError aclrtcDestroyProg(aclrtcProg *prog)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 接口参数说明 | prog | 输入 | 运行时编译程序的句柄。 |
+
+## 约束说明
+无
+
+## 返回值说明
+aclError为int类型变量，详细说明请参考RTC错误码。
+
+## 调用示例
+```
+aclrtcProg prog;
+aclError result = aclrtcDestroyProg(&prog);
+```
+
+## 产品支持情况
+Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/aclrtcDestroyProg.md` (sha256 49e91dc5230bd1f8). Header check at the same tag: 0 of 1 prototypes match a declaration by name and parameter count; not declared in the tag's sources: aclrtcDestroyProg
+CANN window from the headers: since unknown
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

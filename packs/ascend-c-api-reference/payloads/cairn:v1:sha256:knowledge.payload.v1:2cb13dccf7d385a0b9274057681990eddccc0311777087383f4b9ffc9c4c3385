@@ -1,0 +1,48 @@
+# asc_float2int32
+
+## 功能说明
+将float类型转化为int32_t类型，并支持多种舍入模式。
+舍入模式：
+- RINT舍入模式：四舍六入五成双舍入
+- ROUND舍入模式：四舍五入舍入
+- FLOOR舍入模式：向负无穷舍入
+- CEIL舍入模式：向正无穷舍入
+
+## 函数原型
+```
+__aicore__ inline int32_t asc_float2int32_rn(float value)
+```
+```
+__aicore__ inline int32_t asc_float2int32_rna(float value)
+```
+```
+__aicore__ inline int32_t asc_float2int32_rd(float value)
+```
+```
+__aicore__ inline int32_t asc_float2int32_ru(float value)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | value | 输入 | 源操作数（标量）。 |
+
+## 约束说明
+无
+
+## 返回值说明
+目的操作数（标量），value精度转换成int32_t的结果。
+
+## 调用示例
+```
+float value = 3.0;
+int32_t dst = asc_float2int32_rn(value);
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/c_api/scalar_compute/asc_float2int32.md` (sha256 05d4fcb937aa4574). Header check at the same tag: 4 of 4 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 9.0.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

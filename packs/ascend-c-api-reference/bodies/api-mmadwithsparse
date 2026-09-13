@@ -1,0 +1,72 @@
+# MmadWithSparse
+
+## 功能说明
+完成矩阵乘加操作，传入的左矩阵A为稀疏矩阵， 右矩阵B为稠密矩阵 。对于矩阵A，在MmadWithSparse计算时完成稠密化；对于矩阵B，在计算执行前的输入数据准备时自行完成稠密化（按照下文中介绍的稠密算法进行稠密化），所以输入本接口的B矩阵为稠密矩阵。B稠密矩阵需要通过调用LoadDataWithSparse载入，同时加载索引矩阵，索引矩阵在矩阵B稠密化的过程中生成，再用于A矩阵的稠密化。
+
+## 函数原型
+```
+template <typename T = int32_t, typename U = int8_t, typename Std::enable_if<Std::is_same<PrimT<T>, int32_t>::value, bool>::type = true, typename Std::enable_if<Std::is_same<PrimT<U>, int8_t>::value, bool>::type = true>
+__aicore__ inline void MmadWithSparse(const LocalTensor<T>& dst, const LocalTensor<U>& fm, const LocalTensor<U>& filter, const MmadParams& mmadParams)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | T |  | dst的数据类型。 |
+| 模板参数说明 | U |  | fm、filter的数据类型。 当dst、fm、filter为基础数据类型时， T必须为int32_t类型，U必须为int8_t类型，否则编译失败。 当dst、fm、filter为TensorTrait类型时，T的LiteType必须为int32_t类型，U的LiteType必须为int8_t类型，否则编译失败。 最后两个模板参数仅用于上述数据类型检查，用户无需关注。 |
+| 参数说明 | dst | 输出 | 目的操作数，结果矩阵，类型为LocalTensor，支持的TPosition为CO1。 LocalTensor的起始地址需要256个元素（1024字节）对齐。 |
+| 参数说明 | fm | 输入 | 源操作数，左矩阵A，类型为LocalTensor，支持的TPosition为A2。 LocalTensor的起始地址需要512字节对齐。 |
+| 参数说明 | filter | 输入 | 源操作数，右矩阵B，类型为LocalTensor，支持的TPosition为B2。 LocalTensor的起始地址需要512字节对齐。 |
+| 参数说明 | mmadParams | 输入 | 矩阵乘相关参数，类型为MmadParams。 具体定义请参考${INSTALL_DIR}/include/ascendc/basic_api/interface/kernel_struct_mm.h，${INSTALL_DIR}请替换为CANN软件安装后文件存储路径。 参数说明请参考表3。 |
+
+## 约束说明
+- 原始稀疏矩阵B每4个元素中应保证最多2个非零元素，如果存在3个或更多非零元素，则仅使用前2个非零元素。
+- 当M、K、N中的任意一个值为0时，该指令不会被执行。
+- 操作数地址对齐要求请参见通用地址对齐约束。
+
+## 调用示例
+```
+#include "kernel_operator.h"
+int srcOffset = 0;
+int dstOffset = 0;
+AscendC::LocalTensor<int8_t> a1Local = inQueueA1.DeQue<int8_t>();
+AscendC::LocalTensor<int8_t> a2Local = inQueueA2.AllocTensor<int8_t>();
+
+AscendC::LoadData2DParams loadDataParams;
+loadDataParams.repeatTimes = kBlocks * mBlocks;
+loadDataParams.srcStride = 1;
+loadDataParams.ifTranspose = false;
+
+AscendC::LoadData(a2Local, a1Local, loadDataParams);
+
+inQueueA2.EnQue<int8_t>(a2Local);
+inQueueA1.FreeTensor(a1Local);
+
+AscendC::LocalTensor<int8_t> b2Local = inQueueB2.AllocTensor<int8_t>();
+
+// transform nz to zn
+AscendC::LoadData2DParams loadDataParams;
+loadDataParams.repeatTimes = kBlocks * nBlocks / 2;
+loadDataParams.srcStride = 0;
+loadDataParams.ifTranspose = false;
+
+AscendC::LoadDataWithSparse(b2Local, b1Local, idxb1Local, loadDataParams);
+
+inQueueB2.EnQue<int8_t>(b2Local);
+
+AscendC::LocalTensor<int8_t> b2Local = inQueueB2.DeQue<int8_t>();
+AscendC::LocalTensor<int32_t> c1Local = outQueueCO1.AllocTensor<int32_t>();
+
+uint32 m = 16;
+uint32 k = 64;
+uint32 n = 16;
+AscendC::MmadWithSparse(c1Local, a2Local, b2Local, { m, n, k, false, 0, false, false, false });
+```
+
+## 产品支持情况
+Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/MmadWithSparse.md` (sha256 02e340897636ee09). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

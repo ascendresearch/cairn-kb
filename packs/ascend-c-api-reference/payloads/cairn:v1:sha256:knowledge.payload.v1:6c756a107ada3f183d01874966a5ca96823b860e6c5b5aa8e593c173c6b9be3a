@@ -1,0 +1,43 @@
+# SetCcTilingV2
+
+## 功能说明
+用于设置HCCL客户端中某个通信算法配置的TilingData地址。
+
+## 函数原型
+```
+__aicore__ inline int32_t SetCcTilingV2(uint64_t offset)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 接口参数说明 | offset | 输入 | 通信算法配置Mc2CcTiling参数地址相对于Mc2InitTiling起始地址的偏移。Mc2CcTiling在Host侧计算得出，具体请参考表2 Mc2CcTiling参数说明，由框架传递到Kernel函数中使用。 |
+
+## 约束说明
+- 若调用本接口，必须保证InitV2在本接口前被调用。
+- Tiling参数相同的同一种通信算法在调用Prepare接口前，只需要调用一次本接口，请参考调用示例：类型不同、Tiling参数不同的通信。
+- 对于同一种通信算法，如果Tiling参数不同，重复调用本接口会覆盖之前的Tiling参数地址，因此需要在调用Prepare接口后再调用本接口设置新的Tiling参数。请参考调用示例：类型相同、Tiling参数不同的通信。
+- 若调用本接口，必须使用标准C++语法定义TilingData结构体的开发方式。
+
+## 返回值说明
+- HCCL_SUCCESS，表示成功。
+- HCCL_FAILED，表示失败。
+
+## 调用示例
+```
+class UserCustomTilingData {
+    AscendC::tiling::Mc2InitTiling initTiling;
+    AscendC::tiling::Mc2CcTiling allGatherTiling;
+    AscendC::tiling::Mc2CcTiling allReduceTiling1;
+    AscendC::tiling::Mc2CcTiling allReduceTiling2;
+    CustomTiling param;
+};
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/SetCcTilingV2.md` (sha256 e76b8dcfa00d0bd5). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

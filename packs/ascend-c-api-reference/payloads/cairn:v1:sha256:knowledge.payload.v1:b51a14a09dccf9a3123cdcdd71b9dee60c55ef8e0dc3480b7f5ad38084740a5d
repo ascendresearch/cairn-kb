@@ -1,0 +1,47 @@
+# MakeZzLayout
+
+## 功能说明
+创建Zz格式的布局，Zz格式是一种特殊的分块存储格式。
+
+## 函数原型
+```
+template <typename T, typename U, typename S>
+__aicore__ inline decltype(auto) MakeZzLayout(U row, S column)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | T | 输入 | 数据类型，支持fp8_e8m0_t、int8_t、uint8_t、int16_t、uint16_t、half、bfloat16_t、int32_t、uint32_t、float、complex32、int64_t、uint64_t。 |
+|  | U | 输入 | 行数类型，size_t或Int整型常量。 |
+|  | S | 输入 | 列数类型，size_t或Int整型常量。 |
+|  | row | 输入 | 矩阵的总行数。 |
+|  | column | 输入 | 矩阵的总列数。 |
+
+## 约束说明
+- 参数row和column需为size_t类型或Int整型常量。
+- 对于T为fp8_e8m0_t时，column需为2的倍数。
+
+## 返回值说明
+- 输入为编译时常量时，返回Zz格式的Layout类型。
+- 输入为整型变量时，返回Zz格式的Layout对象。
+- 返回对齐后的Layout，对齐方式及对应位置的参数大小说明详见Layout和层次化表述法。
+
+## 调用示例
+```
+// 创建Zz格式Layout
+using namespace AscendC::Te;
+// 编译时常量传参构造Layout
+auto staticLayout = MakeZzLayout<half>(Std::Int<32>{}, Std::Int<32>{});
+
+// 运行时变量传参构造Layout
+auto layout = MakeZzLayout<half>(32, 32);
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/tensor_api/struct/layout/layout_fractal/MakeZzLayout.md` (sha256 c6f053accba2a4d2). Header check at the same tag: 0 of 1 prototypes match a declaration by name and parameter count; not declared in the tag's sources: MakeZzLayout
+CANN window from the headers: since unknown
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

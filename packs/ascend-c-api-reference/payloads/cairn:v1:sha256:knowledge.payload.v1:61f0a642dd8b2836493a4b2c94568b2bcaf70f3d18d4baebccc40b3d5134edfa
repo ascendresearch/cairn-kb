@@ -1,0 +1,26 @@
+# SetLoadDataPaddingValue
+
+## 功能说明
+用于调用Load3Dv1接口/Load3Dv2接口时设置Pad填充的数值。Load3Dv1/Load3Dv2的模板参数isSetPadding设置为true时，用户需要通过本接口设置Pad填充的数值，设置为false时，本接口设置的填充值不生效。
+
+## 函数原型
+```
+template <typename T>
+__aicore__ inline void SetLoadDataPaddingValue(const T padValue)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | padValue | 输入 | Pad填充值的数值。 Ascend 950PR/Ascend 950DT，支持数据类型为：int8_t/uint8_t/half/int16_t/uint16_t/bfloat16_t/int32_t/uint32_t/float Atlas A2 训练系列产品/Atlas A2 推理系列产品，支持数据类型：int8_t/uint8_t/half/int16_t/uint16_t/bfloat16_t/int32_t/uint32_t/float Atlas A3 训练系列产品/Atlas A3 推理系列产品，支持数据类型：int8_t/uint8_t/half/int16_t/uint16_t/bfloat16_t/int32_t/uint32_t/float Kirin X90，支持数据类型：int8_t/half Kirin 9030，支持数据类型：half |
+
+## 约束说明
+无
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品; Kirin X90; Kirin 9030
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/SetLoadDataPaddingValue.md` (sha256 a95537a7082b6b64). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

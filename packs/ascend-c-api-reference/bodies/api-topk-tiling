@@ -1,0 +1,83 @@
+# TopK Tiling
+
+## 功能说明
+用于获取TopK Tiling参数。
+Ascend C提供TopK Tiling API，方便用户获取TopK kernel计算时所需的Tiling参数。
+获取Tiling参数主要分为如下两步：
+1. 获取TopK接口计算所需最小和最大临时空间大小，注意该步骤不是必须的，只是作为一个参考，供合理分配计算空间。
+2. 获取TopK kernel侧接口所需tiling参数。
+ TopK Tiling结构体的定义如下，开发者无需关注该tiling结构的具体信息，只需要传递到kernel侧，传入TopK高阶API接口，直接进行使用即可。
+
+## 函数原型
+```
+bool GetTopKMaxMinTmpSize(const platform_ascendc::PlatformAscendC& ascendcPlatform, const int32_t inner, const int32_t outter, const bool isReuseSource, const bool isInitIndex, enum TopKMode mode, const bool isLargest, const uint32_t dataTypeSize, uint32_t& maxValue, uint32_t& minValue)
+```
+```
+bool GetTopKMaxMinTmpSize(const int32_t inner, const int32_t outter, const int32_t k, const bool isReuseSource, const bool isInitIndex, enum TopKMode mode, const bool isLargest, ge::DataType dataType, const TopKConfig& config, uint32_t& maxValue, uint32_t& minValue)
+```
+```
+bool TopKTilingFunc(const platform_ascendc::PlatformAscendC& ascendcPlatform, const int32_t inner, const int32_t outter, const int32_t k, const uint32_t dataTypeSize, const bool isInitIndex, enum TopKMode mode, const bool isLargest, optiling::TopkTiling& topKTiling)
+```
+```
+bool TopKTilingFunc(const platform_ascendc::PlatformAscendC& ascendcPlatform, const int32_t inner, const int32_t outter, const int32_t k, const uint32_t dataTypeSize, const bool isInitIndex, enum TopKMode mode, const bool isLargest, AscendC::tiling::TopkTiling& topKTiling)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| GetTopKMaxMinTmpSize接口参数列表 | ascendcPlatform | 输入 | 传入硬件平台的信息，PlatformAscendC定义请参见构造及析构函数。 |
+| GetTopKMaxMinTmpSize接口参数列表 | inner | 输入 | 表示TopK接口输入srcLocal的内轴长度，该参数的取值为32的整数倍。 |
+| GetTopKMaxMinTmpSize接口参数列表 | outter | 输入 | 表示TopK接口输入srcLocal的外轴长度。 |
+| GetTopKMaxMinTmpSize接口参数列表 | k | 输入 | 获取前k个最大值或最小值及其对应的索引。 |
+| GetTopKMaxMinTmpSize接口参数列表 | isReuseSource | 输入 | 中间变量是否能够复用输入内存。与kernel侧接口的isReuseSrc保持一致。 |
+| GetTopKMaxMinTmpSize接口参数列表 | isInitIndex | 输入 | 是否传入输入数据对应的索引，与kernel侧接口一致。 |
+| GetTopKMaxMinTmpSize接口参数列表 | mode | 输入 | 选择TopKMode::TOPK_NORMAL模式或者TopKMode::TOPK_NSMALL模式，与kernel侧接口一致。 |
+| GetTopKMaxMinTmpSize接口参数列表 | isLargest | 输入 | 表示降序/升序，true表示降序，false表示升序。与kernel侧接口一致。 |
+| GetTopKMaxMinTmpSize接口参数列表 | dataType | 输入 | 表示待排序数据的数据类型。该参数的取值与Kernel接口参数srcLocal的数据类型保持一致。 |
+| GetTopKMaxMinTmpSize接口参数列表 | config | 输入 | TopK计算的相关配置，包括算法选择、取最大值或最小值、是否对结果排序。该参数的配置需要与TopK Kernel接口模板参数的配置保持一致。 algo：选择的排序算法。默认为MERGE_SORT算法，当前仅支持RADIX_SELECT算法，用户需要显式指定algo为TopKAlgo::RADIX_SELECT。order：表示获取前k个最大值或者获取前k个最小值，取值如下：UNSET：默认值，按照函数参数isLargest的配置实现。isLargest为true时，取前k个最大值及其对应的索引，isLargest为false，取前k个最小值及其对应的索引。LARGEST：表示取前k个最大值及其对应的索引。取值为LARGEST时，函数参数isLargest的配置不生效。SMALLEST：表示取前k个最小值及其对应的索引。取值为SMALLEST时，函数参数isLargest的配置不生效。 sorted：表示是否对输出结果进行排序。取值为true，对输出结果进行排序；取值为false，不对输出结果进行排序。 struct TopKConfig {  TopKAlgo algo = TopKAlgo::MERGE_SORT;  TopKOrder order = TopKOrder::UNSET;  bool sorted = true; }; enum class TopKAlgo {  RADIX_SELECT,  MERGE_SORT }; enum class TopKOrder {  UNSET,  LARGEST,  SMALLEST }; |
+| GetTopKMaxMinTmpSize接口参数列表 | dataTypeSize | 输入 | 参与计算的srcLocal数据类型的大小，比如half=2， float=4 |
+| GetTopKMaxMinTmpSize接口参数列表 | maxValue | 输出 | TopK接口内部完成计算需要的最大临时空间大小，单位是Byte。  说明： maxValue仅作为参考值，有可能大于Unified Buffer剩余空间的大小，该场景下，开发者需要根据Unified Buffer剩余空间的大小来选取合适的临时空间大小。 |
+| GetTopKMaxMinTmpSize接口参数列表 | minValue | 输出 | TopK接口内部完成计算需要的最小临时空间大小，单位是Byte。 |
+| TopKTilingFunc接口参数列表 | ascendcPlatform | 输入 | 传入硬件平台的信息，PlatformAscendC定义请参见构造及析构函数。 |
+| TopKTilingFunc接口参数列表 | inner | 输入 | 表示TopK接口输入srcLocal的内轴长度，该参数的取值为32的整数倍。 |
+| TopKTilingFunc接口参数列表 | outter | 输入 | 表示TopK接口输入srcLocal的外轴长度。 |
+| TopKTilingFunc接口参数列表 | k | 输入 | 获取前k个最大值或最小值及其对应的索引。 |
+| TopKTilingFunc接口参数列表 | dataTypeSize | 输入 | 参与计算的srcLocal数据类型的大小，比如half=2， float=4。 |
+| TopKTilingFunc接口参数列表 | isInitIndex | 输入 | 是否传入输入数据对应的索引，与kernel侧接口一致。 |
+| TopKTilingFunc接口参数列表 | mode | 输入 | 选择TopKMode::TOPK_NORMAL模式或者TopKMode::TOPK_NSMALL模式，与kernel侧接口一致。 |
+| TopKTilingFunc接口参数列表 | isLargest | 输入 | 表示降序/升序，true表示降序，false表示升序。与kernel侧接口一致。 |
+| TopKTilingFunc接口参数列表 | topKTiling | 输出 | 输出TopK接口所需的tiling信息。 |
+
+## 约束说明
+无
+
+## 返回值说明
+GetTopKMaxMinTmpSize返回值为true/false，true表示成功拿到TopK接口内部计算需要的最大和最小临时空间大小；false表示获取失败。
+TopKTilingFunc返回值为true/false，true表示成功拿到TopK的Tiling各项参数值；false表示获取失败。
+
+## 调用示例
+```
+namespace optiling {
+BEGIN_TILING_DATA_DEF(TilingData)
+    TILING_DATA_FIELD_DEF(uint32_t, totalLength);
+    TILING_DATA_FIELD_DEF(uint32_t, tilenum);
+    //添加其他tiling字段
+    ...                                
+    TILING_DATA_FIELD_DEF(int32_t, k);
+    TILING_DATA_FIELD_DEF(bool, islargest);
+    TILING_DATA_FIELD_DEF(bool, isinitindex);
+    TILING_DATA_FIELD_DEF(bool, ishasfinish);
+    TILING_DATA_FIELD_DEF(uint32_t, tmpsize);
+    TILING_DATA_FIELD_DEF(int32_t, outter);
+    TILING_DATA_FIELD_DEF(int32_t, inner);
+    TILING_DATA_FIELD_DEF(int32_t, n);
+    TILING_DATA_FIELD_DEF_STRUCT(TopkTiling, topkTilingData);
+END_TILING_DATA_DEF;
+REGISTER_TILING_DATA_CLASS(TopkCustom, TilingData)
+}
+```
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/TopK-Tiling.md` (sha256 3bc07a08dbbf6ccf). Header check at the same tag: 4 of 4 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

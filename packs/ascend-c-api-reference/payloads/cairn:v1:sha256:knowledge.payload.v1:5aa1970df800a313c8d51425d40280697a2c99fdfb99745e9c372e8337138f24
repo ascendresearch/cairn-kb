@@ -1,0 +1,52 @@
+# CeilDivision
+
+## 功能说明
+计算两个整数num1和num2相除后向上取整结果。
+
+## 函数原型
+```
+__aicore__ constexpr inline int32_t CeilDivision(int32_t num1, int32_t num2)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | num1 |  | 参数1，被除数。 |
+| 模板参数说明 | num2 |  | 参数2，除数。 |
+
+## 约束说明
+- 当num2为0时，结果为0。
+- 该接口仅支持在num1和num2为正数场景下使用。
+
+## 返回值说明
+两个整数相除的向上取整结果。
+
+## 调用示例
+```
+template <typename T>
+__aicore__ inline void AddCustomImpl(__local_mem__ T *dst, __local_mem__ T *src0, __local_mem__ T *src1,
+    uint32_t count)
+{
+    AscendC::Reg::RegTensor<T> srcReg0;
+    AscendC::Reg::RegTensor<T> srcReg1;
+    AscendC::Reg::RegTensor<T> dstReg;
+    AscendC::Reg::MaskReg mask;
+    constexpr uint32_t oneRepeatSize = AscendC::GetVecLen() / sizeof(T);
+    uint16_t repeatTime = AscendC::CeilDivision(count, oneRepeatSize);
+    for (uint16_t i = 0; i < repeatTime; ++i) {
+        mask = AscendC::Reg::UpdateMask<T>(calCount);
+        AscendC::Reg::LoadAlign(srcReg0, src0 + i * oneRepeatSize );
+        AscendC::Reg::LoadAlign(srcReg1, src1 + i * oneRepeatSize );
+        AscendC::Reg::Add(dstReg, srcReg0, srcReg1, mask);
+        AscendC::Reg::StoreAlign(dst + i * repeatElm, reg2, mask);
+    }
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/CeilDivision.md` (sha256 04f28e1c17a698ee). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

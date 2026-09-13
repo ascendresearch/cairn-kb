@@ -1,0 +1,36 @@
+# CountBitsCntSameAsSignBit
+
+## 功能说明
+计算一个int64_t类型数字的二进制中，从最高数值位开始与符号位相同的连续比特位的个数。
+当输入是-1（比特位全1）或者0（比特位全0）时，返回-1。
+
+## 函数原型
+```
+__aicore__ inline int64_t CountBitsCntSameAsSignBit(int64_t valueIn)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | valueIn | 输入 | 输入数据，数据类型int64_t。 |
+
+## 约束说明
+无
+
+## 返回值说明
+返回从最高数值位开始和符号位相同的连续比特位的个数。
+
+## 调用示例
+```
+int64_t valueIn = 0x0f00000000000000;
+// 输出数据(ans): 3，符号为0，第4位为1，则与最高位相同的bit数为3
+int64_t ans = AscendC::CountBitsCntSameAsSignBit(valueIn);
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品; Kirin X90; Kirin 9030
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/CountBitsCntSameAsSignBit.md` (sha256 cab07abe993f5dc0). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

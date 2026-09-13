@@ -1,0 +1,55 @@
+# ReadSpmBuffer
+
+## 功能说明
+从SPM Buffer读回到local数据中。
+
+## 函数原型
+```
+template <typename T>
+__aicore__ inline void ReadSpmBuffer(const LocalTensor<T>& readBuffer, const DataCopyParams& copyParams, int32_t readOffset = 0)
+```
+```
+template <typename T>
+__aicore__ inline void ReadSpmBuffer(const LocalTensor<T>& readBuffer, const int32_t readSize, int32_t readOffset = 0)
+```
+
+- 适用于连续和不连续的数据回读：
+- 适用于连续的数据回读：
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 接口参数说明 | readBuffer | 输入 | 读回的目标local内存。 |
+| 接口参数说明 | copyParams | 输入 | 搬运参数，DataCopyParams类型，DataCopyParams结构定义请参考表2。 |
+| 接口参数说明 | readSize | 输入 | 读回的元素个数。 |
+| 接口参数说明 | readOffset | 输入 | SPM Buffer的偏移，单位为字节。 |
+| DataCopyParams结构体参数定义 | blockCount |  | 待搬运的连续传输数据块个数。uint16_t类型，取值范围：blockCount∈[1, 4095]。 |
+| DataCopyParams结构体参数定义 | blockLen |  | 待搬运的每个连续传输数据块长度，单位为DataBlock（32字节）。uint16_t类型，取值范围：blockLen∈[1, 65535]。 特别地，当dst位于C2PIPE2GM时，单位为128B；当dst位于C2时，表示源操作数的连续传输数据块长度，单位为64B。 针对Kirin 9030，当dst位于C2时，表示源操作数的连续传输数据长度，单位为32B。 |
+| DataCopyParams结构体参数定义 | srcGap |  | 源操作数相邻连续数据块的间隔（前面一个数据块的尾与后面数据块的头的间隔），单位为DataBlock（32字节）。uint16_t类型，srcGap不要超出该数据类型的取值范围。 在L1 Buffer -> Fixpipe Buffer场景中，srcGap特指源操作数相邻连续数据块的间隔（前面一个数据块的头与后面数据块的头的间隔），单位为DataBlock（32字节）。uint16_t类型，srcGap不要超出该数据类型的取值范围。 |
+| DataCopyParams结构体参数定义 | dstGap |  | 目的操作数相邻连续数据块间的间隔（前面一个数据块的尾与后面数据块的头的间隔），单位为DataBlock（32字节）。uint16_t类型，dstGap不要超出该数据类型的取值范围。 特别地，当dstLocal位于C2PIPE2GM时，单位为128B；当dstLocal位于C2时，单位为64B。针对Kirin 9030，当dstLocal位于C2时，单位为32B。 在L1 Buffer -> Fixpipe Buffer场景中，dstGap特指源操作数相邻连续数据块的间隔（前面一个数据块的头与后面数据块的头的间隔），单位为DataBlock（32字节）。uint16_t类型，dstGap不要超出该数据类型的取值范围。 |
+
+## 约束说明
+无
+
+## 返回值说明
+无
+
+## 调用示例
+```
+AscendC::TPipe pipe;
+AscendC::TQue<AscendC::TPosition::VECIN, 1> inQueueSrcVecIn;
+int dataSize = 32; // 假设T为half类型，从UB上申请一块内存32 * sizeof(half)字节
+int offset = 32; // 读回时在spmBuffer上偏移32字节
+pipe.InitBuffer(inQueueSrcVecIn, 1, dataSize * sizeof(half));
+AscendC::LocalTensor<half> writeLocal = inQueueSrcVecIn.AllocTensor<half>();
+AscendC::DataCopyParams copyParams{1, 2, 0, 0};// 搬运一个连续传输数据块，连续传输数据块的长度为2个datablock，一个datablock32字节
+pipe.ReadSpmBuffer(writeLocal, copyParams, offset);
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品; Kirin X90; Kirin 9030
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/ReadSpmBuffer.md` (sha256 d4a547e4c6cf0818). Header check at the same tag: 2 of 2 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

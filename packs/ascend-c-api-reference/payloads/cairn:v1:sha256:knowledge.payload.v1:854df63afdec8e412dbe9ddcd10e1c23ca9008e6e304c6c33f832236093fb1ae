@@ -1,0 +1,38 @@
+# asinhf
+
+## 功能说明
+获取输入数据的双曲反正弦值。
+
+## 函数原型
+```
+__simt_callee__ inline float asinhf(float x)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | x | 输入 | 源操作数。 |
+
+## 约束说明
+本接口支持的输入数据为[-65504.0, 65504.0]范围内的数据。
+
+## 返回值说明
+输入数据的双曲反正弦值。
+
+## 调用示例
+```
+template <typename T>
+__simt_vf__ __launch_bounds__(1024) inline void KernelAsinh(__gm__ T* dst, __gm__ T* x)
+{
+    int idx = threadIdx.x + blockIdx.x * blockDim.x;
+    dst[idx] = asinhf(x[idx]); // 对src源地址的第idx个元素取双曲反正弦值
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/asinhf.md` (sha256 3104ec012264c056). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 9.0.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

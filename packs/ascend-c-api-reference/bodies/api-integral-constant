@@ -1,0 +1,65 @@
+# integral_constant
+
+## 功能说明
+integral_constant是一个带有模板参数的结构体，定义在头文件中，用于封装一个编译时常量整数值，是标准库中许多类型特性和编译时计算的基础组件。
+integral_constant的功能如下：
+1. 封装编译时常量，将一个int或bool类型的值封装为特定类型，以便该值可以在编译时被操作和传递。
+2. 类型标识，每个不同的integral_constant实例都是唯一的类型，可用于模板特化或重载决议。
+3. 隐式转换时支持转换为其封装的值类型，便于在需要该值的上下文中直接使用。
+4. 函数调用运算符允许像调用函数一样调用实例，以获取其值。
+integral_constant提供了多个常用的特化版本，具体如下：
+- Std::true_type：integral_constant的别名。
+- Std::false_type：integral_constant的别名。
+- 数值常量：如Std::integral_constant。
+- 数值常量的简化写法，Std::Int，数值类型为size_t：如Std::Int。
+
+## 函数原型
+```
+template <typename Tp, Tp v>
+struct integral_constant
+{
+    static constexpr const Tp value = v;
+    using value_type = Tp;
+    using type = integral_constant;
+    inline constexpr operator value_type() const noexcept;
+```
+```
+    inline constexpr value_type operator()() const noexcept;
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | Tp |  | 数值的数据类型。 |
+| 模板参数说明 | v |  | 常量数值。 |
+
+## 约束说明
+- Int类型是integral_constant数值结构的别名简写，数值类型必须是size_t类型。
+- 模板参数Tp不支持float等浮点数类型，因为模板参数需在编译期确定，而浮点数的精度问题可能导致编译期无法准确表示。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+// 以下示例为基于googletest的UT示例
+using IntTrue = AscendC::Std::integral_constant<int, 1>;
+using IntFalse = AscendC::Std::integral_constant<int, 0>;
+// 测试 value 静态常量
+EXPECT_EQ(IntTrue::value, 1);
+EXPECT_EQ(IntFalse::value, 0);
+// 测试()操作符重载
+EXPECT_EQ(IntTrue()(), 1);
+EXPECT_EQ(IntFalse()(), 0);
+// 测试类型定义
+EXPECT_TRUE((AscendC::Std::is_same<typename IntTrue::value_type, int>::value));
+EXPECT_TRUE((AscendC::Std::is_same<typename IntTrue::type, IntTrue>::value));
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/integral_constant.md` (sha256 73ab5269ec83c434). Header check at the same tag: 0 of 0 prototypes match a declaration by name and parameter count
+CANN window from the headers: since unknown
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

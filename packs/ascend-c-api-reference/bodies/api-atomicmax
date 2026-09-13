@@ -1,0 +1,49 @@
+# AtomicMax
+
+## 功能说明
+调用该接口后，可在指定GM地址上进行原子取大操作。
+
+## 函数原型
+```
+template <typename T>
+__aicore__ inline T AtomicMax(__gm__ T *address, T value)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | T |  | 操作数数据类型。 Ascend 950PR/Ascend 950DT，支持的数据类型为：int32_t/uint32_t/float/int64_t/uint64_t |
+| 参数说明 | address | 输入 | 输入GM的地址。 |
+| 参数说明 | value | 输入 | 标量值，支持数据类型和address指向的数据类型保持一致。 |
+
+## 约束说明
+原子操作涉及标量计算，如果标量计算单元和搬运单元（MTE2/MTE3）在读写GM时存在数据依赖，开发者需要根据实际情况插入同步。
+
+## 返回值说明
+GM地址上做原子操作前的数据。
+
+## 调用示例
+```
+extern "C" __global__ __aicore__ void atomic_simple_kernel(__gm__ uint8_t* dst， uint32_t dataSize)
+{
+    // ...
+    dst_global.SetGlobalBuffer(reinterpret_cast<__gm__ T *>(dst_gm), dataSize);
+    LocalTensor<T> dstLocal = inQueueX.AllocTensor<T>();
+    int32_t value = 2;
+    int32_t a = AscendC::AtomicMax(reinterpret_cast<__gm__ int32_t *>(dst), value);
+    // 先执行完原子操作之后才能进行搬运操作，有数据依赖，需要手动插入MTE2等待Scalar的同步
+    event_t eventIdSToMte2 = static_cast<event_t>(GetTPipePtr()->AllocEventID<HardEvent::S_MTE2>());
+    SetFlag<HardEvent::S_MTE2>(eventIdSToMte2);
+    WaitFlag<HardEvent::S_MTE2>(eventIdSToMte2);
+    DataCopy(dstLocal, dst_global, dataSize);
+    // ...
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/AtomicMax.md` (sha256 0e7690a1b5e8707c). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

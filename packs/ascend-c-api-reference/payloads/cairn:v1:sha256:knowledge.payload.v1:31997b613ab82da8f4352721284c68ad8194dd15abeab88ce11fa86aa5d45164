@@ -1,0 +1,47 @@
+# InitSpmBuffer
+
+## 功能说明
+初始化SPM Buffer。
+
+## 函数原型
+```
+template <typename T>
+__aicore__ inline void InitSpmBuffer(const GlobalTensor<T>& workspace, const int32_t bufferSize)
+```
+```
+__aicore__ inline void InitSpmBuffer(const int32_t  bufferSize)
+```
+
+- 暂存到workspace初始化，需要指定GM地址为SPM Buffer：
+- 暂存到L1 Buffer初始化，不需要指定地址，会默认暂存到L1 Buffer，只需要传入需要的SPM Buffer大小：
+ Atlas A2 训练系列产品/Atlas A2 推理系列产品，不支持暂存到L1 Buffer初始化接口。
+ Atlas A3 训练系列产品/Atlas A3 推理系列产品，不支持暂存到L1 Buffer初始化接口。
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | workspace | 输入 | workspace地址。 |
+|  | bufferSize | 输入 | SPM Buffer的大小，单位是字节。 |
+
+## 约束说明
+无
+
+## 返回值说明
+无
+
+## 调用示例
+```
+AscendC::TPipe pipe;
+int len = 1024; // 设置spm buffer为1024个类型为T的数据
+workspace_gm.SetGlobalBuffer((__gm__ T *)usrWorkspace, len);  // 此处的usrWorkspace为用户自定义的workspace
+auto gm = workspace_gm[AscendC::GetBlockIdx() * len];
+pipe.InitSpmBuffer(gm, len * sizeof(T));
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品; Kirin X90; Kirin 9030
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/InitSpmBuffer.md` (sha256 e0b9281bfb6e325f). Header check at the same tag: 2 of 2 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

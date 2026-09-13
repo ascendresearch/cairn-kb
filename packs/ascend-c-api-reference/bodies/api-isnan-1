@@ -1,0 +1,38 @@
+# isnan
+
+## 功能说明
+判断浮点数是否为nan。
+
+## 函数原型
+```
+__simt_callee__ inline bool isnan(float x)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | x | 输入 | 源操作数。 |
+
+## 约束说明
+无
+
+## 返回值说明
+- false：输入非nan。
+- true：输入为nan。
+
+## 调用示例
+```
+__simt_vf__ __launch_bounds__(1024) inline void KernelIsNan(__gm__ bool* dst, __gm__ float* x)
+{
+    int idx = threadIdx.x + blockIdx.x * blockDim.x;
+    dst[idx] = isnan(x[idx]);
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/isnan-1.md` (sha256 5e2bf5990d8bdac0). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 9.0.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

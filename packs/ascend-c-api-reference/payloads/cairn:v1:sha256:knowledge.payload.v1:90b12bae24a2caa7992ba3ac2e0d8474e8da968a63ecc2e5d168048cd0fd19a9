@@ -1,0 +1,42 @@
+# SetBias
+
+## 功能说明
+EnableBias接口功能与该接口相同，建议使用EnableBias。
+设置Bias是否参与运算。
+
+## 函数原型
+```
+int32_t SetBias(bool isBiasIn = false)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | isBiasIn | 输入 | 设置是否有Bias参与运算 |
+
+## 约束说明
+无
+
+## 返回值说明
+-1表示设置失败； 0表示设置成功。
+
+## 调用示例
+```
+auto ascendcPlatform = platform_ascendc::PlatformAscendC(context->GetPlatformInfo());
+matmul_tiling::MatmulApiTiling tiling(ascendcPlatform); 
+tiling.SetAType(matmul_tiling::TPosition::GM, matmul_tiling::CubeFormat::ND, matmul_tiling::DataType::DT_FLOAT16); 
+tiling.SetBType(matmul_tiling::TPosition::GM, matmul_tiling::CubeFormat::ND, matmul_tiling::DataType::DT_FLOAT16);  
+tiling.SetCType(matmul_tiling::TPosition::GM, matmul_tiling::CubeFormat::ND, matmul_tiling::DataType::DT_FLOAT);
+tiling.SetBiasType(matmul_tiling::TPosition::GM, matmul_tiling::CubeFormat::ND, matmul_tiling::DataType::DT_FLOAT);   
+tiling.SetShape(1024, 1024, 1024);
+tiling.SetOrgShape(1024, 1024, 1024);   
+tiling.SetBias(true);  // 设置Bias是否参与运算
+tiling.SetBufferSpace(-1, -1, -1);
+optiling::TCubeTiling tilingData;   
+int ret = tiling.GetTiling(tilingData);
+```
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/SetBias-33.md` (sha256 3f2d8c2f0059227d). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

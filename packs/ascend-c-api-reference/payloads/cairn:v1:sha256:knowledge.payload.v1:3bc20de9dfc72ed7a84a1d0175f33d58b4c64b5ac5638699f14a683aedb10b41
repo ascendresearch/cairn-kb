@@ -1,0 +1,46 @@
+# GetBlockIdx
+
+## 功能说明
+获取当前核的index，用于代码内部的多核逻辑控制及多核偏移量计算等。
+
+## 函数原型
+```
+__aicore__ inline int64_t GetBlockIdx()
+```
+
+## 约束说明
+GetBlockIdx为一个系统内置函数，返回当前核的index。
+
+## 返回值说明
+当前核的index。
+index的范围为[0, 用户配置的NumBlocks数量 - 1]。
+
+## 调用示例
+```
+#include "kernel_operator.h"
+constexpr int32_t SINGLE_CORE_OFFSET = 256;
+class KernelGetBlockIdx {
+public:
+    __aicore__ inline KernelGetBlockIdx () {}
+    __aicore__ inline void Init(__gm__ uint8_t* src0Gm, __gm__ uint8_t* src1Gm, __gm__ uint8_t* dstGm)
+    {
+        // 根据index对每个核进行地址偏移
+        src0Global.SetGlobalBuffer((__gm__ float*)src0Gm + AscendC::GetBlockIdx() * SINGLE_CORE_OFFSET);
+        src1Global.SetGlobalBuffer((__gm__ float*)src1Gm + AscendC::GetBlockIdx() * SINGLE_CORE_OFFSET);
+        dstGlobal.SetGlobalBuffer((__gm__ float*)dstGm + AscendC::GetBlockIdx() * SINGLE_CORE_OFFSET);
+        pipe.InitBuffer(inQueueSrc0, 1, 256 * sizeof(float));
+        pipe.InitBuffer(inQueueSrc1, 1, 256 * sizeof(float));
+        pipe.InitBuffer(selMask, 1, 256);
+        pipe.InitBuffer(outQueueDst, 1, 256 * sizeof(float));
+    }
+    ......
+};
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品; Kirin X90; Kirin 9030
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/GetBlockIdx.md` (sha256 3a047c1e5d1b1f0f). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

@@ -1,0 +1,82 @@
+# asc_shfl_xor
+
+## 功能说明
+获取Warp内当前线程LaneId与输入lane_mask做异或操作（LaneId^lane_mask）得到的dstLaneId对应线程输入的用于交换的var值；如果目标线程是非活跃状态，获取到寄存器中未初始化的值。其中，参数width用于划分Warp内线程的分组。参数width设置参与交换的32个线程的分组宽度，默认值为32，即所有线程分为1组。
+在多个分组场景（width小于32）下，每个线程获取位于本组内或线程编号更小的组内的dstLaneId对应线程的var值；也就是说，如果dstLaneId小于当前线程所在分组的起始LaneId，dstLaneId对应的线程位于线程编号更小的组内，则可以获取该dstLaneId线程的var值；如果dstLaneId大于当前线程所在分组的最大LaneId，则返回当前线程的var值。
+例如，Warp内32个活跃线程调用asc_shfl_xor(LaneId, 1, 16)接口，每个线程的返回值为当前线程LaneId^1对应线程的var值。
+**图 1** asc_shfl_xor结果示意图
+
+## 函数原型
+```
+__simt_callee__ inline int32_t asc_shfl_xor(int32_t var, int32_t lane_mask, int32_t width = warpSize)
+```
+```
+__simt_callee__ inline uint32_t asc_shfl_xor(uint32_t var, int32_t lane_mask, int32_t width = warpSize)
+```
+```
+__simt_callee__ inline float asc_shfl_xor(float var, int32_t lane_mask, int32_t width = warpSize)
+```
+```
+__simt_callee__ inline int64_t asc_shfl_xor(int64_t var, int32_t lane_mask, int32_t width = warpSize)
+```
+```
+__simt_callee__ inline uint64_t asc_shfl_xor(uint64_t var, int32_t lane_mask, int32_t width = warpSize)
+```
+```
+__simt_callee__ inline half asc_shfl_xor(half var, int32_t lane_mask, int32_t width = warpSize)
+```
+```
+__simt_callee__ inline half2 asc_shfl_xor(half2 var, int32_t lane_mask, int32_t width = warpSize)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | var | 输入 | 线程用于交换的输入操作数。 |
+| 参数说明 | lane_mask | 输入 | 与当前线程LaneId做异或运算的操作数。取值范围为[0, 32)，且小于width。 |
+| 参数说明 | width | 输入 | Warp内参与交换的线程的分组宽度，默认值为32。width的取值范围为(0, 32]，width必须是2的倍数。 |
+
+## 约束说明
+无
+
+## 返回值说明
+- Warp内指定线程的var值
+- 未初始化undefined的值
+
+## 调用示例
+```
+__simt_vf__ __launch_bounds__(1024) inline void KernelShflXor(__gm__ int32_t* dst)
+{
+    // asc_vf_call参数：dim3{1024, 1, 1}
+    int idx = threadIdx.x + blockIdx.x * blockDim.x;
+    int32_t laneId = idx % 32;
+    // 0-15线程返回值分别为{1,0,3,2,5,4,7,6,9,8,11,10,13,12,15,14}
+    // 16-31线程返回值为{17,16,19,18,21,20,23,22,25,24,27,26,29,28,31,30}
+     int32_t result = asc_shfl_xor(laneId, 1, 16);
+     dst[idx] = result;
+}
+
+// asc_shfl_xor实现reducesum
+__simt_vf__ __launch_bounds__(1024) inline void KernelShflXorReduceSum(__gm__ int32_t* dst)
+{
+    int idx = threadIdx.x + blockIdx.x * blockDim.x;
+    int32_t laneId = idx % 32;
+    int32_t value = laneId;
+
+    value += asc_shfl_xor(value, 1, 31);  // 1
+    value += asc_shfl_xor(value, 2, 31);  // 2
+    value += asc_shfl_xor(value, 4, 31);  // 4
+    value += asc_shfl_xor(value, 8, 31);  // 8
+    value += asc_shfl_xor(value, 16, 31); // 16
+
+    dst[idx] = value;
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/asc_shfl_xor.md` (sha256 47066458e0caaff6). Header check at the same tag: 7 of 7 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 9.0.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

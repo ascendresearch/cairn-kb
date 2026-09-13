@@ -1,0 +1,44 @@
+# MakeShape
+
+## 功能说明
+构造Shape对象，用于描述数据的逻辑形状。支持传入多个维度值，也支持传入嵌套的Shape子结构以构造层次化Shape。
+
+## 函数原型
+```
+template <typename... Ts>
+__aicore__ inline constexpr Shape<Ts...> MakeShape(const Ts&... t)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | Ts... | 输入 | Shape各元素的类型，可以是整型变量、`Std::Int`整型常量，或嵌套的Shape子结构类型。 |
+|  | t | 输入 | Shape的各维度取值或子结构，可变参数。 |
+
+## 约束说明
+参数`t`需满足可用于构造`Shape`对象。
+
+## 返回值说明
+返回`Shape`对象。
+
+## 调用示例
+```
+using namespace AscendC::Te;
+
+// 构造普通Shape
+auto shape = MakeShape(10, 20, 30);
+
+// 构造层次化Shape
+auto fractalShape = MakeShape(MakeShape(16, 8), MakeShape(32, 4));
+
+auto dim0 = Std::get<0>(shape);                // dim0 = 10
+auto innerRow = Std::get<0>(Std::get<0>(fractalShape)); // innerRow = 16
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/tensor_api/struct/layout/MakeShape.md` (sha256 7e7b58348ce27543). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

@@ -1,0 +1,44 @@
+# is_tensorTrait
+
+## 功能说明
+判断输入的数据结构是否为TensorTrait数据结构，可通过检查其成员常量value的值来判断。当value为true时，表示输入的数据结构是TensorTrait类型；反之则为非TensorTrait类型。
+
+## 函数原型
+```
+template <typename T> struct is_tensorTrait
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | T |  | 根据输入的数据类型，判断是否为TensorTrait数据结构。 |
+
+## 约束说明
+无
+
+## 返回值说明
+无
+
+## 调用示例
+```
+// 以下示例为基于googletest的UT示例
+
+AscendC::Shape<int,int,int> shape = AscendC::MakeShape(10, 20, 30);
+AscendC::Stride<int,int,int> stride = AscendC::MakeStride(1, 100, 200);
+
+auto layoutMake = AscendC::MakeLayout(shape, stride);    
+auto tensorTraitMake = AscendC::MakeTensorTrait<float, AscendC::TPosition::VECIN>(layoutMake);
+
+EXPECT_EQ(AscendC::is_tensorTrait<decltype(shape)>::value, false);
+EXPECT_EQ(AscendC::is_tensorTrait<decltype(stride)>::value, false);
+EXPECT_EQ(AscendC::is_tensorTrait<decltype(layoutMake)>::value, false);
+EXPECT_EQ(AscendC::is_tensorTrait<decltype(tensorTraitMake)>::value, true);
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/is_tensorTrait.md` (sha256 f4ab1adeeac4dcb1). Header check at the same tag: 0 of 0 prototypes match a declaration by name and parameter count
+CANN window from the headers: since unknown
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

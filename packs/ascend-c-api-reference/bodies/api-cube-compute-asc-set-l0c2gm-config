@@ -1,0 +1,36 @@
+# asc_set_l0c2gm_config
+
+## 功能说明
+数据搬运过程中进行随路量化时，通过调用该接口设置量化流程中的矢量量化参数。
+
+## 函数原型
+```
+__aicore__ inline void asc_set_l0c2gm_config(uint64_t relu_pre, uint64_t quant_pre, bool enable_unit_flag)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | relu_pre | 输入 | ReLU操作前矢量的起始地址。 |
+|  | quant_pre | 输入 | 量化操作前矢量的起始地址。 |
+
+## 约束说明
+支持以下三种传参形式：
+- 同时设置relu_pre和quant_pre。
+- 仅传入relu_pre，quant_pre传入0。
+- 仅传入quant_pre，relu_pre传入0。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+constexpr uint64_t relu_pre = 0;
+constexpr uint64_t quant_pre = 0x1000;// 假设量化操作有效地址为 0x1000
+asc_set_l0c2gm_config(relu_pre, quant_pre, true);
+```
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/c_api/cube_compute/asc_set_l0c2gm_config.md` (sha256 701b873a0e4137dd). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 9.0.0-beta.2
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

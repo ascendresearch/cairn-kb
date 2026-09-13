@@ -1,0 +1,49 @@
+# asc_reduce_max
+
+## 功能说明
+对Warp内所有活跃线程输入的val求最大值。Warp内所有活跃线程返回相同的结果。
+
+## 函数原型
+```
+__simt_callee__ inline int32_t asc_reduce_max(int32_t val)
+```
+```
+__simt_callee__ inline uint32_t asc_reduce_max(uint32_t val)
+```
+```
+__simt_callee__ inline float asc_reduce_max(float val)
+```
+```
+__simt_callee__ inline half asc_reduce_max(half val)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | val | 输入 | 源操作数。 |
+
+## 约束说明
+无
+
+## 返回值说明
+Warp内所有活跃线程输入val的最大值。
+
+## 调用示例
+```
+__simt_vf__ __launch_bounds__(1024) inline void KernelReduceMax(__gm__ int32_t* dst)
+{
+    // asc_vf_call参数：dim3{1024, 1, 1}
+    int idx = threadIdx.x + blockIdx.x * blockDim.x;
+    int32_t laneId = idx % 32;
+    int32_t result = asc_reduce_max(laneId); // 返回值为31
+    dst[idx] = result;
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/asc_reduce_max.md` (sha256 191930229d4582cf). Header check at the same tag: 4 of 4 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 9.0.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

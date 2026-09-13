@@ -1,0 +1,40 @@
+# GetTiling
+
+## 功能说明
+获取Mc2InitTiling参数和Mc2CcTiling参数。
+
+## 函数原型
+```
+uint32_t GetTiling(::Mc2InitTiling &tiling)
+```
+```
+uint32_t GetTiling(::Mc2CcTiling &tiling)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | tiling | 输出 | Tiling结构体存储的Tiling信息。 |
+
+## 约束说明
+无
+
+## 返回值说明
+- 返回值为0，则tiling计算成功，该Tiling结构体的值可以用于后续计算。
+- 返回值非0，则tiling计算失败，该Tiling结果无法使用。
+
+## 调用示例
+```
+const char *groupName = "testGroup";
+uint32_t opType = HCCL_CMD_REDUCE_SCATTER;
+std::string algConfig = "ReduceScatter=level0:fullmesh";
+uint32_t reduceType = HCCL_REDUCE_SUM;
+AscendC::Mc2CcTilingConfig mc2CcTilingConfig(groupName, opType, algConfig, reduceType);
+mc2CcTilingConfig.GetTiling(tiling->mc2InitTiling); // tiling为算子组装的TilingData结构体，获取Mc2InitTiling
+mc2CcTilingConfig.GetTiling(tiling->reduceScatterTiling); // tiling为算子组装的TilingData结构体，获取Mc2CcTiling
+```
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/GetTiling-101.md` (sha256 fbaf7f2168fa872f). Header check at the same tag: 2 of 2 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

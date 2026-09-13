@@ -2625,6 +2625,63 @@
      "Compare"
     ]
    }
+  },
+  {
+   "name": "a lookup of GetWithOffset returns its reference, which states its offset in bytes, 32-byte aligned, and its size in elements",
+   "request": {
+    "kind": "subject",
+    "name": "GetWithOffset"
+   },
+   "must_surface": [
+    "api-getwithoffset"
+   ]
+  },
+  {
+   "name": "a lookup of PipeBarrier brings its reference and the correction that it does not order a copy against the vector pipe",
+   "request": {
+    "kind": "subject",
+    "name": "PipeBarrier"
+   },
+   "must_surface": [
+    "api-pipebarrier-isasi",
+    "corrects-pipebarrier-mte2-as-copy-to-vector-order"
+   ]
+  },
+  {
+   "name": "the explorer looked for Select for three experiments last run; a lookup reaches its reference",
+   "request": {
+    "kind": "subject",
+    "name": "Select"
+   },
+   "must_surface": [
+    "api-select"
+   ]
+  },
+  {
+   "name": "an API the headers first declare at CANN 9.0.0-beta.1 is in supply for the deployed toolchain",
+   "request": {
+    "kind": "supply"
+   },
+   "must_surface": [
+    "api-countleadingzero"
+   ]
+  },
+  {
+   "name": "and it is not in supply for a task on CANN 8.5.0, while one declared since 8.5.0-beta.1 still is",
+   "target": {
+    "architecture": "dav-3510",
+    "cann": "8.5.0",
+    "soc": "ascend-950pr"
+   },
+   "request": {
+    "kind": "supply"
+   },
+   "must_surface": [
+    "api-getwithoffset"
+   ],
+   "must_not_surface": [
+    "api-countleadingzero"
+   ]
   }
  ]
 }

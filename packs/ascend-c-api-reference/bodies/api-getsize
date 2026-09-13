@@ -1,0 +1,23 @@
+# GetSize
+
+## 功能说明
+获取当前LocalTensor Size大小。
+
+## 函数原型
+```
+__aicore__ inline uint32_t GetSize() const
+```
+
+## 约束说明
+无
+
+## 返回值说明
+当前LocalTensor Size大小。单位为元素。
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/GetSize.md` (sha256 5c98db73960fb0d0). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

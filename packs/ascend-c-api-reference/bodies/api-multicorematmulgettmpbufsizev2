@@ -1,0 +1,37 @@
+# MultiCoreMatmulGetTmpBufSizeV2
+
+## 功能说明
+多核Matmul Tiling调用GetTiling接口获取Tiling参数后，根据Tiling结构体信息获取L1 Buffer/Unified Buffer/L0C Buffer的使用大小。
+
+## 函数原型
+```
+int32_t MultiCoreMatmulGetTmpBufSizeV2(AscendC::tiling::TCubeTiling &tiling, matmul_tiling::SysTilingTempBufSize &bufSize)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | tiling | 输入 | Matmul多核Tiling的结构体，即MultiCoreMatmulTiling对象得到的TCubeTiling结构体。 TCubeTiling为Kernel侧定义的Matmul TilingData，与入参为带AscendC::tiling命名空间的TCubeTiling结构体的GetTiling接口配合使用。 |
+| 参数说明 | bufSize | 输出 | 根据TCubeTiling结构体信息获取L1 Buffer/Unified Buffer/L0C Buffer的使用大小。SysTilingTempBufSize结构定义如下： struct SysTilingTempBufSize {  int32_t ubSize = 0; // Unified Buffer大小  int32_t l1Size = 0; // L1 Buffer大小  int32_t l0cSize = 0; // L0C Buffer大小 }; |
+
+## 约束说明
+无
+
+## 返回值说明
+-1表示获取失败； 0表示获取成功。
+
+## 调用示例
+```
+auto ascendcPlatform = platform_ascendc::PlatformAscendC(context->GetPlatformInfo());
+matmul_tiling::MultiCoreMatmulTiling tiling(ascendcPlatform); 
+AscendC::tiling::TCubeTiling tilingData;
+...  // 初始化tilingData，详见MatmulTiling类使用说明
+int ret = tiling.GetTiling(tilingData);    // 获取Tiling参数
+SysTilingTempBufSize bufSize;
+MultiCoreMatmulGetTmpBufSizeV2(tilingData, bufSize);
+```
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/MultiCoreMatmulGetTmpBufSizeV2.md` (sha256 bd35c6c127d88291). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

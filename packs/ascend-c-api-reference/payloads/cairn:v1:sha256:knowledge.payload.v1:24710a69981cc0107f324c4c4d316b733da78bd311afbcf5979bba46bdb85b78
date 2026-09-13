@@ -1,0 +1,41 @@
+# SetCommEngine
+
+## 功能说明
+设置通信任务使用的通信引擎。
+
+## 函数原型
+```
+uint32_t SetCommEngine(uint8_t commEngine)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | commEngine | 输入 | 通信引擎。uint8_t类型，该参数的取值范围请参考：《HCCL集合通信库接口》>HCCL API (C)>数据类型>HcclCommConfig中的hcclOpExpansionMode参数取值说明。 |
+
+## 约束说明
+无
+
+## 返回值说明
+- 0表示设置成功。
+- 非0表示设置失败。
+
+## 调用示例
+```
+static ge::graphStatus AllToAllVCustomTilingFunc(gert::TilingContext *context)
+{
+    AllToAllVCustomV3TilingData *tiling = context->GetTilingData<AllToAllVCustomV3TilingData>();
+    const std::string groupName = "testGroup";
+    const std::string algConfig = "AlltoAll=level0:fullmesh;level1:pairwise";
+    AscendC::Mc2CcTilingConfig mc2CcTilingConfig(groupName, HCCL_CMD_ALLTOALLV, algConfig, 0);
+    mc2CcTilingConfig.SetCommEngine(1U);
+    mc2CcTilingConfig.GetTiling(tiling->mc2InitTiling);
+    mc2CcTilingConfig.GetTiling(tiling->mc2CcTiling);
+    return ge::GRAPH_SUCCESS;
+}
+```
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/SetCommEngine.md` (sha256 fdb5a0e3ca7266f4). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

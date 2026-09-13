@@ -1,0 +1,44 @@
+# is_layout
+
+## 功能说明
+判断输入的数据结构是否为Layout数据结构，可通过检查其成员常量value的值来判断。当value为true时，表示输入的数据结构是Layout类型；反之则为非Layout类型。
+
+## 函数原型
+```
+template <typename T> struct is_layout
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | T |  | 根据输入的数据类型，判断是否为Layout数据结构。 |
+
+## 约束说明
+无
+
+## 返回值说明
+无
+
+## 调用示例
+```
+// 初始化Layout数据结构并判断其类型
+AscendC::Shape<int,int,int> shape = AscendC::MakeShape(10, 20, 30);
+AscendC::Stride<int,int,int> stride = AscendC::MakeStride(1, 100, 200);
+
+auto layoutMake = AscendC::MakeLayout(shape, stride);
+AscendC::Layout<AscendC::Shape<int, int, int>, AscendC::Stride<int, int, int>> layoutInit(shape, stride);
+
+bool value = AscendC::is_layout<decltype(shape)>::value; //value = false
+value = AscendC::is_layout<decltype(stride)>::value; //value = false
+
+value = AscendC::is_layout<decltype(layoutMake)>::value;//value = true
+value = AscendC::is_layout<decltype(layoutInit)>::value;//value = true
+```
+
+## 产品支持情况
+Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/is_layout.md` (sha256 d2a6e52085217e2e). Header check at the same tag: 0 of 0 prototypes match a declaration by name and parameter count
+CANN window from the headers: since unknown
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

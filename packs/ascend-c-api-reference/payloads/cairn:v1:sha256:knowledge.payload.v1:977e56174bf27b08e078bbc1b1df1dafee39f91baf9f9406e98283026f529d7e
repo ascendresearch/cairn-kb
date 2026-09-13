@@ -1,0 +1,56 @@
+# asc_atomic_and
+
+## 功能说明
+对Unified Buffer或Global Memory上address的数值与指定数值val进行原子与（&）操作，即将address数值与（&）val的结果赋值到Unified Buffer或Global Memory上。
+
+## 函数原型
+```
+__simt_callee__ inline int32_t asc_atomic_and(__ubuf__ int32_t *address, int32_t val)
+```
+```
+__simt_callee__ inline uint32_t asc_atomic_and(__ubuf__ uint32_t *address, uint32_t val)
+```
+```
+__simt_callee__ inline int32_t asc_atomic_and(__gm__ int32_t *address, int32_t val)
+```
+```
+__simt_callee__ inline uint32_t asc_atomic_and(__gm__ uint32_t *address, uint32_t val)
+```
+```
+__simt_callee__ inline int64_t asc_atomic_and(__gm__ int64_t *address, int64_t val)
+```
+```
+__simt_callee__ inline uint64_t asc_atomic_and(__gm__ uint64_t *address, uint64_t val)
+```
+
+- Unified Buffer数据的原子与操作
+- Global Memory数据的原子与操作
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | address | 输出 | Unified Buffer或Global Memory的地址。 |
+| 参数说明 | val | 输入 | 源操作数。 |
+
+## 约束说明
+无
+
+## 返回值说明
+Unified Buffer或Global Memory上的初始数据。
+
+## 调用示例
+```
+__simt_vf__ __launch_bounds__(1024) inline void KernelAtomicAnd(__gm__ int32_t* dst, __gm__ int32_t* src)
+{
+    int idx = threadIdx.x + blockIdx.x * blockDim.x;
+    asc_atomic_and(dst + idx, src[idx]);
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/asc_atomic_and.md` (sha256 9e521355ee06a070). Header check at the same tag: 6 of 6 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 9.0.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

@@ -1,0 +1,41 @@
+# __hisinf
+
+## 功能说明
+判断浮点数是否为无穷。
+
+## 函数原型
+```
+__simt_callee__ inline bool __hisinf(half x)
+```
+```
+__simt_callee__ inline bool __hisinf(bfloat16_t x)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | x | 输入 | 源操作数。 |
+
+## 约束说明
+无
+
+## 返回值说明
+- false：输入不是无穷。
+- true：输入为inf、-inf。
+
+## 调用示例
+```
+__simt_vf__ __launch_bounds__(1024) inline void KernelIsInf(__gm__ bool* dst, __gm__ half* x)
+{
+    int idx = threadIdx.x + blockIdx.x * blockDim.x;
+    dst[idx] = __hisinf(x[idx]);
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/__hisinf.md` (sha256 bf775a9e7c289da1). Header check at the same tag: 2 of 2 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 9.0.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

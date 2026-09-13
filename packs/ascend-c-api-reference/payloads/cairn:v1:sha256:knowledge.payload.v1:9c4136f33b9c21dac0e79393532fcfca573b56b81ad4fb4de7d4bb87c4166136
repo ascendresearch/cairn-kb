@@ -1,0 +1,33 @@
+# GmFree
+
+## 功能说明
+进行核函数的CPU侧运行验证时，用于释放通过GmAlloc申请的共享内存。
+
+## 函数原型
+```
+void GmFree(void *ptr)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | ptr | 输入 | 需要释放的共享内存的指针。 |
+
+## 约束说明
+传入的指针必须是之前通过GmAlloc申请过的共享内存的指针。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+AscendC::GmFree((void*)x);
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品; Kirin X90; Kirin 9030
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/GmFree.md` (sha256 a74fc7fd0b7078ce). Header check at the same tag: 0 of 1 prototypes match a declaration by name and parameter count; not declared in the tag's sources: GmFree
+CANN window from the headers: since unknown
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

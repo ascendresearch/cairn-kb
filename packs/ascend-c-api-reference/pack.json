@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "pack": "ascend-c-api-reference",
+  "version": "9.1.0-beta.1",
+  "provenance": {
+    "author": "the Cairn builder, extracting vendor documentation and headers by machine",
+    "upstream": "gitcode.com/cann/asc-devkit tag v9.1.0-beta.1 docs and include/, impl/ at 14 tags for per-API CANN windows"
+  },
+  "license": "CANN Open Software License Agreement Version 2.0 (Huawei); full text in LICENSE beside this file. Extracted from asc-devkit documentation and headers for use with Huawei AI processors.",
+  "applies_to": [],
+  "requested_exposure": "organic-reasoning-safe"
+}

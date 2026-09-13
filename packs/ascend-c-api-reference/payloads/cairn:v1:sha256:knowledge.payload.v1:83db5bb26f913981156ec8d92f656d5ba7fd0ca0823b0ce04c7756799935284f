@@ -1,0 +1,48 @@
+# AllocTensor
+
+## 功能说明
+从Que中分配Tensor，Tensor所占大小为InitBuffer时设置的每块内存长度。
+
+## 函数原型
+```
+template <typename T>
+__aicore__ inline LocalTensor<T> AllocTensor()
+```
+```
+template <typename T>
+__aicore__ inline void AllocTensor(LocalTensor<T>& tensor)
+```
+
+- non-inplace接口：构造新的Tensor作为内存管理的对象
+- inplace接口：直接使用传入的Tensor作为内存管理的对象，可以减少Tensor反复创建的开销。
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | T |  | Tensor的数据类型。 |
+| 参数说明 | tensor | 输入 | inplace接口需要传入LocalTensor作为内存管理的对象。 |
+
+## 约束说明
+- non-inplace接口分配的Tensor内容可能包含随机值。
+- non-inplace接口，需要将TQueBind的depth模板参数设置为非零值；inplace接口，需要将TQueBind的depth模板参数设置为0。
+
+## 返回值说明
+non-inplace接口返回值为LocalTensor对象，inplace接口没有返回值。
+
+## 调用示例
+```
+AscendC::TPipe pipe;
+AscendC::TQueBind<AscendC::TPosition::VECOUT, AscendC::TPosition::GM, 2> que;
+int num = 4;
+int len = 1024;
+pipe.InitBuffer(que, num, len); // InitBuffer分配内存块数为4，每块大小为1024Bytes
+AscendC::LocalTensor<half> tensor1 = que.AllocTensor<half>(); // AllocTensor分配Tensor长度为1024Bytes
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/AllocTensor-65.md` (sha256 c792ab8b39c5bc99). Header check at the same tag: 2 of 2 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

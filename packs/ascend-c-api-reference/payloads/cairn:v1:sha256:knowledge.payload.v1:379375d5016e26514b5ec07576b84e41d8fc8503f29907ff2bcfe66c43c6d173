@@ -1,0 +1,35 @@
+# layout
+
+## 功能说明
+获取Layout实例化对象。
+
+## 函数原型
+```
+__aicore__ inline constexpr decltype(auto) layout() {}
+__aicore__ inline constexpr decltype(auto) layout() const {}
+```
+
+## 约束说明
+构造Layout对象时传入的Shape和Stride结构，需是Std::tuple结构类型，且满足Std::tuple结构类型的使用约束。
+
+## 返回值说明
+返回Layout实例化对象。
+
+## 调用示例
+```
+AscendC::Shape<int,int,int> shape = AscendC::MakeShape(10, 20, 30);
+AscendC::Stride<int,int,int> stride = AscendC::MakeStride(1, 100, 200);
+
+AscendC::Layout<AscendC::Shape<int, int, int>, AscendC::Stride<int, int, int>> layoutInit(shape, stride);
+
+// 使用layout函数获取实例化对象 
+constexpr auto& layout = layoutInit.layout();
+```
+
+## 产品支持情况
+Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/layout-1.md` (sha256 fa254c3d7d5058c9). Header check at the same tag: 0 of 0 prototypes match a declaration by name and parameter count
+CANN window from the headers: since unknown
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

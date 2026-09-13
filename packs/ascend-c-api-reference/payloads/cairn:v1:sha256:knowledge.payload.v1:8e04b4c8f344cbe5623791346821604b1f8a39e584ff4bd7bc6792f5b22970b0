@@ -1,0 +1,24 @@
+# asc_get_sub_block_num
+
+## 功能说明
+分离模式下，获取一个AI Core上Cube Core（AIC）或者Vector Core（AIV）的数量。
+
+## 函数原型
+```
+__aicore__ inline int64_t asc_get_sub_block_num()
+```
+
+## 约束说明
+无
+
+## 返回值说明
+不同Kernel类型下，在AIC和AIV上调用该接口的返回值如下：
+表1 返回值说明
+
+## 产品支持情况
+Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/c_api/sys_var/asc_get_sub_block_num.md` (sha256 2a8ea27639a796e6). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

@@ -1,0 +1,35 @@
+# SetBiasType
+
+## 功能说明
+设置Bias在内存上的位置、数据格式和数据类型。
+
+## 函数原型
+```
+void SetBiasType(const ConvCommonApi::TPosition pos, const ConvCommonApi::ConvFormat format, const ConvCommonApi::ConvDtype dtype)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | pos | 输入 | Bias在内存上的位置。当前仅支持TPosition::GM。 |
+|  | format | 输入 | Bias的数据格式。当前仅支持ConvFormat::ND。 |
+|  | dtype | 输入 | Bias的数据类型。当前仅支持ConvDtype::FLOAT16、ConvDtype::FLOAT。 |
+
+## 约束说明
+在调用GetTiling接口前，本接口可选调用。若未调用本接口，默认Bias为pos=TPosition::GM，format=ConvFormat::ND，dtype=ConvDtype::FLOAT16。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+// 实例化Conv3D Api
+auto ascendcPlatform = platform_ascendc::PlatformAscendC(context->GetPlatformInfo());
+Conv3dTilingApi::Conv3dTiling conv3dApiTiling(ascendcPlatform);
+conv3dApiTiling.SetBiasType(ConvCommonApi::TPosition::GM, ConvCommonApi::ConvFormat::ND, ConvCommonApi::ConvDtype::FLOAT32);
+```
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/SetBiasType-108.md` (sha256 eb9df12e97d73861). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

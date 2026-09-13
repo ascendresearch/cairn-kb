@@ -1,0 +1,37 @@
+# __uint2bfloat16_rd
+
+## 功能说明
+将uint32类型数据向下取整转换为bfloat16类型数据。
+
+## 函数原型
+```
+__simt_callee__ inline bfloat16_t __uint2bfloat16_rd(const unsigned int x)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | x | 输入 | 源操作数。 |
+
+## 约束说明
+无
+
+## 返回值说明
+输入的uint32数据向下取整转换成的bfloat16数据。
+
+## 调用示例
+```
+__simt_vf__ __launch_bounds__(1024) inline void kernel__uint2bfloat16_rd(__gm__ bfloat16_t* dst, __gm__ uint32_t* x)
+{
+    int idx = threadIdx.x + blockIdx.x * blockDim.x;
+    dst[idx] = __uint2bfloat16_rd(x[idx]);
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/__uint2bfloat16_rd.md` (sha256 c7009340bb334418). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 9.0.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

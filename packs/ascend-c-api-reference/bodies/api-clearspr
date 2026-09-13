@@ -1,0 +1,48 @@
+# ClearSpr
+
+## 功能说明
+对指定的特殊寄存器进行清零。
+
+## 函数原型
+```
+template <SpecialPurposeReg spr>
+__simd_callee__ inline void ClearSpr()
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | spr |  | 特殊寄存器，类型为SpecialPurposeReg枚举类。 |
+
+## 约束说明
+无。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+template<typename T, typename U>
+__simd_vf__ inline void VFDemo(__ubuf__ T* dstAddr, __ubuf__ T* src0Addr, __ubuf__ U* src1Addr, uint32_t count, uint32_t oneRepeatSize, uint16_t repeatTimes)
+{
+    AscendC::Reg::RegTensor<T> srcReg0, dstReg;
+    AscendC::Reg::RegTensor<U> srcReg1;
+    AscendC::Reg::MaskReg mask;
+    AscendC::Reg::LoadAlign(srcReg1, src1Addr);
+    AscendC::Reg::ClearSpr<AscendC::SpecialPurposeReg::AR>();
+    for (uint16_t i = 0; i < repeatTimes; i++) {
+        mask = AscendC::Reg::UpdateMask<T>(count);
+        AscendC::Reg::LoadAlign(srcReg0, src0Addr + i * oneRepeatSize);
+        AscendC::Reg::Gather(dstReg, srcReg0, srcReg1);
+        AscendC::Reg::StoreAlign(dstAddr + i * oneRepeatSize, dstReg, mask);
+    }
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/ClearSpr.md` (sha256 5c408aa3c87c8852). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

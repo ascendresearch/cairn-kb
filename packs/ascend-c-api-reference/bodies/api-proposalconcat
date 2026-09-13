@@ -1,0 +1,45 @@
+# ProposalConcat
+
+## 功能说明
+将连续元素合入Region Proposal内对应位置，每次迭代会将16个连续元素合入到16个Region Proposals的对应位置里。
+**Region Proposal说明：**
+目前仅支持两种数据类型：half、float。
+每个Region Proposal占用连续8个half/float类型的元素，约定其格式：
+对于数据类型half，每一个Region Proposal占16Bytes，Byte[15:12]是无效数据，Byte[11:0]包含6个half类型的元素，其中Byte[11:10]定义为label，Byte[9:8]定义为score，Byte[7:6]定义为y2，Byte[5:4]定义为x2，Byte[3:2]定义为y1，Byte[1:0]定义为x1。
+如下图所示，总共包含16个Region Proposals。
+对于数据类型float，每一个Region Proposal占32Bytes，Byte[31:24]是无效数据，Byte[23:0]包含6个float类型的元素，其中Byte[23:20]定义为label，Byte[19:16]定义为score，Byte[15:12]定义为y2，Byte[11:8]定义为x2，Byte[7:4]定义为y1，Byte[3:0]定义为x1。
+如下图所示，总共包含16个Region Proposals。
+
+## 函数原型
+```
+template <typename T>
+__aicore__ inline void ProposalConcat(const LocalTensor<T>& dst, const LocalTensor<T>& src, const int32_t repeatTime, const int32_t modeNumber)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | T |  | 操作数数据类型。 |
+| 参数说明 | dst | 输出 | 目的操作数。 类型为LocalTensor，支持的TPosition为VECIN/VECCALC/VECOUT。 LocalTensor的起始地址需要32字节对齐。 |
+| 参数说明 | src | 输入 | 源操作数。 类型为LocalTensor，支持的TPosition为VECIN/VECCALC/VECOUT。 LocalTensor的起始地址需要32字节对齐。 源操作数的数据类型需要与目的操作数保持一致。 |
+| 参数说明 | repeatTime | 输入 | 重复迭代次数，int32_t类型，每次迭代完成16个元素合入到16个Region Proposals里，下次迭代跳至相邻的下一组16个Region Proposals和下一组16个元素。取值范围：repeatTime∈[0,255]。 |
+| 参数说明 | modeNumber | 输入 | 合入位置参数，取值范围：modeNumber∈[0, 5]，int32_t类型，仅限于以下配置：0 – 合入x11 – 合入y12 – 合入x23 – 合入y24 – 合入score5 – 合入label |
+
+## 约束说明
+- 用户需保证dst中存储的proposal数目大于等于实际所需数目，否则会存在tensor越界错误。
+- 用户需保证src中存储的元素大于等于实际所需数目，否则会存在tensor越界错误。
+- 操作数地址对齐要求请参见通用地址对齐约束。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+// repeatTime = 2, modeNumber = 4, 把32个数合入到32个Region Proposal中的score域中
+AscendC::ProposalConcat(dstLocal, srcLocal, 2, 4);
+```
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/ProposalConcat.md` (sha256 7b344396e07385ff). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

@@ -1,0 +1,38 @@
+# aclrtcGetCompileLog
+
+## 功能说明
+获取编译日志的内容，以字符串形式保存。
+
+## 函数原型
+```
+aclError aclrtcGetCompileLog(aclrtcProg prog, char *log)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 接口参数说明 | prog | 输入 | 运行时编译程序的句柄。 |
+| 接口参数说明 | log | 输出 | 编译日志的内容，以字符串形式保存。 |
+
+## 约束说明
+无
+
+## 返回值说明
+aclError为int类型变量，详细说明请参考RTC错误码。
+
+## 调用示例
+```
+aclrtcProg prog;
+size_t logSize;
+aclrtcGetCompileLogSize(prog, &logSize);
+char* log = (char*)malloc(logSize);
+aclError result = aclrtcGetCompileLog(prog, log);
+```
+
+## 产品支持情况
+Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/aclrtcGetCompileLog.md` (sha256 0ff77378c9cf07a6). Header check at the same tag: 0 of 1 prototypes match a declaration by name and parameter count; not declared in the tag's sources: aclrtcGetCompileLog
+CANN window from the headers: since unknown
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

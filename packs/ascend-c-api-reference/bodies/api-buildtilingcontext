@@ -1,0 +1,33 @@
+# BuildTilingContext
+
+## 功能说明
+构造KernelRunContextHolder的对象，该对象可通过GetContext接口获取TilingContext类型的对象。
+
+## 函数原型
+```
+std::shared_ptr<KernelRunContextHolder> BuildTilingContext()
+```
+
+## 约束说明
+无
+
+## 返回值说明
+指向KernelRunContextHolder的共享指针。
+
+## 调用示例
+```
+auto tilingContextHolder = context_ascendc::ContextBuilder().
+  .SetOpNameType(...,...)
+  .NodeIoNum(...)
+  .IrInstanceNum(...)
+  .AddInputTd(...)
+  .AddOutputTd(...)
+  .AddAttr(...)
+  .BuildTilingContext(...);
+gert::TilingContext *tilingContext = tilingContextHolder->GetContext<gert::TilingContext>();
+```
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/BuildTilingContext.md` (sha256 074491f0a25ba32f). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

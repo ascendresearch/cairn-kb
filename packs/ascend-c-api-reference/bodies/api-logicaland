@@ -1,0 +1,43 @@
+# LogicalAnd
+
+## 功能说明
+按元素进行与操作。当输入的数据类型不是bool时，零被视为False，非零数据被视为True。
+
+## 函数原型
+```
+template <const LogicalAndConfig& config = DEFAULT_LOGICAL_AND_CONFIG, typename T, typename U>
+__aicore__ inline void LogicalAnd(const LocalTensor<T>& dst, const LocalTensor<U>& src0, const LocalTensor<U>& src1, const uint32_t count)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | config |  | LogicalAnd算法的相关配置。此参数可选配，LogicalAndConfig类型，具体定义如下方代码所示，其中参数的含义为： isReuseSource：该参数预留，传入默认值false即可。 |
+| 模板参数说明 | T |  | 目的操作数的数据类型。 Ascend 950PR/Ascend 950DT，支持的数据类型为：bool。 |
+| 模板参数说明 | U |  | 源操作数的数据类型。 Ascend 950PR/Ascend 950DT，支持的数据类型为：bool、int8_t、uint8_t、int16_t、uint16_t、half、bfloat16_t、int32_t、uint32_t、float、int64_t、uint64_t。 |
+| 接口参数说明 | dst | 输出 | 目的操作数。 类型为LocalTensor，支持的TPosition为VECIN/VECCALC/VECOUT。 |
+| 接口参数说明 | src0、src1 | 输入 | 源操作数。 类型为LocalTensor，支持的TPosition为VECIN/VECCALC/VECOUT。 源操作数的数据类型与目的操作数保持一致。 |
+| 接口参数说明 | count | 输入 | 参与计算的元素个数。 |
+
+## 约束说明
+- **不支持源操作数与目的操作数地址重叠。**
+- 操作数地址对齐要求请参见通用地址对齐约束。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+AscendC::LocalTensor<bool> dst;
+AscendC::LocalTensor<half> src0, src1;
+uint32_t count = 512;
+AscendC::LogicalAnd(dst, src0, src1, count);
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/LogicalAnd.md` (sha256 e8539bba14cc2d76). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 9.0.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

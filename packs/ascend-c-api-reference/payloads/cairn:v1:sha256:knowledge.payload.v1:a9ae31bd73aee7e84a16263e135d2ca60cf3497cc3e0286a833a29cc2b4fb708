@@ -1,0 +1,38 @@
+# make_float2
+
+## 功能说明
+使用给定的两个float类型的数据创建一个float2类型的向量。
+
+## 函数原型
+```
+__simt_callee__ inline float2 make_float2(float x, float y)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | x | 输入 | 源操作数。 |
+| 参数说明 | y | 输入 | 源操作数。 |
+
+## 约束说明
+无
+
+## 返回值说明
+由两个float类型数字构成的新float2向量。
+
+## 调用示例
+```
+__simt_vf__ __launch_bounds__(1024) inline void kernel_make_float2(__gm__ float2* dst, __gm__ float* x, __gm__ float* y)
+{
+    int idx = threadIdx.x + blockIdx.x * blockDim.x;
+    dst[idx] = make_float2(x[idx], y[idx]);
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/make_float2.md` (sha256 123db49dfdcfa4d7). Header check at the same tag: 0 of 1 prototypes match a declaration by name and parameter count; not declared in the tag's sources: make_float2
+CANN window from the headers: since unknown
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

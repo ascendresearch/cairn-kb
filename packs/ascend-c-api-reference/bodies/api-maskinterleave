@@ -1,0 +1,55 @@
+# MaskInterleave
+
+## 功能说明
+将源操作数src0和src1中的元素交织存入目的操作数dst0和dstMask1中。交织排列方式如下图所示，其中每个方格代表一个元素：
+
+## 函数原型
+```
+template <typename T>
+__simd_callee__ inline void MaskInterleave(MaskReg& dst0, MaskReg& dst1, MaskReg& src0, MaskReg& src1)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | T |  | MaskReg所支持的数据类型，决定了交织的位宽大小，例如对于uint32_t类型，交织时以4bit为一组。 Ascend 950PR/Ascend 950DT支持的数据类型为：b8/b16/b32 |
+| 参数说明 | dst0 |  | 目的操作数。 |
+| 参数说明 | dst1 |  | 目的操作数。 |
+| 参数说明 | src0 |  | 源操作数。 |
+| 参数说明 | src1 |  | 源操作数。 |
+
+## 约束说明
+无
+
+## 返回值说明
+无
+
+## 调用示例
+```
+template <typename T>
+__simd_vf__ inline void MaskInterleaveDeInterleaveVF(__ubuf__ T* dstAddr, __ubuf__ T* srcAddr, uint32_t count, uint32_t oneRepeatSize, uint16_t repeatTimes)
+{
+    AscendC::Reg::RegTensor<T> srcReg;
+    AscendC::Reg::MaskReg maskFull = AscendC::Reg::CreateMask<T, AscendC::Reg::MaskPattern::ALL>();
+    AscendC::Reg::MaskReg maskM3 = AscendC::Reg::CreateMask<T, AscendC::Reg::MaskPattern::M3>();
+    AscendC::Reg::MaskReg newMask0;
+    AscendC::Reg::MaskReg newMask1;
+    AscendC::Reg::MaskInterleave<T>(newMask0, newMask1, maskFull, maskM3);
+    AscendC::Reg::MaskDeInterleave<T>(newMask0, newMask1, newMask0, newMask1);
+    AscendC::Reg::MaskReg mask;
+    for (uint16_t i = 0; i < repeatTimes; ++i) {
+        mask = AscendC::Reg::UpdateMask<T>(count);
+        AscendC::Reg::LoadAlign(srcReg, srcAddr + i * oneRepeatSize);
+        AscendC::Reg::Adds(srcReg, srcReg, 0, newMask0);
+        AscendC::Reg::StoreAlign(dstAddr + i * oneRepeatSize, srcReg, mask);
+    }
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/MaskInterleave.md` (sha256 66a805e4e161d831). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

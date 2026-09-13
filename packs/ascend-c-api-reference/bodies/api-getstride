@@ -1,0 +1,38 @@
+# GetStride
+
+## 功能说明
+返回描述内存访问步长的Stride对象，与Shape的维度信息一一对应。
+
+## 函数原型
+```
+__aicore__ inline constexpr decltype(auto) GetStride() {}    
+__aicore__ inline constexpr decltype(auto) GetStride() const {}
+```
+
+## 约束说明
+无
+
+## 返回值说明
+描述内存访问步长的Stride对象，Stride结构类型（Std::tuple类型的别名），定义如下：
+
+## 调用示例
+```
+// 初始化Layout数据结构，获取对应数值
+AscendC::Shape<int,int,int> shape = AscendC::MakeShape(10, 20, 30);
+AscendC::Stride<int,int,int> stride = AscendC::MakeStride(1, 100, 200);
+
+auto layoutMake = AscendC::MakeLayout(shape, stride);
+AscendC::Layout<AscendC::Shape<int, int, int>, AscendC::Stride<int, int, int>> layoutInit(shape, stride);
+
+int value = AscendC::Std::get<0>(layoutInit.GetStride()); // value = 1
+value = AscendC::Std::get<1>(layoutInit.GetStride()); // value = 100
+value = AscendC::Std::get<2>(layoutInit.GetStride()); // value = 200
+```
+
+## 产品支持情况
+Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/GetStride.md` (sha256 f0d864d40630f593). Header check at the same tag: 0 of 0 prototypes match a declaration by name and parameter count
+CANN window from the headers: since unknown
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

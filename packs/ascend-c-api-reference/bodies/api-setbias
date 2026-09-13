@@ -1,0 +1,43 @@
+# SetBias
+
+## 功能说明
+设置矩阵乘的Bias。
+
+## 函数原型
+```
+__aicore__ inline void SetBias(const GlobalTensor<BiasT>& biasGlobal)
+```
+```
+__aicore__ inline void SetBias(const LocalTensor<BiasT>& inputBias)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | biasGlobal | 输入 | Bias矩阵。类型为GlobalTensor。 Ascend 950PR/Ascend 950DT，支持的数据类型为:half/bfloat16_t/float/int32_t，其中仅在A、B的数据类型为int8_t时，Bias的数据类型可以设置为int32_t Atlas A3 训练系列产品/Atlas A3 推理系列产品，支持的数据类型为：half/float/int32_t，其中仅在A、B的数据类型为int8_t时，Bias的数据类型可以设置为int32_t Atlas A2 训练系列产品/Atlas A2 推理系列产品，支持的数据类型为：half/float/int32_t，其中仅在A、B的数据类型为int8_t时，Bias的数据类型可以设置为int32_t Kirin X90，支持的数据类型为：half/int32_t，其中仅在A、B的数据类型为int8_t时，Bias的数据类型可以设置为int32_t A矩阵、B矩阵、Bias支持的数据类型组合可参考Matmul输入输出数据类型的组合说明；在MxMatmul场景，A矩阵、B矩阵、Bias支持的数据类型组合可参考MatmulTypeWithScale参数说明。 |
+| 参数说明 | inputBias | 输入 | Bias矩阵。类型为LocalTensor，支持的TPosition为TSCM/VECOUT。 Ascend 950PR/Ascend 950DT，支持的数据类型为:half/bfloat16_t/float/int32_t，其中仅在A、B的数据类型为int8_t时，Bias的数据类型可以设置为int32_t Atlas A3 训练系列产品/Atlas A3 推理系列产品，支持的数据类型为：half/float/int32_t，其中仅在A、B的数据类型为int8_t时，Bias的数据类型可以设置为int32_t Atlas A2 训练系列产品/Atlas A2 推理系列产品，支持的数据类型为：half/float/int32_t，其中仅在A、B的数据类型为int8_t时，Bias的数据类型可以设置为int32_t Kirin X90，支持的数据类型为：half/int32_t，其中仅在A、B的数据类型为int8_t时，Bias的数据类型可以设置为int32_t A矩阵、B矩阵、Bias支持的数据类型组合可参考Matmul输入输出数据类型的组合说明；在MxMatmul场景，A矩阵、B矩阵、Bias支持的数据类型组合可参考MatmulTypeWithScale参数说明 。 |
+
+## 约束说明
+- 在Matmul Tiling计算中，必须配置TCubeTiling结构中的isBias参数为1，即使能Bias后，才能调用本接口设置Bias矩阵。
+- 传入的Bias地址空间大小需要保证不小于singleN。
+- Bias矩阵的内存逻辑位置为TSCM且数据类型为float或int32_t时，Bias矩阵的LocalTensor空间必须64字节对齐。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+REGIST_MATMUL_OBJ(&pipe, GetSysWorkSpacePtr(), mm, &tiling);
+mm.SetTensorA(gm_a);
+mm.SetTensorB(gm_b);
+mm.SetBias(gm_bias);    // 设置Bias
+mm.IterateAll(gm_c);
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品; Kirin X90
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/SetBias.md` (sha256 95a899845e48def2). Header check at the same tag: 2 of 2 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

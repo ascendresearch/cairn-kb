@@ -1,0 +1,34 @@
+# SetOpNameType
+
+## 功能说明
+设置算子的名字与类型
+
+## 函数原型
+```
+ContextBuilder &SetOpNameType(const std::string& opName, const std::string& opType)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | opName | 输入 | 算子名字 |
+|  | opType | 输入 | 算子类型 |
+
+## 约束说明
+无
+
+## 返回值说明
+当前ContextBuilder的对象。
+
+## 调用示例
+```
+std::string opName = "tmpNode";
+std::string opType = "FlashAttentionScore";
+context_ascendc::ContextBuilder builder;
+(void)builder.SetOpNameType(opName, opType);
+```
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/SetOpNameType.md` (sha256 d6da52c86c0af122). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

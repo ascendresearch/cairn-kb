@@ -1,0 +1,168 @@
+# TransDataTo5HD
+
+## 功能说明
+数据格式转换，一般用于将NCHW格式转换成NC1HWC0格式。特别的，也可以用于二维矩阵数据块的转置。完成转置功能时，相比于Transpose接口，Transpose仅支持16*16大小的矩阵转置；本接口单次repeat内可处理512Byte的数据（16个datablock），根据数据类型不同，支持不同shape的矩阵转置（比如数据类型为half时，单次repeat可完成16*16大小的矩阵转置），同时还可以支持多次repeat操作。
+单次repeat内转换规则如下：
+- 当输入数据类型位宽为16位时，每个datablock中包含16个数，指令内部会循环16次，每次循环都会分别从指定的16个datablock中的对应位置取值，组成一个新的datablock单元放入目的地址中。如下图所示，图中的srcList[0]-srcList[15]代表源操作数的16个datablock。
+ **图 1** 输入数据类型位宽为16位时的转换规则 
+- 当数据类型位宽为32位时，每个datablock包含8个数，指令内部会循环8次，每次循环都会分别从指定的16个datablock中的对应位置取值，组成2个新的datablock放入目的地址中。如下图所示：
+ **图 2** 输入数据类型位宽为32位时的转换规则 
+- 当数据类型位宽为8位时，每个datablock包含32个数，指令内部会循环16次，每次循环都会分别从指定的16个datablock中的对应位置取值，组成半个datablock放入目的地址中，读取和存放是在datablock的高半部还是低半部由参数srcHighHalf和dstHighHalf决定。如下图所示：
+ **图 3** 输入数据类型位宽为8位时的转换规则 
+基于以上的转换规则，使用该接口进行NC1HWC0格式转换或者矩阵转置。NC1HWC0格式转换相对复杂，这里给出其具体的转换方法：
+NCHW格式转换成NC1HWC0格式时，如果是数据类型的位宽为32位或者16位，则C0=16；如果数据类型的位宽为8位，则C0=32。下图以C0=16为例进行介绍：
+
+## 函数原型
+```
+template <typename T>
+__aicore__ inline void TransDataTo5HD(const LocalTensor<T> (&dstList)[NCHW_CONV_ADDR_LIST_SIZE], const LocalTensor<T> (&srcList)[NCHW_CONV_ADDR_LIST_SIZE], const TransDataTo5HDParams& nchwconvParams)
+```
+```
+template<typename T>
+__aicore__ inline void TransDataTo5HD(uint64_t dstList[NCHW_CONV_ADDR_LIST_SIZE], uint64_t srcList[NCHW_CONV_ADDR_LIST_SIZE], const TransDataTo5HDParams& nchwconvParams)
+```
+```
+template <typename T>
+__aicore__ inline void TransDataTo5HD(const LocalTensor<uint64_t>& dst, const LocalTensor<uint64_t>& src, const TransDataTo5HDParams& nchwconvParams)
+```
+
+- dstList与srcList类型为LocalTensor的数组。
+- dstList与srcList类型为uint64_t的数组，数组元素对应LocaTensor的地址值，该接口性能更优。开发者可以通过LocalTensor的GetPhyAddr接口获取该地址值。
+- dst与src类型为uint64_t的LocalTensor，连续存储对应LocalTensor的地址值。开发者可以通过LocalTensor的GetPhyAddr接口获取该地址值。
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | T |  | 操作数数据类型。 Ascend 950PR/Ascend 950DT，支持的数据类型为：int8_t/uint8_t/int16_t/uint16_t/half/bfloat16_t/int32_t/uint32_t/float Atlas A3 训练系列产品/Atlas A3 推理系列产品，支持的数据类型为：int8_t/uint8_t/int16_t/uint16_t/half/int32_t/uint32_t/float Atlas A2 训练系列产品/Atlas A2 推理系列产品，支持的数据类型为：int8_t/uint8_t/int16_t/uint16_t/half/int32_t/uint32_t/float Kirin X90，支持的数据类型为：int8_t/uint8_t/int16_t/uint16_t/half/int32_t/uint32_t/float Kirin 9030，支持的数据类型为：int8_t/uint8_t/int16_t/uint16_t/half/int32_t/uint32_t/float |
+| 参数列表 | dstList | 输出 | 目的操作数地址序列。 类型为LocalTensor或者LocalTensor的地址值，LocalTensor支持的TPosition为VECIN/VECCALC/VECOUT。LocalTensor的起始地址需要32B对齐。支持的数据类型参考模板参数T说明。 |
+| 参数列表 | srcList | 输入 | 源操作数地址序列。 类型为LocalTensor或者LocalTensor的地址值，LocalTensor支持的TPosition为VECIN/VECCALC/VECOUT。LocalTensor的起始地址需要32B对齐。支持的数据类型参考模板参数T说明。 数据类型需要与dstList保持一致。 |
+| 参数列表 | dst | 输出 | 目的操作数。 类型为LocalTensor，连续存储对应LocalTensor的地址值。LocalTensor支持的TPosition为VECIN/VECCALC/VECOUT。LocalTensor的起始地址需要32B对齐。 |
+| 参数列表 | src | 输入 | 源操作数。 类型为LocalTensor，连续存储对应LocalTensor的地址值。LocalTensor支持的TPosition为VECIN/VECCALC/VECOUT。LocalTensor的起始地址需要32B对齐。 |
+| 参数列表 | nchwconvParams | 输入 | 控制TransdataTo5HD的数据结构。结构体内包含：读取和写入位置的控制参数，迭代次数，相邻迭代间的地址步长等参数。 具体定义请参考${INSTALL_DIR}/include/ascendc/basic_api/interface/kernel_struct_transpose.h，${INSTALL_DIR}请替换为CANN软件安装后文件存储路径。 参数说明请参考表3。 |
+| TransDataTo5HDParams结构体内参数说明 | dstHighHalf |  | 指定每个dstList地址中的数据存储到datablock的高半部还是低半部，该配置只支持int8_t/uint8_t的数据类型。 支持的数据类型为bool，有以下两种取值：True：表示存储于datablock的高半部False：表示存储于datablock的低半部 |
+| TransDataTo5HDParams结构体内参数说明 | srcHighHalf |  | 指定每个srcList地址中的数据从datablock的高半部还是低半部读取，该配置只支持int8_t/uint8_t的数据类型。 支持的数据类型为bool，有以下两种取值：True：表示从datablock的高半部读取False：表示从datablock的低半部读取 |
+| TransDataTo5HDParams结构体内参数说明 | repeatTimes |  | 重复迭代次数，repeatTimes∈[0,255]。 注意事项：当repeatTimes为1时，目的操作数/源操作数的有效起始位置为dstList/srcList序列输入的起始位置加上dstRepStride/srcRepStride；repeatTimes为1，如果要让目的操作数/源操作数的有效起始位置为dstList/srcList序列输入的起始位置，需要将dstRepStride/srcRepStride置为0。当repeatTimes大于1时，第一次repeat中目的操作数/源操作数的有效起始位置为dstList/srcList序列输入的起始位置，第二次需要加上dstRepStride/srcRepStride。以此类推。 |
+| TransDataTo5HDParams结构体内参数说明 | dstRepStride |  | 相邻迭代间，目的操作数相同datablock地址stride，单位：datablock。 相邻迭代间相同datablock的地址步长参数的详细说明请参考repeatStride。 |
+| TransDataTo5HDParams结构体内参数说明 | srcRepStride |  | 相邻迭代间，源操作数相同datablock地址stride，单位：datablock。 相邻迭代间相同datablock的地址步长参数的详细说明请参考repeatStride。 |
+
+## 约束说明
+- 操作数地址对齐要求请参见通用地址对齐约束。
+- 操作数地址重叠约束请参考通用地址重叠约束。
+- 进行NCHW格式到NC1HWC0格式的转换时，一般用法是将srcList/dstList中的每个元素配置为每个HW平面的起点。
+- 为了性能更优，数据类型位宽为8位时建议先固定dstHighHalf、srcHighHalf，在HW方向repeat后，再改变dstHighHalf、srcHighHalf。
+- dst与src中的地址需要连续存放，详见调用示例。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+#include "kernel_operator.h"
+
+class KernelTransDataTo5HD {
+public:
+    __aicore__ inline KernelTransDataTo5HD() {}
+    __aicore__ inline void Init(__gm__ uint8_t *src, __gm__ uint8_t *dstGm)
+    {
+        srcGlobal.SetGlobalBuffer((__gm__ half *)src);
+        dstGlobal.SetGlobalBuffer((__gm__ half *)dstGm);
+        pipe.InitBuffer(inQueueSrc, 1, srcDataSize * sizeof(half));
+        pipe.InitBuffer(workQueueSrc1, 1, 16 * sizeof(uint64_t));
+        pipe.InitBuffer(workQueueSrc2, 1, 16 * sizeof(uint64_t));
+        pipe.InitBuffer(outQueueDst, 1, dstDataSize * sizeof(half));
+    }
+    __aicore__ inline void Process()
+    {
+        CopyIn();
+        Compute();
+        CopyOut();
+    }
+private:
+    __aicore__ inline void CopyIn()
+    {
+        AscendC::LocalTensor<half> srcLocal = inQueueSrc.AllocTensor<half>();
+        AscendC::DataCopy(srcLocal, srcGlobal, srcDataSize);
+        inQueueSrc.EnQue(srcLocal);
+    }
+    __aicore__ inline void Compute()
+    {
+        AscendC::LocalTensor<half> srcLocal = inQueueSrc.DeQue<half>();
+        AscendC::LocalTensor<half> dstLocal = outQueueDst.AllocTensor<half>();
+        AscendC::TransDataTo5HDParams transDataParams;
+        transDataParams.dstHighHalf = false;
+        transDataParams.srcHighHalf = false;
+        transDataParams.repeatTimes = 16;
+        transDataParams.dstRepStride = 16;
+        transDataParams.srcRepStride = 1;
+        for(int j = 0; j < 4; j++) {
+            // // 入参类型是LocalTensor的调用方式
+            // AscendC::LocalTensor<half> dstLocalList[16];
+            // for (int i = 0; i < 16; i++) {
+            //     dstLocalList[i] = dstLocal[j * c0size * height * width + width * i];
+            // }
+            // AscendC::LocalTensor<half> srcLocalList[16];
+            // for (int i = 0; i < 16; i++) {
+            //     srcLocalList[i] = srcLocal[j * c0size * height * width + height * width * i];
+            // }
+            // AscendC::TransDataTo5HD<half>(dstLocalList, srcLocalList, transDataParams);
+            // 入参类型是LocalTensor地址值的调用方式，推荐使用
+            uint64_t dstLocalList[16];
+            for (int i = 0; i < 16; i++) {
+               dstLocalList[i] = (uint64_t)(dstLocal[j * c0size * height * width + width * i].GetPhyAddr());
+            }
+            uint64_t srcLocalList[16];
+            for (int i = 0; i < 16; i++) {
+               srcLocalList[i] = (uint64_t)(srcLocal[j * c0size * height * width + height * width * i].GetPhyAddr());
+            }
+            AscendC::TransDataTo5HD<half>(dstLocalList, srcLocalList, transDataParams);
+            // // 入参类型是地址LocalTensor的调用方式
+            // AscendC::LocalTensor<uint64_t> dst = workQueueSrc1.AllocTensor<uint64_t>();
+            // for (int i = 0; i < 16; i++) {
+            //     dst.SetValue(i, (uint64_t)(dstLocal[j * c0size * height * width + width * i].GetPhyAddr()));
+            // }
+            // AscendC::LocalTensor<uint64_t> src = workQueueSrc2.AllocTensor<uint64_t>();
+            // for (int i = 0; i < 16; i++) {
+            //     src.SetValue(i, (uint64_t)(srcLocal[j * c0size * height * width + height * width * i].GetPhyAddr()));
+            // }
+            // AscendC::TransDataTo5HD<half>(dst, src, transDataParams);
+            // workQueueSrc1.FreeTensor(dst);
+            // workQueueSrc2.FreeTensor(src);
+        }
+        outQueueDst.EnQue<half>(dstLocal);
+        inQueueSrc.FreeTensor(srcLocal);
+    }
+    __aicore__ inline void CopyOut()
+    {
+        AscendC::LocalTensor<half> dstLocal = outQueueDst.DeQue<half>();
+        AscendC::DataCopy(dstGlobal, dstLocal, dstDataSize);
+        outQueueDst.FreeTensor(dstLocal);
+    }
+private:
+    AscendC::TPipe pipe;
+    AscendC::TQue<AscendC::TPosition::VECIN, 1> inQueueSrc;
+    AscendC::TQue<AscendC::TPosition::VECIN, 1> workQueueSrc1;
+    AscendC::TQue<AscendC::TPosition::VECIN, 1> workQueueSrc2;
+    AscendC::TQue<AscendC::TPosition::VECOUT, 1> outQueueDst;
+    AscendC::GlobalTensor<half> srcGlobal, dstGlobal;
+    int srcDataSize = 16384;
+    int dstDataSize = 16384;
+    int width = 16; // H
+    int height = 16; // W
+    int c0size = 16; // C0
+};
+
+extern "C" __global__ __aicore__ void vec_transdata5hd_b16_nchw2nc1hwc0(__gm__ uint8_t *src, __gm__ uint8_t *dstGm)
+{
+    KernelTransDataTo5HD op;
+    op.Init(src, dstGm);
+    op.Process();
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT; Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品; Kirin X90; Kirin 9030
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/TransDataTo5HD.md` (sha256 ac61c918ad4a4582). Header check at the same tag: 3 of 3 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

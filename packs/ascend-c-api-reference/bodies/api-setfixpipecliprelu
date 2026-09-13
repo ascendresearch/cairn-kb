@@ -1,0 +1,36 @@
+# SetFixPipeClipRelu
+
+## 功能说明
+DataCopy（CO1->GM）过程中进行随路量化后，通过调用该接口设置ClipRelu操作的最大值。
+ClipRelu计算公式为min(clipReluMaxVal，srcData)，clipReluMaxVal为通过该接口设置的最大值，srcData为源数据。
+
+## 函数原型
+```
+__aicore__ inline void SetFixPipeClipRelu(uint64_t config)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | config | 输入 | clipReluMaxVal，ClipRelu操作中的最大值。clipReluMaxVal只占用0-15bit，必须大于0，不能为INF/NAN。 |
+
+## 约束说明
+使能Relu的情况下，先进行Relu操作，之后再进行ClipRelu。
+
+## 返回值说明
+无
+
+## 调用示例
+```
+// 使能Relu的情况下，先进行Relu操作，之后再进行ClipRelu。value 1, half类型转换成uint64_t类型
+uint64_t clipReluMaxVal = 0x3c00;
+SetFixPipeClipRelu(clipReluMaxVal);
+```
+
+## 产品支持情况
+Kirin X90; Kirin 9030
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/SetFixPipeClipRelu.md` (sha256 9afc8695f11febf8). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

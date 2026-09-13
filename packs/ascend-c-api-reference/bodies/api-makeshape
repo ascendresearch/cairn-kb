@@ -1,0 +1,29 @@
+# MakeShape
+
+## 功能说明
+将传入的数据打包成Shape数据结构。
+
+## 函数原型
+```
+template <typename... Ts>
+__aicore__ inline constexpr Shape<Ts...> MakeShape(const Ts&... t)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | Ts... | 输入 | 表示输入类型的形参包，使用方法和约束说明同Std::tuple。 |
+
+## 约束说明
+同Std::tuple。
+
+## 返回值说明
+Shape结构类型（Std::tuple类型的别名），用于定义数据的逻辑形状，例如二维矩阵的行数和列数或多维张量的各维度大小。定义如下:
+
+## 产品支持情况
+Atlas A3 训练系列产品/Atlas A3 推理系列产品; Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/MakeShape.md` (sha256 a30bee374d38f0d6). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

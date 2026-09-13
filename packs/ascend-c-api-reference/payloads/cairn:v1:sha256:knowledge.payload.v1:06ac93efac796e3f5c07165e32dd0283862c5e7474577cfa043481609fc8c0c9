@@ -1,0 +1,34 @@
+# asc_create_mask
+
+## 功能说明
+根据入参生成相应的掩码寄存器。
+
+## 函数原型
+```
+asc_create_mask_b8(pat_mode)
+```
+```
+asc_create_mask_b16(pat_mode)
+```
+```
+asc_create_mask_b32(pat_mode)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | pat_mode | 输入 | 创建掩码寄存器的模式，定义如下：PAT_ALL, // All elements are set to TruePAT_VL1, // The lowest elementPAT_VL2, // The lowest 2 elementPAT_VL3, // The lowest 3 elementPAT_VL4, // The lowest 4 elementPAT_VL8, // The lowest 8 elementPAT_VL16, // The lowest 16 elementPAT_VL32, // The lowest 32 elementPAT_VL64, // The lowest 64 elementPAT_VL128, // The lowest 128 elementPAT_M3, // Multiples of 3PAT_M4, // Multiples of 4PAT_H, // The lowest half elementsPAT_Q, // The lowest quarter elementsPAT_ALLF = 15 // All elements are set to False |
+
+## 约束说明
+无
+
+## 返回值说明
+根据上述提供的模式生成相应的掩码寄存器。
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/c_api/reg/reg_vector/asc_create_mask.md` (sha256 6acbb8b6edd694ff). Header check at the same tag: 3 of 3 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 9.0.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

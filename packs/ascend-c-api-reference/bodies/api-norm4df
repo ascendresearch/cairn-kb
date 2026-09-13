@@ -1,0 +1,43 @@
+# norm4df
+
+## 功能说明
+获取输入数据a、b、c、d的平方和a^2 + b^2+ c^2+ d^2的平方根。
+
+## 函数原型
+```
+__simt_callee__ inline float norm4df(float a, float b, float c, float d)
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 参数说明 | a | 输入 | 源操作数。 |
+| 参数说明 | b | 输入 | 源操作数。 |
+| 参数说明 | c | 输入 | 源操作数。 |
+| 参数说明 | d | 输入 | 源操作数。 |
+
+## 约束说明
+无
+
+## 返回值说明
+a^2 + b^2 + c^2 + d^2的平方根。
+- 若a^2 + b^2 + c^2 + d^2的平方根超出float最大范围，返回值为inf。
+- 若a, b, c, d任意一个或多个为±inf，返回值为inf。
+- 若a, b, c, d任意一个或多个为nan同时不是±inf，返回值为nan。
+
+## 调用示例
+```
+__simt_vf__ __launch_bounds__(1024) inline void KernelNorm4d(__gm__ float* dst, __gm__ float* a, __gm__ float* b, __gm__ float* c, __gm__ float* d)
+{
+    int idx = threadIdx.x + blockIdx.x * blockDim.x;
+    dst[idx] = norm4df(a[idx], b[idx], c[idx], d[idx]);
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/norm4df.md` (sha256 edc2733e1fb7713a). Header check at the same tag: 1 of 1 prototypes match a declaration by name and parameter count
+CANN window from the headers: since 9.0.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).
