@@ -127,6 +127,38 @@ def main():
     shutil.copy(LICENSE, f'{OUT}/LICENSE')
     records = [json.loads(line) for line in open(RECORDS)]
     ids, stats = set(), {'entries': 0, 'model_filled': 0, 'skipped_overview': 0, 'no_window': 0}
+    # Counterparts across routes, noted on both pages so a lookup of either names the other and
+    # neither route is favoured. Only functions whose vector instruction computes the same function;
+    # the rounding functions are left out because their rounding rules may differ between the two.
+    VECTOR_COUNTERPARTS = {
+        'expf': 'Exp', 'logf': 'Ln', 'sqrtf': 'Sqrt', 'fabsf': 'Abs', 'rsqrtf': 'Rsqrt',
+        'log2f': 'Log2', 'log10f': 'Log10', 'sinf': 'Sin', 'cosf': 'Cos', 'tanf': 'Tan',
+        'tanhf': 'Tanh', 'erff': 'Erf', 'erfcf': 'Erfc', 'floorf': 'Floor', 'ceilf': 'Ceil',
+        'truncf': 'Trunc', 'fmaxf': 'Max', 'fminf': 'Min', 'powf': 'Power', 'atanf': 'Atan',
+        'asinf': 'Asin', 'acosf': 'Acos', 'sinhf': 'Sinh', 'coshf': 'Cosh', 'fmodf': 'Fmod',
+        'fmaf': 'Fma',
+    }
+    SCALAR_ACCESS = {'GetValue', 'SetValue'}
+    documented = {r['api'] for r in records if r['status'] != 'overview'}
+    pairs = {simt: vec for simt, vec in VECTOR_COUNTERPARTS.items() if simt in documented and vec in documented}
+    for simt, vec in sorted(VECTOR_COUNTERPARTS.items()):
+        if (simt, vec) not in pairs.items():
+            print(f"counterpart left out, not both documented: {simt} / {vec}")
+    simt_of = {vec: simt for simt, vec in pairs.items()}
+    stats['cross_referenced'] = 0
+
+    def route_note(api):
+        if api in pairs:
+            return (f"Route: a SIMT function, one element per thread inside a __simt_vf__ function; the vector unit's "
+                    f"counterpart is {pairs[api]}, over a LocalTensor in UB, many elements per instruction. ")
+        if api in simt_of:
+            return (f"Route: a vector instruction over a LocalTensor in UB, many elements per instruction; its SIMT "
+                    f"counterpart, one element per thread inside a __simt_vf__ function, is {simt_of[api]}. ")
+        if api in SCALAR_ACCESS:
+            return ("Route: a scalar access, one element per call on the scalar unit; for many elements, vector "
+                    "instructions or a DataCopy of a tile are the vector route. ")
+        return ''
+
     for rec in records:
         if rec['status'] == 'overview':
             stats['skipped_overview'] += 1
@@ -177,7 +209,9 @@ def main():
         protos = ' || '.join(kept) + (
             f" (and {len(declared) - len(kept)} more prototypes, every one in the body)"
             if len(kept) < len(declared) else '')
-        statement = clip(f"{rec['api']}: Prototypes: {protos}"
+        note = route_note(rec['api'])
+        stats['cross_referenced'] += bool(note)
+        statement = clip(f"{rec['api']}: {note}Prototypes: {protos}"
                          + (f" Parameters: {params}" if params else '')
                          + f" Description: {' '.join(rec['description'].split())[:500]}", STATEMENT_BYTES)
         constraints = ' '.join(rec['constraints'].split())
