@@ -2536,6 +2536,95 @@
     "sync-pipebarrier-is-single-pipe-only",
     "tt-cannbot-agent-rules-map-cross-pipe-deps-to-pipebarrier"
    ]
+  },
+  {
+   "name": "the explorer's live query in task 01a096a0, three API names no one entry holds, says each is held and which two meet",
+   "request": {
+    "kind": "query",
+    "text": "SetGlobalBuffer GlobalTensor GM_ADDR"
+   },
+   "words": {
+    "found": [
+     "SetGlobalBuffer",
+     "GlobalTensor",
+     "GM_ADDR"
+    ],
+    "closest": [
+     "globaltensor",
+     "setglobalbuffer"
+    ]
+   }
+  },
+  {
+   "name": "the explorer's live query in task 01a096a0, eight keywords under a guessed topic, says every word is held somewhere",
+   "request": {
+    "kind": "query",
+    "topic": "arch35.porting",
+    "text": "elementwise vector kernel TQue DataCopy Exp Ln Sqrt"
+   },
+   "words": {
+    "found": [
+     "elementwise",
+     "vector",
+     "kernel",
+     "TQue",
+     "DataCopy",
+     "Exp",
+     "Ln",
+     "Sqrt"
+    ]
+   }
+  },
+  {
+   "name": "the explorer's live query in task 01a096a0, queue calls under the programming-model topic, says where the queue words are",
+   "request": {
+    "kind": "query",
+    "topic": "arch35.programming-model",
+    "text": "InitBuffer TQue VECIN VECOUT EnQue DeQue DataCopy example"
+   },
+   "words": {
+    "found": [
+     "InitBuffer",
+     "TQue",
+     "VECIN",
+     "VECOUT",
+     "EnQue",
+     "DeQue",
+     "DataCopy",
+     "example"
+    ]
+   }
+  },
+  {
+   "name": "the explorer's live query in task 01a096a0, global-buffer calls under the porting topic, says each word is held",
+   "request": {
+    "kind": "query",
+    "topic": "arch35.porting",
+    "text": "GlobalTensor SetGlobalBuffer example kernel"
+   },
+   "words": {
+    "found": [
+     "GlobalTensor",
+     "SetGlobalBuffer",
+     "example",
+     "kernel"
+    ]
+   }
+  },
+  {
+   "name": "the explorer's live query in task 01a096a0, compare and select enums, says each word is held",
+   "request": {
+    "kind": "query",
+    "text": "SELMODE CMPMODE Select Compare"
+   },
+   "words": {
+    "found": [
+     "SELMODE",
+     "CMPMODE",
+     "Select",
+     "Compare"
+    ]
+   }
   }
  ]
 }

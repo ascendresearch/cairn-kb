@@ -57,6 +57,11 @@ stops surfacing a correction, or that brings back an entry that was withdrawn, f
   than an episode is shown has stopped choosing. A case naming a stage the product never requests
   is refused.
 - The run prints the index first: every topic and how many entries it holds for the target.
+- A query answer with fewer than three entries carries an account of its words: per word, how many
+  entries hold it inside and outside the topic asked about, under which topics, and the most of the
+  words some entry holds together. A query case can assert it with `"words": {"found": [...],
+  "not_found": [...], "closest": [...]}`; found and not-found are asked rather than counts, because a
+  count is exact only until the next pack revision.
 
 ## Retrieval keys
 
