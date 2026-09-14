@@ -1,0 +1,122 @@
+# Load3DBitModeConfig1
+
+## 声明：`impl/basic_api/dav_3510/kernel_operator_mm_bitmode_impl.h` 第 127 行
+```
+struct Load3DBitModeConfig1 {
+    uint64_t strideW:6;
+    uint64_t strideH:6;
+    uint64_t Wk:8;
+    uint64_t Hk:8;
+    uint64_t dilationW:8;
+    uint64_t dilationH:8;
+    uint64_t filterW:1;
+    uint64_t filterH:1;
+    uint64_t transpose:1;
+    uint64_t fMatrixCtrl:1;
+    uint64_t sizeChannel:16;
+
+    template <typename T>
+    __aicore__ inline void Init(const LoadData3DParamsV2<T>& loadData3DParams_) {
+        strideW = loadData3DParams_.strideW;
+        strideH = loadData3DParams_.strideH;
+        Wk = loadData3DParams_.filterW;
+        Hk = loadData3DParams_.filterH;
+        dilationW = loadData3DParams_.dilationFilterW;
+        dilationH = loadData3DParams_.dilationFilterH;
+        filterW = loadData3DParams_.filterSizeW;
+        filterH = loadData3DParams_.filterSizeH;
+        transpose = loadData3DParams_.enTranspose;
+        fMatrixCtrl = loadData3DParams_.fMatrixCtrl;
+        sizeChannel = loadData3DParams_.channelSize;
+    }
+
+    __aicore__ inline void SetStrideW(uint8_t strideW_) {
+        strideW = strideW_;
+    };
+    __aicore__ inline void SetStrideH(uint8_t strideH_) {
+        strideH = strideH_;
+    };
+    __aicore__ inline void SetFilterW(uint8_t filterW_) {
+        Wk = filterW_;
+    };
+    __aicore__ inline void SetFilterH(uint8_t filterH_) {
+        Hk = filterH_;
+    };
+    __aicore__ inline void SetDilationFilterW(uint8_t dilationFilterW_) {
+        dilationW = dilationFilterW_;
+    };
+    __aicore__ inline void SetDilationFilterH(uint8_t dilationFilterH_) {
+        dilationH = dilationFilterH_;
+    };
+    __aicore__ inline void SetFilterSizeW(bool filterSizeW_) {
+        filterW = filterSizeW_;
+    };
+    __aicore__ inline void SetFilterSizeH(bool filterSizeH_) {
+        filterH = filterSizeH_;
+    };
+    __aicore__ inline void SetTranspose(bool transpose_) {
+        transpose = transpose_;
+    };
+    __aicore__ inline void SetFMatrixCtrl(bool fMatrixCtrl_) {
+        fMatrixCtrl = fMatrixCtrl_;
+    };
+    __aicore__ inline void SetChannelSize(uint16_t channelSize_) {
+        sizeChannel = channelSize_;
+    };
+    __aicore__ inline uint8_t GetStrideW() const {
+        return strideW;
+    };
+    __aicore__ inline uint8_t GetStrideH() const {
+        return strideH;
+    };
+    __aicore__ inline uint8_t GetFilterW() const {
+        return Wk;
+    };
+    __aicore__ inline uint8_t GetFilterH() const {
+        return Hk;
+    };
+    __aicore__ inline uint8_t GetDilationFilterW() const {
+        return dilationW;
+    };
+    __aicore__ inline uint8_t GetDilationFilterH() const {
+        return dilationH;
+    };
+    __aicore__ inline bool GetFilterSizeW() const {
+        return filterW;
+    };
+    __aicore__ inline bool GetFilterSizeH() const {
+        return filterH;
+    };
+    __aicore__ inline bool GetTranspose() const {
+        return transpose;
+    };
+    __aicore__ inline bool GetFMatrixCtrl() const {
+        return fMatrixCtrl;
+    };
+    __aicore__ inline uint16_t GetChannelSize() const {
+        return sizeChannel;
+    };
+};
+```
+
+## 字段（Load3DBitMode 页面上的表）
+| 字段 | 含义 |
+|---|---|
+| strideW | 卷积核在源操作数width维度滑动的步长，取值范围：strideW∈[1, 63] 。 （与表4中的strideW含义相同） 该参数是位域结构体的最低位参数，占用6bit，可以使用Load3DBitModeParam类对象的SetStrideW()函数设置其值，使用GetStrideW()函数获取其值。 |
+| strideH | 卷积核在源操作数height 维度滑动的步长，取值范围：strideH∈[1, 63] 。 （与表4中的strideH含义相同） 该参数是位域结构体的第二低位参数，占用6bit，可以使用Load3DBitModeParam类对象的SetStrideH()函数设置其值，使用GetStrideH()函数获取其值。 |
+| Wk | 卷积核width，取值范围：Wk∈[1, 255] 。 （与表4中的filterW含义相同） 该参数是位域结构体的第三低位参数，占用8bit，可以使用Load3DBitModeParam类对象的SetFilterW()函数设置其值，使用GetFilterW()函数获取其值。 |
+| Hk | 卷积核height，取值范围：Hk∈[1, 255] 。 （与表4中的filterH含义相同） 该参数是位域结构体的第四低位参数，占用8bit，可以使用Load3DBitModeParam类对象的SetFilterH()函数设置其值，使用GetFilterH()函数获取其值。 |
+| dilationW | 卷积核width膨胀系数，取值范围：dilationW∈[1, 255] 。 （与表4中的dilationFilterW含义相同） 该参数是位域结构体的第五低位参数，占用8bit，可以使用Load3DBitModeParam类对象的SetDilationFilterW()函数设置其值，使用GetDilationFilterW()函数获取其值。 |
+| dilationH | 卷积核height膨胀系数，取值范围：dilationH∈[1, 255]。 （与表4中的dilationFilterH含义相同） 该参数是位域结构体的第六低位参数，占用8bit，可以使用Load3DBitModeParam类对象的SetDilationFilterH()函数设置其值，使用GetDilationFilterH()函数获取其值。 |
+| filterW | 是否在filterW的基础上将卷积核width增加256 个元素。true，增加；false，不增加。 （与表4中的filterSizeW含义相同） 该参数是位域结构体的第七低位参数，占用1bit，可以使用Load3DBitModeParam类对象的SetFilterSizeW()函数设置其值，使用GetFilterSizeW()函数获取其值。 |
+| filterH | 是否在filterH的基础上将卷积核height增加256个元素。true，增加；false，不增加。 （与表4中的filterSizeH含义相同） 该参数是位域结构体的第八低位参数，占用1bit，可以使用Load3DBitModeParam类对象的SetFilterSizeH()函数设置其值，使用GetFilterSizeH()函数获取其值。 |
+| transpose | 是否启用转置功能，对整个目标矩阵进行转置，支持数据类型为 bool，仅在目的TPosition为A2，且源操作数为half类型时有效。默认为false。 true：启用false：不启用 （与表4中的enTranspose含义相同） 该参数是位域结构体的第九低位参数，占用1bit，可以使用Load3DBitModeParam类对象的SetTranspose()函数设置其值，使用GetTranspose()函数获取其值。 |
+| fmatrixCtrl | 表示LoadData3DV2指令从左矩阵还是右矩阵获取FeatureMap的属性描述，与SetFmatrix配合使用，当前只支持设置为false，默认值为false。 true：从右矩阵中获取FeatureMap的属性描述；false：从左矩阵中获取FeatureMap的属性描述。 （与表4中的fMatrixCtrl含义相同） 该参数是位域结构体的第十低位参数，占用1bit，可以使用Load3DBitModeParam类对象的SetFmatrixCtrl()函数设置其值，使用GetFmatrixCtrl()函数获取其值。 |
+| sizeChannel | 源操作数的通道数，取值范围：channelSize∈[1, 63] 。 channelSize的取值要求为：对于uint32_t/int32_t/float，channelSize可取值为4，N * 8，N * 8 + 4；对于half/bfloat16，channelSize可取值为4，8，N * 16，N * 16 + 4，N * 16 + 8；对于int8_t/uint8_t，channelSize可取值为4，8，16， 32 * N，N * 32 + 4，N * 32 + 8，N * 32 + 16；对于int4b_t，ChannelSize可取值为8，16，32，N * 64，N * 64 + 8，N * 64 + 16，N * 64 + 32。N为正整数。 （与表4中的channelSize含义相同） 该参数是位域结构体的最高位参数，占用16bit，可以使用Load3DBitModeParam类对象的SetChannelSize()函数设置其值，使用GetChannelSize()函数获取其值。 |
+
+## 在原型或参数表里用到它的接口
+Load3DBitMode
+
+## 来源
+asc-devkit v9.1.0-beta.1: impl/basic_api/dav_3510/kernel_operator_mm_bitmode_impl.h line 127 (sha256 583a841edc29b00b).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

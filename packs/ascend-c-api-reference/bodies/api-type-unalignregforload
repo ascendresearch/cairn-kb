@@ -1,0 +1,13 @@
+# UnalignRegForLoad
+
+## 声明：`include/basic_api/reg_compute/kernel_reg_compute_common_intf.h` 第 31 行
+```
+using UnalignRegForLoad = vector_align;
+```
+
+## 在原型或参数表里用到它的接口
+LoadUnAlign
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/reg_compute/kernel_reg_compute_common_intf.h line 31 (sha256 d3079556df89ff24).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

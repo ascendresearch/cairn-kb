@@ -1,0 +1,15 @@
+# BinaryConfig
+
+## 声明：`include/basic_api/kernel_struct_binary.h` 第 32 行
+```
+struct BinaryConfig {
+    int8_t scalarTensorIndex = 1;
+};
+```
+
+## 在原型或参数表里用到它的接口
+Adds, Ands, Compares, Divs, Maxs, Mins, Muls, Ors, Select, Subs, MulsCast
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_struct_binary.h line 32 (sha256 fb4e8aad1930d8b5).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

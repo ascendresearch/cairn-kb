@@ -1,0 +1,36 @@
+# LoadDist
+
+## 声明：`include/basic_api/reg_compute/kernel_reg_compute_utils.h` 第 203 行
+```
+enum class LoadDist {
+    DIST_NORM,
+    DIST_BRC_B8,
+    DIST_BRC_B16,
+    DIST_BRC_B32,
+    DIST_US_B8 = 6,
+    DIST_US_B16,
+    DIST_DS_B8,
+    DIST_DS_B16,
+    DIST_BDINTLV,
+    DIST_DINTLV_B8,
+    DIST_DINTLV_B16,
+    DIST_UNPACK_B8,
+    DIST_UNPACK_B16,
+    DIST_BLK,
+    DIST_E2B_B16,
+    DIST_E2B_B32,
+    DIST_UNPACK_B32,
+    DIST_DINTLV_B32,
+    DIST_UNPACK4_B8,
+    DIST_SPLT4CHN_B8,
+    DIST_SPLT2CHN_B8,
+    DIST_SPLT2CHN_B16,
+};
+```
+
+## 在原型或参数表里用到它的接口
+LoadAlign
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/reg_compute/kernel_reg_compute_utils.h line 203 (sha256 7f5ddbe6bf281d5b).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

@@ -1,0 +1,15 @@
+# PairReduce
+
+## 声明：`include/basic_api/reg_compute/kernel_reg_compute_utils.h` 第 374 行
+```
+enum class PairReduce {
+    SUM = 0,
+};
+```
+
+## 在原型或参数表里用到它的接口
+PairReduceSum, asc_pair_reduce_sum
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/reg_compute/kernel_reg_compute_utils.h line 374 (sha256 7f5ddbe6bf281d5b).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

@@ -1,0 +1,29 @@
+# AippPaddingParams
+
+## 声明：`include/basic_api/kernel_struct_aipp.h` 第 36 行
+```
+template <typename T>
+struct AippPaddingParams {
+    uint32_t paddingMode{ 0 };
+    T paddingValueCh0{ 0 };
+    T paddingValueCh1{ 0 };
+    T paddingValueCh2{ 0 };
+    T paddingValueCh3{ 0 };
+};
+```
+
+## 字段（SetAippFunctions 页面上的表）
+| 字段 | 含义 |
+|---|---|
+| paddingMode | padding的模式，取值范围[0, 3]，默认值为0。 0：常数填充模式，此模式仅支持左右填充。 1：行列拷贝模式。 2：块拷贝模式。 3：镜像块拷贝模式。 |
+| paddingValueCh0 | padding区域中channel0填充的数据，仅常数填充模式有效，数据类型为T，默认值为0。 |
+| paddingValueCh1 | padding区域中channel1填充的数据，仅常数填充模式有效，数据类型为T，默认值为0。 |
+| paddingValueCh2 | padding区域中channel2填充的数据，仅常数填充模式有效，数据类型为T，默认值为0。 |
+| paddingValueCh3 | padding区域中channel3填充的数据，仅常数填充模式有效，数据类型为T，默认值为0。 |
+
+## 在原型或参数表里用到它的接口
+SetAippFunctions, LoadImageToLocal
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_struct_aipp.h line 36 (sha256 89ae35b57e884660).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

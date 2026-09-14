@@ -1,0 +1,27 @@
+# asc_ndim_pad_count_config
+
+## 功能说明
+asc_ndim_pad_count_config用于asc_set_ndim_pad_count接口中，设置asc_ndim_copy_gm2ub接口的各个维度左右侧的padding元素个数。
+
+## 定义
+```
+constexpr uint64_t ASC_DEFAULT_NDIM_PAD_COUNT_CONFIG_VALUE = 0;
+union asc_ndim_pad_count_config {
+    uint64_t config = ASC_DEFAULT_NDIM_PAD_COUNT_CONFIG_VALUE;
+    struct {
+        uint8_t loop1_lp_count;
+        uint8_t loop1_rp_count;
+        uint8_t loop2_lp_count;
+        uint8_t loop2_rp_count;
+        uint8_t loop3_lp_count;
+        uint8_t loop3_rp_count;
+        uint8_t loop4_lp_count;
+        uint8_t loop4_rp_count;
+    };
+};
+```
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/c_api/struct/asc_ndim_pad_count_config.md` (sha256 b8531cc501e3cc1d). Header check at the same tag: no declaration of asc_ndim_pad_count_config is reached from the umbrella headers
+CANN window from the headers: since 9.0.0-beta.2
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

@@ -1,0 +1,49 @@
+# GemmTiling
+
+## 声明：`include/basic_api/kernel_struct_conv2d.h` 第 133 行
+```
+struct GemmTiling {
+    __aicore__ GemmTiling()
+    {
+        mIterNum = 1;
+        nIterNum = 1;
+        kIterNum = 1;
+        loopMode = LoopMode::MODE_NM;
+    }
+
+    const uint32_t blockSize = 16;
+    LoopMode loopMode = LoopMode::MODE_NM;
+    uint32_t mNum = 0;
+    uint32_t nNum = 0;
+    uint32_t kNum = 0;
+    uint32_t roundM = 0;
+    uint32_t roundN = 0;
+    uint32_t roundK = 0;
+    uint32_t c0Size = 32;
+    uint32_t dtypeSize = 1;
+    uint32_t mBlockNum = 0;
+    uint32_t nBlockNum = 0;
+    uint32_t kBlockNum = 0;
+    uint32_t mIterNum = 0;
+    uint32_t nIterNum = 0;
+    uint32_t kIterNum = 0;
+    uint32_t mTileBlock = 0;
+    uint32_t nTileBlock = 0;
+    uint32_t kTileBlock = 0;
+    uint32_t kTailBlock = 0;
+    uint32_t mTailBlock = 0;
+    uint32_t nTailBlock = 0;
+    bool kHasTail = false;
+    bool mHasTail = false;
+    bool nHasTail = false;
+    bool kHasTailEle = false;
+    uint32_t kTailEle = 0;
+};
+```
+
+## 在原型或参数表里用到它的接口
+Gemm
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_struct_conv2d.h line 133 (sha256 22a3f768ce26fb1e).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

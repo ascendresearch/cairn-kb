@@ -1,0 +1,30 @@
+# SliceInfo
+
+## 声明：`include/basic_api/kernel_struct_data_copy.h` 第 389 行
+```
+struct SliceInfo {
+    __aicore__ SliceInfo() {}
+
+    __aicore__ SliceInfo(const uint32_t startIndexIn, const uint32_t endIndexIn, const uint32_t strideIn,
+        const uint32_t burstLenIn, const uint32_t shapeValueIn = 0)
+        : startIndex(startIndexIn),
+          endIndex(endIndexIn),
+          stride(strideIn),
+          burstLen(burstLenIn),
+          shapeValue(shapeValueIn)
+    {}
+
+    uint32_t startIndex = 0;
+    uint32_t endIndex = ONE_BLK_SIZE - 1;
+    uint32_t stride = 0;
+    uint32_t burstLen = ONE_BLK_SIZE;
+    uint32_t shapeValue = 0;
+};
+```
+
+## 在原型或参数表里用到它的接口
+DataCopy
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_struct_data_copy.h line 389 (sha256 f05bcf8a9ad19fc9).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

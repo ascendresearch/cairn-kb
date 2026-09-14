@@ -1,0 +1,39 @@
+# TransposeParamsExt
+
+## 声明：`include/basic_api/kernel_struct_transpose.h` 第 84 行
+```
+struct TransposeParamsExt {
+    constexpr __aicore__ TransposeParamsExt() = default;
+
+    constexpr __aicore__ TransposeParamsExt(const uint16_t nSizeIn, const uint16_t cSizeIn, const uint16_t hSizeIn,
+        const uint16_t wSizeIn, const TransposeType transposeTypeIn)
+        : nSize(nSizeIn),
+          cSize(cSizeIn),
+          hSize(hSizeIn),
+          wSize(wSizeIn),
+          transposeType(transposeTypeIn)
+    {}
+
+    uint16_t nSize = 0;
+    uint16_t cSize = 0;
+    uint16_t hSize = 0;
+    uint16_t wSize = 0;
+    TransposeType transposeType = TransposeType::TRANSPOSE_ND2ND_B16;
+};
+```
+
+## 字段（Transpose 页面上的表）
+| 字段 | 含义 |
+|---|---|
+| nSize | n轴长度。默认值为0。 二维矩阵数据块转置，无需传入，传入数值无效。[N,C,H,W]与[N,H,W,C]数据格式互相转换，取值范围：nSize∈[0, 65535]。 |
+| cSize | c轴长度。默认值为0。 二维矩阵数据块转置，无需传入，传入数值无效。 [N,C,H,W]与[N,H,W,C]数据格式互相转换，取值范围：cSize∈[0, 4095] |
+| hSize | h轴长度。默认值为0。 二维矩阵数据块转置，固定传入16。 [N,C,H,W]与[N,H,W,C]数据格式互相转换，取值范围：hSize * wSize ∈[0, 4095]，hSize * wSize * sizeof(T)需要保证32B对齐。 |
+| wSize | w轴长度。默认值为0。 二维矩阵数据块转置，固定传入16。 [N,C,H,W]与[N,H,W,C]数据格式互相转换，取值范围：hSize * wSize ∈[0, 4095]，hSize * wSize * sizeof(T)需要保证32B对齐。 |
+| transposeType | 数据排布及reshape的类型，类型为TransposeType枚举类。默认值为TRANSPOSE_ND2ND_B16。 enum class TransposeType : uint8_t { TRANSPOSE_TYPE_NONE, // API不做任何处理 TRANSPOSE_NZ2ND_0213, // 当前不支持 TRANSPOSE_NZ2NZ_0213, // 当前不支持 TRANSPOSE_NZ2NZ_012_WITH_N, // 当前不支持 TRANSPOSE_NZ2ND_012_WITH_N, // 当前不支持 TRANSPOSE_NZ2ND_012_WITHOUT_N, // 当前不支持 TRANSPOSE_NZ2NZ_012_WITHOUT_N, // 当前不支持 TRANSPOSE_ND2ND_ONLY, // 当前不支持 TRANSPOSE_ND_UB_GM, // 当前不支持 TRANSPOSE_GRAD_ND_UB_GM, // 当前不支持 TRANSPOSE_ND2ND_B16, // [16,16]二维矩阵转置 TRANSPOSE_NCHW2NHWC, // [N,C,H,W]->[N,H,W,C]， TRANSPOSE_NHWC2NCHW // [N,H,W,C]->[N,C,H,W] }; |
+
+## 在原型或参数表里用到它的接口
+Transpose
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_struct_transpose.h line 84 (sha256 6eb6fde1f11c5ea7).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

@@ -1,0 +1,16 @@
+# HF32Mode
+
+## 声明：`include/basic_api/kernel_operator_mm_intf.h` 第 41 行
+```
+enum class HF32Mode {
+    ENABLE,
+    DISABLE
+};
+```
+
+## 在原型或参数表里用到它的接口
+SetHF32Mode, asc_copy_gm2l1, asc_copy_gm2l1_align, asc_copy_gm2l1_dn2nz, asc_copy_gm2l1_nd2nz, asc_copy_gm2ub_align, asc_copy_l0c2gm, asc_copy_l0c2l1, asc_copy_ub2gm_align
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_operator_mm_intf.h line 41 (sha256 3140af9f6d91bdc9).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

@@ -1,0 +1,73 @@
+# FixpipeParamsV220
+
+## 声明：`include/basic_api/kernel_struct_fixpipe.h` 第 88 行
+```
+struct FixpipeParamsV220 {
+    __aicore__ FixpipeParamsV220() {}
+
+    __aicore__ FixpipeParamsV220(const uint16_t nSizeIn, const uint16_t mSizeIn, const uint16_t srcStrideIn,
+        const uint32_t dstStrideIn, const bool reluEnIn)
+        : nSize(nSizeIn),
+          mSize(mSizeIn),
+          srcStride(srcStrideIn),
+          dstStride(dstStrideIn),
+          reluEn(reluEnIn)
+    {}
+
+    __aicore__ FixpipeParamsV220(const uint16_t nSizeIn, const uint16_t mSizeIn, const uint16_t srcStrideIn,
+        const uint32_t dstStrideIn, const bool reluEnIn, const QuantMode_t quantPreIn, const int64_t deqScalarIn,
+        const uint16_t ndNumIn, const uint16_t srcNdStrideIn, const uint16_t dstNdStrideIn, const uint8_t unitFlagIn)
+        : nSize(nSizeIn),
+          mSize(mSizeIn),
+          srcStride(srcStrideIn),
+          dstStride(dstStrideIn),
+          reluEn(reluEnIn),
+          quantPre(quantPreIn),
+          deqScalar(deqScalarIn),
+          ndNum(ndNumIn),
+          srcNdStride(srcNdStrideIn),
+          dstNdStride(dstNdStrideIn),
+          unitFlag(unitFlagIn)
+    {}
+
+    __aicore__ FixpipeParamsV220(const uint16_t nSizeIn, const uint16_t mSizeIn, const uint16_t srcStrideIn,
+        const uint32_t dstStrideIn, const bool reluEnIn, const QuantMode_t quantPreIn, const int64_t deqScalarIn,
+        const uint16_t ndNumIn, const uint16_t srcNdStrideIn, const uint16_t dstNdStrideIn, const uint8_t unitFlagIn,
+        const bool isChannelSplitIn)
+        : nSize(nSizeIn),
+          mSize(mSizeIn),
+          srcStride(srcStrideIn),
+          dstStride(dstStrideIn),
+          reluEn(reluEnIn),
+          quantPre(quantPreIn),
+          deqScalar(deqScalarIn),
+          ndNum(ndNumIn),
+          srcNdStride(srcNdStrideIn),
+          dstNdStride(dstNdStrideIn),
+          unitFlag(unitFlagIn),
+          isChannelSplit(isChannelSplitIn)
+    {}
+
+    uint16_t nSize = 0;
+    uint16_t mSize = 0;  // M-DirectionSize
+    uint16_t srcStride = 0;
+    uint32_t dstStride = 0;
+    // Params: used for Quant
+    QuantMode_t quantPre = QuantMode_t::NoQuant;
+    uint64_t deqScalar;
+    // Params: used for nz2nd
+    uint16_t ndNum = 1;
+    uint16_t srcNdStride = 0;
+    uint16_t dstNdStride = 0;
+    bool reluEn = false;
+    uint8_t unitFlag = 0;
+    bool isChannelSplit = false;
+};
+```
+
+## 在原型或参数表里用到它的接口
+Fixpipe
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_struct_fixpipe.h line 88 (sha256 229d8dfdcd2dfa0b).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

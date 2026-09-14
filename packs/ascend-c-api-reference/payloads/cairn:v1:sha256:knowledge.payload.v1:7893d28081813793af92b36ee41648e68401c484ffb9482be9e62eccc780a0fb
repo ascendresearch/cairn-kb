@@ -1,0 +1,86 @@
+# MmadBitModeConfig0
+
+## 声明：`impl/basic_api/dav_3510/kernel_operator_mm_bitmode_impl.h` 第 250 行
+```
+struct MmadBitModeConfig0 {
+    uint64_t m:12;
+    uint64_t k:12;
+    uint64_t n:12;
+    uint64_t :19;
+    uint64_t unitFlag:2;
+    uint64_t :4;
+    uint64_t disableGemv:1;
+    uint64_t cmatrixSource:1;
+    uint64_t cmatrixInitVal:1;
+
+    __aicore__ inline void Init(const MmadParams& mmadParams_) {
+        m = mmadParams_.m;
+        k = mmadParams_.k;
+        n = mmadParams_.n;
+        unitFlag = mmadParams_.unitFlag;
+        disableGemv = mmadParams_.disableGemv;
+        cmatrixSource = mmadParams_.cmatrixSource;
+        cmatrixInitVal = mmadParams_.cmatrixInitVal;
+    }
+    __aicore__ inline void SetM(uint16_t m_) {
+        m = m_;
+    };
+    __aicore__ inline void SetK(uint16_t k_) {
+        k = k_;
+    };
+    __aicore__ inline void SetN(uint16_t n_) {
+        n = n_;
+    };
+    __aicore__ inline void SetUnitFlag(uint8_t unitFlag_) {
+        unitFlag = unitFlag_;
+    };
+    __aicore__ inline void SetDisableGemv(bool disableGemv_) {
+        disableGemv = disableGemv_;
+    };
+    __aicore__ inline void SetCmatrixSource(bool cmatrixSource_) {
+        cmatrixSource = cmatrixSource_;
+    };
+    __aicore__ inline void SetCmatrixInitVal(bool cmatrixInitVal_) {
+        cmatrixInitVal = cmatrixInitVal_;
+    };
+    __aicore__ inline uint16_t GetM() const {
+        return m;
+    };
+    __aicore__ inline uint16_t GetK() const {
+        return k;
+    };
+    __aicore__ inline uint16_t GetN() const {
+        return n;
+    };
+    __aicore__ inline uint8_t GetUnitFlag() const {
+        return unitFlag;
+    };
+    __aicore__ inline bool GetDisableGemv() const {
+        return disableGemv;
+    };
+    __aicore__ inline bool GetCmatrixSource() const {
+        return cmatrixSource;
+    };
+    __aicore__ inline bool GetCmatrixInitVal() const {
+        return cmatrixInitVal;
+    };
+};
+```
+
+## 字段（MmadBitMode 页面上的表）
+| 字段 | 含义 |
+|---|---|
+| m | 左矩阵Height，取值范围：m∈[0, 4095] 。默认值为0。 该参数是位域结构体的最低位参数，占用12bit，可以使用MmadBitModeParams类对象的SetM()函数设置其值，使用GetM()函数获取其值。 |
+| k | 右矩阵Width，取值范围：n∈[0, 4095] 。默认值为0。 该参数是位域结构体的第二低位参数，占用12bit，可以使用MmadBitModeParams类对象的SetK()函数设置其值，使用GetK()函数获取其值。 |
+| n | 左矩阵Width、右矩阵Height，取值范围：k∈[0, 4095] 。默认值为0。 该参数是位域结构体的第三低位参数，占用12bit，可以使用MmadBitModeParams类对象的SetN()函数设置其值，使用GetN()函数获取其值。 |
+| unitFlag | 预留参数。为后续的功能做保留，开发者暂时无需关注，使用默认值即可。 该参数是位域结构体的第四低位参数，占用2bit，可以使用MmadBitModeParams类对象的SetUnitFlag()函数设置其值，使用GetUnitFlag()函数获取其值。 |
+| disableGemv | M = 1时，用于配置Mmad计算是否开启GEMV。当输入为false时，表示开启GEMV；反之，输入为true时，表示关闭GEMV。 GEMV（General Matrix-Vector Multiplication）表示实现矩阵和向量的乘积，开启GEMV后，Mmad API 从L0A Buffer读取数据时，数据将以ND格式进行读取，而不会将其视为ZZ格式。 该参数是位域结构体的第五低位参数，占用1bit，可以使用MmadBitModeParams类对象的SetDisableGemv()函数设置其值，使用GetDisableGemv()函数获取其值。 |
+| cmatrixSource | 配置C矩阵初始值是否来源于C2（存放Bias的硬件缓存区）。默认值为false。 false：来源于CO1； true：来源于C2。 注意：带bias输入的接口配置该参数无效，会根据bias输入的位置来判断C矩阵初始值是否来源于CO1还是C2。 该参数是位域结构体的第六低位参数，占用1bit，可以使用MmadBitModeParams类对象的SetCmatrixSource()函数设置其值，使用GetCmatrixSource()函数获取其值。 |
+| cmatrixInitVal | 配置C矩阵初始值是否为0。默认值true。 true：C矩阵初始值为0；false：C矩阵初始值通过cmatrixSource参数进行配置。 该参数是位域结构体的最高位参数，占用1bit，可以使用MmadBitModeParams类对象的SetCmatrixInitVal()函数设置其值，使用GetCmatrixInitVal()函数获取其值。 |
+
+## 在原型或参数表里用到它的接口
+MmadBitMode
+
+## 来源
+asc-devkit v9.1.0-beta.1: impl/basic_api/dav_3510/kernel_operator_mm_bitmode_impl.h line 250 (sha256 583a841edc29b00b).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

@@ -1,0 +1,17 @@
+# CO2Layout
+
+## 声明：`include/basic_api/kernel_struct_fixpipe.h` 第 33 行
+```
+enum class CO2Layout : uint8_t {
+    NZ = 0,
+    ROW_MAJOR, // ND Row
+    COLUMN_MAJOR // ND Column
+};
+```
+
+## 在原型或参数表里用到它的接口
+Fixpipe
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_struct_fixpipe.h line 33 (sha256 229d8dfdcd2dfa0b).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

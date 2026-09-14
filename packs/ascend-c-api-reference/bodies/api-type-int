@@ -1,0 +1,14 @@
+# Int
+
+## 声明：`impl/utils/std/type_traits/integral_constant.h` 第 47 行
+```
+template <size_t v>
+using Int = integral_constant<size_t, v>;
+```
+
+## 在原型或参数表里用到它的接口
+Crd2Idx, MakeDNLayout, MakeL0CLayout, MakeNDLayout, MakeNzLayout, MakeZnLayout, MakeZzLayout, Coord, MakeCoord, MakeShape, MakeStride, Shape, Stride, Tile
+
+## 来源
+asc-devkit v9.1.0-beta.1: impl/utils/std/type_traits/integral_constant.h line 47 (sha256 76c5481056dd41d8).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

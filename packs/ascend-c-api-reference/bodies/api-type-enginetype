@@ -1,0 +1,16 @@
+# EngineType
+
+## 声明：`include/basic_api/kernel_operator_utils_intf.h` 第 48 行
+```
+enum class EngineType : int32_t {
+    AIC = 1,
+    AIV = 2
+};
+```
+
+## 在原型或参数表里用到它的接口
+KERNEL_TASK_TYPE_DEFAULT, ParamStruct, CrossCoreSetFlag, CrossCoreWaitFlag, Async, CreateCubeResGroup, CubeResGroupHandle, GetMDLConfig, GetNormalConfig, ICachePreLoad, Hccl, Wait, IterateAll, GroupBarrier, SetKernelMode, SetNextTaskStart, Arrive, SetDim, SetSkipMsg, SetSubBlockIdx
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_operator_utils_intf.h line 48 (sha256 c5e41751f921bc00).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

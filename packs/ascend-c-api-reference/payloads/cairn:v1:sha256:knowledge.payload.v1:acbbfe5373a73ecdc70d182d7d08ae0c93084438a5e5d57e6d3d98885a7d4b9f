@@ -1,0 +1,22 @@
+# CastTrait
+
+## 功能说明
+类型转换模式结构体。
+包括RegLayout、SatMode、MaskMergeMode、RoundMode。
+
+## 定义
+```
+struct CastTrait {
+    RegLayout layoutMode = RegLayout::UNKNOWN;
+    SatMode satMode = SatMode::UNKNOWN;
+    MaskMergeMode mrgMode = MaskMergeMode::UNKNOWN;
+    RoundMode roundMode = RoundMode::UNKNOWN;
+}
+```
+
+Include: kernel_operator.h.
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/CastTrait.md` (sha256 bbccc468acd744cb). Header check at the same tag: CastTrait is declared in include/basic_api/reg_compute/kernel_reg_compute_utils.h, which kernel_operator.h reaches
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

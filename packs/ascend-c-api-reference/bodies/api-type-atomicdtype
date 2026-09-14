@@ -1,0 +1,13 @@
+# AtomicDtype
+
+## 声明：`include/basic_api/kernel_operator_common_intf.h` 第 59 行
+```
+enum class AtomicDtype { ATOMIC_NONE = 0, ATOMIC_F32, ATOMIC_F16, ATOMIC_S16, ATOMIC_S32, ATOMIC_S8, ATOMIC_BF16 };
+```
+
+## 在原型或参数表里用到它的接口
+SetStoreAtomicConfig
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_operator_common_intf.h line 59 (sha256 6de6741f5b7575cd).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

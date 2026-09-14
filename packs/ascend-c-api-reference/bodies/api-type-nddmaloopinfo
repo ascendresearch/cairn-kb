@@ -1,0 +1,23 @@
+# NdDmaLoopInfo
+
+## 声明：`include/basic_api/kernel_struct_data_copy.h` 第 105 行
+```
+template<uint8_t dim>
+using NdDmaLoopInfo = MultiCopyLoopInfo<dim>;
+```
+
+## 字段（多维数据搬运（ISASI） 页面上的表）
+| 字段 | 含义 |
+|---|---|
+| loopSrcStride | 表示每个维度内，该源操作数元素与下一个元素间的间隔。 单位为元素个数。数据类型为uint64_t，srcStride需在[0, 240)。 |
+| loopDstStride | 表示每个维度内，该目的操作数元素与下一个元素间的间隔。 单位为元素个数。数据类型为uint32_t，dstStride需在[0, 220)。 |
+| loopSize | 表示每个维度内，处理的元素个数（不包含Padding元素）。 单位为元素个数。数据类型为uint32_t，dstStride需在[0, 220)。 |
+| loopLpSize | 表示每个维度内，左侧需要补齐的元素个数。 单位为元素个数。数据类型为uint8_t，srcStride不要超出该数据类型的取值范围。 |
+| loopRpSize | 表示每个维度内，右侧需要补齐的元素个数。 单位为元素个数。数据类型为uint8_t，srcStride不要超出该数据类型的取值范围。 |
+
+## 在原型或参数表里用到它的接口
+DataCopy
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_struct_data_copy.h line 105 (sha256 f05bcf8a9ad19fc9).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

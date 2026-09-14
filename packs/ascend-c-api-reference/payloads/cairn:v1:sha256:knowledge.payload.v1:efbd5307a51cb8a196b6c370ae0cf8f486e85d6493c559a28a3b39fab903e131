@@ -1,0 +1,39 @@
+# TransDataTo5HDParams
+
+## 声明：`include/basic_api/kernel_struct_transpose.h` 第 65 行
+```
+struct TransDataTo5HDParams {
+    constexpr __aicore__ TransDataTo5HDParams() = default;
+
+    constexpr __aicore__ TransDataTo5HDParams(const bool dstHighHalfIn, const bool srcHighHalfIn, const uint8_t repeatTimesIn,
+        const uint16_t dstRepStrideIn, const uint16_t srcRepStrideIn)
+        : dstHighHalf(dstHighHalfIn),
+          srcHighHalf(srcHighHalfIn),
+          repeatTimes(repeatTimesIn),
+          dstRepStride(dstRepStrideIn),
+          srcRepStride(srcRepStrideIn)
+    {}
+
+    bool dstHighHalf = false;
+    bool srcHighHalf = false;
+    uint8_t repeatTimes = 1;
+    uint16_t dstRepStride = 0;
+    uint16_t srcRepStride = 0;
+};
+```
+
+## 字段（TransDataTo5HD 页面上的表）
+| 字段 | 含义 |
+|---|---|
+| dstHighHalf | 指定每个dstList地址中的数据存储到datablock的高半部还是低半部，该配置只支持int8_t/uint8_t的数据类型。 支持的数据类型为bool，有以下两种取值：True：表示存储于datablock的高半部False：表示存储于datablock的低半部 |
+| srcHighHalf | 指定每个srcList地址中的数据从datablock的高半部还是低半部读取，该配置只支持int8_t/uint8_t的数据类型。 支持的数据类型为bool，有以下两种取值：True：表示从datablock的高半部读取False：表示从datablock的低半部读取 |
+| repeatTimes | 重复迭代次数，repeatTimes∈[0,255]。 注意事项：当repeatTimes为1时，目的操作数/源操作数的有效起始位置为dstList/srcList序列输入的起始位置加上dstRepStride/srcRepStride；repeatTimes为1，如果要让目的操作数/源操作数的有效起始位置为dstList/srcList序列输入的起始位置，需要将dstRepStride/srcRepStride置为0。当repeatTimes大于1时，第一次repeat中目的操作数/源操作数的有效起始位置为dstList/srcList序列输入的起始位置，第二次需要加上dstRepStride/srcRepStride。以此类推。 |
+| dstRepStride | 相邻迭代间，目的操作数相同datablock地址stride，单位：datablock。 相邻迭代间相同datablock的地址步长参数的详细说明请参考repeatStride。 |
+| srcRepStride | 相邻迭代间，源操作数相同datablock地址stride，单位：datablock。 相邻迭代间相同datablock的地址步长参数的详细说明请参考repeatStride。 |
+
+## 在原型或参数表里用到它的接口
+TransDataTo5HD
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_struct_transpose.h line 65 (sha256 6eb6fde1f11c5ea7).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

@@ -1,0 +1,41 @@
+# Pointer
+
+## 功能说明
+Pointer用于定义指针迭代器，用于遍历和访问张量数据。
+
+## 定义
+```
+template <typename T, typename P>
+struct Pointer {
+    T* ptr;
+    P position;
+};
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | ptr |  | 指向数据的指针。 |
+|  | position |  | 指针的位置信息。 |
+
+## 约束说明
+- ptr指针必须指向有效的内存空间。
+- position必须正确描述指针的当前位置。
+- Pointer支持多种内存空间的指针类型。
+
+## 调用示例
+```
+// 创建Global Memory指针
+auto gmPtr = AscendC::MakeGMmemPtr(gmTensor);
+
+// 创建Unified Buffer指针
+auto ubPtr = AscendC::MakeUBmemPtr(ubTensor);
+
+// 创建L1 Buffer指针
+auto l1Ptr = AscendC::MakeL1memPtr(l1Tensor);
+```
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/tensor_api/struct/pointer/Pointer.md` (sha256 daaae919b7e1211c). Header check at the same tag: no declaration of Pointer is reached from the umbrella headers
+CANN window from the headers: since unknown
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

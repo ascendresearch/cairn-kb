@@ -1,0 +1,50 @@
+# MmadBitModeParams
+
+## 声明：`include/basic_api/kernel_operator_mm_bitmode_intf.h` 第 158 行
+```
+class MmadBitModeParams {
+public:
+    __aicore__ inline MmadBitModeParams();
+    __aicore__ inline MmadBitModeParams(const MmadParams &mmadParams_);
+    __aicore__ inline void SetM(uint16_t m_);
+    __aicore__ inline void SetK(uint16_t k_);
+    __aicore__ inline void SetN(uint16_t n_);
+    __aicore__ inline void SetUnitFlag(uint8_t unitFlag_);
+    __aicore__ inline void SetDisableGemv(bool disableGemv_);
+    __aicore__ inline void SetCmatrixSource(bool cmatrixSource_);
+    __aicore__ inline void SetCmatrixInitVal(bool cmatrixInitVal_);
+    __aicore__ inline void SetConfig0(uint64_t config0_) {
+        config0 = config0_;
+    };
+    
+    __aicore__ inline uint16_t GetM() const;
+    __aicore__ inline uint16_t GetK() const;
+    __aicore__ inline uint16_t GetN() const;
+    __aicore__ inline uint8_t GetUnitFlag() const;
+    __aicore__ inline bool GetDisableGemv() const;
+    __aicore__ inline bool GetCmatrixSource() const;
+    __aicore__ inline bool GetCmatrixInitVal() const;
+    __aicore__ inline uint64_t GetConfig0() const {
+        return config0;
+    };
+
+private:
+    union {
+        uint64_t config0;
+        struct MmadBitModeConfig0 config0BitMode;
+    };
+};
+```
+
+## 字段（MmadBitMode 页面上的表）
+| 字段 | 含义 |
+|---|---|
+| config0 | uint64_t类型，与MmadBitModeConfig0位域（bit-field）结构体类型参数config0BitMode组成联合体（union），初始化为0，可以使用类对象的GetConfig0()函数获取其值。 |
+| config0BitMode | MmadBitModeConfig0位域（bit-field）结构体类型，参数参考表4，与config0组成联合体（union）。 |
+
+## 在原型或参数表里用到它的接口
+MmadBitMode
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_operator_mm_bitmode_intf.h line 158 (sha256 48cccdb7e73c90d7).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

@@ -74,6 +74,19 @@ for rec in records:
     if rec['status'] == 'overview':
         continue
     stats['api_pages'] += 1
+    if rec.get('kind') == 'type':
+        # A type's page is checked by its name: a declaration has no parameter list to count. Where
+        # a kernel reaches it, and so what to include, is types.py's to say, not this index's, which
+        # also holds the host-side tiling headers.
+        declared = doc_names.get(rec['api'])
+        found = bool(declared) and declared['kind'] != 'function'
+        stats['types'] = stats.get('types', 0) + 1
+        if not found:
+            stats['undeclared'].append(f"{rec['title']}: {rec['api']} (type)")
+        out.append({'page': rec['page'], 'title': rec['title'], 'api': rec['api'],
+                    'checks': [{'name': rec['api'], 'declared': found, 'type': True}],
+                    'windows': {rec['api']: windows.get(rec['api'])}, 'declaring_headers': [], 'header_sha256': {}})
+        continue
     checks = []
     for proto in rec['prototypes']:
         name = function_name(proto)

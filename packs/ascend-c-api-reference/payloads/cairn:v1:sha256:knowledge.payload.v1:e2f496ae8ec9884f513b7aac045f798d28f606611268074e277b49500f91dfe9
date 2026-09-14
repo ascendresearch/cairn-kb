@@ -1,0 +1,46 @@
+# FixpipeConfig
+
+## 声明：`include/basic_api/kernel_struct_fixpipe.h` 第 39 行
+```
+struct FixpipeConfig {
+    CO2Layout format;
+#if defined(__NPU_ARCH__) && (__NPU_ARCH__ == 3510 || __NPU_ARCH__ == 5102)
+    bool isToUB;
+#endif
+#if defined(__NPU_ARCH__) && (__NPU_ARCH__ == 5102)
+    bool enableFixVal = false;
+#endif
+
+    __aicore__ constexpr inline FixpipeConfig(CO2Layout format_) : format(format_)
+#if defined(__NPU_ARCH__) && (__NPU_ARCH__ == 3510 || __NPU_ARCH__ == 5102)
+    , isToUB(false)
+#endif
+#if defined(__NPU_ARCH__) && (__NPU_ARCH__ == 5102)
+    , enableFixVal(false)
+#endif
+    {}
+    __aicore__ constexpr inline FixpipeConfig(CO2Layout format_, bool isToUB_) : format(format_)
+#if defined(__NPU_ARCH__) && (__NPU_ARCH__ == 3510 || __NPU_ARCH__ == 5102)
+    , isToUB(isToUB_)
+#endif
+#if defined(__NPU_ARCH__) && (__NPU_ARCH__ == 5102)
+    , enableFixVal(false)
+#endif
+    {}
+    __aicore__ constexpr inline FixpipeConfig(CO2Layout format_, bool isToUB_, bool enableFixVal_) : format(format_)
+#if defined(__NPU_ARCH__) && (__NPU_ARCH__ == 3510 || __NPU_ARCH__ == 5102)
+    , isToUB(isToUB_)
+#endif
+#if defined(__NPU_ARCH__) && (__NPU_ARCH__ == 5102)
+    , enableFixVal(enableFixVal_)
+#endif
+    {}
+};
+```
+
+## 在原型或参数表里用到它的接口
+Fixpipe
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_struct_fixpipe.h line 39 (sha256 229d8dfdcd2dfa0b).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

@@ -2741,6 +2741,85 @@
    "must_surface": [
     "api-tpipe-8d0b57"
    ]
+  },
+  {
+   "name": "an explorer read the installed data-copy struct header for DataCopyExtParams' fields and their order; a lookup reaches its declaration",
+   "request": {
+    "kind": "subject",
+    "name": "DataCopyExtParams"
+   },
+   "must_surface": [
+    "api-type-datacopyextparams"
+   ]
+  },
+  {
+   "name": "a lookup of DataCopyPadExtParams reaches its declaration and the vendor's field table",
+   "request": {
+    "kind": "subject",
+    "name": "DataCopyPadExtParams"
+   },
+   "must_surface": [
+    "api-type-datacopypadextparams"
+   ]
+  },
+  {
+   "name": "an explorer widened a header grep four times looking for GM_ADDR; a lookup reaches the macro that defines it",
+   "request": {
+    "kind": "subject",
+    "name": "GM_ADDR"
+   },
+   "must_surface": [
+    "api-type-gm-addr"
+   ]
+  },
+  {
+   "name": "a lookup of SELMODE reaches the enumeration and its values",
+   "request": {
+    "kind": "subject",
+    "name": "SELMODE"
+   },
+   "must_surface": [
+    "api-type-selmode"
+   ]
+  },
+  {
+   "name": "a lookup of CMPMODE reaches the enumeration and its values",
+   "request": {
+    "kind": "subject",
+    "name": "CMPMODE"
+   },
+   "must_surface": [
+    "api-type-cmpmode"
+   ]
+  },
+  {
+   "name": "a lookup of an enumerator, KERNEL_TYPE_AIV_ONLY, reaches the enumeration that declares it",
+   "request": {
+    "kind": "subject",
+    "name": "KERNEL_TYPE_AIV_ONLY"
+   },
+   "must_surface": [
+    "api-type-kernelmetatype"
+   ]
+  },
+  {
+   "name": "TPosition's page is only an enum in a fence and a table of its values; a lookup reaches it",
+   "request": {
+    "kind": "subject",
+    "name": "TPosition"
+   },
+   "must_surface": [
+    "api-tposition"
+   ]
+  },
+  {
+   "name": "a host-side tiling header declares `using half = double`; a kernel never sees it and no entry says it",
+   "request": {
+    "kind": "supply"
+   },
+   "must_not_surface": [
+    "api-type-half"
+   ]
   }
  ]
 }

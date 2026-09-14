@@ -1,0 +1,54 @@
+# StaticLayoutSize
+
+## 声明：`impl/basic_api/kernel_operator_layout.h` 第 84 行
+```
+template<typename T, typename U>
+struct StaticLayoutSize {
+private:
+    __aicore__ inline static constexpr auto GetFourDimStaticLayoutSize() 
+    {
+        using rowShapeType = typename Std::tuple_element<0, T>::type;
+        using colShapeType = typename Std::tuple_element<1, T>::type;
+        using rowStrideType = typename Std::tuple_element<0, U>::type;
+        using colStrideType = typename Std::tuple_element<1, U>::type;
+
+        using outterRowNumType = typename Std::tuple_element<1, rowShapeType>::type;
+        using outterRowStrideType = typename Std::tuple_element<1, rowStrideType>::type;
+        using outterColNumType = typename Std::tuple_element<1, colShapeType>::type;
+        using outterColStrideType = typename Std::tuple_element<1, colStrideType>::type;
+
+        return (outterRowNumType {} * outterRowStrideType {}) > (outterColNumType {} * outterColStrideType {}) ? 
+            (outterRowNumType {} * outterRowStrideType {}) : (outterColNumType {} * outterColStrideType {});
+    }
+
+    __aicore__ inline static constexpr auto GetTwoDimStaticLayoutSize() 
+    {
+        using rowNumType = typename Std::tuple_element<0, T>::type;
+        using colNumType = typename Std::tuple_element<1, T>::type;
+        using rowStrideType = typename Std::tuple_element<0, U>::type;
+        using colStrideType = typename Std::tuple_element<1, U>::type;
+
+        return (rowNumType {} * rowStrideType {}) > (colNumType {} * colStrideType {}) ? 
+            (rowNumType {} * rowStrideType {}) : (colNumType {} * colStrideType {});
+    }
+
+    __aicore__ inline static constexpr auto GetStaticLayoutSize() {
+        if constexpr (IsStaticLayout<LayoutInternal::FOUR_DIM_DEPTH, T, U>::value) {
+            return GetFourDimStaticLayoutSize();
+        } else if constexpr (IsStaticLayout<LayoutInternal::TWO_DIM_DEPTH, T, U>::value) {
+            return GetTwoDimStaticLayoutSize();
+        } else {
+            return Std::Int<0>{};
+        }
+    }
+public:
+    static constexpr size_t size = GetStaticLayoutSize();
+};
+```
+
+## 在原型或参数表里用到它的接口
+Layout
+
+## 来源
+asc-devkit v9.1.0-beta.1: impl/basic_api/kernel_operator_layout.h line 84 (sha256 f0bf4dd3859a291d).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

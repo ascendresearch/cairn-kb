@@ -1,0 +1,59 @@
+# RegTensor
+
+## 声明：`include/basic_api/reg_compute/kernel_reg_compute_struct_intf.h` 第 48 行
+```
+template <typename T, const RegTrait& regTrait = RegTraitNumOne>
+struct RegTensor {
+    __simd_callee__ inline RegTensor(){};
+    using ActualT = T;
+    static constexpr RegTrait trait = regTrait;
+    static constexpr int REG_NUM = trait.REG_NUM;
+    using RegType = typename TypeGet<T>::T;
+    RegType reg[trait.REG_NUM];
+
+    __simd_callee__ inline operator RegType& ()
+    {
+        // only process one reg, two registers require explicit call
+        return reg[0];
+    }
+    __simd_callee__ void Print() const;
+};
+```
+
+## 声明：`impl/basic_api/dav_l300/kernel_operator_common_impl.h` 第 85 行
+```
+template <typename T>
+struct RegTensor {
+    __simd_callee__ inline RegTensor(){};
+    using RegType = typename TypeGet<T>::T;
+    RegType reg;
+
+    __simd_callee__ inline operator RegType &()
+    {
+        return reg;
+    }
+    __simd_callee__ void Print() const;
+};
+```
+
+## 声明：`impl/basic_api/dav_l311/kernel_operator_common_impl.h` 第 72 行
+```
+template <typename T> struct RegTensor {
+    __aicore__ inline RegTensor(){};
+    using RegType = typename TypeGet<T>::T;
+    RegType reg;
+
+    __aicore__ inline operator RegType &()
+    {
+        return reg;
+    }
+    __aicore__ void Print() const;
+};
+```
+
+## 在原型或参数表里用到它的接口
+LoadAlign, StoreAlign, Add, Sub, ExpSub, MulsCast, ShiftLeft, ShiftRight, Abs, Mull, AbsSub, AddC, And, Div, Max, Min, Mins, Mul, MulAddDst, MulDstAdd, Or, Prelu, SubC, Xor, Adds, Axpy, Cast, Exp, Histograms, LeakyRelu, Ln, Log, Log10, Log2, MaskReg, Maxs, Move, Muls, Neg, Not, Pack, Relu, Select, ShiftLefts, ShiftRights, Sqrt, StoreUnAlign, UnPack, Arange, Compare, LoadUnAlign, Truncate, Compares
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/reg_compute/kernel_reg_compute_struct_intf.h line 48 (sha256 00d49a13c38258fe); impl/basic_api/dav_l300/kernel_operator_common_impl.h line 85 (sha256 9bcac512c3097907); impl/basic_api/dav_l311/kernel_operator_common_impl.h line 72 (sha256 f281caa0ae806be2).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

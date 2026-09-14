@@ -1,0 +1,36 @@
+# GatherMaskParams
+
+## 声明：`include/basic_api/kernel_struct_gather.h` 第 64 行
+```
+struct GatherMaskParams {
+    __aicore__ GatherMaskParams() {}
+
+    __aicore__ GatherMaskParams(const uint8_t src0BlockStrideIn, const uint16_t repeatTimesIn,
+        const uint16_t src0RepeatStrideIn, const uint8_t src1RepeatStrideIn)
+        : src0BlockStride(src0BlockStrideIn),
+          repeatTimes(repeatTimesIn),
+          src0RepeatStride(src0RepeatStrideIn),
+          src1RepeatStride(src1RepeatStrideIn)
+    {}
+
+    uint8_t src0BlockStride = DEFAULT_BLK_STRIDE;
+    uint16_t repeatTimes = 0;
+    uint16_t src0RepeatStride = DEFAULT_REPEAT_STRIDE;
+    uint8_t src1RepeatStride = DEFAULT_REPEAT_STRIDE;
+};
+```
+
+## 字段（GatherMask 页面上的表）
+| 字段 | 含义 |
+|---|---|
+| src0BlockStride | 用于设置src0同一迭代不同DataBlock间的地址步长（起始地址之间的间隔）。单位为DataBlock。 |
+| repeatTimes | 迭代次数。 |
+| src0RepeatStride | 用于设置src0相邻迭代间的地址步长（起始地址之间的间隔）。单位为DataBlock。 |
+| src1RepeatStride | 用于设置src1相邻迭代间的地址步长（起始地址之间的间隔）。单位为DataBlock。 |
+
+## 在原型或参数表里用到它的接口
+GatherMask
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_struct_gather.h line 64 (sha256 aa4b11800c85b43e).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

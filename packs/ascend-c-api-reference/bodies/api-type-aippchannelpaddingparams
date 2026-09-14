@@ -1,0 +1,23 @@
+# AippChannelPaddingParams
+
+## 声明：`include/basic_api/kernel_struct_aipp.h` 第 68 行
+```
+template <typename T>
+struct AippChannelPaddingParams {
+    uint32_t cPaddingMode;
+    T cPaddingValue;
+};
+```
+
+## 字段（SetAippFunctions 页面上的表）
+| 字段 | 含义 |
+|---|---|
+| cPaddingMode | channel padding的类型，取值范围为[0, 1]，默认值为0。 0：填充到32B。即输出数据类型U为uint8_t/int8_t时填充到32通道，为half时填充到16通道。 1：填充到4通道。 |
+| cPaddingValue | channel padding填充的值，数据类型为T，默认值为0。 |
+
+## 在原型或参数表里用到它的接口
+SetAippFunctions
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_struct_aipp.h line 68 (sha256 89ae35b57e884660).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

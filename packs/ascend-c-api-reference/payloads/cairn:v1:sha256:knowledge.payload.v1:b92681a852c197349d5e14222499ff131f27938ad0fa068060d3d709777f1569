@@ -1,0 +1,54 @@
+# HardEvent
+
+## 声明：`impl/basic_api/kernel_event.h` 第 37 行
+```
+enum class HardEvent : uint8_t {
+    // src_dst
+    MTE2_MTE1,
+    MTE1_MTE2,
+    MTE1_M,
+    M_MTE1,
+    MTE2_V,
+    V_MTE2,
+    MTE3_V,
+    V_MTE3,
+    M_V,
+    V_M,
+    V_V,
+    MTE3_MTE1,
+    MTE1_MTE3,
+    MTE1_V,
+    MTE2_M,
+    M_MTE2,
+    V_MTE1,
+    M_FIX,
+    FIX_M,
+    MTE3_MTE2,
+    MTE2_MTE3,
+    S_V,
+    V_S,
+    S_MTE2,
+    MTE2_S,
+    S_MTE3,
+    MTE3_S,
+    MTE2_FIX,
+    FIX_MTE2,
+    FIX_S,
+    M_S,
+    FIX_MTE3,
+    MTE1_FIX,
+    FIX_MTE1,
+    FIX_FIX,
+#if defined(__NPU_ARCH__) && ((__NPU_ARCH__ == 5102) || (__NPU_ARCH__ == 3003))
+    FIX_V,
+#endif
+    MAX,
+};
+```
+
+## 在原型或参数表里用到它的接口
+FetchEventID, SetFlag/WaitFlag, AllocEventID, ReleaseEventID
+
+## 来源
+asc-devkit v9.1.0-beta.1: impl/basic_api/kernel_event.h line 37 (sha256 c9d6982034edc83c).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

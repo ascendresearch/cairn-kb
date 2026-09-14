@@ -1,0 +1,56 @@
+# ScaleANDLayoutFormat
+
+## 功能说明
+ScaleANDLayoutFormat用于定义ScaleAND格式的布局，ScaleAND格式是一种支持缩放的布局，也是一种特殊的ND格式。
+
+## 定义
+```
+template <typename T>
+struct ScaleANDLayoutFormat {
+    template <size_t row, size_t column>
+    using type = ScaleANDFormatLayout<T, row, column>;
+
+    template <typename U, typename S>
+    __aicore__ inline decltype(auto) operator()(U row, S column) {
+        return MakeScaleANDLayout<T, U, S>(row, column);
+    }  
+};
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | T | 输入 | 数据类型模板参数。支持的数据类型为：fp8_e8m0_t。 |
+|  | row | 输入 | 矩阵的总行数。 |
+|  | column | 输入 | 矩阵的总列数。 |
+
+## 约束说明
+参数row和column需为size_t类型或Int整型常量。
+
+## 调用示例
+```
+// 创建ScaleAND格式Layout
+using namespace AscendC::Te;
+// 根据flag的值，选择ScaleAND格式或ScaleADN格式的类型
+constexpr bool flag = true;
+using MyLayoutType = conditional_t<flag, ScaleANDFormatLayout<fp8_e8m0_t>, ScaleADNFormatLayout<fp8_e8m0_t>>;
+size_t m = 128;
+size_t scaleK = 128;
+auto layoutAL1 = MyLayoutType{}(m, scaleK);
+
+// 编译时常量传参构造Layout
+using MyScaleANDLayout = ScaleANDLayoutFormat<fp8_e8m0_t>::type<Std::Int<32>, Std::Int<64>>;
+auto staticLayout = MyScaleANDLayout{};
+
+// 运行时变量传参构造Layout
+ScaleANDLayoutFormat<fp8_e8m0_t> scaleANDFormat;
+auto layout = scaleANDFormat(32, 64);
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/tensor_api/struct/layout/layout_struct/ScaleANDLayoutFormat.md` (sha256 0bc5f9f92b0ef00d). Header check at the same tag: no declaration of ScaleANDLayoutFormat is reached from the umbrella headers
+CANN window from the headers: since 9.1.0-beta.1, before 9.1.0-beta.2
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

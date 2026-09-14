@@ -1,0 +1,50 @@
+# AippColorSpaceConvParams
+
+## 声明：`include/basic_api/kernel_struct_aipp.h` 第 74 行
+```
+struct AippColorSpaceConvParams {
+    bool isEnableCsc{ false };
+    int16_t cscMatrixR0C0{ 0 };
+    int16_t cscMatrixR0C1{ 0 };
+    int16_t cscMatrixR0C2{ 0 };
+    int16_t cscMatrixR1C0{ 0 };
+    int16_t cscMatrixR1C1{ 0 };
+    int16_t cscMatrixR1C2{ 0 };
+    int16_t cscMatrixR2C0{ 0 };
+    int16_t cscMatrixR2C1{ 0 };
+    int16_t cscMatrixR2C2{ 0 };
+    uint8_t cscBiasIn0{ 0 };
+    uint8_t cscBiasIn1{ 0 };
+    uint8_t cscBiasIn2{ 0 };
+    uint8_t cscBiasOut0{ 0 };
+    uint8_t cscBiasOut1{ 0 };
+    uint8_t cscBiasOut2{ 0 };
+};
+```
+
+## 字段（SetAippFunctions 页面上的表）
+| 字段 | 含义 |
+|---|---|
+| isEnableCsc | 是否开启色域转换功能，默认值为false。 |
+| cscMatrixR0C0 | 色域转换矩阵cscMatrix[0][0]。 |
+| cscMatrixR0C1 | 色域转换矩阵cscMatrix[0][1]。 |
+| cscMatrixR0C2 | 色域转换矩阵cscMatrix[0][2]。 |
+| cscMatrixR1C0 | 色域转换矩阵cscMatrix[1][0]。 |
+| cscMatrixR1C1 | 色域转换矩阵cscMatrix[1][1]。 |
+| cscMatrixR1C2 | 色域转换矩阵cscMatrix[1][2]。 |
+| cscMatrixR2C0 | 色域转换矩阵cscMatrix[2][0]。 |
+| cscMatrixR2C1 | 色域转换矩阵cscMatrix[2][1]。 |
+| cscMatrixR2C2 | 色域转换矩阵cscMatrix[2][2]。 |
+| cscBiasIn0 | RGB转YUV偏置cscBiasIn[0]。YUV转RGB时无效。 |
+| cscBiasIn1 | RGB转YUV偏置cscBiasIn[1]。YUV转RGB时无效。 |
+| cscBiasIn2 | RGB转YUV偏置cscBiasIn[2]。YUV转RGB时无效。 |
+| cscBiasOut0 | YUV转RGB偏置cscBiasOut0[0]。RGB转YUV时无效。 |
+| cscBiasOut1 | YUV转RGB偏置cscBiasOut1[1]。RGB转YUV时无效。 |
+| cscBiasOut2 | YUV转RGB偏置cscBiasOut2[2]。RGB转YUV时无效。 |
+
+## 在原型或参数表里用到它的接口
+SetAippFunctions
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_struct_aipp.h line 74 (sha256 89ae35b57e884660).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

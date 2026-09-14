@@ -1,0 +1,38 @@
+# CopyAtom
+
+## 功能说明
+CopyAtom用于定义搬运原子操作，封装了搬运操作的所有信息。
+
+## 定义
+```
+template <typename... Args>
+struct CopyAtom {
+    std::tuple<Args...> value;
+};
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | value |  | 存储复制操作参数的元组。 |
+
+## 约束说明
+- Args的数量和类型必须与复制操作的要求匹配。
+- CopyAtom通常与Copy函数配合使用。
+
+## 调用示例
+```
+// 创建CopyAtom
+auto copyAtom = AscendC::Te::MakeCopy(arg1, arg2, arg3);
+
+// 执行复制操作
+AscendC::Te::Copy(copyAtom, dst, src);
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/tensor_api/struct/atom/CopyAtom.md` (sha256 9148d39b34068c19). Header check at the same tag: no declaration of CopyAtom is reached from the umbrella headers
+CANN window from the headers: since 9.0.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

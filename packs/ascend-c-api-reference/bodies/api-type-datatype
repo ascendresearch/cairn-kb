@@ -1,0 +1,56 @@
+# DataType
+
+## 声明：`include/basic_api/kernel_type.h` 第 120 行
+```
+enum DataType {
+    DT_FLOAT = 0,            // float32
+    DT_FLOAT16,          // half
+    DT_INT8,             // int8
+    DT_INT32,            // int32
+    DT_UINT8,            // u8
+    DT_INT16,            // int16
+    DT_UINT16,           // u16
+    DT_INT64,            // int64
+    DT_UINT32,           // u32
+    DT_UINT64,          // u64
+    DT_BOOL,
+    DT_DOUBLE,
+    DT_STRING,          // string
+    DT_DUAL_SUB_INT8,   // dual output int8
+    DT_DUAL_SUB_UINT8,  // dual output u8
+    DT_COMPLEX64,       // complex64
+    DT_COMPLEX128,      // complex128
+    DT_QINT8,           // qint8
+    DT_QINT16,          // qint16
+    DT_QINT32,          // qint32
+    DT_QUINT8,          // quint8
+    DT_QUINT16,         // quint16
+    DT_RESOURCE,        // resource
+    DT_STRING_REF,      // string ref
+    DT_DUAL,            // dual output
+    DT_VARIANT,         // dt_variant
+    DT_BF16,            // bf16
+    DT_UNDEFINED,       // Indicate a DataType field has not been set.
+    DT_INT4,            // int4
+    DT_UINT1,           // u1
+    DT_INT2,            // int2
+    DT_UINT2,           // u2
+    DT_COMPLEX32,       // complex32 type
+    DT_HIFLOAT8,        // hif8 type
+    DT_FLOAT8_E5M2,     // fp8_e5m2 type
+    DT_FLOAT8_E4M3FN,   // fp8_e4m3 type
+    DT_FLOAT8_E8M0,     // fp8_e8m0 type
+    DT_FLOAT6_E3M2,     // fp6_e3m2 type
+    DT_FLOAT6_E2M3,     // fp6_e2m3 type
+    DT_FLOAT4_E2M1,     // fp4_e2m1 type
+    DT_FLOAT4_E1M2,     // fp4_e1m2 type
+    DT_MAX,             // Mark the boundaries of AscendCData type
+};
+```
+
+## 在原型或参数表里用到它的接口
+SetAType, SetBType, SetCType, GetAscendAntiQuantMaxMinTmpSize, SetBiasType, ParamStruct, GetAntiQuantizeTmpBufferFactorSize, GetAscendAntiQuantTmpBufferFactorSize, AddInputTd, GetAntiQuantizeMaxMinTmpSize, GetReduceAllMaxMinTmpSize, GetReduceAnyMaxMinTmpSize, GetReduceMaxMaxMinTmpSize, GetReduceMeanMaxMinTmpSize, GetReduceMinMaxMinTmpSize, GetReduceProdMaxMinTmpSize, GetReduceSumMaxMinTmpSize, GetSortMaxMinTmpSize, GetTransDataMaxMinTmpSize, AddOutputTd, Alloc, TopK Tiling
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_type.h line 120 (sha256 d79e590af20f9c6d).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

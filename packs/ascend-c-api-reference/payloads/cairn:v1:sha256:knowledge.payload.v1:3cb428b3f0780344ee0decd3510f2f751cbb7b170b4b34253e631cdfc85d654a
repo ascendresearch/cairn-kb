@@ -1,0 +1,23 @@
+# MaskMergeMode
+
+## 功能说明
+决定mask未选择元素对于dst元素是否置0，取值如下：
+- MaskMergeMode::UNKNOWN，当转换类型不支持MaskMergeMode模式时，选择该模式；
+- MaskMergeMode::ZEROING，mask未选择的元素在dst中置零；
+- MaskMergeMode::MERGING，mask未选择的元素对应dst元素中保留dst原值。
+
+## 定义
+```
+enum class MaskMergeMode {
+    UNKNOWN,
+    MERGING,
+    ZEROING
+};
+```
+
+Include: kernel_operator.h.
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/MaskMergeMode.md` (sha256 5bf260e68c577960). Header check at the same tag: MaskMergeMode is declared in include/basic_api/reg_compute/kernel_reg_compute_utils.h, which kernel_operator.h reaches
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

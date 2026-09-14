@@ -1,0 +1,51 @@
+# LoopModeParams
+
+## 声明：`include/basic_api/kernel_struct_data_copy.h` 第 359 行
+```
+struct LoopModeParams {
+    __aicore__ LoopModeParams()
+    {
+        loop1Size = 0;
+        loop2Size = 0;
+        loop1SrcStride = 0;
+        loop1DstStride = 0;
+        loop2SrcStride = 0;
+        loop2DstStride = 0;
+    }
+
+    __aicore__ LoopModeParams(const uint32_t loop1SizeIn, const uint32_t loop2SizeIn, const uint64_t loop1SrcStrideIn,
+    const uint64_t loop1DstStrideIn, const uint64_t loop2SrcStrideIn, const uint64_t loop2DstStrideIn)
+    {
+        loop1Size = loop1SizeIn;
+        loop2Size = loop2SizeIn;
+        loop1SrcStride = loop1SrcStrideIn;
+        loop1DstStride = loop1DstStrideIn;
+        loop2SrcStride = loop2SrcStrideIn;
+        loop2DstStride = loop2DstStrideIn;
+    }
+
+    uint32_t loop1Size = 0;
+    uint32_t loop2Size = 0;
+    uint64_t loop1SrcStride = 0;
+    uint64_t loop1DstStride = 0;
+    uint64_t loop2SrcStride = 0;
+    uint64_t loop2DstStride = 0;
+};
+```
+
+## 字段（SetLoopModePara 页面上的表）
+| 字段 | 含义 |
+|---|---|
+| loop1Size | 用于设置内层循环的循环次数，数据类型为uint32_t，取值范围为[0, 2^21)。 |
+| loop2Size | 用于设置外层循环的循环次数，数据类型为uint32_t，取值范围为[0, 2^21)。 |
+| loop1SrcStride | 用于设置内层循环中相邻迭代源操作数的数据块间的间隔，单位为Byte，数据类型为uint64_t。 当数据搬运模式是UB_TO_OUT的时候取值范围为[0, 2^21)，并且loop1SrcStride必须32B对齐。当数据搬运模式是OUT_TO_UB的时候取值范围为[0, 2^40)。 |
+| loop1DstStride | 用于设置内层循环中相邻迭代目的操作数的数据块间的间隔，单位为Byte，数据类型为uint64_t。 当数据搬运模式是UB_TO_OUT的时候取值范围为[0, 2^40)。当数据搬运模式是OUT_TO_UB的时候取值范围为[0, 2^21)，并且loop1DstStride必须32B对齐。 |
+| loop2SrcStride | 用于设置外层循环中相邻迭代源操作数的数据块间的间隔，单位为Byte，数据类型为uint64_t。 当数据搬运模式是UB_TO_OUT的时候取值范围为[0, 2^21)，并且loop2SrcStride必须32B对齐。当数据搬运模式是OUT_TO_UB的时候取值范围为[0, 2^40)。 |
+| loop2DstStride | 用于设置外层循环中相邻迭代目的操作数的数据块间的间隔，单位为Byte，数据类型为uint64_t。 当数据搬运模式是UB_TO_OUT的时候取值范围为[0, 2^40)。当数据搬运模式是OUT_TO_UB的时候取值范围为[0, 2^21)，并且loop2DstStride必须32B对齐。 |
+
+## 在原型或参数表里用到它的接口
+SetLoopModePara
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_struct_data_copy.h line 359 (sha256 f05bcf8a9ad19fc9).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

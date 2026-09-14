@@ -1,0 +1,46 @@
+# Nz2NdParamsFull
+
+## 声明：`include/basic_api/kernel_struct_data_copy.h` 第 308 行
+```
+struct Nz2NdParamsFull {
+    __aicore__ Nz2NdParamsFull() {}
+
+    __aicore__ Nz2NdParamsFull(const uint16_t ndNumIn, const uint16_t nValueIn, const uint16_t dValueIn,
+        const uint16_t srcNdMatrixStrideIn, const uint16_t srcNStrideIn, const uint16_t dstDStrideIn,
+        const uint16_t dstNdMatrixStrideIn)
+        : ndNum(ndNumIn),
+          nValue(nValueIn),
+          dValue(dValueIn),
+          srcNdMatrixStride(srcNdMatrixStrideIn),
+          srcNStride(srcNStrideIn),
+          dstDStride(dstDStrideIn),
+          dstNdMatrixStride(dstNdMatrixStrideIn)
+    {}
+
+    uint16_t ndNum = 1;
+    uint16_t nValue = 0;
+    uint16_t dValue = 0;
+    uint16_t srcNdMatrixStride = 1;
+    uint16_t srcNStride = 0;
+    uint16_t dstDStride = 0;
+    uint16_t dstNdMatrixStride = 1;
+};
+```
+
+## 字段（随路转换NZ2ND搬运 页面上的表）
+| 字段 | 含义 |
+|---|---|
+| ndNum | 传输NZ矩阵的数目，取值范围：ndNum∈[0, 4095]。 |
+| nValue | NZ矩阵的行数，取值范围：nValue∈[1, 8192]。 |
+| dValue | NZ矩阵的列数，取值范围：dValue∈[1, 8192]。dValue必须为16的倍数。 |
+| srcNdMatrixStride | 源相邻NZ矩阵的偏移（头与头），取值范围：srcNdMatrixStride∈[1, 512]，单位256 (16 * 16) 个元素。 |
+| srcNStride | 源同一NZ矩阵的相邻Z排布的偏移（头与头），取值范围：srcNStride∈[0, 4096]，单位16个元素。 |
+| dstDStride | 目的ND矩阵的相邻行的偏移（头与头），取值范围：dstDStride∈[1, 65535]，单位为元素。 |
+| dstNdMatrixStride | 目的ND矩阵中，来自源相邻NZ矩阵的偏移（头与头），取值范围：dstNdMatrixStride∈[1, 65535]，单位为元素。 |
+
+## 在原型或参数表里用到它的接口
+DataCopy
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_struct_data_copy.h line 308 (sha256 f05bcf8a9ad19fc9).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

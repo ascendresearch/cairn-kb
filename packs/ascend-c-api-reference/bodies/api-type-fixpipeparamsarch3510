@@ -1,0 +1,59 @@
+# FixpipeParamsArch3510
+
+## 声明：`include/basic_api/kernel_struct_fixpipe.h` 第 173 行
+```
+template <CO2Layout format = CO2Layout::ROW_MAJOR>
+struct FixpipeParamsArch3510 {
+    __aicore__ FixpipeParamsArch3510() {}
+
+    __aicore__ FixpipeParamsArch3510(const uint16_t nSizeIn, const uint16_t mSizeIn, const uint16_t srcStrideIn,
+        const uint32_t dstStrideIn)
+    {
+        nSize = nSizeIn;
+        mSize = mSizeIn;
+        srcStride = srcStrideIn;
+        dstStride = dstStrideIn;
+    }
+    ReluMode preReluMode = ReluMode::NO_RELU;
+    ClipReluMode preClipReluMode = ClipReluMode::NOCLIP_RELU;
+    uint64_t reluScalar;
+    uint64_t vectorRelu;
+    uint16_t nSize = 0;
+    uint16_t mSize = 0;  // M-DirectionSize
+    uint16_t srcStride = 0;
+    uint32_t dstStride = 0;
+    // Params: used for Quant
+    QuantMode_t quantPre = QuantMode_t::NoQuant;
+    uint64_t deqScalar;
+    bool reluEn = false;
+    uint8_t unitFlag = 0;
+    // c310 extend param
+    uint8_t dualDstCtl = 0;
+    bool subBlockId = false;
+    typename TransformParams<format>::PARAMS params;
+    bool isChannelSplit = false;
+};
+```
+
+## 字段（Fixpipe 页面上的表）
+| 字段 | 含义 |
+|---|---|
+| nSize | 源NZ矩阵在N方向上的大小。 不使能NZ2ND功能若使能channelSplit功能，nSize必须为8的倍数，取值范围：nSize∈[1, 4095]。 若不使能channelSplit功能，nSize必须为16的倍数，取值范围：nSize∈[1, 4095]。 使能NZ2ND/NZ2DN功能nSize取值范围 ∈[1, 4095]。 通路CO1->UB，nSize*sizeof(T)必须为32的倍数。 |
+| mSize | 源NZ矩阵在M方向上的大小。 取值范围：mSize∈[1, 65535]。 使能NZ2ND/NZ2DN功能，通路CO1->UB，mSize*sizeof(T)必须为32的倍数 |
+| srcStride | 源NZ矩阵中相邻Z排布的起始地址偏移，取值范围：srcStride∈[0, 65535]， 单位：C0_Size(16*sizeof(T), T为src的数据类型)。 |
+| dstStride | 不使能NZ2ND功能目的NZ矩阵中相邻Z排布的起始地址偏移，取值不为0， 单位：element。 使能NZ2ND/NZ2DN功能目的ND矩阵每一行中的元素个数，取值不为0 ，单位：element。 |
+| quantPre | QuantMode_t是一个枚举类型，用于控制量化模式，默认值为QuantMode_t::NoQuant，即不使能量化功能。QuantMode_t取值如下： NoQuant，不使能量化功能F322F16，float量化成half，量化结果支持INF_NAN模式F322BF16，float量化成bfloat16_t，量化结果支持INF_NAN模式DEQF16，int32_t量化成half, scalar量化，量化结果不支持INF_NAN模式VDEQF16，int32_t量化成half，tensor量化，量化结果不支持INF_NAN模式QF322B8_PRE，float量化成uint8_t/int8_t，scalar量化VQF322B8_PRE，float量化成uint8_t/int8_t，tensor量化REQ8，int32_t量化成uint8_t/int8_t，scalar量化VREQ8，int32_t量化成uint8_t/int8_t，tensor量化QF322FP8_PRE，float量化成fp8_e4m3fn_t，scalar量化VQF322FP8_PRE，float量化成fp8_e4m3fn_t，tensor量化QF322HIF8_PRE，float量化成hifloat8_t(Half to Away Round)，scalar量化VQF322HIF8_PRE，float量化成hifloat8_t(Half to Away Round)，tensor量化QF322HIF8_PRE_HYBRID，float量化成hifloat8_t(Hybrid Round)，scalar量化VQF322HIF8_PRE_HYBRID，float量化成hifloat8_t(Hybrid Round)，tensor量化QS322BF16_PRE，int32_t量化成bfloat16_t，scalar量化VQS322BF16_PRE，int32_t量化成bfloat16_t，tensor量化QF322F16_PRE，float量化成half，scalar量化VQF322F16_PRE，float量化成half，tensor量化QF322BF16_PRE，float量化成bfloat16_t，scalar量化VQF322BF16_PRE，float量化成bfloat16_t，tensor量化QF322F32_PRE，float量化成float，scalar量化，该量化模式精度无法达到双万分之一，可以达到双千分之一。如果有双万分之一的精度要求，建议使用AscendDeQuant高阶API。VQF322F32_PRE，float量化成float，tensor量化，该量化模式精度无法达到双万分之一，可以达到双千分之一。如果有双万分之一的精度要求，建议使用AscendDeQuant高阶API。 |
+| deqScalar | scalar量化参数，表示单个scale值，quantPre量化模式为scalar量化时需要设置该参数。支持的数据类型为uint64_t。 |
+| reluEn | 是否使能relu的开关，false：不使能relu功能；true：使能relu功能。 |
+| unitFlag | unitFlag是一种Mmad指令和Fixpipe指令细粒度的并行，使能该功能后，硬件每计算完一个分形，计算结果就会被搬出，该功能不适用于在L0C Buffer累加的场景。取值说明如下： 0：保留值； 2：使能unitFlag，硬件执行完指令之后，不会设置寄存器； 3：使能unitFlag，硬件执行完指令之后，会将unitFlag关闭。 使能该功能时，Fixpipe指令的unitFlag设置为3即可。 |
+| TransformParams | TransformParams 结构体是一个基于模板参数的类型选择器，用于在编译时根据不同的CO2Layout布局类型，自动选择对应的参数类型。 template <CO2Layout format> struct TransformParams {}; template <> struct TransformParams<CO2Layout::NZ> { __aicore__ inline TransformParams(){}; using PARAMS = uint8_t; }; template <> struct TransformParams<CO2Layout::ROW_MAJOR> { __aicore__ inline TransformParams(){}; using PARAMS = Nz2NdParams; }; template <> struct TransformParams<CO2Layout::COLUMN_MAJOR> { __aicore__ inline TransformParams(){}; using PARAMS = Nz2DnParams; }; CO2Layout 布局类型如下： ROW_MAJOR当启用该模式时， 该指令被定义为从L0C到目标位置的数据移动，并附带NZ2ND转换。 struct Nz2NdParams { uint16_t ndNum = 1; uint16_t srcNdStride = 0; uint32_t dstNdStride = 0; }; ndNum: 源NZ矩阵的数目，也就是传输ND矩阵的数目，取值范围：ndNum∈[1, 65535]。 srcNdStride: 不同NZ矩阵起始地址之间的间隔，取值范围：srcNdStride∈[0, 65535]，单位: C0_SIZE。当ndNum配置为1时，srcNdStride配置为0即可，不生效。 dstNdStride: 目的相邻ND矩阵起始地址之间的偏移，取值范围：dstNdstride∈[1, 2^32 -1]，单位：element。当ndNum配置为1时，dstNdStride配置为0即可，不生效。 COLUMN_MAJOR当启用该模式时， 该指令被定义为从L0C到目标位置的数据移动，并附带NZ2DN转换。 struct Nz2DnParams { uint16_t dnNum = 1; uint16_t srcNzMatrixStride = 0; uint32_t dstDnMatrixStride = 0; uint16_t srcNzC0Stride = 0; }; dnNum: 传输DN矩阵的数目，取值范围：dnNum∈[1, 65535]。 srcNzMatrixStride: 不同源NZ矩阵的偏移（头与头），单位: C0_SIZE。 dstDnMatrixStride: 目的相邻DN矩阵起始地址间的偏移，取值范围：dstDnMatrixdstride∈[1, 2^32 -1]，单位：element。 srcNzC0Stride: 源矩阵NZ分形中相邻行的地址偏移（头与头）, 单位：C0_SIZE。 NZ当启用该模式时，为普通搬运DMA模式，表示从L0C到目标位置的正常数据移动。 |
+| dualDstCtrl | 双目标模式控制。当启用双目标模式控制时，L0C中的M×N矩阵将被分成两半，并同时写入两个子块（SUB BLOCK）的UB中，其中前半部分写入SUB BLOCK0，后半部分写入SUB BLOCK1。 2'b00：单目标模式，将整个矩阵写入通过subBlockId参数配置的目标UB。 2'b01：双目标模式，按M维度拆分，M / 2 * N写入每个UB, M必须为2的倍数。 2'b10：双目标模式，按N维度拆分，M * N / 2写入每个UB, N须为2的倍数。 2'b11：保留。 dualDstCtrl仅支持在普通搬运模式或NZ2ND搬运场景下使用，不支持随路功能场景。 |
+| subBlockId | 在启用单目标模式时指示目标UB的编号。 |
+| isChannelSplit | 是否使能通道拆分的功能。默认为false，不使能该功能。仅在src和dst都为float时才能使能通道拆分，且不能同时使能ChannelSplit和NZ2ND功能。 |
+
+## 在原型或参数表里用到它的接口
+Fixpipe
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_struct_fixpipe.h line 173 (sha256 229d8dfdcd2dfa0b).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

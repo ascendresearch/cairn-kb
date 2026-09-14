@@ -1,0 +1,13 @@
+# int4b_t
+
+## 声明：`impl/basic_api/utils/kernel_utils_constants.h` 第 580 行
+```
+using int4b_t = integer_sub_type<INT4_BIT_NUM, true>;
+```
+
+## 在原型或参数表里用到它的接口
+asc_loadalign, asc_half2int4, asc_copy_l12l0a, LoadDataWithTranspose, asc_storealign, asc_mmad, SetTensorA, asc_copy_l12l0b, SetTensorB, asc_copy_gm2l0b, asc_int42half, asc_storeunalign_post, asc_storeunalign_postupdate, get, make_tuple, tuple, AscendAntiQuant, Load3D, asc_gather_datablock, asc_loadunalign_postupdate, asc_loadunalign_pre, asc_store, Load3DBitMode, MakeTensorTrait, asc_copy_l12l0a_trans, asc_copy_l12l0b_trans, asc_load, asc_loadunalign, asc_storeunalign, asc_storeunalign_post_postupdate
+
+## 来源
+asc-devkit v9.1.0-beta.1: impl/basic_api/utils/kernel_utils_constants.h line 580 (sha256 f3633d71934af3b3).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

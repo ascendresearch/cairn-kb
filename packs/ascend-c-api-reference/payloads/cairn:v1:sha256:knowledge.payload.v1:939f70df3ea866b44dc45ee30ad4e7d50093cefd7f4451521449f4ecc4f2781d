@@ -1,0 +1,31 @@
+# PadParams
+
+## 声明：`impl/basic_api/utils/kernel_utils_struct_confusion_pad.h` 第 375 行
+```
+struct PadParams {
+    __aicore__ PadParams()
+    {
+        leftPad = 0;
+        rightPad = 0;
+        padValue = 0;
+    }
+
+    __aicore__ PadParams(const uint16_t leftPadIn, const uint16_t rightPadIn, const int32_t padValueIn)
+    {
+        leftPad = leftPadIn;
+        rightPad = rightPadIn;
+        padValue = padValueIn;
+    }
+
+    uint16_t leftPad = 0;
+    uint16_t rightPad = 0;
+    int32_t padValue = 0;
+};
+```
+
+## 在原型或参数表里用到它的接口
+Pad
+
+## 来源
+asc-devkit v9.1.0-beta.1: impl/basic_api/utils/kernel_utils_struct_confusion_pad.h line 375 (sha256 00582f34a5d8725b).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

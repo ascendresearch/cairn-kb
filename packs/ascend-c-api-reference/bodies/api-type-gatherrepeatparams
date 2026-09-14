@@ -1,0 +1,37 @@
+# GatherRepeatParams
+
+## 声明：`include/basic_api/kernel_struct_gather.h` 第 32 行
+```
+struct GatherRepeatParams {
+    __aicore__ GatherRepeatParams() {}
+
+    __aicore__ GatherRepeatParams(const uint8_t dstBlkStrideIn, const uint8_t dstRepStrideIn)
+        : dstBlkStride(dstBlkStrideIn),
+          dstRepStride(dstRepStrideIn)
+    {}
+
+    uint32_t blockNumber = DEFAULT_BLK_NUM;
+    uint16_t dstRepStride = DEFAULT_REPEAT_STRIDE;
+    uint8_t dstBlkStride = DEFAULT_BLK_STRIDE;
+    uint8_t src0BlkStride = DEFAULT_BLK_STRIDE;
+    uint8_t src1BlkStride = DEFAULT_BLK_STRIDE;
+    uint8_t src0RepStride = DEFAULT_REPEAT_STRIDE;
+    uint8_t src1RepStride = DEFAULT_REPEAT_STRIDE;
+    bool repeatStrideMode = false;
+    bool strideSizeMode = false;
+};
+```
+
+## 字段（Gatherb(ISASI) 页面上的表）
+| 字段 | 含义 |
+|---|---|
+| dstBlkStride | 单次迭代内，矢量目的操作数不同datablock间的地址步长。 |
+| dstRepStride | 相邻迭代间，矢量目的操作数相同datablock间的地址步长。 |
+| blockNumber | 预留参数。为后续的功能做保留，开发者暂时无需关注，使用默认值即可。 |
+
+## 在原型或参数表里用到它的接口
+Gatherb
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_struct_gather.h line 32 (sha256 aa4b11800c85b43e).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

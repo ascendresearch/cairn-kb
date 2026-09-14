@@ -1,0 +1,59 @@
+# ScaleBNDLayoutFormat
+
+## 功能说明
+ScaleBNDLayoutFormat用于定义ScaleBND格式的布局，ScaleBND格式是一种支持缩放的布局。
+
+## 定义
+```
+template <typename T>
+struct ScaleBNDLayoutFormat {
+    template <size_t row, size_t column>
+    using type = ScaleBNDFormatLayout<T, row, column>;
+
+    template <typename U, typename S>
+    __aicore__ inline decltype(auto) operator()(U row, S column) {
+        return MakeScaleBNDLayout<T, U, S>(row, column);
+    }  
+};
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | T | 输入 | 数据类型模板参数。支持的数据类型为：fp8_e8m0_t。 |
+|  | row | 输入 | 矩阵的总行数。 |
+|  | column | 输入 | 矩阵的总列数。 |
+
+## 约束说明
+- 参数row和column需为size_t类型或Int整型常量。
+- 对于T为fp8_e8m0_t时，row需为2的倍数。
+
+## 调用示例
+```
+// 创建ScaleBND格式Layout
+using namespace AscendC::Te;
+
+// 根据flag的值，选择ScaleBND格式或ScaleBDN格式的类型
+constexpr bool flag = true;
+using MyLayoutType = conditional_t<flag, ScaleBNDFormatLayout<fp8_e8m0_t>, ScaleBDNFormatLayout<fp8_e8m0_t>>;
+size_t scaleK = 128;
+size_t n = 128;
+auto layoutAL1 = MyLayoutType{}(scaleK, n);
+
+// 编译时常量
+using MyScaleBNDLayout = ScaleBNDLayoutFormat<fp8_e8m0_t>::type<Std::Int<64>, Std::Int<32>>;
+constexpr MyScaleBNDLayout staticLayout1;
+auto staticLayout2 = MyScaleBNDLayout{};
+
+// 运行时值
+ScaleBNDLayoutFormat<fp8_e8m0_t> scaleBNDFormat;
+auto layout = scaleBNDFormat(64, 32);
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/tensor_api/struct/layout/layout_struct/ScaleBNDLayoutFormat.md` (sha256 50e7f4ef8e69c631). Header check at the same tag: no declaration of ScaleBNDLayoutFormat is reached from the umbrella headers
+CANN window from the headers: since 9.1.0-beta.1, before 9.1.0-beta.2
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

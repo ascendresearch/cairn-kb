@@ -1,0 +1,29 @@
+# RegLayout
+
+## 功能说明
+源操作数与目的操作数类型位宽不同时，可以分为两种情况：
+1. 源操作数与目的操作数位宽比为1:2或2:1。
+2. 源操作数与目的操作数位宽比为1:4或4:1。
+该数据结构是为了在两种情况中决定读或写的位置，在情景1下，可以将一个256B大小的RegTensor分为两部分，对于每一字节，其索引为下标i%2；在情景2下，可以将一个256B大小的RegTensor分为四部分，对于每一字节，其索引为下标i%4。RegLayout的取值如下：
+- RegLayout::ZERO，写入索引0的位置
+- RegLayout::ONE，写入索引1的位置
+- RegLayout::TWO，写入索引2的位置
+- RegLayout::THREE，写入索引3的位置
+
+## 定义
+```
+enum class RegLayout {
+    UNKNOWN = -1,
+    ZERO,
+    ONE,
+    TWO,
+    THREE
+};
+```
+
+Include: kernel_operator.h.
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/RegLayout.md` (sha256 0abd557f856dde5a). Header check at the same tag: RegLayout is declared in include/basic_api/reg_compute/kernel_reg_compute_utils.h, which kernel_operator.h reaches
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

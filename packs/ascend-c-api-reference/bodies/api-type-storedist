@@ -1,0 +1,31 @@
+# StoreDist
+
+## 声明：`include/basic_api/reg_compute/kernel_reg_compute_utils.h` 第 235 行
+```
+enum class StoreDist {
+    DIST_NORM_B8,
+    DIST_NORM_B16,
+    DIST_NORM_B32,
+    DIST_FIRST_ELEMENT_B8,
+    DIST_FIRST_ELEMENT_B16,
+    DIST_FIRST_ELEMENT_B32,
+    DIST_PACK_B16,
+    DIST_PACK_B32,
+    DIST_INTLV_B8,
+    DIST_INTLV_B16,
+    DIST_PACK_B64,
+    DIST_INTLV_B32,
+    DIST_PACK4_B32,
+    DIST_MRG4CHN_B8,
+    DIST_MRG2CHN_B8,
+    DIST_MRG2CHN_B16,
+    DIST_NORM
+};
+```
+
+## 在原型或参数表里用到它的接口
+StoreAlign
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/reg_compute/kernel_reg_compute_utils.h line 235 (sha256 7f5ddbe6bf281d5b).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

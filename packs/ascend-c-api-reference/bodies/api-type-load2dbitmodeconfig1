@@ -1,0 +1,38 @@
+# Load2DBitModeConfig1
+
+## 声明：`impl/basic_api/dav_3510/kernel_operator_mm_bitmode_impl.h` 第 67 行
+```
+struct Load2DBitModeConfig1 {
+    uint64_t srcStride:16;
+    uint64_t dstStride:16;
+    __aicore__ inline void Init(const LoadData2DParamsV2& loadData2DParams_) {
+        srcStride = loadData2DParams_.srcStride;
+        dstStride = loadData2DParams_.dstStride;
+    }
+    __aicore__ inline void SetSrcStride(int32_t srcStride_) {
+        srcStride = srcStride_;
+    };
+    __aicore__ inline void SetDstStride(uint16_t dstStride_) {
+        dstStride = dstStride_;
+    };
+    __aicore__ inline int32_t GetSrcStride() const {
+        return srcStride;
+    };
+    __aicore__ inline uint16_t GetDstStride() const {
+        return dstStride;
+    };
+};
+```
+
+## 字段（Load2DBitMode 页面上的表）
+| 字段 | 含义 |
+|---|---|
+| srcStride | 以M*K矩阵为例，源矩阵K方向前一个分形起始地址与后一个分形起始地址的间隔，单位：512B。 该参数是位域结构体的最低位参数，占用16bit，可以使用Load2DBitModeParam类对象的SetSrcStride()函数设置其值，使用GetSrcStride()函数获取其值，具体参考表6。 |
+| dstStride | 以M*K矩阵为例，目标矩阵K方向前一个分形起始地址与后一个分形起始地址的间隔，单位：512B。 该参数是位域结构体的最高位参数，占用16bit，可以使用Load2DBitModeParam类对象的SetDstStride()函数设置其值，使用GetDstStride()函数获取其值，具体参考表6。 |
+
+## 在原型或参数表里用到它的接口
+Load2DBitMode
+
+## 来源
+asc-devkit v9.1.0-beta.1: impl/basic_api/dav_3510/kernel_operator_mm_bitmode_impl.h line 67 (sha256 583a841edc29b00b).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

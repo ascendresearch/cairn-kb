@@ -1,0 +1,31 @@
+# asc_fill_value_config
+
+## 功能说明
+asc_fill_value_config为fill_value的初始化参数结构体，包含asc_fill_l0a/asc_fill_l0b/asc_fill_l1接口需要配置的各种初始化参数。
+
+## 定义
+```
+constexpr uint64_t ASC_FILL_VALUE_DEFAULT_VALUE = 0x0000000000000000;
+union asc_fill_value_config {
+    uint64_t config = ASC_FILL_VALUE_DEFAULT_VALUE;
+    struct {
+        uint64_t repeat : 15;
+        uint64_t reserved1 : 1;
+        uint64_t blk_num : 15;
+        uint64_t reserved2 : 1;
+        uint64_t dst_gap : 15;
+        uint64_t reserved3 : 17;
+    };
+};
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | repeat |  | 迭代次数，默认值：0。取值范围：[0, 32767]。 |
+|  | blk_num |  | 每次迭代初始化的数据块个数，默认值：0。取值范围：[0, 32767]。目的操作数位于L1 Buffer时，数据块大小是32B；目的操作数位于L0A Buffer/L0B Buffer时，数据块大小是512B。 |
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/c_api/struct/asc_fill_value_config.md` (sha256 47e19167b2035e79). Header check at the same tag: no declaration of asc_fill_value_config is reached from the umbrella headers
+CANN window from the headers: since 9.0.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

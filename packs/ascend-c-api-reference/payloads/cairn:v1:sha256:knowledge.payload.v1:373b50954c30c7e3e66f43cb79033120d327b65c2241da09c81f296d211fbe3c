@@ -1,0 +1,22 @@
+# DataFormat
+
+## 声明：`include/basic_api/kernel_struct_data_copy.h` 第 36 行
+```
+enum class DataFormat : uint8_t {
+    ND = 0,
+    NZ,
+    NCHW,
+    NC1HWC0,
+    NHWC,
+    NCDHW,
+    NDC1HWC0,
+    FRACTAL_Z_3D,
+};
+```
+
+## 在原型或参数表里用到它的接口
+TransData, GetTransDataMaxMinTmpSize, LayerNormGrad, ShapeInfo
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_struct_data_copy.h line 36 (sha256 f05bcf8a9ad19fc9).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

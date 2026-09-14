@@ -1,0 +1,28 @@
+# asc_store_atomic_config
+
+## 功能说明
+asc_store_atomic_config参数包含原子操作使能位与原子操作类型，用于asc_get_store_atomic_config接口使用。
+
+## 定义
+```
+constexpr uint64_t ASC_STORE_ATOMIC_DEFAULT_VALUE = 0x0000000000000000;
+union asc_store_atomic_config {
+    uint64_t config = ASC_STORE_ATOMIC_DEFAULT_VALUE;
+    struct {
+        uint64_t atomic_type : 3;
+        uint64_t atomic_op : 2;
+        uint64_t reserved1 : 59;
+    };
+};
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | atomic_type |  | 原子操作使能位，默认值：0。0：无原子操作。1：使能原子操作，进行原子操作的数据类型为float。2：使能原子操作，进行原子操作的数据类型为half。3：使能原子操作，进行原子操作的数据类型为int16_t。4：使能原子操作，进行原子操作的数据类型为int32_t。5：使能原子操作，进行原子操作的数据类型为int8_t。6：使能原子操作，进行原子操作的数据类型为bfloat16_t。其余值无具体含义。 |
+|  | atomic_op |  | 原子操作类型，默认值：0。0：求和操作。其余值无具体含义。 |
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/c_api/struct/asc_store_atomic_config.md` (sha256 43d3ac6574d30ab0). Header check at the same tag: no declaration of asc_store_atomic_config is reached from the umbrella headers
+CANN window from the headers: since 9.0.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

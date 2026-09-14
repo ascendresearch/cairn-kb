@@ -1,0 +1,25 @@
+# KernelMetaType
+
+## 声明：`impl/basic_api/utils/kernel_utils_macros.h` 第 90 行
+```
+enum KernelMetaType : uint8_t {
+    KERNEL_TYPE_AIV_ONLY,
+    KERNEL_TYPE_AIC_ONLY,
+    KERNEL_TYPE_MIX_AIV_1_0,
+    KERNEL_TYPE_MIX_AIC_1_0,
+    KERNEL_TYPE_MIX_AIC_1_1,
+    KERNEL_TYPE_MIX_AIC_1_2,
+    KERNEL_TYPE_AICORE,
+    KERNEL_TYPE_VECTORCORE,
+    KERNEL_TYPE_MIX_AICORE,
+    KERNEL_TYPE_MIX_VECTOR_CORE,
+    KERNEL_TYPE_MAX,
+};
+```
+
+## 在原型或参数表里用到它的接口
+KERNEL_TASK_TYPE_DEFAULT
+
+## 来源
+asc-devkit v9.1.0-beta.1: impl/basic_api/utils/kernel_utils_macros.h line 90 (sha256 72a981a5821d636f).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

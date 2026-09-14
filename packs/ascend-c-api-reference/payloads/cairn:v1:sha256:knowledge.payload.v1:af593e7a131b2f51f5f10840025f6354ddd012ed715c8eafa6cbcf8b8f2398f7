@@ -1,0 +1,43 @@
+# FixpipeParams
+
+## 声明：`impl/basic_api/utils/kernel_utils_struct_dma_params.h` 第 95 行
+```
+template <typename T = int32_t>
+struct FixpipeParams {
+    __aicore__ FixpipeParams()
+    {
+        cburstNum = DEFAULT_DATA_COPY_NBURST;
+        burstLen = 1;
+        srcStride = DEFAULT_DATA_COPY_STRIDE;
+        dstStride = DEFAULT_DATA_COPY_STRIDE;
+        reluEn = false;
+        unitFlag = 0;
+    }
+
+    __aicore__ FixpipeParams(const uint16_t count, const uint16_t len, const uint16_t srcStrideIn,
+        const uint32_t dstStrideIn)
+    {
+        cburstNum = count;
+        burstLen = len;
+        dstStride = dstStrideIn;
+        srcStride = srcStrideIn;
+    }
+
+    uint16_t cburstNum = 0;
+    uint16_t burstLen = 0;
+    uint32_t dstStride = 0;
+    uint16_t srcStride = 0;
+    // extend param
+    QuantParams quantParams;
+    bool reluEn = false;
+    Nz2NdParams nz2ndParams;
+    uint8_t unitFlag = 0;
+};
+```
+
+## 在原型或参数表里用到它的接口
+Fixpipe
+
+## 来源
+asc-devkit v9.1.0-beta.1: impl/basic_api/utils/kernel_utils_struct_dma_params.h line 95 (sha256 802637866c109238).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

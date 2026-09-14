@@ -1,0 +1,54 @@
+# Layout
+
+## 功能说明
+Layout用于定义张量的布局，包含Shape和Stride信息，描述张量在内存中的组织方式。
+
+## 定义
+```
+template <typename T, typename U>
+struct Layout : private Std::tuple<T, U>
+{
+  static constexpr auto size  = StaticLayoutSize<T, U>::size;
+  static constexpr auto depth = nesting_depth_v<T>;
+  static constexpr auto rank  = Std::tuple_size_v<T>;
+
+  __aicore__ inline constexpr Layout(const T& shape = {}, const U& stride = {});
+
+  __aicore__ inline constexpr decltype(auto) Capacity() const;
+
+  __aicore__ inline constexpr decltype(auto) layout();
+  __aicore__ inline constexpr decltype(auto) layout() const;
+
+  template <size_t... I>
+  __aicore__ inline constexpr decltype(auto) Shape();
+  template <size_t... I>
+  __aicore__ inline constexpr decltype(auto) Shape() const;
+
+  template <size_t... I>
+  __aicore__ inline constexpr decltype(auto) Stride();
+  template <size_t... I>
+  __aicore__ inline constexpr decltype(auto) Stride() const;
+
+  template <typename S>
+  __aicore__ inline constexpr auto operator()(const S& coord) const;
+
+  template <size_t... I>
+  __aicore__ inline constexpr decltype(auto) Rank() const;
+
+  template <size_t... I>
+  __aicore__ inline constexpr decltype(auto) Size() const;
+  };
+```
+
+Include: kernel_operator.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | T |  | Std::tuple结构类型，用于定义数据的逻辑形状，例如二维矩阵的行数和列数或多维张量的各维度大小。 |
+|  | U |  | Std::tuple结构类型，用于定义各维度在内存中的步长，即同维度相邻元素在内存中的间隔，间隔的单位为元素，与Shape的维度信息一一对应。 |
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/tensor_api/struct/layout/Layout.md` (sha256 0fbacdd81ada4451). Header check at the same tag: Layout is declared in impl/basic_api/kernel_operator_layout.h, which kernel_operator.h reaches
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

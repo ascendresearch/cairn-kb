@@ -1,0 +1,107 @@
+# Conv2dTilling
+
+## 声明：`include/basic_api/kernel_struct_conv2d.h` 第 39 行
+```
+struct Conv2dTilling {
+    const uint32_t blockSize = 16; // # M block size is always 16
+    LoopMode loopMode = LoopMode::MODE_NM;
+
+    uint32_t c0Size = 32;
+    uint32_t dTypeSize = 1;
+
+    uint32_t strideH = 0;
+    uint32_t strideW = 0;
+    uint32_t dilationH = 0;
+    uint32_t dilationW = 0;
+    uint32_t hi = 0;
+    uint32_t wi = 0;
+    uint32_t ho = 0;
+    uint32_t wo = 0;
+
+    uint32_t height = 0;
+    uint32_t width = 0;
+
+    uint32_t howo = 0;
+
+    uint32_t mNum = 0;
+    uint32_t nNum = 0;
+    uint32_t kNum = 0;
+
+    uint32_t mBlockNum = 0;
+    uint32_t kBlockNum = 0;
+    uint32_t nBlockNum = 0;
+
+    uint32_t roundM = 0;
+    uint32_t roundN = 0;
+    uint32_t roundK = 0;
+
+    uint32_t mTileBlock = 0;
+    uint32_t nTileBlock = 0;
+    uint32_t kTileBlock = 0;
+
+    uint32_t mIterNum = 0;
+    uint32_t nIterNum = 0;
+    uint32_t kIterNum = 0;
+
+    uint32_t mTileNums = 0;
+
+    bool mHasTail = false;
+    bool nHasTail = false;
+    bool kHasTail = false;
+
+    uint32_t kTailBlock = 0;
+    uint32_t mTailBlock = 0;
+    uint32_t nTailBlock = 0;
+
+    uint32_t mTailNums = 0;
+};
+```
+
+## 字段（Conv2D（废弃） 页面上的表）
+| 字段 | 含义 |
+|---|---|
+| blockSize | 固定值，恒为16，一个维度内存放的元素个数。 |
+| loopMode | 遍历模式，结构体具体定义为： enum class LoopMode { MODE_NM = 0, MODE_MN = 1, MODE_KM = 2, MODE_KN = 3 }; |
+| c0Size | 一个block的字节长度，范围[16或者32]。 |
+| dtypeSize | 传入的数据类型的字节长度，范围[1, 2]。 |
+| strideH | 卷积步长-高，范围:[1,4]。 |
+| strideW | 卷积步长-宽，范围:[1,4]。 |
+| dilationH | 空洞卷积参数-高，范围：[1,4]。 |
+| dilationW | 空洞卷积参数-宽，范围：[1,4]。 |
+| hi | feature_map形状-高，范围：[1,40]。 |
+| wi | feature_map形状-宽，范围：[1,40]。 |
+| ho | feature_map形状-高，范围：[1,40]。 |
+| wo | feature_map形状-宽，范围：[1,40]。 |
+| height | weight形状-高，[1,5]。 |
+| width | weight形状-宽，[1,5]。 |
+| howo | feature_map形状大小，为ho * wo。 |
+| mNum | M轴等效数据长度参数值，范围：[1,4096]。 |
+| nNum | N轴等效数据长度参数值，范围：[1,4096]。 |
+| kNum | K轴等效数据长度参数值，范围：[1,4096]。 |
+| roundM | M轴等效数据长度参数值且以blockSize为倍数向上取整，范围：[1,4096]。 |
+| roundN | N轴等效数据长度参数值且以blockSize为倍数向上取整，范围：[1,4096]。 |
+| roundK | K轴等效数据长度参数值且以c0Size为倍数向上取整，范围：[1,4096]。 |
+| mBlockNum | M轴Block个数，mBlockNum = mNum / blockSize，范围：[1,4096]。 |
+| nBlockNum | N轴Block个数，nBlockNum = nNum / blockSize，范围：[1,4096]。 |
+| kBlockNum | K轴Block个数，kBlockNum = kNum / blockSize，范围：[1,4096]。 |
+| mIterNum | 遍历M轴维度数量，范围：[1,4096]。 |
+| nIterNum | 遍历N轴维度数量，范围：[1,4096]。 |
+| kIterNum | 遍历K轴维度数量，范围：[1,4096]。 |
+| mTileBlock | M轴切分块个数，范围：[1,4096]。 |
+| nTileBlock | N轴切分块个数，范围：[1,4096]。 |
+| kTileBlock | K轴切分块个数，范围：[1,4096]。 |
+| kTailBlock | K轴尾块个数，范围：[1,4096]。 |
+| mTailBlock | M轴尾块个数，范围：[1,4096]。 |
+| nTailBlock | N轴尾块个数，范围：[1,4096]。 |
+| kHasTail | K轴是否存在尾块。 |
+| mHasTail | M轴是否存在尾块。 |
+| nHasTail | N轴是否存在尾块。 |
+| mTileNums | M轴切分块个数的长度，范围：[1,4096]。 |
+| mTailNums | M轴尾块个数的长度，范围：[1,4096]。 |
+
+## 在原型或参数表里用到它的接口
+Conv2D
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_struct_conv2d.h line 39 (sha256 22a3f768ce26fb1e).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

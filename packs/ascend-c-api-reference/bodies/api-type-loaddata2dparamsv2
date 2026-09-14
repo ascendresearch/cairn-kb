@@ -1,0 +1,49 @@
+# LoadData2DParamsV2
+
+## 声明：`include/basic_api/kernel_struct_mm.h` 第 57 行
+```
+struct LoadData2DParamsV2 {
+    __aicore__ LoadData2DParamsV2() {}
+
+    __aicore__ LoadData2DParamsV2(const uint32_t mStartPositionIn, const uint32_t kStartPositionIn,
+        const uint16_t mStepIn, const uint16_t kStepIn, const int32_t srcStrideIn, const uint16_t dstStrideIn,
+        const bool ifTransposeIn, const uint8_t sidIn)
+        : mStartPosition(mStartPositionIn),
+          kStartPosition(kStartPositionIn),
+          mStep(mStepIn),
+          kStep(kStepIn),
+          srcStride(srcStrideIn),
+          dstStride(dstStrideIn),
+          ifTranspose(ifTransposeIn),
+          sid(sidIn)
+    {}
+
+    uint32_t mStartPosition = 0;
+    uint32_t kStartPosition = 0;
+    uint16_t mStep = 0;
+    uint16_t kStep = 0;
+    int32_t srcStride = 0;
+    uint16_t dstStride = 0;
+    bool ifTranspose = false;
+    uint8_t sid = 0;
+};
+```
+
+## 字段（Load2D 页面上的表）
+| 字段 | 含义 |
+|---|---|
+| mStartPosition | 以M*K矩阵为例，源矩阵M轴方向的起始位置，单位为16个元素。 |
+| kStartPosition | 以M*K矩阵为例，源矩阵K轴方向的起始位置，单位为32B。 |
+| mStep | 以M*K矩阵为例，源矩阵M轴方向搬运长度，单位为16 element。取值范围：mStep∈[0, 255]。 通过ifTranspose参数启用转置功能时，mStep除需满足 [0, 255]的取值范围外，还需满足以下额外约束： 当数据类型为b4时，mStep必须是4的倍数；当数据类型为b8时，mStep必须是2的倍数；当数据类型为b16时，mStep必须是1的倍数；当数据类型为b32时，mStep无额外约束。 |
+| kStep | 以M*K矩阵为例，源矩阵K轴方向搬运长度，单位为32B。取值范围：kStep∈[0, 255]。 通过ifTranspose参数启用转置功能时，kStep除需满足[0,255]的取值范围外，还需满足以下额外约束： 当数据类型为b4、b8或b16时，kStep没有额外约束；当数据类型为b32时，kStep必须是2的倍数。 |
+| srcStride | 以M*K矩阵为例，源矩阵K方向前一个分形起始地址与后一个分形起始地址的间隔，单位：512B。 |
+| dstStride | 以M*K矩阵为例，目标矩阵K方向前一个分形起始地址与后一个分形起始地址的间隔，单位：512B。 |
+| ifTranspose | 是否启用转置功能，对每个分形矩阵进行转置，默认为false。 true：启用false：不启用 注意：只有A1->A2和B1->B2通路才能使能转置。使能转置功能时，支持的数据类型约束如下： 对于Ascend 950PR/Ascend 950DT，源操作数、目的操作数支持b4、b8、b16、b32数据类型。 |
+| sid | 预留参数，配置为0即可。 |
+
+## 在原型或参数表里用到它的接口
+Load2D, Load2DMX, Load2DBitMode
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_struct_mm.h line 57 (sha256 c0fff55cec497c19).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

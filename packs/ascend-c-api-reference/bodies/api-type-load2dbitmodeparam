@@ -1,0 +1,78 @@
+# Load2DBitModeParam
+
+## 声明：`include/basic_api/kernel_operator_mm_bitmode_intf.h` 第 29 行
+```
+class Load2DBitModeParam {
+public:
+    __aicore__ inline Load2DBitModeParam();
+    __aicore__ inline Load2DBitModeParam(const LoadData2DParamsV2 &loadData2DParams_);
+    __aicore__ inline void SetMStartPosition(uint32_t mStartPosition_);
+    __aicore__ inline void SetKStartPosition(uint32_t kStartPosition_);
+    __aicore__ inline void SetMStep(uint16_t mStep_);
+    __aicore__ inline void SetKStep(uint16_t kStep_);
+    __aicore__ inline void SetSrcStride(int32_t srcStride_);
+    __aicore__ inline void SetDstStride(uint16_t dstStride_);
+    __aicore__ inline void SetIfTranspose(bool ifTranspose_);
+    __aicore__ inline void SetConfig0(uint64_t config0_) {
+        config0 = config0_;
+    };
+    __aicore__ inline void SetConfig1(uint64_t config1_) {
+        config1 = config1_;
+    };
+
+    __aicore__ inline uint32_t GetMStartPosition() const;
+    __aicore__ inline uint32_t GetKStartPosition() const;
+    __aicore__ inline uint16_t GetMStep() const;
+    __aicore__ inline uint16_t GetKStep() const;
+    __aicore__ inline int32_t GetSrcStride() const;
+    __aicore__ inline uint16_t GetDstStride() const;
+    __aicore__ inline uint64_t GetIfTranspose() const {
+        return ifTranspose;
+    };
+    __aicore__ inline uint64_t GetConfig0() const {
+        return config0;
+    };
+    __aicore__ inline uint64_t GetConfig1() const {
+        return config1;
+    };
+
+private:
+    union {
+        uint64_t config0;
+        struct Load2DBitModeConfig0 config0BitMode;
+    };
+    union {
+        uint64_t config1;
+        struct Load2DBitModeConfig1 config1BitMode;
+    };
+    bool ifTranspose = false;
+};
+```
+
+## 字段（Load2DBitMode 页面上的表）
+| 字段 | 含义 |
+|---|---|
+| config0 | uint64_t类型，与Load2DBitModeConfig0位域（bit-field）结构体类型参数config0BitMode组成联合体（union），初始化为0，可以使用类对象的GetConfig0()函数获取其值。 |
+| config0BitMode | Load2DBitModeConfig0位域（bit-field）结构体类型，参数参考表4，与config0组成联合体（union）。 |
+| config1 | uint64_t类型，与Load2DBitModeConfig1位域（bit-field）结构体类型参数config1BitMode组成联合体（union），初始化为0，可以使用类对象的GetConfig1()函数获取其值。 |
+| config1BitMode | Load2DBitModeConfig1位域（bit-field）结构体类型，参数参考表5，与config1组成联合体（union）。 |
+| ifTranspose | 是否启用转置功能，对每个分形矩阵进行转置，默认为false。含义与LoadData2DParamsV2结构体中的同名参数含义相同，具体参考表4。 true：启用false：不启用 注意：只有A1->A2和B1->B2通路才能使能转置。使能转置功能时，支持的数据类型约束如下： 源操作数、目的操作数支持b4、b8、b16、b32数据类型。 |
+| void SetMStartPosition(uint32_t mStartPosition_) | 将Load2DBitModeConfig0结构体参数mStartPosition的值设置为mStartPosition_。 |
+| void SetKStartPosition(uint32_t kStartPosition_) | 将Load2DBitModeConfig0结构体参数kStartPosition的值设置为kStartPosition_。 |
+| void SetMStep(uint16_t mStep_) | 将Load2DBitModeConfig0结构体参数mStep的值设置为mStep_。 |
+| void SetKStep(uint16_t kStep_) | 将Load2DBitModeConfig0结构体参数kStep的值设置为kStep_。 |
+| void SetSrcStride(int32_t srcStride_) | 将Load2DBitModeConfig1结构体参数srcStride的值设置为srcStride_。 |
+| void SetDstStride(uint16_t dstStride_) | 将Load2DBitModeConfig1结构体参数dstStride的值设置为dstStride_。 |
+| uint32_t GetMStartPosition() const | 获取Load2DBitModeConfig0结构体参数mStartPosition的值。 |
+| uint32_t GetKStartPosition() const | 获取Load2DBitModeConfig0结构体参数kStartPosition的值。 |
+| uint16_t GetMStep() const | 获取Load2DBitModeConfig0结构体参数mStep的值。 |
+| uint16_t GetKStep() const | 获取Load2DBitModeConfig0结构体参数kStep的值。 |
+| int32_t GetSrcStride() const | 获取Load2DBitModeConfig1结构体参数srcStride的值。 |
+| uint16_t GetDstStride() const | 获取Load2DBitModeConfig1结构体参数dstStride的值。 |
+
+## 在原型或参数表里用到它的接口
+Load2DBitMode
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_operator_mm_bitmode_intf.h line 29 (sha256 48cccdb7e73c90d7).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

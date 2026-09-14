@@ -1,0 +1,24 @@
+# AippSwapParams
+
+## 声明：`include/basic_api/kernel_struct_aipp.h` 第 45 行
+```
+struct AippSwapParams {
+    bool isSwapRB{ false };
+    bool isSwapUV{ false };
+    bool isSwapAX{ false };
+};
+```
+
+## 字段（SetAippFunctions 页面上的表）
+| 字段 | 含义 |
+|---|---|
+| isSwapRB | 对于RGB888、XRGB8888格式，是否交换R和B通道。默认值为false。 |
+| isSwapUV | 对于YUV420SP格式，是否交换U和V通道。默认值为false。 |
+| isSwapAX | 对于XRGB8888格式，是否将X通道后移，即XRGB->RGBX。默认值为false。 |
+
+## 在原型或参数表里用到它的接口
+SetAippFunctions
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_struct_aipp.h line 45 (sha256 89ae35b57e884660).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

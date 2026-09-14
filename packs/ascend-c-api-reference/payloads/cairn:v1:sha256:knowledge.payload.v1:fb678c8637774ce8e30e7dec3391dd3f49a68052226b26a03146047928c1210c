@@ -1,0 +1,34 @@
+# CopyRepeatParams
+
+## 声明：`include/basic_api/kernel_struct_data_copy.h` 第 408 行
+```
+struct CopyRepeatParams {
+    __aicore__ CopyRepeatParams() {}
+
+    __aicore__ CopyRepeatParams(const uint16_t dstStrideIn, const uint16_t srcStrideIn, uint16_t dstRepeatSizeIn,
+        uint16_t srcRepeatSizeIn)
+        : dstStride(dstStrideIn),
+          srcStride(srcStrideIn),
+          dstRepeatSize(dstRepeatSizeIn),
+          srcRepeatSize(srcRepeatSizeIn)
+    {}
+
+    uint16_t dstStride = DEFAULT_DATA_COPY_STRIDE;
+    uint16_t srcStride = DEFAULT_DATA_COPY_STRIDE;
+    uint16_t dstRepeatSize = DEFAULT_REPEAT_STRIDE;
+    uint16_t srcRepeatSize = DEFAULT_REPEAT_STRIDE;
+};
+```
+
+## 字段（Copy 页面上的表）
+| 字段 | 含义 |
+|---|---|
+| dstStride、srcStride | 用于设置同一迭代内datablock的地址步长，取值范围为[0,65535]。 |
+| dstRepeatSize、srcRepeatSize | 用于设置相邻迭代间的地址步长，取值范围为[0,4095]。 |
+
+## 在原型或参数表里用到它的接口
+Copy
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_struct_data_copy.h line 408 (sha256 f05bcf8a9ad19fc9).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

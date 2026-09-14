@@ -1,0 +1,14 @@
+# PrimT
+
+## 声明：`impl/basic_api/utils/kernel_utils_macros.h` 第 231 行
+```
+template <typename T>
+using PrimT = decltype(IsLite<T>(0));
+```
+
+## 在原型或参数表里用到它的接口
+Load3D, Adds, Fixpipe, LeakyRelu, Maxs, Mins, Muls, ShiftLeft, ShiftRight, Fill, InitConstValue, LoadDataWithSparse, MmadWithSparse, SetGlobalBuffer, SetValue, LoadUnzipIndex
+
+## 来源
+asc-devkit v9.1.0-beta.1: impl/basic_api/utils/kernel_utils_macros.h line 231 (sha256 72a981a5821d636f).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

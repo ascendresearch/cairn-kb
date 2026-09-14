@@ -1,0 +1,31 @@
+# MrgSort4Info
+
+## 声明：`include/basic_api/kernel_struct_proposal.h` 第 34 行
+```
+struct MrgSort4Info {
+    __aicore__ MrgSort4Info() {}
+
+    __aicore__ MrgSort4Info(const uint16_t elementLengthsIn[MRG_SORT_ELEMENT_LEN], const bool ifExhaustedSuspensionIn,
+        const uint16_t validBitIn, const uint16_t repeatTimesIn)
+        : ifExhaustedSuspension(ifExhaustedSuspensionIn),
+          validBit(validBitIn),
+          repeatTimes(repeatTimesIn)
+    {
+        for (int32_t i = 0; i < MRG_SORT_ELEMENT_LEN; ++i) {
+            elementLengths[i] = elementLengthsIn[i];
+        }
+    }
+
+    uint16_t elementLengths[MRG_SORT_ELEMENT_LEN] = { 0 };
+    bool ifExhaustedSuspension = false;
+    uint16_t validBit = 0;
+    uint8_t repeatTimes = 1;
+};
+```
+
+## 在原型或参数表里用到它的接口
+MrgSort, MrgSort4
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_struct_proposal.h line 34 (sha256 a3922bc90f3dfd52).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

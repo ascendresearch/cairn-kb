@@ -1,0 +1,49 @@
+# Shape
+
+## 功能说明
+Shape用于定义张量的形状，描述张量在各维度上的大小。
+
+## 定义
+```
+template <typename... Shapes>
+using Shape = Std::tuple<Shapes...>;
+```
+
+Include: kernel_operator.h.
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | Shapes... | 输入 | 各维度的大小，类型为size_t等整数类型或者Std::Int类型。 |
+
+## 约束说明
+- Shape的维度数量不能超过硬件支持的最大维度数。
+- 各维度的值必须为正整数。
+- 支持的数据类型包括：size_t、int等整数类型或者Std::Int类型。
+
+## 调用示例
+```
+// 使用整数类型创建一个3维张量的Shape
+auto shape = AscendC::Te::MakeShape(10, 20, 30);
+
+// 获取各维度的大小
+auto dim0 = AscendC::Std::get<0>(shape); // dim0 = 10
+auto dim1 = AscendC::Std::get<1>(shape); // dim1 = 20
+auto dim2 = AscendC::Std::get<2>(shape); // dim2 = 30
+
+// 使用Std::Int创建一个3维张量的Shape
+auto shapeInt = AscendC::Te::MakeShape(AscendC::Std::Int<10>{}, AscendC::Std::Int<20>{}, AscendC::Std::Int<30>{});
+
+// 获取各维度的大小
+auto dimInt0 = AscendC::Std::get<0>(shapeInt); // dimInt0 = 10
+auto dimInt1 = AscendC::Std::get<1>(shapeInt); // dimInt1 = 20
+auto dimInt2 = AscendC::Std::get<2>(shapeInt); // dimInt2 = 30
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/tensor_api/struct/Shape.md` (sha256 f699f7045c28e90b). Header check at the same tag: Shape is declared in impl/basic_api/kernel_operator_layout.h, which kernel_operator.h reaches
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

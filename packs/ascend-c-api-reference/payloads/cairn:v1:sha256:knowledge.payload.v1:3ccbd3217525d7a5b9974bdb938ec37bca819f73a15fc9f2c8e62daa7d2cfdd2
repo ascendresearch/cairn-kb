@@ -1,0 +1,50 @@
+# Dn2NzParams
+
+## 声明：`include/basic_api/kernel_struct_data_copy.h` 第 332 行
+```
+struct Dn2NzParams {
+    __aicore__ Dn2NzParams() {}
+
+    __aicore__ Dn2NzParams(const uint16_t dnNumIn, const uint16_t nValueIn, const uint32_t dValueIn,
+        const uint64_t srcDnMatrixStrideIn, const uint64_t srcDValueIn, const uint16_t dstNzC0StrideIn,
+        const uint16_t dstNzNStrideIn, const uint32_t dstNzMatrixStrideIn)
+    {
+        dnNum = dnNumIn;
+        nValue = nValueIn;
+        dValue = dValueIn;
+        srcDnMatrixStride = srcDnMatrixStrideIn;
+        srcDValue = srcDValueIn;
+        dstNzC0Stride = dstNzC0StrideIn;
+        dstNzNStride = dstNzNStrideIn;
+        dstNzMatrixStride = dstNzMatrixStrideIn;
+    }
+
+    uint16_t dnNum = 0;
+    uint16_t nValue = 0;
+    uint32_t dValue = 0;
+    uint64_t srcDnMatrixStride = 0;
+    uint64_t srcDValue = 0;
+    uint16_t dstNzC0Stride = 0;
+    uint16_t dstNzNStride = 0;
+    uint32_t dstNzMatrixStride = 0;
+};
+```
+
+## 字段（随路转换DN2NZ搬运（ISASI） 页面上的表）
+| 字段 | 含义 |
+|---|---|
+| dnNum | 传输DN矩阵的数目，取值范围：ndNum∈[0, 4095]。 |
+| nValue | DN矩阵的行数，取值范围：nValue∈[0, 16384]。 |
+| dValue | DN矩阵的列数，取值范围：dValue∈[0, 2^32-1]。 |
+| srcDnMatrixStride | 源操作数相邻DN矩阵起始地址间的偏移，取值范围：srcDNMatrixStride∈[0, 2^64-1]，单位为元素。 |
+| srcDValue | 源操作数同一DN矩阵的相邻行起始地址间的偏移，取值范围：srcDValue∈[1, 2^64-1]，单位为元素。 |
+| dstNzC0Stride | DN转换到NZ格式后，源操作数中的一列会转换为目的操作数的多行。dstNzC0Stride表示，目的NZ矩阵中，来自源操作数同一列的多行数据相邻行起始地址间的偏移，取值范围：dstNzC0Stride∈[1, 65535]，单位：C0_SIZE（32B）。 |
+| dstNzNStride | 目的NZ矩阵中，Z型矩阵相邻行起始地址之间的偏移。取值范围：dstNzNStride∈[1, 65535]，单位：C0_SIZE（32B）。 |
+| dstNzMatrixStride | 目的NZ矩阵中，相邻NZ矩阵起始地址间的偏移，取值范围：dstNzMatrixStride∈[1, 2^32-1]，单位为元素。 |
+
+## 在原型或参数表里用到它的接口
+DataCopy
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_struct_data_copy.h line 332 (sha256 f05bcf8a9ad19fc9).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

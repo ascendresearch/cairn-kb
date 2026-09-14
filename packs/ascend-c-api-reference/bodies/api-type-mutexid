@@ -1,0 +1,13 @@
+# MutexID
+
+## 声明：`include/basic_api/kernel_common.h` 第 133 行
+```
+using MutexID = uint8_t;
+```
+
+## 在原型或参数表里用到它的接口
+ReleaseMutexID, Lock, Unlock, AllocMutexID
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_common.h line 133 (sha256 57434996957ac9ff).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

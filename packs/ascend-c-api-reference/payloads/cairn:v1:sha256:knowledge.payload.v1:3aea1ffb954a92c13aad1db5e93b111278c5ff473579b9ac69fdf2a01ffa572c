@@ -1,0 +1,16 @@
+# DeQuantMode
+
+## 声明：`impl/basic_api/utils/kernel_utils_mode.h` 第 192 行
+```
+enum class DeQuantMode : uint8_t {
+    DEQUANT_WITH_SINGLE_ROW = 0,    // {1, m * n, n}  = {m, n, n}
+    DEQUANT_WITH_MULTI_ROW,         // {1, m * n, n} != {m, n, n}
+};
+```
+
+## 在原型或参数表里用到它的接口
+AscendDequant
+
+## 来源
+asc-devkit v9.1.0-beta.1: impl/basic_api/utils/kernel_utils_mode.h line 192 (sha256 e008c94be78caab2).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

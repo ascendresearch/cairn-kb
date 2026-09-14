@@ -1,0 +1,57 @@
+# Load2DBitModeConfig0
+
+## 声明：`impl/basic_api/dav_3510/kernel_operator_mm_bitmode_impl.h` 第 29 行
+```
+struct Load2DBitModeConfig0 {
+    uint64_t mStartPosition:16;
+    uint64_t kStartPosition:16;
+    uint64_t mStep:8;
+    uint64_t kStep:8;
+
+    __aicore__ inline void Init(const LoadData2DParamsV2& loadData2DParams_) {
+        mStartPosition = loadData2DParams_.mStartPosition;
+        kStartPosition = loadData2DParams_.kStartPosition;
+        mStep = loadData2DParams_.mStep;
+        kStep = loadData2DParams_.kStep;
+    }
+    __aicore__ inline void SetMStartPosition(uint32_t mStartPosition_) {
+        mStartPosition = mStartPosition_;
+    };
+    __aicore__ inline void SetKStartPosition(uint32_t kStartPosition_) {
+        kStartPosition = kStartPosition_;
+    };
+    __aicore__ inline void SetMStep(uint16_t mStep_) {
+        mStep = mStep_;
+    };
+    __aicore__ inline void SetKStep(uint16_t kStep_) {
+        kStep = kStep_;
+    };
+    __aicore__ inline uint32_t GetMStartPosition() const {
+        return mStartPosition;
+    };
+    __aicore__ inline uint32_t GetKStartPosition() const {
+        return kStartPosition;
+    };
+    __aicore__ inline uint16_t GetMStep() const {
+        return mStep;
+    };
+    __aicore__ inline uint16_t GetKStep() const {
+        return kStep;
+    };
+};
+```
+
+## 字段（Load2DBitMode 页面上的表）
+| 字段 | 含义 |
+|---|---|
+| mStartPosition | 以M*K矩阵为例，源矩阵M轴方向的起始位置，单位为16个元素。 该参数是位域结构体的最低位参数，占用16bit，可以使用Load2DBitModeParam类对象的SetMStartPosition()函数设置其值，使用GetMStartPosition()函数获取其值，具体参考表6。 |
+| kStartPosition | 以M*K矩阵为例，源矩阵K轴方向的起始位置，单位为32B。 该参数是位域结构体的第二低位参数，占用16bit，可以使用Load2DBitModeParam类对象的SetKStartPosition()函数设置其值，使用GetKStartPosition()函数获取其值，具体参考表6。 |
+| mStep | 以M*K矩阵为例，源矩阵M轴方向搬运长度，单位为16 element。取值范围：mStep∈[0, 255]。 通过ifTranspose参数启用转置功能时，mStep除需满足 [0, 255]的取值范围外，还需满足以下额外约束： 当数据类型为b4时，mStep必须是4的倍数；当数据类型为b8时，mStep必须是2的倍数；当数据类型为b16时，mStep必须是1的倍数；当数据类型为b32时，mStep无额外约束。 该参数是位域结构体的第三低位参数，占用8bit，可以使用Load2DBitModeParam类对象的SetMStep()函数设置其值，使用GetMStep()函数获取其值，具体参考表6。 |
+| kStep | 以M*K矩阵为例，源矩阵K轴方向搬运长度，单位为32B。取值范围：kStep∈[0, 255]。 通过ifTranspose参数启用转置功能时，kStep除需满足[0,255]的取值范围外，还需满足以下额外约束： 当数据类型为b4、b8或b16时，kStep没有额外约束；当数据类型为b32时，kStep必须是2的倍数。 该参数是位域结构体的最高位参数，占用8bit，可以使用Load2DBitModeParam类对象的SetKStep()函数设置其值，使用GetKStep()函数获取其值，具体参考表6。 |
+
+## 在原型或参数表里用到它的接口
+Load2DBitMode
+
+## 来源
+asc-devkit v9.1.0-beta.1: impl/basic_api/dav_3510/kernel_operator_mm_bitmode_impl.h line 29 (sha256 583a841edc29b00b).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

@@ -1,0 +1,23 @@
+# SatMode
+
+## 功能说明
+设置Cast类型转换饱和与不饱和模式，取值如下：
+- SatMode::UNKNOWN，当转换类型不支持SatMode模式时，选择该模式；
+- SatMode::NO_SAT，不饱和模式；
+- SatMode::SAT，饱和模式。
+
+## 定义
+```
+enum class SatMode {
+    UNKNOWN = -1,
+    NO_SAT,
+    SAT
+};
+```
+
+Include: kernel_operator.h.
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/SatMode.md` (sha256 1f50ccfb580b28bc). Header check at the same tag: SatMode is declared in impl/basic_api/dav_l300/kernel_operator_common_impl.h, which kernel_operator.h reaches
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

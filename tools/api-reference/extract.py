@@ -152,7 +152,12 @@ def tables(text):
     return found
 
 
-def parameters(table_list):
+NAME_COLUMNS = ('参数', '成员', '接口', '名称')
+# A type's page heads its table by what the type holds: TPosition's columns are 枚举值 and 具体含义.
+TYPE_NAME_COLUMNS = NAME_COLUMNS + ('枚举', '字段')
+
+
+def parameters(table_list, names=NAME_COLUMNS):
     """Rows of every parameter table: name, direction when stated, meaning."""
     out = []
     for table in table_list:
@@ -161,7 +166,6 @@ def parameters(table_list):
         header = table['rows'][0]
         # The vendor heads the name column 参数名称, 参数, 成员, 接口 or 名称, and the meaning column
         # 含义, 说明, 描述 or 功能; GetSumMaxMinTmpSize uses 接口 and 功能.
-        names = ('参数', '成员', '接口', '名称')
         if not any(any(n in cell for n in names) for cell in header):
             continue
         name_col = next(i for i, c in enumerate(header) if any(n in c for n in names))
@@ -216,6 +220,38 @@ def api_of(title, prototypes):
     return None
 
 
+def type_declaration(title, raw):
+    """(name, fence) when a page with no prototype section declares, in a fence, the type its title
+    names; else None.
+
+    TPosition's page is a sentence, an enum in a fence and a table of its values, under no section
+    heading at all; UnaryRepeatParams' is the same with a struct. Such a page is its type's reference,
+    and skipping it as an overview sent an explorer to the headers for TPosition's values.
+    """
+    name = re.sub(r'\s*\((ISASI|[^)]*)\)$', '', title).strip()
+    if not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*', name):
+        return None
+    declares = re.compile(rf'\b(?:class|struct|union|enum(?:\s+class)?)\s+(?:__\w+__\s+)?{name}\b(?!\s*;)'
+                          rf'|#\s*define\s+{name}\b|\busing\s+{name}\s*=|\btypedef\b[^;]*\b{name}\s*;')
+    return next(((name, fence) for fence in fences(raw) if declares.search(fence)), None)
+
+
+def type_record(rec, raw, name, fence):
+    """A type's page: the fence is its declaration, the prose before the fence its description when no
+    section says otherwise, and a table of the type's values or fields its parameters."""
+    body = raw.split('\n', 1)[1] if '\n' in raw else ''
+    intro = re.sub(r'^#+\s.*$', '', body.split('```', 1)[0], flags=re.M)
+    rec['kind'] = 'type'
+    rec['api'] = name
+    rec['prototypes'] = [fence]
+    rec['description'] = rec['description'] or prose(intro)
+    rec['parameters'] = parameters(tables(body), TYPE_NAME_COLUMNS)
+    rec['parameter_tables'] = len(tables(body))
+    rec['missing'] = [] if rec['description'] else ['description']
+    rec['status'] = 'clean' if rec['description'] else 'incomplete'
+    return rec
+
+
 def record(path):
     raw = git('show', f'{TAG}:{path}').decode('utf-8', errors='replace')
     lines = raw.splitlines()
@@ -259,6 +295,9 @@ def record(path):
         'bytes': len(raw.encode()),
     }
     if 'prototype' not in text:
+        declared = type_declaration(title, raw)
+        if declared:
+            return type_record(rec, raw, *declared)
         rec['api'] = re.sub(r'\s*\((ISASI|[^)]*)\)$', '', title).strip()
         rec['missing'] = []
         rec['status'] = 'overview'
@@ -282,12 +321,13 @@ def record(path):
 def main():
     listed = pages()
     with open(OUT, 'w') as out:
-        stats = {'pages': 0, 'clean': 0, 'incomplete': 0, 'overview': 0, 'guide': 0, 'missing': {}}
+        stats = {'pages': 0, 'clean': 0, 'incomplete': 0, 'overview': 0, 'guide': 0, 'types': 0, 'missing': {}}
         for path in listed:
             rec = record(path)
             out.write(json.dumps(rec, ensure_ascii=False) + '\n')
             stats['pages'] += 1
             stats[rec['status']] += 1
+            stats['types'] += rec.get('kind') == 'type'
             for m in rec['missing']:
                 stats['missing'][m] = stats['missing'].get(m, 0) + 1
     print(json.dumps(stats, ensure_ascii=False))

@@ -1,0 +1,43 @@
+# LoadData2DMxParams
+
+## 声明：`include/basic_api/kernel_struct_mm.h` 第 120 行
+```
+struct LoadData2DMxParams {
+    __aicore__ LoadData2DMxParams() {}
+
+    __aicore__ LoadData2DMxParams(const uint16_t xStartPositionIn, const uint16_t yStartPositionIn,
+        const uint8_t xStepIn, const uint8_t yStepIn, const uint16_t srcStrideIn, const uint16_t dstStrideIn)
+    {
+        xStartPosition = xStartPositionIn;
+        yStartPosition = yStartPositionIn;
+        xStep = xStepIn;
+        yStep = yStepIn;
+        srcStride = srcStrideIn;
+        dstStride = dstStrideIn;
+    }
+
+    uint16_t xStartPosition = 0;
+    uint16_t yStartPosition = 0;
+    uint8_t xStep = 0;
+    uint8_t yStep = 0;
+    uint16_t srcStride = 0;
+    uint16_t dstStride = 0;
+};
+```
+
+## 字段（Load2DMX 页面上的表）
+| 字段 | 含义 |
+|---|---|
+| xStartPosition | 源矩阵X轴方向的起始位置，即M维度方向，单位为1个分形（1个单位代表一个32B的分形）。 |
+| yStartPosition | 源矩阵Y轴方向的起始位置，即K维度方向，单位为32B。 |
+| xStep | 源矩阵X轴方向搬运长度，即M维度方向，单位为1个分形（1个单位代表一个32B的分形）。取值范围：xStep∈[0, 255]。 |
+| yStep | 源矩阵Y轴方向搬运长度，即K维度方向，单位为32B。取值范围：yStep∈[0, 255]。 |
+| srcStride | 源矩阵X方向前一个分形起始地址与后一个分形起始地址的间隔，单位为32B。 |
+| dstStride | 目标矩阵X方向前一个分形起始地址与后一个分形起始地址的间隔，单位为32B。 |
+
+## 在原型或参数表里用到它的接口
+Load2DMX
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_struct_mm.h line 120 (sha256 c0fff55cec497c19).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

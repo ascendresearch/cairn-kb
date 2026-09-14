@@ -1,0 +1,22 @@
+# DataCopyMVType
+
+## 声明：`include/basic_api/kernel_struct_data_copy.h` 第 75 行
+```
+enum class DataCopyMVType : uint8_t {
+    UB_TO_OUT = 0,
+    OUT_TO_UB = 1,
+};
+```
+
+## 字段（SetLoopModePara 页面上的表）
+| 字段 | 含义 |
+|---|---|
+| UB_TO_OUT | 从UB搬运到GM的通路。 |
+| OUT_TO_UB | 从GM搬运到UB的通路。 |
+
+## 在原型或参数表里用到它的接口
+SetLoopModePara, ResetLoopModePara
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_struct_data_copy.h line 75 (sha256 f05bcf8a9ad19fc9).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

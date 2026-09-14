@@ -1,0 +1,40 @@
+# CopyTraits
+
+## 功能说明
+CopyTraits用于定义搬运操作的特性，包括搬运操作类型和相关参数。
+
+## 定义
+```
+template <typename CopyOperation, typename... CopyOpArgs>
+struct CopyTraits {
+    using OperationType = CopyOperation;
+    std::tuple<CopyOpArgs...> args;
+};
+```
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+|  | OperationType |  | 复制操作类型。 |
+|  | args |  | 复制操作参数。 |
+
+## 约束说明
+- CopyOperation必须是有效的复制操作类型。
+- CopyOpArgs的数量和类型必须与CopyOperation的要求匹配。
+
+## 调用示例
+```
+using namespace AscendC::Te;
+// 以CopyGM2L1操作类型为例，创建CopyTraits
+using copyTraits = CopyTraits<CopyGM2L1, DataCopyTraitDefault>;
+// 使用copyTraits声明CopyAtom对象，调用Copy接口实现CopyGM2L1，其中l1ATensor是位于L1上的目的操作数，globalA是位于GM上的源操作数。
+Copy(CopyAtom<copyTraits>{}, l1ATensor, globalA);
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/tensor_api/struct/atom/CopyTraits.md` (sha256 d1ca64965c1cbcdd). Header check at the same tag: no declaration of CopyTraits is reached from the umbrella headers
+CANN window from the headers: since 9.0.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

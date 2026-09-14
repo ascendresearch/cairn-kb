@@ -1,0 +1,70 @@
+# Format
+
+## 声明：`include/basic_api/kernel_type.h` 第 164 行
+```
+enum Format {
+    FORMAT_NCHW,                      // NCHW Tensor
+    FORMAT_NHWC,                      // NHWC Tensor
+    FORMAT_ND,                        // ND Tensor
+    FORMAT_NC1HWC0,                   // NC1HWC0
+    FORMAT_FRACTAL_Z,                 // FRACTAL_Z for cube
+    FORMAT_NC1C0HWPAD,                // NC1C0HWPAD
+    FORMAT_NHWC1C0,                   // NHWC1C0 Tensor
+    FORMAT_FSR_NCHW,                  // FSR NCHW Tensor
+    FORMAT_FRACTAL_DECONV,            // DECONV
+    FORMAT_C1HWNC0,                   // C1HWNC0
+    FORMAT_FRACTAL_DECONV_TRANSPOSE,  // TRANSPOSE
+    FORMAT_FRACTAL_DECONV_SP_STRIDE_TRANS,
+    FORMAT_NC1HWC0_C04,    // NC1HWC0 C0 is 4
+    FORMAT_FRACTAL_Z_C04,  // FRACZ C0 is 4
+    FORMAT_CHWN,           // CHWN
+    FORMAT_FRACTAL_DECONV_SP_STRIDE8_TRANS,
+    FORMAT_HWCN,         // HWCN
+    FORMAT_NC1KHKWHWC0,  // KHKW kernel h& kernel w maxpooling max output
+    FORMAT_BN_WEIGHT,    // Batch Normalization layer
+    FORMAT_FILTER_HWCK,  // filter input tensor
+    FORMAT_HASHTABLE_LOOKUP_LOOKUPS,
+    FORMAT_HASHTABLE_LOOKUP_KEYS,
+    FORMAT_HASHTABLE_LOOKUP_VALUE,
+    FORMAT_HASHTABLE_LOOKUP_OUTPUT,
+    FORMAT_HASHTABLE_LOOKUP_HITS,
+    FORMAT_C1HWNCoC0,  // C1HWNCoC0
+    FORMAT_MD,
+    FORMAT_NDHWC,                   // NDHWC
+    FORMAT_FRACTAL_ZZ,              // ZZ for cube
+    FORMAT_FRACTAL_NZ,              // NZ for cube
+    FORMAT_NCDHW,                   // NCDHW
+    FORMAT_DHWCN,                   // 3D filter input tensor
+    FORMAT_NDC1HWC0,                // NDC1HWC0
+    FORMAT_FRACTAL_Z_3D,            // 05jgfd9
+    FORMAT_CN,                      // CN
+    FORMAT_NC,                      // NC
+    FORMAT_DHWNC,                   // DHWNCX
+    FORMAT_FRACTAL_Z_3D_TRANSPOSE,  // 3D filter(transpose) input tensor
+    FORMAT_FRACTAL_ZN_LSTM,         // For LSTM Net
+    FORMAT_FRACTAL_Z_G,
+    FORMAT_RESERVED,
+    FORMAT_ALL,
+    FORMAT_NULL,
+    FORMAT_ND_RNN_BIAS,     // Bias Format for RNN
+    FORMAT_FRACTAL_ZN_RNN,  // ZN for RNN
+    FORMAT_NYUV,
+    FORMAT_NYUV_A,
+    FORMAT_NCL,
+    FORMAT_FRACTAL_Z_WINO,
+    FORMAT_C1HWC0,
+    FORMAT_FRACTAL_NZ_C0_16,    // NZ for cube
+    FORMAT_FRACTAL_NZ_C0_32,    // NZ for cube
+    FORMAT_FRACTAL_NZ_C0_2,     // NZ for cube
+    FORMAT_FRACTAL_NZ_C0_4,     // NZ for cube
+    FORMAT_FRACTAL_NZ_C0_8,     // NZ for cube
+    FORMAT_MAX,
+};
+```
+
+## 在原型或参数表里用到它的接口
+AddInputTd, ParamStruct, AddOutputTd, LayerNormGrad, GetMMConfig, SetSparseIndex, TransData
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_type.h line 164 (sha256 d79e590af20f9c6d).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

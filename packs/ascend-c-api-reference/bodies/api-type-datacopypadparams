@@ -1,0 +1,36 @@
+# DataCopyPadParams
+
+## 声明：`include/basic_api/kernel_struct_data_copy.h` 第 171 行
+```
+struct DataCopyPadParams {
+    __aicore__ DataCopyPadParams() {}
+
+    __aicore__ DataCopyPadParams(const bool isPadValue, const uint8_t leftPadValue, const uint8_t rightPadValue,
+        const uint64_t padValue)
+        : isPad(isPadValue),
+          leftPadding(leftPadValue),
+          rightPadding(rightPadValue),
+          paddingValue(padValue)
+    {}
+
+    bool isPad = false;
+    uint8_t leftPadding = 0;
+    uint8_t rightPadding = 0;
+    uint64_t paddingValue = 0;
+};
+```
+
+## 字段（DataCopyPad(ISASI) 页面上的表）
+| 字段 | 含义 |
+|---|---|
+| isPad | 是否需要填充用户自定义的数据，取值范围：true，false。 true：填充padding value。 false：表示用户不需要指定填充值，会默认填充随机值。 |
+| leftPadding | 连续搬运数据块左侧需要补充的数据范围，单位为元素个数。 leftPadding、rightPadding所占的字节数均不能超过32字节。 |
+| rightPadding | 连续搬运数据块右侧需要补充的数据范围，单位为元素个数。 leftPadding、rightPadding所占的字节数均不能超过32字节。 |
+| paddingValue | 左右两侧需要填充的数据值，需要保证在数据占用字节范围内。 uint64_t数据类型，要求源操作数为uint64_t数据类型，且该参数只能设置为0。 |
+
+## 在原型或参数表里用到它的接口
+DataCopyPad
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_struct_data_copy.h line 171 (sha256 f05bcf8a9ad19fc9).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

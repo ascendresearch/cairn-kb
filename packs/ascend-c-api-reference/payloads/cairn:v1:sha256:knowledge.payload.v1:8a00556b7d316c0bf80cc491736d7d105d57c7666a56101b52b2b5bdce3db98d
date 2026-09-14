@@ -1,0 +1,16 @@
+# PostLiteral
+
+## 定义
+```
+enum class PostLiteral {
+    POST_MODE_NORMAL, // 正常场景，UB操作数地址不更新。LoadUnAlign针对连续非对齐搬入不支持POST_MODE_NORMAL模式。
+    POST_MODE_UPDATE  // POST_MODE_UPDATE场景使用，UB地址同时作为输入和输出，每次调用会更新。
+};
+```
+
+Include: kernel_operator.h.
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/PostLiteral.md` (sha256 70c16a435ee3d437). Header check at the same tag: PostLiteral is declared in impl/basic_api/dav_l300/kernel_operator_common_impl.h, which kernel_operator.h reaches
+CANN window from the headers: since 8.5.0-beta.1
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

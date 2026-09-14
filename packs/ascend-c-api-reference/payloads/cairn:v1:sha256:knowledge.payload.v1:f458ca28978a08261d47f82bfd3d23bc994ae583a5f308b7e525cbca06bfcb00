@@ -1,0 +1,46 @@
+# DataCopyParams
+
+## 声明：`include/basic_api/kernel_struct_data_copy.h` 第 48 行
+```
+struct DataCopyParams {
+    __aicore__ DataCopyParams() {}
+
+    __aicore__ DataCopyParams(const uint16_t count, const uint16_t len, const uint16_t srcStrideIn,
+        const uint16_t dstStrideIn)
+        : blockCount(count),
+          blockLen(len),
+          srcStride(srcStrideIn),
+          dstStride(dstStrideIn)
+    {}
+
+    uint16_t blockCount = DEFAULT_DATA_COPY_NBURST;
+    uint16_t blockLen = 0;
+    // srcStride and dstStride will be deprecated, use srcGap and dstGap instead.
+    union {
+        uint16_t srcGap = 0;
+        // srcStride will be deprecated, use srcGap instead
+        uint16_t srcStride;
+    };
+
+    union {
+        uint16_t dstGap = 0;
+        // dstStride will be deprecated, use dstGap instead
+        uint16_t dstStride;
+    };
+};
+```
+
+## 字段（DataCopyPad(ISASI) 页面上的表）
+| 字段 | 含义 |
+|---|---|
+| blockCount | 指定该指令包含的连续传输数据块个数，数据类型为uint16_t，取值范围：blockCount∈[1, 4095]。 |
+| blockLen | 指定该指令每个连续传输数据块长度，该指令支持非对齐搬运，每个连续传输数据块长度单位为字节。数据类型为uint16_t，blockLen不要超出该数据类型的取值范围。 |
+| srcStride | 源操作数，相邻连续数据块的间隔（前面一个数据块的尾与后面数据块的头的间隔），如果源操作数的逻辑位置为VECIN/VECOUT，则单位为dataBlock(32字节)。如果源操作数的逻辑位置为GM，则单位为字节。数据类型为uint16_t，srcStride不要超出该数据类型的取值范围。 |
+| dstStride | 目的操作数，相邻连续数据块间的间隔（前面一个数据块的尾与后面数据块的头的间隔），如果目的操作数的逻辑位置为VECIN/VECOUT，则单位为dataBlock(32字节)，如果目的操作数的逻辑位置为GM，则单位为字节。数据类型为uint16_t，dstStride不要超出该数据类型的取值范围。 |
+
+## 在原型或参数表里用到它的接口
+DataCopy, DataCopyPad, ReadSpmBuffer, WriteSpmBuffer
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_struct_data_copy.h line 48 (sha256 f05bcf8a9ad19fc9).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

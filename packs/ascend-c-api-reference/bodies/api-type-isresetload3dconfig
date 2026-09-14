@@ -1,0 +1,21 @@
+# IsResetLoad3dConfig
+
+## 声明：`impl/basic_api/kernel_operator_mm_base_impl.h` 第 48 行
+```
+struct IsResetLoad3dConfig {
+    __aicore__ constexpr IsResetLoad3dConfig(const bool isSetFMatrixIn, const bool isSetPaddingIn)
+    {
+        isSetFMatrix = isSetFMatrixIn;
+        isSetPadding = isSetPaddingIn;
+    }
+    bool isSetFMatrix = true;
+    bool isSetPadding = true;
+};
+```
+
+## 在原型或参数表里用到它的接口
+Load3D
+
+## 来源
+asc-devkit v9.1.0-beta.1: impl/basic_api/kernel_operator_mm_base_impl.h line 48 (sha256 b7a5ab25bd4e9192).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

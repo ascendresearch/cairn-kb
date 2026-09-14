@@ -1,0 +1,37 @@
+# AippDataTypeConvParams
+
+## 声明：`include/basic_api/kernel_struct_aipp.h` 第 55 行
+```
+struct AippDataTypeConvParams {
+    uint8_t dtcMeanCh0{ 0 };
+    uint8_t dtcMeanCh1{ 0 };
+    uint8_t dtcMeanCh2{ 0 };
+    half dtcMinCh0{ 0 };
+    half dtcMinCh1{ 0 };
+    half dtcMinCh2{ 0 };
+    half dtcVarCh0{ 1.0 };
+    half dtcVarCh1{ 1.0 };
+    half dtcVarCh2{ 1.0 };
+    uint32_t dtcRoundMode{ 0 };
+};
+```
+
+## 字段（SetAippFunctions 页面上的表）
+| 字段 | 含义 |
+|---|---|
+| dtcMeanCh0 | 计算公式内的mean值，channel0，数据类型为uint8_t，默认值为0。 |
+| dtcMeanCh1 | 计算公式内的mean值，channel1，数据类型为uint8_t，默认值为0。 |
+| dtcMeanCh2 | 计算公式内的mean值，channel2，数据类型为uint8_t，默认值为0。 |
+| dtcMinCh0 | 计算公式内的min值，channel0，数据类型为half，默认值为0。 |
+| dtcMinCh1 | 计算公式内的min值，channel1，数据类型为half，默认值为0。 |
+| dtcMinCh2 | 计算公式内的min值，channel2，数据类型为half，默认值为0。 |
+| dtcVarCh0 | 计算公式内的var值，channel0，数据类型为half，默认值为1.0。 |
+| dtcVarCh1 | 计算公式内的var值，channel1，数据类型为half，默认值为1.0。 |
+| dtcVarCh2 | 计算公式内的var值，channel2，数据类型为half，默认值为1.0。 |
+
+## 在原型或参数表里用到它的接口
+SetAippFunctions
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_struct_aipp.h line 55 (sha256 89ae35b57e884660).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

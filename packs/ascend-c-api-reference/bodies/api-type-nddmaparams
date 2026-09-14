@@ -1,0 +1,20 @@
+# NdDmaParams
+
+## 声明：`include/basic_api/kernel_struct_data_copy.h` 第 114 行
+```
+template <typename T, uint8_t dim>  
+using NdDmaParams = MultiCopyParams<T, dim>;
+```
+
+## 字段（多维数据搬运（ISASI） 页面上的表）
+| 字段 | 含义 |
+|---|---|
+| loopInfo | 每维进行搬运的信息，类型为NdDmaLoopInfo<dim>。 NdDmaLoopInfo结构中数组类型的参数，其数组索引值对应实际维度信息，索引0 - 4对应1 - 5维。具体参数介绍可参考表 NdDmaLoopInfo结构体参数定义。 |
+| constantValue | 数据类型为T的数值，当存在维度左右Padding，且不使能NearestValueMode时，该值将作为Padding值填充。 当数据类型为b64时，参数constantValue的值应为0。 |
+
+## 在原型或参数表里用到它的接口
+DataCopy
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_struct_data_copy.h line 114 (sha256 f05bcf8a9ad19fc9).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

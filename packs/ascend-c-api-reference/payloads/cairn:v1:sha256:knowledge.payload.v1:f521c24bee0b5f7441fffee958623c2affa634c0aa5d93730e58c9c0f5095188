@@ -1,0 +1,24 @@
+# LnSpecificMode
+
+## 声明：`include/basic_api/reg_compute/kernel_reg_compute_utils.h` 第 283 行
+```
+struct LnSpecificMode {
+    MaskMergeMode mrgMode = MaskMergeMode::ZEROING;
+    LnAlgo algo = LnAlgo::INTRINSIC;
+};
+```
+
+## 声明：`include/basic_api/reg_compute/kernel_reg_compute_utils.h` 第 320 行
+```
+struct LnSpecificMode {
+    MaskMergeMode mrgMode = MaskMergeMode::ZEROING;
+    bool precisionMode = false;
+};
+```
+
+## 在原型或参数表里用到它的接口
+Ln
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/reg_compute/kernel_reg_compute_utils.h line 283 (sha256 7f5ddbe6bf281d5b); include/basic_api/reg_compute/kernel_reg_compute_utils.h line 320 (sha256 7f5ddbe6bf281d5b).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

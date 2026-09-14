@@ -1,0 +1,14 @@
+# TSCM
+
+## 声明：`include/basic_api/kernel_tpipe.h` 第 493 行
+```
+template <TPosition pos, int32_t depth = 1, auto mask = 0>
+using TSCM = TQueBind<pos, TPosition::TSCM, depth, mask>;
+```
+
+## 在原型或参数表里用到它的接口
+SetTensorA, SetTensorB, TPosition, DataCopyPad, InitBuffer, IterateAll, SetAType, SetBType, SetBias, SetBiasType, SetScaleAType, SetScaleBType, SetTensorScaleA, SetTensorScaleB
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_tpipe.h line 493 (sha256 ddaefb33cb58a66a).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

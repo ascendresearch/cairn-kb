@@ -1,0 +1,124 @@
+# MatmulConfigParams
+
+## 声明：`impl/basic_api/dav_3510/kfc/kfc_comm.h` 第 93 行
+```
+struct MatmulConfigParams {
+    // offset->8
+    uint32_t enAtomic : 2;
+    uint32_t enSequentialWrite : 1;
+    uint32_t isTransA : 1;
+    uint32_t isTransB : 1;
+    uint32_t enPartialSum : 1;
+    uint32_t setTail : 1;
+    uint32_t setTensorA : 1;
+    uint32_t setTensorB : 1;
+    uint32_t setTensorBias : 1;
+    uint32_t setClearBias : 1;
+    uint32_t cIsTscm : 1;
+    uint32_t isFirstIter : 1;
+    uint32_t sync : 1;
+    uint32_t enHF32 : 1;
+    uint32_t hf32TransMode : 1;
+    uint32_t setQuant : 1;
+    uint32_t setBatch : 1;
+    uint32_t waitIterateAll : 1;
+    uint32_t waitIterateBatch : 1;
+    uint32_t iterateFakeMsg : 1;
+    uint32_t setOrgShape : 1;
+    uint32_t quantMode : 2;
+    uint32_t userInfoType : 1;
+    uint32_t hasSetWorkspace : 1;
+
+    uint32_t userCustomData; // 8B pad
+
+    uint64_t aAddr;
+    uint64_t bAddr;
+    uint64_t cAddr;
+    uint32_t orgM; // setOrgShape
+    uint32_t orgN;
+    uint32_t orgKa;
+    uint32_t orgKb;
+    uint32_t orgKc;
+    uint32_t singleM; // tail
+    uint32_t singleN;
+    uint32_t singleK;
+    uint64_t biasAddr;  // 56 bytes, but access to the maximum message size (64 bytes)
+    uint64_t quantAddr; // 64 bytes
+    uint64_t quantScalar;        // 80 bytes
+    uint32_t quantSize;
+    uint32_t batchA;
+    uint32_t batchB;
+    uint32_t matrixStrideA;
+    uint32_t matrixStrideB;
+    uint32_t matrixStrideC;
+    uint32_t batchLoop;
+    uint32_t reserved2; // 120 bytes,pad
+};
+```
+
+## 声明：`impl/basic_api/dav_3510/kfc/kfc_comm_gm.h` 第 139 行
+```
+struct MatmulConfigParams {
+    // offset->8
+    uint32_t enAtomic : 8;
+    uint32_t enSequentialWrite : 1;
+    uint32_t isTransA : 1;
+    uint32_t isTransB : 1;
+    uint32_t enPartialSum : 1;
+    uint32_t setTail : 1;
+    uint32_t setTensorA : 1;
+    uint32_t setTensorB : 1;
+    uint32_t setTensorBias : 1;
+    uint32_t setClearBias : 1;
+    uint32_t cIsTscm : 1;
+    uint32_t isFirstIter : 1;
+    uint32_t sync : 1;
+    uint32_t enHF32 : 1;
+    uint32_t hf32TransMode : 1;
+    uint32_t setQuant : 1;
+    uint32_t setBatch : 1;
+    uint32_t waitIterateAll : 1;
+    uint32_t waitIterateBatch : 1;
+    uint32_t iterateFakeMsg : 1;
+ 
+    uint32_t singleM;
+    uint32_t singleN;
+    uint32_t singleK;
+    uint32_t sizeAmatrix;
+    uint32_t sizeBmatrix;
+ 
+    uint64_t aAddr;
+    uint64_t bAddr;
+    uint64_t cAddr;
+    uint64_t biasAddr;  // 56 bytes, but access to the maximum message size (64 bytes)
+    uint64_t quantAddr; // 64 bytes
+    uint32_t quantSize;
+    uint32_t quantMode;
+    uint64_t quantScalar;        // 80 bytes
+    uint32_t batchA;
+    uint32_t batchB;
+    uint32_t matrixStrideA;
+    uint32_t matrixStrideB;
+    uint32_t matrixStrideC;
+    uint32_t batchLoop;
+    uint32_t counterId; // query mm task process
+    uint32_t reserved0;
+    uint64_t dataPtr; // 120 bytes
+};
+```
+
+## 字段（SetMatmulConfigParams 页面上的表）
+| 字段 | 含义 |
+|---|---|
+| mmConfigType | 设置Matmul的模板类型，需要与Matmul对象创建的模板一致，当前只支持配置为0或1。 0：代表Norm模板1：代表MDL模板，默认值为1 |
+| enableL1CacheUB | 配置是否使能L1缓存UB计算块；参考使能场景：MTE3和MTE2流水串行较多的场景。 false：不使能L1缓存UB计算块，默认值为falsetrue：使能L1缓存UB计算块 |
+| scheduleType | 配置Matmul数据搬运模式。参数取值如下： ScheduleType::INNER_PRODUCT：默认模式，在K方向上做MTE1的循环搬运ScheduleType::OUTER_PRODUCT：在M或N方向上做MTE1的循环搬运ScheduleType::N_BUFFER_33：NBuffer33模板的数据搬运模式，MTE2每次搬运A矩阵的1x3个基本块，直至A矩阵所有3x3个基本块全载在L1 Buffer中 |
+| traverse | Matmul做矩阵运算的循环迭代顺序，即一次迭代计算出[baseM, baseN]大小的C矩阵分片后，自动偏移到下一次迭代输出的C矩阵位置的偏移顺序。参数取值如下： enum class MatrixTraverse{ NOSET = 0, // 当前无效 FIRSTM, // 先往M轴方向偏移再往N轴方向偏移 FIRSTN, // 先往N轴方向偏移再往M轴方向偏移 }; |
+| enVecND2NZ | 是否使能ND2NZ |
+
+## 在原型或参数表里用到它的接口
+SetMatmulConfigParams
+
+## 来源
+asc-devkit v9.1.0-beta.1: impl/basic_api/dav_3510/kfc/kfc_comm.h line 93 (sha256 427585720e354ed6); impl/basic_api/dav_3510/kfc/kfc_comm_gm.h line 139 (sha256 7a708900b2b0877c).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

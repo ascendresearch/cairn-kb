@@ -5,11 +5,16 @@ One entry per documented API page. Every value in an entry is read from the vend
 headers at the documented tag or derived by lineage; nothing is written by hand. An entry is a
 Platform-tier reference: derived from the toolchain by machine, regenerable, never edited.
 
-usage: assemble_api_pack.py RECORDS.jsonl LINEAGE.json UMBRELLAS.json MODEL.jsonl LICENSE_TEXT OUT_PACK_DIR CAIRN_CLI
+Besides the pages, one entry per type a page uses and the vendor does not document (TYPES.json, from
+types.py): its declaration as a kernel reaches it, what to include, the field meanings when a page's
+table gives them, and which APIs use it.
+
+usage: assemble_api_pack.py RECORDS.jsonl LINEAGE.json UMBRELLAS.json TYPES.json MODEL.jsonl LICENSE_TEXT OUT_PACK_DIR CAIRN_CLI
 """
 import hashlib, json, os, re, shutil, subprocess, sys
+from decl import outline, clip_lines
 
-RECORDS, LINEAGE, UMBRELLAS, MODEL, LICENSE, OUT, CLI = sys.argv[1:8]
+RECORDS, LINEAGE, UMBRELLAS, TYPES, MODEL, LICENSE, OUT, CLI = sys.argv[1:9]
 PACK = 'ascend-c-api-reference'
 STATEMENT_BYTES = 1_900
 BOUNDARY_BYTES = 1_900
@@ -95,7 +100,7 @@ def body(rec, window, check_line, where):
     lines = [f"# {rec['title']}", '']
     if rec['description']:
         lines += ['## 功能说明', rec['description'], '']
-    lines += ['## 函数原型'] + [f"```\n{p}\n```" for p in rec['prototypes']] + ['']
+    lines += ['## 定义' if rec.get('kind') == 'type' else '## 函数原型'] + [f"```\n{p}\n```" for p in rec['prototypes']] + ['']
     if where:
         lines += [where.strip(), '']
     if rec['prototype_notes']:
@@ -123,6 +128,7 @@ def body(rec, window, check_line, where):
 def main():
     lineage = json.load(open(LINEAGE))
     reached = json.load(open(UMBRELLAS))['reached']
+    types = json.load(open(TYPES))
     pages = {p['page']: p for p in lineage['pages']}
     models = {}
     if os.path.exists(MODEL):
@@ -195,6 +201,11 @@ def main():
             check_line += '; parameter counts differ for ' + ', '.join(bad[:4])
         if missing:
             check_line += '; not declared in the tag\'s sources: ' + ', '.join(missing[:4])
+        seen = types['pages'].get(rec['api']) if rec.get('kind') == 'type' else None
+        if rec.get('kind') == 'type':
+            check_line = (f"Header check at the same tag: {rec['api']} is declared in {seen['path']}"
+                          + (f", which {seen['include']} reaches" if seen['include'] else ", which no umbrella header reaches")
+                          if seen else f"Header check at the same tag: no declaration of {rec['api']} is reached from the umbrella headers")
         applies = []
         if window:
             applies.append({'dimension': 'cann', 'comparator': {'kind': 'version-range', 'since': window['since'], 'before': window['before']}})
@@ -224,6 +235,10 @@ def main():
         umbrella = next((reached[h] for h in declaring if h in reached), None)
         where = (f"Include: {umbrella}. " if umbrella else
                  f"Declared in: {declaring[0].removeprefix('include/')}. " if declaring else '')
+        if rec.get('kind') == 'type':
+            where = f"Include: {seen['include']}. " if seen and seen['include'] else ''
+            umbrella = seen['include'] if seen else None
+            stats['type_pages'] = stats.get('type_pages', 0) + 1
         stats['include_named'] += bool(umbrella)
         stats['declared_in_named'] += bool(declaring and not umbrella)
         kept, room = [], STATEMENT_BYTES - len(f"{rec['api']}: {where}Prototypes: ".encode()) - 120
@@ -236,9 +251,18 @@ def main():
             if len(kept) < len(declared) else '')
         note = route_note(rec['api'])
         stats['cross_referenced'] += bool(note)
-        statement = clip(f"{rec['api']}: {note}{where}Prototypes: {protos}"
-                         + (f" Parameters: {params}" if params else '')
-                         + f" Description: {' '.join(rec['description'].split())[:500]}", STATEMENT_BYTES)
+        if rec.get('kind') == 'type':
+            # A type's page is asked for its members or values, in order: the declaration is outlined
+            # line by line and gets most of the room, then the page's table of what each one means.
+            head = f"{rec['api']}: {where}Declaration:\n"
+            room = int((STATEMENT_BYTES - len(head.encode())) * 0.6)
+            statement = clip(head + clip_lines(outline(rec['prototypes'][0]), room)
+                             + (f"\nValues or fields: {params}" if params else '')
+                             + f" Description: {' '.join(rec['description'].split())[:500]}", STATEMENT_BYTES)
+        else:
+            statement = clip(f"{rec['api']}: {note}{where}Prototypes: {protos}"
+                             + (f" Parameters: {params}" if params else '')
+                             + f" Description: {' '.join(rec['description'].split())[:500]}", STATEMENT_BYTES)
         constraints = ' '.join(rec['constraints'].split())
         boundary = clip(
             f"Vendor documentation of asc-devkit {rec['tag']}, applicable where its CANN window and product list say. "
@@ -265,6 +289,79 @@ def main():
         json.dump(entry, open(f"{OUT}/entries/{eid}.json", 'w'), ensure_ascii=False, indent=1)
         open(f"{OUT}/bodies/{eid}", 'w').write(body(rec, window, check_line, where))
         stats['entries'] += 1
+    stats['header_types'] = 0
+    for name, t in sorted(types['types'].items()):
+        for group in t['groups']:
+            arch, variants = group['arch'], group['variants']
+            first = variants[0]
+            eid = ('api-type-' + slug(name) + (f"-{slug(arch)}" if arch else ''))[:120].strip('-')
+            while eid in ids:
+                eid = eid[:110] + '-' + hashlib.sha256((name + (arch or '')).encode()).hexdigest()[:6]
+            ids.add(eid)
+            where = f"Include: {t['include']}. " if t['include'] else f"Declared in: {first['path']}. "
+            used = (f"Used by: {', '.join(t['used_by'][:8])}{' and others' if len(t['used_by']) > 8 else ''}. "
+                    if t['used_by'] else '')
+            head = (f"{name}: {'an' if t['kind'][0] in 'aeiou' else 'a'} {t['kind']} the headers declare{' for ' + arch if arch else ''}; the vendor has no page "
+                    f"for it. {where}{used}")
+            table = t['fields']
+            tail = clip(f"\nFields, from the vendor's table on the {table['title']} page: " + '; '.join(
+                f"{r['name']}: {' '.join(r['meaning'].split())[:100]}" for r in table['rows'][:10]), 700) if table else ''
+            room = STATEMENT_BYTES - len(head.encode()) - len(tail.encode()) - 40
+            if len(variants) == 1:
+                declared_text = 'Declaration:\n' + clip_lines(first['outline'], room)
+            else:
+                share = room // len(variants) - 40
+                declared_text = (f"Declarations ({len(variants)} differ at this tag, each with its header):\n"
+                                 + '\n'.join(f"[{v['path']}]\n" + clip_lines(v['outline'], share) for v in variants))
+            statement = clip(head + declared_text + tail, STATEMENT_BYTES)
+            boundary = clip(
+                f"Read by machine from the headers of asc-devkit {types['tag']}: the top-level declaration"
+                f"{'s' if len(variants) > 1 else ''} a kernel reaches through {t['include'] or 'no umbrella header'}"
+                f"{' in the ' + arch + ' implementation directory' if arch else ''}. The vendor documents no page for {name}"
+                + (f"; the field meanings are the vendor's table on the {table['title']} page" if table else '')
+                + ". Preprocessor conditions inside a declaration are kept as written: which branch a kernel compiles "
+                "depends on its target. Found by: " + ', '.join(t['why']) + '.', BOUNDARY_BYTES)
+            window = lineage['windows'].get(name)
+            applies = [{'dimension': 'cann', 'comparator': {
+                'kind': 'version-range', 'since': window['since'] if window else types['tag'][1:],
+                'before': window['before'] if window else None}}]
+            if arch:
+                applies.append({'dimension': 'architecture', 'comparator': {'kind': 'is', 'value': arch}})
+            entry = {
+                'anchors': [],
+                'applies_to': applies,
+                'body': None,
+                'boundary': boundary,
+                'claim': {'kind': 'capability', 'reference': 'authority'},
+                'id': eid,
+                'key': {'subject': clip(name, 120),
+                        'attribute': clip(f"declaration: {t['kind']} {name}" + (f" on {arch}" if arch else ''), 120)},
+                'lineage': None,
+                'provenance': clip(f"asc-devkit {types['tag']} {first['path']}:{first['line']} sha256:{first['sha256'][:16]}; "
+                                   "a top-level declaration read by machine from the tag's include/ and impl/", 480),
+                'stages': [],
+                'statement': statement,
+                'symptoms': [],
+                'tier': 'platform',
+                'topics': [family(first['path'])],
+            }
+            lines = [f"# {name}", '']
+            for v in variants:
+                lines += [f"## 声明：`{v['path']}` 第 {v['line']} 行", f"```\n{v['raw']}\n```", '']
+            if table:
+                lines += [f"## 字段（{table['title']} 页面上的表）", '| 字段 | 含义 |', '|---|---|']
+                lines += ['| ' + ' | '.join(c.replace('|', '\\|') for c in (r['name'], ' '.join(r['meaning'].split()))) + ' |'
+                          for r in table['rows']]
+                lines.append('')
+            if t['used_by']:
+                lines += ['## 在原型或参数表里用到它的接口', ', '.join(t['used_by']), '']
+            lines += ['## 来源', f"asc-devkit {types['tag']}: " + '; '.join(
+                          f"{v['path']} line {v['line']} (sha256 {v['sha256'][:16]})" for v in variants) + '.',
+                      'Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).']
+            json.dump(entry, open(f"{OUT}/entries/{eid}.json", 'w'), ensure_ascii=False, indent=1)
+            open(f"{OUT}/bodies/{eid}", 'w').write('\n'.join(lines))
+            stats['entries'] += 1
+            stats['header_types'] += 1
     pack = {
         'schema_version': 1,
         'pack': PACK,

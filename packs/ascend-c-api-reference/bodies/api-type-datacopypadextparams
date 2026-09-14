@@ -1,0 +1,59 @@
+# DataCopyPadExtParams
+
+## 声明：`include/basic_api/kernel_struct_data_copy.h` 第 217 行
+```
+template <typename T> struct DataCopyPadExtParams {
+#if defined(__NPU_ARCH__) && ((__NPU_ARCH__ == 3510) || (__NPU_ARCH__ == 5102))
+    using TYPE = typename GetPadValueType<T>::Type;
+    __aicore__ DataCopyPadExtParams()
+    {
+        isPad = false;
+        leftPadding = 0;
+        rightPadding = 0;
+        paddingValue = 0;
+    }
+    __aicore__ DataCopyPadExtParams(const bool isPadValue, const uint8_t leftPadValue, const uint8_t rightPadValue,
+        T padValue)
+    {
+        isPad = isPadValue;
+        leftPadding = leftPadValue;
+        rightPadding = rightPadValue;
+        paddingValue = *(reinterpret_cast<TYPE *>(&padValue));
+    }
+    bool isPad = false;
+    uint8_t leftPadding = 0;
+    uint8_t rightPadding = 0;
+    TYPE paddingValue = 0;
+#else
+    __aicore__ DataCopyPadExtParams() {}
+
+    __aicore__ DataCopyPadExtParams(const bool isPadValue, const uint8_t leftPadValue, const uint8_t rightPadValue,
+        T padValue)
+        : isPad(isPadValue),
+          leftPadding(leftPadValue),
+          rightPadding(rightPadValue),
+          paddingValue(padValue)
+    {}
+
+    bool isPad = false;
+    uint8_t leftPadding = 0;
+    uint8_t rightPadding = 0;
+    T paddingValue = 0;
+#endif
+};
+```
+
+## 字段（DataCopyPad(ISASI) 页面上的表）
+| 字段 | 含义 |
+|---|---|
+| isPad | 是否需要填充用户自定义的数据，取值范围：true，false。 true：填充padding value。 false：表示用户不需要指定填充值，会默认填充随机值。 |
+| leftPadding | 连续搬运数据块左侧需要补充的数据范围，单位为元素个数。 leftPadding、rightPadding所占的字节数均不能超过32字节。 |
+| rightPadValue | 连续搬运数据块右侧需要补充的数据范围，单位为元素个数。 leftPadding、rightPadding所占的字节数均不能超过32字节。 |
+| padValue | 左右两侧需要填充的数据值，需要保证在数据占用字节范围内。 数据类型和源操作数保持一致，T数据类型。 当数据类型长度为64位时，该参数只能设置为0。 |
+
+## 在原型或参数表里用到它的接口
+DataCopyPad
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_struct_data_copy.h line 217 (sha256 f05bcf8a9ad19fc9).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

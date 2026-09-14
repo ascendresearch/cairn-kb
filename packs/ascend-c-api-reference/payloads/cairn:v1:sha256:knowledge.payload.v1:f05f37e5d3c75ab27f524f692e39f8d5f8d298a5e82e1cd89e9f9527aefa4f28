@@ -1,0 +1,28 @@
+# NdDmaConfig
+
+## 声明：`include/basic_api/kernel_struct_data_copy.h` 第 80 行
+```
+struct NdDmaConfig {
+    static constexpr uint16_t unsetPad = 0xffff;
+    bool isNearestValueMode = false;
+    uint16_t loopLpSize = unsetPad; // Left padding size of all dimensions, must be less than 256.
+    uint16_t loopRpSize = unsetPad; // Right padding size of all dimensions, must be less than 256.
+    bool ascOptimize = false;       // used for AscendC optimization on special senario.
+};
+```
+
+## 字段（多维数据搬运（ISASI） 页面上的表）
+| 字段 | 含义 |
+|---|---|
+| unsetPad | 表示不设置PaddingSize，固定为0xFFFF。 |
+| isNearestValueMode | 表示Padding值填取方式，类型为bool。 True：使能最近值填充方式，即左右Padding值会选取当前维度最左或最右的值进行填充，可参考图1。 False：使能常数填充方式，即所有Padding值填充为固定值NdDmaParams::constantValue。 当数据类型为b64时，参数isNearestValueMode的值应为False。 |
+| loopLpSize | 表示每个维度内的PaddingSize，当该值不为unsetPad时，则表示所有循环里的左PaddingSize为该值，且会使NdDmaLoopInfo::loopLpSize不生效。默认值为unsetPad，开发者可填的范围为默认值或[0,255]。 |
+| loopRpSize | 表示每个维度内的PaddingSize，当该值不为unsetPad时，则表示所有循环里的右PaddingSize为该值，且会使NdDmaLoopInfo::loopRpSize不生效。默认值为unsetPad，开发者可填的范围为默认值或[0,255]。 |
+| ascOptimize | 预留参数，暂不支持。 |
+
+## 在原型或参数表里用到它的接口
+DataCopy
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_struct_data_copy.h line 80 (sha256 f05bcf8a9ad19fc9).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

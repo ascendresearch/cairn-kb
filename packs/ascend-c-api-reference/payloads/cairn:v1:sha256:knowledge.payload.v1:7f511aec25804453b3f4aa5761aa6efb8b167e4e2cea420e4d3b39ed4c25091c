@@ -1,0 +1,20 @@
+# MemType
+
+## 声明：`include/basic_api/reg_compute/kernel_reg_compute_utils.h` 第 255 行
+```
+enum class MemType {
+    VEC_STORE,
+    VEC_LOAD,
+    SCALAR_STORE,
+    SCALAR_LOAD,
+    VEC_ALL,
+    SCALAR_ALL
+};
+```
+
+## 在原型或参数表里用到它的接口
+LocalMemBar
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/reg_compute/kernel_reg_compute_utils.h line 255 (sha256 7f5ddbe6bf281d5b).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

@@ -1,0 +1,46 @@
+# LoadData2DParams
+
+## 声明：`include/basic_api/kernel_struct_mm.h` 第 33 行
+```
+struct LoadData2DParams {
+    __aicore__ LoadData2DParams() {}
+
+    __aicore__ LoadData2DParams(const uint16_t startIndexIn, const uint8_t repeatTimesIn, const uint16_t srcStrideIn,
+        const uint8_t sidIn, const uint16_t dstGapIn, const bool ifTransposeIn, const uint8_t addrModeIn)
+        : startIndex(startIndexIn),
+          repeatTimes(repeatTimesIn),
+          srcStride(srcStrideIn),
+          sid(sidIn),
+          dstGap(dstGapIn),
+          ifTranspose(ifTransposeIn),
+          addrMode(addrModeIn)
+    {}
+
+    uint16_t startIndex = 0;
+    uint16_t dstGap = 0;
+    uint16_t srcStride = 0;
+    bool ifTranspose = 0;
+    uint8_t repeatTimes = 0;
+
+    uint8_t sid = 0;
+    uint8_t addrMode = 0;
+};
+```
+
+## 字段（Load2D 页面上的表）
+| 字段 | 含义 |
+|---|---|
+| startIndex | 分形矩阵ID，说明搬运起始位置为源操作数中第几个分形（0为源操作数中第1个分形矩阵）。取值范围：startIndex∈[0, 65535] 。单位：512B。默认为0。 |
+| repeatTimes | 迭代次数，每个迭代可以处理512B数据。取值范围：repeatTimes∈[1, 255]。 |
+| srcStride | 相邻迭代间，源操作数前一个分形与后一个分形起始地址的间隔，单位：512B。取值范围：src_stride∈[0, 65535]。默认为0。 |
+| sid | 预留参数，配置为0即可。 |
+| dstGap | 相邻迭代间，目的操作数前一个分形结束地址与后一个分形起始地址的间隔，单位：512B。取值范围：dstGap∈[0, 65535]。默认为0。 |
+| ifTranspose | 是否启用转置功能，对每个分形矩阵进行转置，默认为false: true：启用false：不启用 注意：只有A1->A2和B1->B2通路才能使能转置，使能转置功能时，源操作数、目的操作数仅支持uint16_t/int16_t/half数据类型。 |
+| addrMode | 控制地址更新方式，默认为false： true：递减，每次迭代在前一个地址的基础上减去srcStride。false：递增，每次迭代在前一个地址的基础上加上srcStride。 |
+
+## 在原型或参数表里用到它的接口
+Load2D, LoadDataWithSparse
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_struct_mm.h line 33 (sha256 c0fff55cec497c19).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

@@ -1,0 +1,16 @@
+# CacheLine
+
+## 声明：`impl/basic_api/kernel_reg.h` 第 118 行
+```
+enum class CacheLine : uint64_t {
+    SINGLE_CACHE_LINE = 0,
+    ENTIRE_DATA_CACHE
+};
+```
+
+## 在原型或参数表里用到它的接口
+DataCacheCleanAndInvalid
+
+## 来源
+asc-devkit v9.1.0-beta.1: impl/basic_api/kernel_reg.h line 118 (sha256 0a755adefd484ece).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

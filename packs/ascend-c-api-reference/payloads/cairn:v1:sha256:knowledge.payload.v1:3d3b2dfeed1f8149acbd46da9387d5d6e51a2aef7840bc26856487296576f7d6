@@ -1,0 +1,18 @@
+# LoopMode
+
+## 声明：`include/basic_api/kernel_struct_conv2d.h` 第 32 行
+```
+enum class LoopMode : uint8_t {
+    MODE_NM = 0,
+    MODE_MN = 1,
+    MODE_KM = 2,
+    MODE_KN = 3
+};
+```
+
+## 在原型或参数表里用到它的接口
+Conv2D, Gemm
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_struct_conv2d.h line 32 (sha256 22a3f768ce26fb1e).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

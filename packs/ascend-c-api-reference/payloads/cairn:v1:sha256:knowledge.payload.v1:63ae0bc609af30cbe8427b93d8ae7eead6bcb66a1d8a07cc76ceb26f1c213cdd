@@ -1,0 +1,20 @@
+# AippParams
+
+## 声明：`include/basic_api/kernel_struct_aipp.h` 第 96 行
+```
+template <typename T> struct AippParams {
+    AippPaddingParams<T> paddingParams;
+    AippSwapParams swapParams;
+    AippSingleLineParams singleLineParams;
+    AippDataTypeConvParams dtcParams;
+    AippChannelPaddingParams<T> cPaddingParams;
+    AippColorSpaceConvParams cscParams;
+};
+```
+
+## 在原型或参数表里用到它的接口
+SetAippFunctions
+
+## 来源
+asc-devkit v9.1.0-beta.1: include/basic_api/kernel_struct_aipp.h line 96 (sha256 89ae35b57e884660).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).
