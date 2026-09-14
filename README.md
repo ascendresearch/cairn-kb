@@ -68,7 +68,8 @@ stops surfacing a correction, or that brings back an entry that was withdrawn, f
 `packs/ascend-c-api-reference` is derived by machine from `gitcode.com/cann/asc-devkit` and is never
 edited by hand: one Platform-tier entry per documented API page, scoped to the CANN window in which the
 tag's headers declare it and to the products its page lists, with the page's prototypes, parameters
-and constraints in the statement and the whole cleaned page as its body. `tools/api-reference/` holds
+and constraints in the statement and the whole cleaned page as its body; and one per type those pages
+use without documenting it, with the declaration a kernel reaches through the umbrella headers. `tools/api-reference/` holds
 the scripts that regenerate it and says how. Its material is under the CANN Open Software License
 Agreement Version 2.0, whose full text is the pack's `LICENSE`.
 

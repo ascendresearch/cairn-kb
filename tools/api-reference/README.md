@@ -7,9 +7,10 @@ regenerate it, run these from a working directory holding a clone of asc-devkit:
 python3 extract.py REPO v9.1.0-beta.1 records.jsonl        # pages to records, deterministic
 python3 headers.py REPO headers.json                         # declarations and header hashes, every tag
 python3 lineage.py headers.json records.jsonl v9.1.0-beta.1 lineage.json   # CANN windows, header check
-python3 umbrellas.py REPO v9.1.0-beta.1 umbrellas.json                    # which umbrella header reaches each declaring header
+python3 umbrellas.py REPO v9.1.0-beta.1 umbrellas.json                    # which umbrella header reaches each header
+python3 types.py REPO v9.1.0-beta.1 records.jsonl umbrellas.json types.json # declarations of the types the pages use
 python3 model_extract.py REPO v9.1.0-beta.1 records.jsonl model.jsonl --sample 30   # pages that do not clean
-python3 assemble_api_pack.py records.jsonl lineage.json umbrellas.json model.jsonl LICENSE ../../packs/ascend-c-api-reference CAIRN_CLI
+python3 assemble_api_pack.py records.jsonl lineage.json umbrellas.json types.json model.jsonl LICENSE ../../packs/ascend-c-api-reference CAIRN_CLI
 ```
 
 - **Pages.** One record per page under the tag's API documentation. Code fences are kept verbatim
@@ -22,8 +23,19 @@ python3 assemble_api_pack.py records.jsonl lineage.json umbrellas.json model.jso
   the name the page's declarations define most often (`基础数据搬运` is DataCopy). A class page without a
   function prototype takes its template declaration. A page with a prototype section and no identifier is
   a `guide` and is skipped by name. Ids of Chinese-named pages lead with the API and end in the page hash.
+- **Type pages.** A page with no prototype section whose fence declares the type its title names
+  (`TPosition`, `UnaryRepeatParams`) is that type's reference: the fence is its declaration, outlined
+  line by line, and the table of its values or fields its parameters.
+- **Types.** A type a page's prototypes or parameter tables use and no page documents
+  (`DataCopyExtParams`, `SELMODE`, `GM_ADDR`, and `KernelMetaType` for an enumerator a table names)
+  gets an entry from `types.py`: its top-level declaration in a header the umbrellas reach, outlined
+  with bodies removed, what to include, which APIs use it, and the vendor's field table where a page
+  has one. A declaration only a host-side header makes (`using half = double` in the tiling headers)
+  is not what a kernel compiles against and never becomes an entry; `decl.py` holds the outlining
+  both kinds share.
 - **Headers.** Each statement says what to include: the umbrella (`kernel_operator.h`, `simt_api/asc_simt.h`) whose
-  own `#include` lines reach the declaring header at the tag, else the declaring header itself.
+  own `#include` lines reach the declaring header at the tag, else the declaring header itself. The walk
+  follows includes into impl/, because an installed toolchain puts include/ and impl/ under one directory.
 - **Windows.** A name's CANN window is the run of versions, in version order and not tag date,
   whose `include/` or `impl/` declares it. `.pre` snapshot tags are not versions.
 - **The check.** Every declaration on a page is matched by name and parameter count against the
