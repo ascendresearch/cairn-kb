@@ -1,0 +1,7 @@
+Why: The intrinsics map to the GPU's special-function unit approximations without argument reduction or correction steps.
+
+Evidence:
+- cairn workstation probe ascend-distill/probes/cuda/semantics.cu part=math, NVIDIA RTX A5000 (sm_86), CUDA 12.4.131, driver 610.43.02, builds default, -use_fast_math and --fmad=false (2026-09-15; default build: expf max 1.857 ulp, __expf 63.15; sinf 1.439 ([-pi,pi]) and 1.479 ([-1e4,1e4]), __sinf 1.232e6 ulp at x=-3.1415918 and 6.7e9 ulp at x=6198.36 (3.8e-4 absolute); logf 0.82, __logf 1.3e6 ulp at x=1.00000095; powf 0.86, __powf 42.9; x/y 0.5, __fdividef 1.97 for y in [1e-3,1e3] and 0 for 8,303 of 1,048,576 with y up to 3e38)
+- CUDA 12.4 toolkit headers /usr/include/crt/device_functions.h:365-450, fdividef and __fdividef documentation (fdividef uses __fdividef under --use_fast_math; __fdividef's special cases include a zero result for very large divisors)
+
+Distilled from: central:probe

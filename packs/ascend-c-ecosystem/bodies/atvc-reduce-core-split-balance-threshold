@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+// T tiles over C vector cores (C = GetCoreNumAiv() on the host)
+double rate = double(T) / double((T + C - 1) / C * C);
+// keep the largest tile that fits UB and has rate > 0.85;
+// split the reduced axis across cores only if the kept-axis tiles < C
+```
+
+Why: Every core waits for the slowest round, so a nearly empty last round costs almost a full tile time.
+
+Evidence:
+- gitcode.com/cann/atvc c1c9b60146ae:docs/02_developer_guide.md (4.3.2.3 Reduce 超参调优: balanceThreshHold is the multi-core balance threshold, range [0.8, 0.95], default 0.85; the higher it is, the more even the data each core handles after the split)
+- gitcode.com/cann/atvc c1c9b60146ae:include/reduce/host/tiling/reduce_tiling.h (ComputeUnitA/ComputeUnitR: rate = tmpOuter / CeilAlign(tmpOuter, vectorCoreNum); the largest step with rate > balanceThreshHold whose tile fits the basic block is kept; ComputeSplit gives groupR > 1 (R split across cores) only when the core count exceeds the A-tile count)
+- gitcode.com/cann/atvc c1c9b60146ae:include/reduce/kernel/reduce_op_template.h (Process: when the R axis is split across cores, phase one writes partials to the GM workspace, AscendC::SyncAll(), phase two reduces the groupR partials)
+
+Distilled from: atvc:docs/02_developer_guide.md, atvc:include/reduce/host/tiling/reduce_tiling.h, atvc:include/reduce/kernel/reduce_op_template.h

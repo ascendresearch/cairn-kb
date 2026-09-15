@@ -1,0 +1,27 @@
+Pattern:
+
+```cpp
+// dav-3510, vendor template practice: one TBuf carved into equal slots
+constexpr uint32_t UB_BUDGET = 240 * 1024;               // of 253,952 B
+constexpr uint32_t SLOTS = 2 * N_IN + 2 * N_OUT + N_TMP; // ping-pong for GM-backed buffers
+constexpr uint32_t SLOT = UB_BUDGET / SLOTS / 1024 * 1024;
+static_assert((TILE * sizeof(WideT) + 31) / 32 * 32 <= SLOT, "tile exceeds a slot");
+AscendC::TBuf<AscendC::TPosition::VECCALC> pool;
+pipe.InitBuffer(pool, SLOT * SLOTS);
+AscendC::LocalTensor<uint8_t> base = pool.Get<uint8_t>();
+auto xPing = base[0 * SLOT].ReinterpretCast<float>();
+auto xPong = base[1 * SLOT].ReinterpretCast<float>();
+```
+
+Why: A buffer that MTE2 fills or MTE3 drains needs two slots so that the copy of one tile overlaps compute on the other; a temporary is touched only by the vector pipe and needs one. Rounding every slot to 1 KB keeps each slot start 32-byte aligned for DataCopyPad and vector operands.
+
+Evidence:
+- gitcode.com/cann/atvoss 999805358318:docs/summary.md (核心架构 / Block 层: the Block layer manages TPipe and double buffer, and BlockPolicy configures the per-core memory usage cap and tile shape; 硬件支持 Ascend 950PR/950DT; 软件依赖 CANN 8.5.0 及以上.)
+- gitcode.com/cann/atvoss 999805358318:docs/api/DefaultBlockPolicy.md (DefaultBlockPolicy holds tileShape and memPolicy (MemMngPolicy::AUTO by default), the block layer's static policy.)
+- gitcode.com/cann/atvoss 999805358318:include/common/arch.h (struct DAV_3510 { CORE_NUM = 56; UB_SIZE = 240 * 1024; }.)
+- gitcode.com/cann/atvoss 999805358318:include/elewise/block/schedule.h (BaseBlockSchedule: MAX_BUFFER_COUNT = 2 * inputs + 2 * outputs + temporaries; UB_TILE_SIZE = UB_SIZE / MAX_BUFFER_COUNT / 1024 * 1024; TileCheckAssert that the 32-byte-aligned tile bytes fit UB_TILE_SIZE; whole tiles then one tail tile, ping-pong parity i & 1.)
+- gitcode.com/cann/atvoss 999805358318:include/utils/buf_pool/block_buf_pool.h (BlockBufferEx::Init: one TBuf<VECCALC> of TILE_SIZE * TILE_NUM through GetTPipePtr()->InitBuffer; AllocTensor returns pool[bufferId * TILE_SIZE].)
+- gitcode.com/cann/atvoss 999805358318:include/operators/math_evaluator.h (Tile evaluators call AscendC::Exp, Sqrt, Div and Power as (dst, src[, src1 or scalar], count) with no sharedTmpBuffer.)
+- gitcode.com/cann/atvoss 999805358318:version.info (Version=9.0.0.)
+
+Distilled from: atvoss:docs/summary.md, atvoss:docs/api/DefaultBlockPolicy.md, atvoss:include/common/arch.h, atvoss:include/elewise/block/schedule.h, atvoss:include/utils/buf_pool/block_buf_pool.h, atvoss:include/operators/math_evaluator.h, atvoss:version.info

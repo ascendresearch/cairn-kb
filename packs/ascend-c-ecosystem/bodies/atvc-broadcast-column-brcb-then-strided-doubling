@@ -1,0 +1,22 @@
+Pattern:
+
+```cpp
+// dst[a * B + b] = src[a]; A % 8 == 0, B * sizeof(T) % 32 == 0
+constexpr uint32_t PER_BLK = 32 / sizeof(T);
+BrcbRepeatParams bp(B / PER_BLK, 8 * B / PER_BLK);   // dst block / repeat strides
+Brcb(dst, src, A / 8, bp);                           // row a starts with 8 copies of src[a]
+for (uint32_t done = PER_BLK; done < B; ) {
+  uint32_t n = min(done, B - done);
+  uint16_t nb = n / PER_BLK, gap = B / PER_BLK - nb;
+  DataCopy(dst[done], dst, DataCopyParams{(uint16_t)A, nb, gap, gap});
+  done += n;
+  PipeBarrier<PIPE_V>();                            // dav-c220
+}
+```
+
+Evidence:
+- gitcode.com/cann/atvc c1c9b60146ae:docs/02_developer_guide.md (3.3.2.1 实现计算逻辑: Compute handles AB (src (dimA,1) expanded to dst (dimA,dimB)) and BA (src (1,dimA) expanded to (dimB,dimA)); section 1 table: Broadcast supports only aligned cases of at most 2 dimensions)
+- gitcode.com/cann/atvc c1c9b60146ae:include/broadcast/kernel/broadcast_compute.h (ComputeABByBrcbCopy: Brcb 8 elements per repeat with BrcbRepeatParams(dimB*dSize/32, 8*dimB*dSize/32), repeat dimA/8, then DataCopy(dst[i], dst, {dimA, step, stride, stride}) doubling with PipeBarrier<PIPE_V>; ComputeBAByDataCopy: copy the row, then doubling DataCopy of filled rows)
+- gitcode.com/cann/atvc c1c9b60146ae:include/broadcast/host/tiling/broadcast_tiling.h (CheckTilingParam refuses A2 or B2 not 32-byte aligned; EliminateOne merges adjacent axes and refuses anything but AB/BA ('Only support AB/BA'))
+
+Distilled from: atvc:docs/02_developer_guide.md, atvc:include/broadcast/kernel/broadcast_compute.h, atvc:include/broadcast/host/tiling/broadcast_tiling.h

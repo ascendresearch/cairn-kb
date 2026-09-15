@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+uint32_t cores = total < 512 ? 1 : min(total / 512, aivNum);
+uint32_t bytesPerElem = (inBytes + outBytes) * 2 + tmpBytes;   // 2 buffers
+uint32_t ubCnt = uint32_t(ubBytes * 0.95f) / bytesPerElem;
+uint32_t share = total / cores;
+uint32_t f = share <= 32768 ? 4 : share <= 65536 ? 8 : 6;
+uint32_t tile = max(min(share / f, ubCnt) / 32 * 32, 32u);
+```
+
+Evidence:
+- gitcode.com/cann/atvc c1c9b60146ae:docs/02_developer_guide.md (3.1.4 切分策略算法说明 and 4.3.1: blockNum = totalCnt / singleCoreBaseLine clamped to [1, vectorCore]; ubLimitCnt = UB limit / bytes of all inputs, outputs and temps; tiledCnt from splitDataShape segments and dataSplitFactor, at most ubLimitCnt, at least 32, 32-element aligned; hyper-parameter table: singleCoreBaseLine [256, 128K] default 512, ubSizeLimitThreshold [0.5, 0.96] default 0.95, nBufferNum [1, 2] default 2, splitDataShape {1024, 32K, 64K}, dataSplitFactor {4, 4, 8, 6}, rsvLiveCnt [0, 1]; tuning example sets singleCoreBaseLine = 1024)
+- gitcode.com/cann/atvc c1c9b60146ae:include/elewise/host/elewise_host.h (CalcEleWiseTiling: tensorSumBytes = (in + out bytes) * nBufferNum + temp bytes; blockNum = totalCnt < baseLine ? 1 : totalCnt / baseLine, clamped to vectorCoreNum; GetEleWiseBasicCnt divides avgElePerBlock by the segment's factor, clamps to ubufLimitCnt, floors to 32 (BASIC_CNT_MIN) and raises to 32)
+- gitcode.com/cann/atvc c1c9b60146ae:include/common/compile_info.h (ASCEND910B default UB 196352 B, AIV count from GetCoreNumAiv and UB from GetCoreMemSize(UB))
+
+Distilled from: atvc:docs/02_developer_guide.md, atvc:include/elewise/host/elewise_host.h, atvc:include/common/compile_info.h

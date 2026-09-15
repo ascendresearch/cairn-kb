@@ -1,0 +1,12 @@
+Pattern:
+
+```cpp
+int q = (b != 0) ? a / b : -1;   // CUDA's quotient for b == 0, written out so the port keeps it
+int r = (b != 0) ? a % b : -1;
+```
+
+Evidence:
+- cairn workstation probe ascend-distill/probes/cuda/semantics.cu part=intdiv, NVIDIA RTX A5000 (sm_86), CUDA 12.4.131, driver 610.43.02, builds default, -use_fast_math and --fmad=false (2026-09-15; 7/0=-1, -7/0=-1, 0/0=-1, INT_MIN/0=-1, every a%0=-1, unsigned /0=4294967295, INT_MIN/-1=INT_MIN, INT_MIN%-1=0, no launch error)
+- cairn deployment probe ascend-distill/probes/simt/simt_semantics.asc part=intdiv, pure SIMT (--enable-simt), Ascend 950PR card 7, CANN 9.1.0-beta.1 build image sha256:17b6708374dd (2026-09-15; 7/0=2147450751, -7/0=-2147450752, 0/0=2147450751, INT_MIN/0=-2147450752, every a%0=-1, (uint32_t)/0=4294967295, INT_MIN/-1=INT_MIN, INT_MIN%-1=0, synchronize returned 0)
+
+Distilled from: central:probe

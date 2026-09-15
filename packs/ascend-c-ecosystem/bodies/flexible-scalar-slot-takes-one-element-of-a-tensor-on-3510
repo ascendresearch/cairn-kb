@@ -8,5 +8,6 @@ Mul(poly, poly, k, n);    // the elementwise product
 Evidence:
 - gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/api/context/Muls（灵活标量位置）.md (标量输入支持配置LocalTensor单点元素; BinaryConfig.scalarTensorIndex, 1 = right operand is the scalar)
 - cairn deployment probe Ascend 950PR, CANN 9.1.0-beta.1, 2026-09-15: the kernel as built, a variant writing the polynomial's input and output, and the one-line change to Mul (2026-09-15)
+- cairn deployment probe ascend-distill/probes/autopsy-01a09a20/probe.sh, Ascend 950PR card 7, CANN 9.1.0-beta.1, 2026-09-15: an earlier, independently written kernel rebuilt from its submitted source (2026-09-15; three Horner steps Muls(v7, v7, v6, count) with v6 a LocalTensor: element 0 right, 4 of 7, 3,572 of 4,095 and 86,269 of 98,317 elements wrong; with Mul(v7, v7, v6, count) every element of all seven cases within 5.8e-6 relative)
 
 Distilled from: central:probe

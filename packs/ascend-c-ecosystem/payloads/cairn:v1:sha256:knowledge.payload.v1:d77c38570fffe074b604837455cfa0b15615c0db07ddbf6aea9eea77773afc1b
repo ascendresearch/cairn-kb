@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+#if __NPU_ARCH__ == 3510
+    // Ascend 950PR/950DT
+#elif __NPU_ARCH__ == 2201
+    // Atlas A2/A3
+#endif
+```
+
+Evidence:
+- cairn deployment probe ascend-distill/probes/simt/macros.asc, bisheng -x asc -c --npu-arch=dav-3510, CANN 9.1.0-beta.1 build image sha256:17b6708374dd (2026-09-15; __CCE_AICORE__=310, __DAV_C310__ is defined, __NPU_ARCH__=3510, each reported twice)
+
+Distilled from: central:probe

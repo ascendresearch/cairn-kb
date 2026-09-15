@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+// dav-c220 (ATVC): exact only while |values| and |sum| <= 2^24
+Cast(srcF, srcI32, RoundMode::CAST_NONE, rows * rowPitch);
+WholeReduceSum(dstF, srcF, validPerRow, rows, 1, 1, rowPitchBlocks);
+Cast(dstI32, dstF, RoundMode::CAST_RINT, rows);
+// dav-3510: int32_t is a listed WholeReduceSum type, no float step
+WholeReduceSum(dstI32, srcI32, validPerRow, rows, 1, 1, rowPitchBlocks);
+```
+
+Why: fp32 has a 24-bit significand, so integers above 2^24 in magnitude are not all representable.
+
+Evidence:
+- gitcode.com/cann/atvc c1c9b60146ae:include/reduce/kernel/reduce_sum_compute.h (PerformFinalReduction: for int32_t/uint32_t promoted types, Cast to float (CAST_NONE), WholeReduceSum, Cast back (CAST_RINT); comment 'Cast to float for higher-precision accumulation'; earlier folds (PerformInitialAdd, PerformBinaryReduction) use Add in the promoted type)
+- gitcode.com/cann/atvc c1c9b60146ae:docs/02_developer_guide.md (1 ATVC概述, supported templates table: Reduce supports int32_t and float, at most 4 dimensions)
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/api/context/WholeReduceSum.md (parameter table: src/dst types half/float on Atlas A2/A3; uint32_t/int32_t/half/float on Ascend 950PR/950DT, and uint16_t/int16_t sources with uint32_t/int32_t destinations)
+
+Distilled from: atvc:include/reduce/kernel/reduce_sum_compute.h, atvc:docs/02_developer_guide.md, asc-devkit:docs/api/context/WholeReduceSum.md

@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+__global__ __aicore__ void RowSum(GM_ADDR x, GM_ADDR y, GM_ADDR ws) {
+  KERNEL_TASK_TYPE_DEFAULT(KERNEL_TYPE_MIX_AIV_1_0);   // kernel calls SyncAll
+  // phase 1: per-core partials -> ws
+  AscendC::SyncAll();
+  // phase 2: merge the partials
+}
+```
+
+Evidence:
+- gitcode.com/cann/atvc c1c9b60146ae:docs/02_developer_guide.md (3.2.2.2 实例化模板: kernel constraint 2, the reduce kernel must add KERNEL_TASK_TYPE_DEFAULT(KERNEL_TYPE_MIX_AIV_1_0), commented 'uses multi-core control instructions, only vector cores are started'; 3.5.2.2 uses it for a fused reduce; 3.1.2.2, 3.3.2.2 and 3.6.2.2 require KERNEL_TYPE_AIV_ONLY)
+- gitcode.com/cann/atvc c1c9b60146ae:include/reduce/kernel/reduce_op_template.h (Process: phase one to the workspace, AscendC::SyncAll() ('Full nuclear synchronization'), then the group phase)
+- gitcode.com/cann/atvc c1c9b60146ae:docs/01_quick_start.md (supported AI processors: Ascend 910C and Ascend 910B)
+
+Distilled from: atvc:docs/02_developer_guide.md, atvc:include/reduce/kernel/reduce_op_template.h, atvc:docs/01_quick_start.md

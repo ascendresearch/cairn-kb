@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+// tile TW x TH, column halos L, R (multiples of 32 B), row halos U, D
+uint32_t pitch = L + TW + R;
+Duplicate(inUb, (T)0, pitch * (U + TH + D));
+DataCopyExtParams in{rows, cols * sizeof(T), (W - cols) * sizeof(T), 0, 0};
+DataCopyPadExtParams<T> pad{true, missLeft, missRight, (T)0};   // each <= 32 B
+DataCopyPad(inUb[missUp * pitch], xGm[gmStart], in, pad);
+// ... compute the TW x TH interior ...
+DataCopyParams out{TH, TW * sizeof(T), (pitch - TW) / (32 / sizeof(T)), (W - TW) * sizeof(T)};
+DataCopyPad(yGm[tileStart], outUb[U * pitch + L], out);
+```
+
+Evidence:
+- gitcode.com/cann/atvc c1c9b60146ae:docs/02_developer_guide.md (3.6.2.1 实现计算逻辑: TILE_LAYOUT{16, 16} (tile width must be 32B aligned) and TILE_PADDING{8, 8, 1, 1} (left/right padding must be 32B aligned); 3.6.3: tiles are copied to UB expanded by TILE_PADDING and only the non-padding results are copied to GM)
+- gitcode.com/cann/atvc c1c9b60146ae:examples/edge/README.md (specification: the template supports only 2-D shapes aligned to 16 elements, TILE_LAYOUT{16, 16}, TILE_PADDING{8, 8, 1, 1})
+- gitcode.com/cann/atvc c1c9b60146ae:include/pool/kernel/pool_op_template.h (CopyInAllTensors: Duplicate(0), one DataCopyPad with DataCopyExtParams{rows, bytes, srcStride bytes, 0} and DataCopyPadExtParams{true, missing left, missing right, 0}; CopyOutAllTensors: DataCopyPad from UB offset up*pitch + left with srcStride in 32-byte blocks)
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/api/context/DataCopyPad(ISASI).md (leftPadding and rightPadding are counted in elements and neither may exceed 32 bytes; the stride unit is a 32-byte dataBlock on the UB side and bytes on the GM side)
+
+Distilled from: atvc:docs/02_developer_guide.md, atvc:examples/edge/README.md, atvc:include/pool/kernel/pool_op_template.h, asc-devkit:docs/api/context/DataCopyPad(ISASI).md

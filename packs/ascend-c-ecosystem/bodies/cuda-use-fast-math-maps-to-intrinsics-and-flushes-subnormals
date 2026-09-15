@@ -1,0 +1,7 @@
+Why: -use_fast_math implies --ftz=true, --prec-div=false, --prec-sqrt=false and maps the standard functions to intrinsics.
+
+Evidence:
+- cairn workstation probe ascend-distill/probes/cuda/semantics.cu part=math and subnormal, -use_fast_math against default, NVIDIA RTX A5000 (sm_86), CUDA 12.4.131, driver 610.43.02, builds default, -use_fast_math and --fmad=false (2026-09-15; fast build: expf max 62.85 ulp, [-103,-88] 1,048,576 zero results; logf 1.28e4 ulp; sinf [-1e4,1e4] 5.4e10 ulp; x/y 8,252 zeros; sqrtf 0.94; x=1e-40: x+x=0, sqrtf=0, x*2-x=0. Default build: x+x=1.99999e-40, sqrtf=9.99997e-21)
+- CUDA 12.4 toolkit headers /usr/include/crt/device_functions.h:365-450, fdividef and __fdividef documentation (fdividef uses __fdividef under --use_fast_math; __fdividef's special cases include a zero result for very large divisors)
+
+Distilled from: central:probe

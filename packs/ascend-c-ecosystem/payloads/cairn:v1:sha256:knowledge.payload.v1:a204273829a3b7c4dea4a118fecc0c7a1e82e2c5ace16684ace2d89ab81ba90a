@@ -1,0 +1,5 @@
+Evidence:
+- cairn workstation probe ascend-distill/probes/cuda/semantics.cu part=atomic, NVIDIA RTX A5000 (sm_86), CUDA 12.4.131, driver 610.43.02, builds default, -use_fast_math and --fmad=false (2026-09-15; default build: 523949.156, 523947.844, 523948.688, 523948.563, 523947.719, 523951.344, 523949.406, 523950.531; distinct 8)
+- cairn deployment probe ascend-distill/probes/simt/simt_semantics.asc part=atomic, pure SIMT (--enable-simt), Ascend 950PR card 7, CANN 9.1.0-beta.1 build image sha256:17b6708374dd (2026-09-15; 524048.375, 524049.156, 524049.281, 524049.781, 524049.469, 524049.250, 524048.844, 524048.688; distinct 8 (a different input sequence, true sum 524041.52))
+
+Distilled from: central:probe

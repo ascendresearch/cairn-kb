@@ -1,0 +1,6 @@
+Evidence:
+- cairn workstation probe ascend-distill/probes/cuda/semantics.cu part=nan, NVIDIA RTX A5000 (sm_86), CUDA 12.4.131, driver 610.43.02, builds default, -use_fast_math and --fmad=false (2026-09-15; fminf(NaN,1)=1 fminf(1,NaN)=1 fmaxf(NaN,1)=1 fmaxf(1,NaN)=1 (NaN<1?NaN:1)=1 (1<NaN?1:NaN)=nan min(NaN,1)=1 max(1,NaN)=1)
+- cairn deployment probe ascend-distill/probes/simt/simt_semantics.asc part=nan, pure SIMT (--enable-simt), Ascend 950PR card 7, CANN 9.1.0-beta.1 build image sha256:17b6708374dd (2026-09-15; fminf(NaN,1)=1 fminf(1,NaN)=1 fmaxf(NaN,1)=1 fmaxf(1,NaN)=1 (NaN<1?NaN:1)=1 (1<NaN?1:NaN)=nan)
+- CUDA 12.4 toolkit headers /usr/include/crt/math_functions.h, fminf and fmaxf documentation (Treats NaN arguments as missing data: if one argument is NaN, returns the numeric argument; if both are NaN, returns NaN)
+
+Distilled from: central:probe

@@ -3216,6 +3216,108 @@
     "api-platform-ascend910b-skus",
     "api-platform-ascend950dt-skus"
    ]
+  },
+  {
+   "name": "a lookup of fminf reaches the entry that it returns the number for a NaN argument on CUDA and Ascend SIMT",
+   "request": {
+    "kind": "subject",
+    "name": "fminf"
+   },
+   "must_surface": [
+    "fminf-fmaxf-nan-returns-the-number-on-cuda-and-ascend-simt"
+   ]
+  },
+  {
+   "name": "a lookup of -use_fast_math reaches what it changes in a CUDA build",
+   "request": {
+    "kind": "subject",
+    "name": "-use_fast_math"
+   },
+   "must_surface": [
+    "cuda-use-fast-math-maps-to-intrinsics-and-flushes-subnormals"
+   ]
+  },
+  {
+   "name": "a lookup of __expf reaches the CUDA intrinsic's measured error beside the Ascend measurement",
+   "request": {
+    "kind": "subject",
+    "name": "__expf"
+   },
+   "must_surface": [
+    "cuda-fast-intrinsics-measured-error",
+    "guide-simt-expf-and-fast-expf-accuracy-on-9-1-0-beta-1"
+   ]
+  },
+  {
+   "name": "a lookup of __fdividef reaches its zero result for very large divisors",
+   "request": {
+    "kind": "subject",
+    "name": "__fdividef"
+   },
+   "must_surface": [
+    "cuda-fast-intrinsics-measured-error"
+   ]
+  },
+  {
+   "name": "a lookup of atomicAdd reaches the entry that a float atomic sum varies run to run",
+   "request": {
+    "kind": "subject",
+    "name": "atomicAdd"
+   },
+   "must_surface": [
+    "float-atomic-accumulation-order-varies-on-cuda-and-ascend-simt"
+   ]
+  },
+  {
+   "name": "a lookup of asc_shfl_down reaches the out-of-range behaviour measured on both devices",
+   "request": {
+    "kind": "subject",
+    "name": "asc_shfl_down"
+   },
+   "must_surface": [
+    "api-asc-shfl-down",
+    "warp-shuffle-out-of-range-returns-own-value-on-cuda-and-ascend-simt"
+   ]
+  },
+  {
+   "name": "a query about dividing by zero reaches the entry that CUDA and Ascend SIMT differ",
+   "request": {
+    "kind": "query",
+    "text": "division by zero"
+   },
+   "must_surface": [
+    "integer-division-by-zero-differs-between-cuda-and-ascend-simt"
+   ]
+  },
+  {
+   "name": "a query about casting float to int reaches the saturation entry",
+   "request": {
+    "kind": "query",
+    "text": "float to int saturates"
+   },
+   "must_surface": [
+    "float-to-int-conversion-saturates-on-cuda-and-ascend-simt"
+   ]
+  },
+  {
+   "name": "a query about fused multiply-add reaches the contraction entry",
+   "request": {
+    "kind": "query",
+    "text": "fused multiply-add"
+   },
+   "must_surface": [
+    "cuda-and-ascend-simt-contract-multiply-add"
+   ]
+  },
+  {
+   "name": "a lookup of __DAV_C310__ reaches the measured macros of a dav-3510 build",
+   "request": {
+    "kind": "subject",
+    "name": "__DAV_C310__"
+   },
+   "must_surface": [
+    "dav-3510-build-defines-npu-arch-cce-aicore-and-dav-c310"
+   ]
   }
  ]
 }

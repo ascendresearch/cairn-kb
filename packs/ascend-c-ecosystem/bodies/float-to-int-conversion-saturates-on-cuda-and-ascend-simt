@@ -1,0 +1,5 @@
+Evidence:
+- cairn workstation probe ascend-distill/probes/cuda/semantics.cu part=convert, NVIDIA RTX A5000 (sm_86), CUDA 12.4.131, driver 610.43.02, builds default, -use_fast_math and --fmad=false (2026-09-15; 3e9 -> 2147483647, -3e9 -> -2147483648, NaN -> 0 (int) and -9223372036854775808 (long long), inf -> 2147483647, (unsigned)-1 -> 0, (unsigned)5e9 -> 4294967295, __float2int_rn(2.5)=2, (3.5)=4, __float2int_rd(-2.5)=-3)
+- cairn deployment probe ascend-distill/probes/simt/simt_semantics.asc part=convert, pure SIMT (--enable-simt), Ascend 950PR card 7, CANN 9.1.0-beta.1 build image sha256:17b6708374dd (2026-09-15; 3e9 -> 2147483647, -3e9 -> -2147483648, NaN -> 0 (int) and 0 (int64_t), inf -> 2147483647, (uint32_t)-1 -> 0, (uint32_t)5e9 -> 4294967295, 2.5 -> 2, -2.5 -> -2)
+
+Distilled from: central:probe

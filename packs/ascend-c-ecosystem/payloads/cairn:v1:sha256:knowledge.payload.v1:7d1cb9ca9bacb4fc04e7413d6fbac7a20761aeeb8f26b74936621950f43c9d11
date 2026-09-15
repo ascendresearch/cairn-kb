@@ -1,0 +1,5 @@
+Evidence:
+- cairn workstation probe ascend-distill/probes/cuda/semantics.cu part=fma, NVIDIA RTX A5000 (sm_86), CUDA 12.4.131, driver 610.43.02, builds default, -use_fast_math and --fmad=false (2026-09-15; default and fast builds: equal to fmaf 1,048,576, equal to separately rounded 839,362; --fmad=false: separately rounded 1,048,576, fmaf 839,362)
+- cairn deployment probe ascend-distill/probes/simt/simt_semantics.asc part=fma, pure SIMT (--enable-simt), Ascend 950PR card 7, CANN 9.1.0-beta.1 build image sha256:17b6708374dd (2026-09-15; equal to fmaf 1,048,576, equal to separately rounded 839,719)
+
+Distilled from: central:probe
