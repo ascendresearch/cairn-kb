@@ -1,0 +1,12 @@
+Pattern:
+
+```cpp
+Muls(poly, poly, k, n);   // k is a LocalTensor: every element times one element of k
+Mul(poly, poly, k, n);    // the elementwise product
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/api/context/Muls（灵活标量位置）.md (标量输入支持配置LocalTensor单点元素; BinaryConfig.scalarTensorIndex, 1 = right operand is the scalar)
+- cairn deployment probe Ascend 950PR, CANN 9.1.0-beta.1, 2026-09-15: the kernel as built, a variant writing the polynomial's input and output, and the one-line change to Mul (2026-09-15)
+
+Distilled from: central:probe

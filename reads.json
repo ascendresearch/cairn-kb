@@ -2906,6 +2906,28 @@
    "must_surface": [
     "api-acl-aclrtstream"
    ]
+  },
+  {
+   "name": "a lookup of Muls reaches the entry that a LocalTensor in its scalar slot is used as one element",
+   "request": {
+    "kind": "subject",
+    "name": "Muls"
+   },
+   "must_surface": [
+    "flexible-scalar-slot-takes-one-element-of-a-tensor-on-3510"
+   ]
+  },
+  {
+   "name": "when some elements disagree, the flexible-scalar entry is pushed, and the view is not truncated",
+   "request": {
+    "kind": "stage",
+    "stages": [
+     "disagreement-some-elements"
+    ]
+   },
+   "must_surface": [
+    "flexible-scalar-slot-takes-one-element-of-a-tensor-on-3510"
+   ]
   }
  ]
 }
