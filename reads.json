@@ -3176,6 +3176,46 @@
     "guide-gm-transfer-size-16kb-for-bandwidth",
     "guide-simt-translation-unit-type-and-syntax-limits"
    ]
+  },
+  {
+   "name": "a lookup of the deployment's card SKU reaches the 950PR platform table with its core counts",
+   "request": {
+    "kind": "subject",
+    "name": "Ascend950PR_9579"
+   },
+   "must_surface": [
+    "api-platform-ascend950pr-skus"
+   ]
+  },
+  {
+   "name": "a lookup of ub_size reaches the 950PR per-core platform parameters",
+   "request": {
+    "kind": "subject",
+    "name": "ub_size"
+   },
+   "must_surface": [
+    "api-platform-ascend950pr-per-core"
+   ]
+  },
+  {
+   "name": "a lookup of the vector-core count attribute reaches the platform table beside its ACL reference",
+   "request": {
+    "kind": "subject",
+    "name": "ACL_DEV_ATTR_VECTOR_CORE_NUM"
+   },
+   "must_surface": [
+    "api-platform-ascend950pr-skus"
+   ]
+  },
+  {
+   "name": "the Atlas A2 platform table is not in supply for a 950PR task",
+   "request": {
+    "kind": "supply"
+   },
+   "must_not_surface": [
+    "api-platform-ascend910b-skus",
+    "api-platform-ascend950dt-skus"
+   ]
   }
  ]
 }

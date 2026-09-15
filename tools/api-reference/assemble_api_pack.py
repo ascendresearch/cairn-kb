@@ -12,12 +12,15 @@ table gives them, and which APIs use it.
 And one entry per ACL runtime call or type a kernel's host code uses (ACL_HOST.json, from acl_host.py): the
 host side, read from the pinned build image's headers because asc-devkit does not carry them.
 
-usage: assemble_api_pack.py RECORDS.jsonl LINEAGE.json UMBRELLAS.json TYPES.json ACL_HOST.json MODEL.jsonl LICENSE_TEXT OUT_PACK_DIR CAIRN_CLI
+And two entries per product family from the image's platform files (PLATFORM.json, from platform.py): its
+SKUs with their core counts, clocks, L2 and memory, and the per-core buffer sizes, UB banks and register widths.
+
+usage: assemble_api_pack.py RECORDS.jsonl LINEAGE.json UMBRELLAS.json TYPES.json ACL_HOST.json PLATFORM.json MODEL.jsonl LICENSE_TEXT OUT_PACK_DIR CAIRN_CLI
 """
 import hashlib, json, os, re, shutil, subprocess, sys
 from decl import outline, clip_lines
 
-RECORDS, LINEAGE, UMBRELLAS, TYPES, ACL_HOST, MODEL, LICENSE, OUT, CLI = sys.argv[1:10]
+RECORDS, LINEAGE, UMBRELLAS, TYPES, ACL_HOST, PLATFORM, MODEL, LICENSE, OUT, CLI = sys.argv[1:11]
 PACK = 'ascend-c-api-reference'
 STATEMENT_BYTES = 1_900
 BOUNDARY_BYTES = 1_900
@@ -126,6 +129,114 @@ def body(rec, window, check_line, where):
               + (f", before {window['before']}" if window and window['before'] else ''),
               'Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).']
     return '\n'.join(lines)
+
+
+# A product family's platform files: the prefix of their SoC_version, the soc a task resolves, and how
+# npu-smi names a card of it (its 'NPU Name' is the SoC_version's suffix, 9579 for Ascend950PR_9579).
+PLATFORM_FAMILIES = [
+    ('Ascend950PR', 'ascend-950pr', 'Ascend 950PR', '3510'), ('Ascend950DT', 'ascend-950dt', 'Ascend 950DT', '3510'),
+    ('Ascend910B', 'atlas-a2', 'Atlas A2 (Ascend 910B)', '2201'), ('Ascend910_93', 'atlas-a3', 'Atlas A3 (Ascend 910_93)', '2201'),
+]
+
+
+def platform_entries(platform, ids):
+    """Two platform references per family: the SKU table, and what every SKU of it shares per core.
+
+    Every value is copied from the platform files; the only arithmetic is a unit conversion stated
+    beside it. A per-core value that differs between SKUs is listed per SKU rather than as one."""
+    made = 0
+    for prefix, soc, label, npu_arch in PLATFORM_FAMILIES:
+        v = lambda s, sec, k: s['values'].get(sec, {}).get(k)
+        named = [s for s in platform['skus'] if s['file'].startswith(prefix)]
+        # A file named for the family that declares another architecture (Ascend910B.ini says NpuArch
+        # 1001) describes no SKU of it; it is left out by name rather than averaged into the table.
+        skus = [s for s in named if v(s, 'version', 'NpuArch') == npu_arch]
+        left_out = [f"{s['file']} declares NpuArch {v(s, 'version', 'NpuArch')}" for s in named if s not in skus]
+        if not skus:
+            continue
+        files = ', '.join(f"{s['file']} (sha256 {s['sha256'][:16]})" for s in skus)
+        arch = sorted({v(s, 'version', 'NpuArch') for s in skus})
+
+        def row(s):
+            # A file that leaves a value out is shown as leaving it out, never as zero.
+            mem, l2 = v(s, 'SoCInfo', 'memory_size'), v(s, 'SoCInfo', 'l2_size')
+            freq = v(s, 'AICoreSpec', 'cube_freq') or v(s, 'VectorCoreSpec', 'vec_freq')
+            stated = lambda value, text: text if value is not None else 'not stated'
+            return (f"{v(s, 'version', 'SoC_version')}: {stated(v(s, 'SoCInfo', 'ai_core_cnt'), str(v(s, 'SoCInfo', 'ai_core_cnt')))} AI cores, "
+                    f"{stated(v(s, 'SoCInfo', 'vector_core_cnt'), str(v(s, 'SoCInfo', 'vector_core_cnt')))} vector cores, "
+                    f"{stated(v(s, 'SoCInfo', 'cube_core_cnt'), str(v(s, 'SoCInfo', 'cube_core_cnt')))} cube cores, "
+                    f"clock {stated(freq, f'{freq} MHz')}, L2 {stated(l2, f'{int(l2) // 2**20} MiB' if l2 else '')}, "
+                    f"memory {stated(mem, f'{int(mem) / 2**30:.0f} GiB' if mem else '')}, "
+                    f"ddr_rate {stated(v(s, 'AICoreMemoryRates', 'ddr_rate'), str(v(s, 'AICoreMemoryRates', 'ddr_rate')))}")
+        rows = [row(s) for s in skus]
+        counts = sorted({int(v(s, 'SoCInfo', 'ai_core_cnt')) for s in skus if v(s, 'SoCInfo', 'ai_core_cnt') is not None})
+        statement = (f"{label} platform files: {len(skus)} SKUs, NpuArch {', '.join(arch)}. One product name covers SKUs from "
+                     f"{counts[0]} to {counts[-1]} AI cores, so read core counts at run time (GetCoreNumAiv/GetCoreNumAic in a kernel, "
+                     "aclrtGetDeviceInfo with ACL_DEV_ATTR_VECTOR_CORE_NUM or ACL_DEV_ATTR_AICORE_CORE_NUM on the host); npu-smi info "
+                     f"-t board -i N names a card's SKU as its NPU Name, the SoC_version's suffix. Per SKU: " + '; '.join(rows) + '.')
+        common_keys = [('AICoreSpec', k) for k in FIELDS_PER_CORE] + [('AICoreMemoryRates', k) for k in RATE_KEYS]
+        shared, varying = [], []
+        for sec, k in common_keys:
+            values = {v(s, sec, k) for s in skus}
+            if values == {None}:
+                continue
+            if len(values) == 1:
+                shared.append(f"{k} {values.pop()}")
+            else:
+                varying.append(f"{k} " + ', '.join(f"{v(s, 'version', 'SoC_version')}={v(s, sec, k)}" for s in skus))
+        mkn = {json.dumps(s['values'].get('DtypeMKN', {}), sort_keys=True) for s in skus}
+        mkn_text = ''
+        if len(mkn) == 1 and mkn != {'{}'}:
+            table = json.loads(mkn.pop())
+            mkn_text = ' Cube fractal M,K,N by dtype (DtypeMKN): ' + '; '.join(f"{k} {val}" for k, val in table.items()) + '.'
+        per_core = (f"{label} per-core parameters shared by every SKU in its platform files (sizes in bytes, widths in bytes, "
+                    "rates as the files declare them): " + ', '.join(shared) + '.'
+                    + (' Differing by SKU: ' + '; '.join(varying) + '.' if varying else '') + mkn_text
+                    + " ub_size is the UB a kernel may use; the physical UB is larger by the reserved stack and internal areas.")
+        boundary = (f"Read by machine from x86_64-linux/data/platform_config in the pinned build image {platform['image']} (CANN {platform['cann']}): "
+                    f"{files}. Other CANN releases were not read, so the window starts at this one. These are the vendor's declared "
+                    "parameters for its compilers and tiling; the rates' unit is not stated in the files, and none of this is a measured "
+                    "bandwidth or throughput, which only a probe on the card establishes."
+                    + (f" Left out as another architecture: {'; '.join(left_out)}." if left_out else ''))
+        for suffix, subject, attribute, text in (
+                ('skus', f"{prefix} platform files", 'reference: SKUs, core counts, clocks, L2 and memory size', statement),
+                ('per-core', f"{prefix} per-core buffers and registers", 'reference: UB, L1, L0, fixpipe and bias-table sizes, UB banks, register widths', per_core)):
+            eid = f"api-platform-{slug(prefix)}-{suffix}"
+            assert eid not in ids, eid
+            ids.add(eid)
+            entry = {
+                'anchors': [],
+                'applies_to': [{'dimension': 'cann', 'comparator': {'kind': 'version-range', 'since': platform['cann'], 'before': None}},
+                               {'dimension': 'soc', 'comparator': {'kind': 'is', 'value': soc}}],
+                'body': None,
+                'boundary': clip(boundary, BOUNDARY_BYTES),
+                'claim': {'kind': 'capability', 'reference': 'authority'},
+                'id': eid,
+                'key': {'subject': clip(subject, 120), 'attribute': clip(attribute, 120)},
+                'lineage': None,
+                'provenance': clip(f"CANN {platform['cann']} in image {platform['image']}: x86_64-linux/data/platform_config/{prefix}*.ini, "
+                                   f"{len(skus)} files; read by machine from the image's own platform files", 480),
+                'stages': [],
+                'statement': clip(text, STATEMENT_BYTES),
+                'symptoms': [],
+                'tier': 'platform',
+                'topics': ['api.platform'],
+            }
+            lines = [f"# {subject}", '', text, '', '## 来源'] + [
+                f"- x86_64-linux/data/platform_config/{s['file']} sha256 {s['sha256']}" for s in skus] + [
+                f"CANN {platform['cann']} in the pinned build image {platform['image']}.",
+                'Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).']
+            json.dump(entry, open(f"{OUT}/entries/{eid}.json", 'w'), ensure_ascii=False, indent=1)
+            open(f"{OUT}/bodies/{eid}", 'w').write('\n'.join(lines))
+            made += 1
+    return made
+
+
+FIELDS_PER_CORE = ['ub_size', 'ubblock_size', 'ubbank_num', 'ubbank_size', 'ubbank_group_num', 'ubsubbank_num', 'ubburst_in_one_block',
+                   'l1_size', 'l0_a_size', 'l0_b_size', 'l0_c_size', 'fb0_size', 'fb1_size', 'fb2_size', 'fb3_size', 'bt_size',
+                   'vec_calc_size', 'vector_reg_width', 'predicate_reg_width', 'wide_reg_width', 'cube_m_size', 'cube_n_size', 'cube_k_size']
+RATE_KEYS = ['l2_rate', 'l2_read_rate', 'l2_write_rate', 'l1_to_l0_a_rate', 'l1_to_l0_b_rate', 'l1_to_ub_rate', 'l0_c_to_ub_rate',
+             'ub_to_l2_rate', 'ub_to_ddr_rate', 'ub_to_l1_rate']
 
 
 def main():
@@ -434,6 +545,8 @@ def main():
         open(f"{OUT}/bodies/{eid}", 'w').write('\n'.join(lines))
         stats['entries'] += 1
         stats['acl_host'] += 1
+    platform = json.load(open(PLATFORM))
+    stats['platform'] = platform_entries(platform, ids)
     pack = {
         'schema_version': 1,
         'pack': PACK,
@@ -441,7 +554,7 @@ def main():
         'provenance': {
             'author': 'the Cairn builder, extracting vendor documentation and headers by machine',
             'upstream': f"gitcode.com/cann/asc-devkit tag {lineage['doc_tag']} docs and include/, impl/ at {len(lineage['tags'])} tags for per-API CANN windows; "
-                        f"ACL host headers from the pinned build image {host['image']} (CANN {host['cann']})",
+                        f"ACL host headers and platform files from the pinned build image {host['image']} (CANN {host['cann']})",
         },
         'license': 'CANN Open Software License Agreement Version 2.0 (Huawei); full text in LICENSE beside this file. Extracted from asc-devkit documentation and headers for use with Huawei AI processors.',
         'applies_to': [],

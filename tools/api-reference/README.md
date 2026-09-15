@@ -11,7 +11,8 @@ python3 umbrellas.py REPO v9.1.0-beta.1 umbrellas.json                    # whic
 python3 types.py REPO v9.1.0-beta.1 records.jsonl umbrellas.json types.json # declarations of the types the pages use
 python3 acl_host.py ACL_DIR IMAGE_DIGEST 9.1.0-beta.1 acl-host.json aclrtGetDevice aclrtGetDeviceInfo aclrtDevAttr aclrtStream
 python3 model_extract.py REPO v9.1.0-beta.1 records.jsonl model.jsonl --sample 30   # pages that do not clean
-python3 assemble_api_pack.py records.jsonl lineage.json umbrellas.json types.json acl-host.json model.jsonl LICENSE ../../packs/ascend-c-api-reference CAIRN_CLI
+python3 platform.py INI_DIR IMAGE_DIGEST 9.1.0-beta.1 platform.json Ascend950PR Ascend950DT Ascend910B Ascend910_93
+python3 assemble_api_pack.py records.jsonl lineage.json umbrellas.json types.json acl-host.json platform.json model.jsonl LICENSE ../../packs/ascend-c-api-reference CAIRN_CLI
 ```
 
 - **Pages.** One record per page under the tag's API documentation. Code fences are kept verbatim
@@ -34,6 +35,13 @@ python3 assemble_api_pack.py records.jsonl lineage.json umbrellas.json types.jso
   has one. A declaration only a host-side header makes (`using half = double` in the tiling headers)
   is not what a kernel compiles against and never becomes an entry; `decl.py` holds the outlining
   both kinds share.
+- **Platform files.** One product name covers several SKUs with different core counts, clocks and L2 sizes
+  (the Ascend 950PR files run from 4 to 36 AI cores). `platform.py` reads the image's
+  `x86_64-linux/data/platform_config/<SoC_version>.ini` files with their sha256; the assembler writes two
+  platform entries per family: the SKU table, and the per-core buffer sizes, UB banks and register widths every
+  SKU shares (a value that differs is listed per SKU). They are the vendor's declared parameters, not measured
+  bandwidths. Extract the files with
+  `docker run --rm --entrypoint sh IMAGE -c "cd /usr/local/Ascend/cann-9.1.0-beta.1/x86_64-linux/data/platform_config && tar cf - *.ini" | tar xf - -C INI_DIR`.
 - **Host calls.** A kernel's host entry point calls the ACL runtime, which asc-devkit does not carry: it
   launches on an `aclrtStream` and may read device properties (`aclrtGetDevice`, `aclrtGetDeviceInfo` and the
   `aclrtDevAttr` values) to choose its launch parameters. `acl_host.py` reads those declarations, their doc

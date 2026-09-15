@@ -1,0 +1,15 @@
+# Ascend950PR per-core buffers and registers
+
+Ascend 950PR per-core parameters shared by every SKU in its platform files (sizes in bytes, widths in bytes, rates as the files declare them): ub_size 253952, ubblock_size 32, ubbank_num 16, ubbank_size 4096, ubbank_group_num 8, ubsubbank_num 64, ubburst_in_one_block 32, l1_size 524288, l0_a_size 65536, l0_b_size 65536, l0_c_size 262144, fb0_size 4096, fb1_size 2048, fb2_size 0, fb3_size 0, bt_size 4096, vec_calc_size 128, vector_reg_width 256, predicate_reg_width 32, wide_reg_width 768, cube_m_size 16, cube_n_size 16, cube_k_size 16, l2_rate 100, l2_read_rate 100, l2_write_rate 100, l1_to_l0_a_rate 256, l1_to_l0_b_rate 256, l1_to_ub_rate 128, l0_c_to_ub_rate 128, ub_to_l2_rate 128, ub_to_ddr_rate 128, ub_to_l1_rate 128. ub_size is the UB a kernel may use; the physical UB is larger by the reserved stack and internal areas.
+
+## 来源
+- x86_64-linux/data/platform_config/Ascend950PR_950z.ini sha256 b053ec2e6810a027acc1330530e96d57f08b74277635ccfdedfa9ad31e837277
+- x86_64-linux/data/platform_config/Ascend950PR_9579.ini sha256 2bfcaf043d8129de77968b10a0f2bd43ce2d3ac372e2962b11251c384d379e1b
+- x86_64-linux/data/platform_config/Ascend950PR_957b.ini sha256 f31f3f7dcd7c970cf9d6f18b8205099d32d1bb1693eab2b48c8bbc44c6939224
+- x86_64-linux/data/platform_config/Ascend950PR_957c.ini sha256 0a50b079d9060d22358f2c65d11de01fefa561a65f31491c83e4832d02c811d8
+- x86_64-linux/data/platform_config/Ascend950PR_957d.ini sha256 f259aac91b37eb9436db2d8828a16071ec68f0bb6ed9c5bb5bd88b8e023b3ff1
+- x86_64-linux/data/platform_config/Ascend950PR_9589.ini sha256 d297c0d1f9af05417cb0748b61af670507b2b6c2b46b25b4ecd8eb9b40ed23f5
+- x86_64-linux/data/platform_config/Ascend950PR_958b.ini sha256 402dcde252c34d22ff404482b9a085884c4e4493ee7b5ee1063b84ff8cda114b
+- x86_64-linux/data/platform_config/Ascend950PR_9599.ini sha256 3a0b88f9649b9bd2138dd5b880bd118d6f07359532a7daf3861ff0f145b2fad2
+CANN 9.1.0-beta.1 in the pinned build image sha256:17b6708374ddbde5e36931927aefb2cbcd5596409f3be34244cf43e6de14fb60.
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

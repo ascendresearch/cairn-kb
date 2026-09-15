@@ -1,0 +1,15 @@
+# Ascend950PR platform files
+
+Ascend 950PR platform files: 8 SKUs, NpuArch 3510. One product name covers SKUs from 4 to 36 AI cores, so read core counts at run time (GetCoreNumAiv/GetCoreNumAic in a kernel, aclrtGetDeviceInfo with ACL_DEV_ATTR_VECTOR_CORE_NUM or ACL_DEV_ATTR_AICORE_CORE_NUM on the host); npu-smi info -t board -i N names a card's SKU as its NPU Name, the SoC_version's suffix. Per SKU: Ascend950PR_950z: 4 AI cores, 8 vector cores, 4 cube cores, clock 1650 MHz, L2 16 MiB, memory 24 GiB, ddr_rate 4; Ascend950PR_9579: 28 AI cores, 56 vector cores, 28 cube cores, clock 1650 MHz, L2 128 MiB, memory 128 GiB, ddr_rate 31; Ascend950PR_957b: 28 AI cores, 56 vector cores, 28 cube cores, clock 1650 MHz, L2 112 MiB, memory 112 GiB, ddr_rate 27; Ascend950PR_957c: 28 AI cores, 56 vector cores, 28 cube cores, clock 1650 MHz, L2 112 MiB, memory 84 GiB, ddr_rate 27; Ascend950PR_957d: 28 AI cores, 56 vector cores, 28 cube cores, clock 1650 MHz, L2 96 MiB, memory 96 GiB, ddr_rate 23; Ascend950PR_9589: 32 AI cores, 64 vector cores, 32 cube cores, clock 1650 MHz, L2 128 MiB, memory 128 GiB, ddr_rate 31; Ascend950PR_958b: 32 AI cores, 64 vector cores, 32 cube cores, clock 1650 MHz, L2 112 MiB, memory 112 GiB, ddr_rate 27; Ascend950PR_9599: 36 AI cores, 72 vector cores, 36 cube cores, clock 1800 MHz, L2 128 MiB, memory 128 GiB, ddr_rate 31.
+
+## 来源
+- x86_64-linux/data/platform_config/Ascend950PR_950z.ini sha256 b053ec2e6810a027acc1330530e96d57f08b74277635ccfdedfa9ad31e837277
+- x86_64-linux/data/platform_config/Ascend950PR_9579.ini sha256 2bfcaf043d8129de77968b10a0f2bd43ce2d3ac372e2962b11251c384d379e1b
+- x86_64-linux/data/platform_config/Ascend950PR_957b.ini sha256 f31f3f7dcd7c970cf9d6f18b8205099d32d1bb1693eab2b48c8bbc44c6939224
+- x86_64-linux/data/platform_config/Ascend950PR_957c.ini sha256 0a50b079d9060d22358f2c65d11de01fefa561a65f31491c83e4832d02c811d8
+- x86_64-linux/data/platform_config/Ascend950PR_957d.ini sha256 f259aac91b37eb9436db2d8828a16071ec68f0bb6ed9c5bb5bd88b8e023b3ff1
+- x86_64-linux/data/platform_config/Ascend950PR_9589.ini sha256 d297c0d1f9af05417cb0748b61af670507b2b6c2b46b25b4ecd8eb9b40ed23f5
+- x86_64-linux/data/platform_config/Ascend950PR_958b.ini sha256 402dcde252c34d22ff404482b9a085884c4e4493ee7b5ee1063b84ff8cda114b
+- x86_64-linux/data/platform_config/Ascend950PR_9599.ini sha256 3a0b88f9649b9bd2138dd5b880bd118d6f07359532a7daf3861ff0f145b2fad2
+CANN 9.1.0-beta.1 in the pinned build image sha256:17b6708374ddbde5e36931927aefb2cbcd5596409f3be34244cf43e6de14fb60.
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

@@ -1,0 +1,13 @@
+# Ascend910_93 platform files
+
+Atlas A3 (Ascend 910_93) platform files: 6 SKUs, NpuArch 2201. One product name covers SKUs from 20 to 24 AI cores, so read core counts at run time (GetCoreNumAiv/GetCoreNumAic in a kernel, aclrtGetDeviceInfo with ACL_DEV_ATTR_VECTOR_CORE_NUM or ACL_DEV_ATTR_AICORE_CORE_NUM on the host); npu-smi info -t board -i N names a card's SKU as its NPU Name, the SoC_version's suffix. Per SKU: Ascend910_9362: 20 AI cores, 40 vector cores, 20 cube cores, clock 1500 MHz, L2 168 MiB, memory 32 GiB, ddr_rate 32; Ascend910_9372: 20 AI cores, 40 vector cores, 20 cube cores, clock 1800 MHz, L2 192 MiB, memory 64 GiB, ddr_rate 32; Ascend910_9381: 24 AI cores, 48 vector cores, 24 cube cores, clock 1800 MHz, L2 192 MiB, memory 64 GiB, ddr_rate 32; Ascend910_9382: 24 AI cores, 48 vector cores, 24 cube cores, clock 1800 MHz, L2 192 MiB, memory 64 GiB, ddr_rate 32; Ascend910_9391: 24 AI cores, 48 vector cores, 24 cube cores, clock 1850 MHz, L2 192 MiB, memory 64 GiB, ddr_rate 32; Ascend910_9392: 24 AI cores, 48 vector cores, 24 cube cores, clock 1850 MHz, L2 192 MiB, memory 64 GiB, ddr_rate 32.
+
+## 来源
+- x86_64-linux/data/platform_config/Ascend910_9362.ini sha256 5135cf6bc5e2eb56811917c9010341eb3946b5a3c2b51baab7fa775ffffc315c
+- x86_64-linux/data/platform_config/Ascend910_9372.ini sha256 f1720ad0b1b4baeeeeb9daf5dba74d5cded577b24f4224ba6a578cf2d3ef8217
+- x86_64-linux/data/platform_config/Ascend910_9381.ini sha256 178209774cb8795aa1a2adcbecc71a377a6cf4771f9a5943509c24600b9bc47a
+- x86_64-linux/data/platform_config/Ascend910_9382.ini sha256 a4e71b03d7ffe290efc0820857f760685759b635a2c6207264916934b39ac8b9
+- x86_64-linux/data/platform_config/Ascend910_9391.ini sha256 8ced5a039eb314547da7738b1706a1fb83483bfff88a53a5d297aa5f91cc1ae3
+- x86_64-linux/data/platform_config/Ascend910_9392.ini sha256 8c38acfa64610ae6afe5fac35368b2d9e29ca2853f764a049f834d1f9aaa68ba
+CANN 9.1.0-beta.1 in the pinned build image sha256:17b6708374ddbde5e36931927aefb2cbcd5596409f3be34244cf43e6de14fb60.
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

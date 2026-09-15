@@ -1,0 +1,13 @@
+# Ascend910B platform files
+
+Atlas A2 (Ascend 910B) platform files: 6 SKUs, NpuArch 2201. One product name covers SKUs from 20 to 24 AI cores, so read core counts at run time (GetCoreNumAiv/GetCoreNumAic in a kernel, aclrtGetDeviceInfo with ACL_DEV_ATTR_VECTOR_CORE_NUM or ACL_DEV_ATTR_AICORE_CORE_NUM on the host); npu-smi info -t board -i N names a card's SKU as its NPU Name, the SoC_version's suffix. Per SKU: Ascend910B1: 24 AI cores, 48 vector cores, 24 cube cores, clock 1850 MHz, L2 192 MiB, memory 64 GiB, ddr_rate 32; Ascend910B2: 24 AI cores, 48 vector cores, 24 cube cores, clock 1800 MHz, L2 192 MiB, memory 64 GiB, ddr_rate 32; Ascend910B2C: 24 AI cores, 48 vector cores, 24 cube cores, clock 1800 MHz, L2 192 MiB, memory not stated, ddr_rate 32; Ascend910B3: 20 AI cores, 40 vector cores, 20 cube cores, clock 1800 MHz, L2 192 MiB, memory 64 GiB, ddr_rate 32; Ascend910B4-1: 20 AI cores, 40 vector cores, 20 cube cores, clock 1500 MHz, L2 168 MiB, memory 32 GiB, ddr_rate 32; Ascend910B4: 20 AI cores, 40 vector cores, 20 cube cores, clock 1500 MHz, L2 96 MiB, memory 32 GiB, ddr_rate 32.
+
+## 来源
+- x86_64-linux/data/platform_config/Ascend910B1.ini sha256 3c0ba6562df4c157f80ac9ddd1c4a75e09ff77997ffcb8f938b95187b5f66d35
+- x86_64-linux/data/platform_config/Ascend910B2.ini sha256 6d7c3ee8e5abb66fbdab84e273444a53e6d10be5077eebe631be8db087da3427
+- x86_64-linux/data/platform_config/Ascend910B2C.ini sha256 7ca25d39de30e07802e424d968f1d7f09263e13aa27a46b9cabca726835a6cb1
+- x86_64-linux/data/platform_config/Ascend910B3.ini sha256 1edf0f121ae82e57aa799e8831a0937a208e916770c8b0b09d26e0231f40490e
+- x86_64-linux/data/platform_config/Ascend910B4-1.ini sha256 52dbab78712ac242c10829b57b966ad6286c1c29f5e4a6f9bac172c217638774
+- x86_64-linux/data/platform_config/Ascend910B4.ini sha256 023da8feed8bf4300f7a048a25eabc910c14f53e518be7b9c1466ea0325bb1ea
+CANN 9.1.0-beta.1 in the pinned build image sha256:17b6708374ddbde5e36931927aefb2cbcd5596409f3be34244cf43e6de14fb60.
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

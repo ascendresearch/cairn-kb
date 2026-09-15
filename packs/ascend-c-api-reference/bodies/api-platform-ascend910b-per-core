@@ -1,0 +1,13 @@
+# Ascend910B per-core buffers and registers
+
+Atlas A2 (Ascend 910B) per-core parameters shared by every SKU in its platform files (sizes in bytes, widths in bytes, rates as the files declare them): ub_size 196608, ubblock_size 32, ubbank_num 64, ubbank_size 4096, ubbank_group_num 16, ubburst_in_one_block 32, l1_size 524288, l0_a_size 65536, l0_b_size 65536, l0_c_size 131072, fb0_size 2048, fb1_size 1024, fb2_size 2048, fb3_size 2048, bt_size 1024, vec_calc_size 128, cube_m_size 16, cube_n_size 16, cube_k_size 16, l2_rate 110, l2_read_rate 110, l2_write_rate 86, l1_to_l0_a_rate 512, l1_to_l0_b_rate 256, l1_to_ub_rate 128, l0_c_to_ub_rate 256, ub_to_l2_rate 64, ub_to_ddr_rate 64, ub_to_l1_rate 128. Cube fractal M,K,N by dtype (DtypeMKN): DT_INT2 16,128,16; DT_INT4 16,64,16; DT_INT8 16,32,16; DT_UINT1 16,256,16; DT_UINT2 16,128,16; DT_UINT8 16,32,16; Default 16,16,16. ub_size is the UB a kernel may use; the physical UB is larger by the reserved stack and internal areas.
+
+## 来源
+- x86_64-linux/data/platform_config/Ascend910B1.ini sha256 3c0ba6562df4c157f80ac9ddd1c4a75e09ff77997ffcb8f938b95187b5f66d35
+- x86_64-linux/data/platform_config/Ascend910B2.ini sha256 6d7c3ee8e5abb66fbdab84e273444a53e6d10be5077eebe631be8db087da3427
+- x86_64-linux/data/platform_config/Ascend910B2C.ini sha256 7ca25d39de30e07802e424d968f1d7f09263e13aa27a46b9cabca726835a6cb1
+- x86_64-linux/data/platform_config/Ascend910B3.ini sha256 1edf0f121ae82e57aa799e8831a0937a208e916770c8b0b09d26e0231f40490e
+- x86_64-linux/data/platform_config/Ascend910B4-1.ini sha256 52dbab78712ac242c10829b57b966ad6286c1c29f5e4a6f9bac172c217638774
+- x86_64-linux/data/platform_config/Ascend910B4.ini sha256 023da8feed8bf4300f7a048a25eabc910c14f53e518be7b9c1466ea0325bb1ea
+CANN 9.1.0-beta.1 in the pinned build image sha256:17b6708374ddbde5e36931927aefb2cbcd5596409f3be34244cf43e6de14fb60.
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).
