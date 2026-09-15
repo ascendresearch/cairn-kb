@@ -3318,6 +3318,28 @@
    "must_surface": [
     "dav-3510-build-defines-npu-arch-cce-aicore-and-dav-c310"
    ]
+  },
+  {
+   "name": "an explorer asked threadIdx under api.simt and got nothing; the answer widens to the SIMT index built-ins under another topic",
+   "request": {
+    "kind": "query",
+    "topic": "api.simt",
+    "text": "threadIdx"
+   },
+   "must_surface": [
+    "guide-simt-index-builtins-and-limits"
+   ]
+  },
+  {
+   "name": "SetGlobalBuffer asked under api.common widens to its reference filed under api.tensor",
+   "request": {
+    "kind": "query",
+    "topic": "api.common",
+    "text": "SetGlobalBuffer"
+   },
+   "must_surface": [
+    "api-setglobalbuffer"
+   ]
   }
  ]
 }
