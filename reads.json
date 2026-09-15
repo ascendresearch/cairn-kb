@@ -2820,6 +2820,92 @@
    "must_not_surface": [
     "api-type-half"
    ]
+  },
+  {
+   "name": "on CANN 9.1.0-beta.1 a lookup of Destroy shows that TPipe::Destroy() does not drain there, and not the later behaviour",
+   "target": {
+    "architecture": "dav-3510",
+    "cann": "9.1.0-beta.1",
+    "soc": "ascend-950pr"
+   },
+   "request": {
+    "kind": "subject",
+    "name": "Destroy"
+   },
+   "must_surface": [
+    "tpipe-destroy-does-not-drain-before-9-1-0-beta-2-on-3510"
+   ],
+   "must_not_surface": [
+    "tpipe-destroy-drains-from-9-1-0-beta-2-on-3510"
+   ]
+  },
+  {
+   "name": "on CANN 9.1.1 a lookup of Destroy shows that TPipe::Destroy() drains, and not the earlier behaviour",
+   "target": {
+    "architecture": "dav-3510",
+    "cann": "9.1.1",
+    "soc": "ascend-950pr"
+   },
+   "request": {
+    "kind": "subject",
+    "name": "Destroy"
+   },
+   "must_surface": [
+    "tpipe-destroy-drains-from-9-1-0-beta-2-on-3510"
+   ],
+   "must_not_surface": [
+    "tpipe-destroy-does-not-drain-before-9-1-0-beta-2-on-3510"
+   ]
+  },
+  {
+   "name": "the Destroy entry that left the release to the reader is not in supply",
+   "request": {
+    "kind": "supply"
+   },
+   "must_not_surface": [
+    "devkit-commits-tpipe-destroy-pipe-all-3510"
+   ]
+  },
+  {
+   "name": "explorers looked aclrtGetDeviceInfo up four times and got nothing; a lookup reaches its reference with the attribute values",
+   "request": {
+    "kind": "subject",
+    "name": "aclrtGetDeviceInfo"
+   },
+   "must_surface": [
+    "api-acl-aclrtgetdeviceinfo"
+   ]
+  },
+  {
+   "name": "a lookup of an ACL device attribute value reaches its enumeration",
+   "request": {
+    "kind": "subject",
+    "name": "ACL_DEV_ATTR_VECTOR_CORE_NUM"
+   },
+   "must_surface": [
+    "api-acl-aclrtdevattr",
+    "api-acl-aclrtgetdeviceinfo"
+   ]
+  },
+  {
+   "name": "a lookup of aclrtGetDevice reaches its reference",
+   "request": {
+    "kind": "subject",
+    "name": "aclrtGetDevice"
+   },
+   "must_surface": [
+    "api-acl-aclrtgetdevice"
+   ]
+  },
+  {
+   "name": "a lookup of aclrtStream reaches its declaration",
+   "request": {
+    "kind": "subject",
+    "name": "aclrtStream"
+   },
+   "must_surface": [
+    "api-acl-aclrtstream"
+   ]
   }
  ]
 }

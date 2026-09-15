@@ -1,0 +1,24 @@
+# aclrtGetDeviceInfo
+
+## 声明：`include/acl/acl_rt.h` 第 3651 行
+```
+aclError aclrtGetDeviceInfo(uint32_t deviceId, aclrtDevAttr attr, int64_t *value);
+```
+
+## 功能说明
+get device infomation.
+
+## 参数说明
+| 参数 | 输入/输出 | 含义 |
+|---|---|---|
+| deviceId | in | the device id |
+| attr | in | device attr |
+| value | out | the device info |
+
+## 返回值说明
+ACL_SUCCESS The function is successfully executed.
+OtherValues Failure
+
+## 来源
+CANN 9.1.0-beta.1 in the pinned build image sha256:17b6708374ddbde5e36931927aefb2cbcd5596409f3be34244cf43e6de14fb60, include/acl/acl_rt.h (sha256 cabb4df7c64e9f91a02b9901125f9365903272476c10e33f4e70cdcab2b753d7).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

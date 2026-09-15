@@ -9,12 +9,15 @@ Besides the pages, one entry per type a page uses and the vendor does not docume
 types.py): its declaration as a kernel reaches it, what to include, the field meanings when a page's
 table gives them, and which APIs use it.
 
-usage: assemble_api_pack.py RECORDS.jsonl LINEAGE.json UMBRELLAS.json TYPES.json MODEL.jsonl LICENSE_TEXT OUT_PACK_DIR CAIRN_CLI
+And one entry per ACL runtime call or type a kernel's host code uses (ACL_HOST.json, from acl_host.py): the
+host side, read from the pinned build image's headers because asc-devkit does not carry them.
+
+usage: assemble_api_pack.py RECORDS.jsonl LINEAGE.json UMBRELLAS.json TYPES.json ACL_HOST.json MODEL.jsonl LICENSE_TEXT OUT_PACK_DIR CAIRN_CLI
 """
 import hashlib, json, os, re, shutil, subprocess, sys
 from decl import outline, clip_lines
 
-RECORDS, LINEAGE, UMBRELLAS, TYPES, MODEL, LICENSE, OUT, CLI = sys.argv[1:9]
+RECORDS, LINEAGE, UMBRELLAS, TYPES, ACL_HOST, MODEL, LICENSE, OUT, CLI = sys.argv[1:10]
 PACK = 'ascend-c-api-reference'
 STATEMENT_BYTES = 1_900
 BOUNDARY_BYTES = 1_900
@@ -129,6 +132,7 @@ def main():
     lineage = json.load(open(LINEAGE))
     reached = json.load(open(UMBRELLAS))['reached']
     types = json.load(open(TYPES))
+    host = json.load(open(ACL_HOST))
     pages = {p['page']: p for p in lineage['pages']}
     models = {}
     if os.path.exists(MODEL):
@@ -362,13 +366,82 @@ def main():
             open(f"{OUT}/bodies/{eid}", 'w').write('\n'.join(lines))
             stats['entries'] += 1
             stats['header_types'] += 1
+    stats['acl_host'] = 0
+    enums = {e['name']: e for e in host['entries'] if e['kind'] == 'enum'}
+    for e in host['entries']:
+        name, kind = e['name'], e['kind']
+        eid = ('api-acl-' + slug(name))[:120].strip('-')
+        while eid in ids:
+            eid = eid[:110] + '-' + hashlib.sha256(name.encode()).hexdigest()[:6]
+        ids.add(eid)
+        used_by = [f['name'] for f in host['entries']
+                   if f['kind'] == 'function' and f is not e and re.search(r'\b' + re.escape(name) + r'\b', f['declaration'])]
+        head = (f"{name}: {'an ACL runtime call made from host code' if kind == 'function' else 'an ACL runtime ' + kind}"
+                f", not an Ascend C kernel API. Include: {e['include']}. ")
+        if kind == 'function':
+            params = '; '.join(f"{p['name']} ({p['direction']}): {p['meaning']}" for p in e['params'])
+            # A parameter whose type is an enumeration read here is shown with its values, so the one
+            # lookup answers which value to pass.
+            values = ''.join(
+                f" Values of {enum} (current ones): " + '; '.join(
+                    f"{v['name']} = {v['value']}: {v['meaning']}" for v in enums[enum]['values'] if not v['deprecated']) + '.'
+                for enum in enums if re.search(r'\b' + re.escape(enum) + r'\b', e['declaration']))
+            returns = '; '.join(r.rstrip('.') for r in e['returns'])
+            brief = e['brief'].rstrip('.')
+            statement = (head + f"Prototype: {e['declaration']} Parameters: {params}. Returns: {returns}."
+                         + (f" Description: {brief}." if brief else '') + values)
+        elif kind == 'enum':
+            statement = (head + f"Declaration: {e['declaration']} Values: " + '; '.join(
+                f"{v['name']} = {v['value']}: {v['meaning']}" + (' (deprecated)' if v['deprecated'] else '') for v in e['values'])
+                + '.' + (f" Used by: {', '.join(used_by)}." if used_by else ''))
+        else:
+            statement = head + f"Declaration: {e['declaration']}" + (f" Used by: {', '.join(used_by)}." if used_by else '')
+        header_hash = host['headers'][e['header']]
+        entry = {
+            'anchors': [],
+            'applies_to': [{'dimension': 'cann', 'comparator': {'kind': 'version-range', 'since': host['cann'], 'before': None}}],
+            'body': None,
+            'boundary': clip(
+                f"Read by machine from the ACL headers of the pinned build image {host['image']} (CANN {host['cann']}): "
+                f"{e['header']} line {e['line']}, sha256 {header_hash[:16]}. Other CANN releases were not read, so the window "
+                "starts at this one. The ACL runtime is the host side of a kernel; device code cannot call it.", BOUNDARY_BYTES),
+            'claim': {'kind': 'capability', 'reference': 'authority'},
+            'id': eid,
+            'key': {'subject': clip(name, 120), 'attribute': clip(f"reference: ACL runtime {kind}", 120)},
+            'lineage': None,
+            'provenance': clip(f"CANN {host['cann']} in image {host['image']}: include/acl/{e['header']}:{e['line']} "
+                               f"sha256:{header_hash[:16]}; read by machine from the image's own headers", 480),
+            'stages': [],
+            'statement': clip(statement, STATEMENT_BYTES),
+            'symptoms': [],
+            'tier': 'platform',
+            'topics': ['api.acl'],
+        }
+        lines = [f"# {name}", '', f"## 声明：`include/acl/{e['header']}` 第 {e['line']} 行", f"```\n{e['declaration']}\n```", '']
+        if e.get('brief'):
+            lines += ['## 功能说明', e['brief'], '']
+        if e.get('params'):
+            lines += ['## 参数说明', '| 参数 | 输入/输出 | 含义 |', '|---|---|---|']
+            lines += [f"| {p['name']} | {p['direction']} | {p['meaning']} |" for p in e['params']] + ['']
+        if e.get('returns'):
+            lines += ['## 返回值说明'] + e['returns'] + ['']
+        if e.get('values'):
+            lines += ['## 取值', '| 名称 | 值 | 含义 |', '|---|---|---|']
+            lines += [f"| {v['name']} | {v['value']} | {v['meaning']}{' (deprecated)' if v['deprecated'] else ''} |" for v in e['values']] + ['']
+        lines += ['## 来源', f"CANN {host['cann']} in the pinned build image {host['image']}, include/acl/{e['header']} (sha256 {header_hash}).",
+                  'Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).']
+        json.dump(entry, open(f"{OUT}/entries/{eid}.json", 'w'), ensure_ascii=False, indent=1)
+        open(f"{OUT}/bodies/{eid}", 'w').write('\n'.join(lines))
+        stats['entries'] += 1
+        stats['acl_host'] += 1
     pack = {
         'schema_version': 1,
         'pack': PACK,
         'version': lineage['doc_tag'].lstrip('v'),
         'provenance': {
             'author': 'the Cairn builder, extracting vendor documentation and headers by machine',
-            'upstream': f"gitcode.com/cann/asc-devkit tag {lineage['doc_tag']} docs and include/, impl/ at {len(lineage['tags'])} tags for per-API CANN windows",
+            'upstream': f"gitcode.com/cann/asc-devkit tag {lineage['doc_tag']} docs and include/, impl/ at {len(lineage['tags'])} tags for per-API CANN windows; "
+                        f"ACL host headers from the pinned build image {host['image']} (CANN {host['cann']})",
         },
         'license': 'CANN Open Software License Agreement Version 2.0 (Huawei); full text in LICENSE beside this file. Extracted from asc-devkit documentation and headers for use with Huawei AI processors.',
         'applies_to': [],

@@ -1,13 +1,14 @@
 Pattern:
 
 ```cpp
-pipe.Destroy();              // drains with PIPE_ALL only on fixed toolchains
-PipeBarrier<PIPE_ALL>();     // explicit drain before reusing UB/GM
+pipe.Destroy();
+PipeBarrier<PIPE_ALL>();   // drain before reusing UB or GM
 TPipe pipe2; pipe2.InitBuffer(q, 2, bytes);
 ```
 
 Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:impl/basic_api/dav_3510/kernel_tpipe_impl_c310.h, TPipe::Destroy (https://gitcode.com/cann/asc-devkit/blob/v9.1.0-beta.1/impl/basic_api/dav_3510/kernel_tpipe_impl_c310.h)
 - gitcode.com/cann/asc-devkit eccd5ec7a0f21fa131b9ed11f3c288fb50c44db0 (2026-05-07; https://gitcode.com/cann/asc-devkit/commit/eccd5ec7a0f21fa131b9ed11f3c288fb50c44db0)
 - gitcode.com/cann/asc-devkit impl/basic_api/dav_3510/kernel_tpipe_impl_c310.h (2026-07-29; https://gitcode.com/cann/asc-devkit/blob/master/impl/basic_api/dav_3510/kernel_tpipe_impl_c310.h)
 
-Distilled from: api-and-templates:devkit-commits-tpipe-destroy-pipe-all-3510
+Distilled from: api-and-templates:devkit-commits-tpipe-destroy-pipe-all-3510, central:vendor-source

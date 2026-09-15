@@ -1,0 +1,33 @@
+# aclrtDevAttr
+
+## 声明：`include/acl/acl_rt.h` 第 616 行
+```
+typedef enum { ... } aclrtDevAttr;
+```
+
+## 取值
+| 名称 | 值 | 含义 |
+|---|---|---|
+| ACL_DEV_ATTR_AICPU_CORE_NUM | 1 | number of AI CPUs |
+| ACL_DEV_ATTR_AICORE_CORE_NUM | 101 | number of AI Cores |
+| ACL_DEV_ATTR_CUBE_CORE_NUM | 102 | number of Cube Cores |
+| ACL_DEV_ATTR_VECTOR_CORE_NUM | 201 | number of Vector Cores |
+| ACL_DEV_ATTR_WARP_SIZE | 202 | number of threads in a Warp |
+| ACL_DEV_ATTR_MAX_THREAD_PER_VECTOR_CORE | 203 | maximum number of concurrent threads per Vector Core |
+| ACL_DEV_ATTR_LOCAL_MEM_PER_VECTOR_CORE | 204 | DEPRECATED: Use ACL_DEV_ATTR_UBUF_PER_VECTOR_CORE (deprecated) |
+| ACL_DEV_ATTR_UBUF_PER_VECTOR_CORE | 204 | maximum available local memory per Vector Core, in Bytes |
+| ACL_DEV_ATTR_TOTAL_GLOBAL_MEM_SIZE | 301 | total available global memory on the Device, in Bytes |
+| ACL_DEV_ATTR_L2_CACHE_SIZE | 302 | L2 Cache size, in Bytes |
+| ACL_DEV_ATTR_SMP_ID | 401 | indicates whether devices are on the same OS |
+| ACL_DEV_ATTR_PHY_CHIP_ID | 402 | physical chip id |
+| ACL_DEV_ATTR_SUPER_POD_DEVIDE_ID | 403 | DEPRECATED: Use ACL_DEV_ATTR_SUPER_POD_DEVICE_ID (deprecated) |
+| ACL_DEV_ATTR_SUPER_POD_DEVICE_ID | 403 | super pod device id |
+| ACL_DEV_ATTR_SUPER_POD_SERVER_ID | 404 | super pod server id |
+| ACL_DEV_ATTR_SUPER_POD_ID | 405 | super pod id |
+| ACL_DEV_ATTR_CUST_OP_PRIVILEGE | 406 | indicates whether the custom operator privilege is enabled |
+| ACL_DEV_ATTR_MAINBOARD_ID | 407 | mainborad id |
+| ACL_DEV_ATTR_IS_VIRTUAL | 501 | whether it is in compute power splitting mode |
+
+## 来源
+CANN 9.1.0-beta.1 in the pinned build image sha256:17b6708374ddbde5e36931927aefb2cbcd5596409f3be34244cf43e6de14fb60, include/acl/acl_rt.h (sha256 cabb4df7c64e9f91a02b9901125f9365903272476c10e33f4e70cdcab2b753d7).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

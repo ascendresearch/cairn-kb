@@ -1,0 +1,10 @@
+# aclrtStream
+
+## 声明：`include/acl/acl_base_rt.h` 第 46 行
+```
+typedef void *aclrtStream;
+```
+
+## 来源
+CANN 9.1.0-beta.1 in the pinned build image sha256:17b6708374ddbde5e36931927aefb2cbcd5596409f3be34244cf43e6de14fb60, include/acl/acl_base_rt.h (sha256 dc7f3f02c2f35740a8af39256492cb8ecbf8c7c0469a5b68b47d7dfd0949c0ff).
+Huawei source, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

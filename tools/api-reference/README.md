@@ -9,8 +9,9 @@ python3 headers.py REPO headers.json                         # declarations and 
 python3 lineage.py headers.json records.jsonl v9.1.0-beta.1 lineage.json   # CANN windows, header check
 python3 umbrellas.py REPO v9.1.0-beta.1 umbrellas.json                    # which umbrella header reaches each header
 python3 types.py REPO v9.1.0-beta.1 records.jsonl umbrellas.json types.json # declarations of the types the pages use
+python3 acl_host.py ACL_DIR IMAGE_DIGEST 9.1.0-beta.1 acl-host.json aclrtGetDevice aclrtGetDeviceInfo aclrtDevAttr aclrtStream
 python3 model_extract.py REPO v9.1.0-beta.1 records.jsonl model.jsonl --sample 30   # pages that do not clean
-python3 assemble_api_pack.py records.jsonl lineage.json umbrellas.json types.json model.jsonl LICENSE ../../packs/ascend-c-api-reference CAIRN_CLI
+python3 assemble_api_pack.py records.jsonl lineage.json umbrellas.json types.json acl-host.json model.jsonl LICENSE ../../packs/ascend-c-api-reference CAIRN_CLI
 ```
 
 - **Pages.** One record per page under the tag's API documentation. Code fences are kept verbatim
@@ -33,6 +34,14 @@ python3 assemble_api_pack.py records.jsonl lineage.json umbrellas.json types.jso
   has one. A declaration only a host-side header makes (`using half = double` in the tiling headers)
   is not what a kernel compiles against and never becomes an entry; `decl.py` holds the outlining
   both kinds share.
+- **Host calls.** A kernel's host entry point calls the ACL runtime, which asc-devkit does not carry: it
+  launches on an `aclrtStream` and may read device properties (`aclrtGetDevice`, `aclrtGetDeviceInfo` and the
+  `aclrtDevAttr` values) to choose its launch parameters. `acl_host.py` reads those declarations, their doc
+  comments and the enumeration's values from the pinned build image's own headers, extracted with
+  `docker run --rm --entrypoint sh IMAGE -c "cd /usr/local/Ascend/cann-9.1.0-beta.1/x86_64-linux/include/acl && tar cf - acl.h acl_rt.h acl_base.h acl_base_rt.h" | tar xf - -C ACL_DIR`
+  on a worker host that holds the image. The window starts at the image's CANN because no other release was
+  read; each entry records the image digest and the header's sha256. A function parameter typed by an
+  enumeration read here is shown with its current values.
 - **Headers.** Each statement says what to include: the umbrella (`kernel_operator.h`, `simt_api/asc_simt.h`) whose
   own `#include` lines reach the declaring header at the tag, else the declaring header itself. The walk
   follows includes into impl/, because an installed toolchain puts include/ and impl/ under one directory.
