@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/优秀实践/Matmul性能调优案例/Matmul高阶API使能多核K轴错峰访问内存.md (Matmul高阶API使能多核K轴错峰访问内存: cores reading the same GM addresses conflict; enableKdimReorderLoad staggers each core's K start: MTE2 90 -> 69.87 us, utilisation 34.4% -> 41.7%, total 98.72 -> 85.68 us; use when K is large (generally > 4096) and not resident in L1, MDL only.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/优秀实践/Matmul性能调优案例/Matmul高阶API使能多核K轴错峰访问内存.md (wording and link changes only (使能 -> 开启, sample links moved to the 9.1.0 branch); statements and numbers unchanged)
+
+Distilled from: guide:算子实践参考/优秀实践/Matmul性能调优案例/Matmul高阶API使能多核K轴错峰访问内存.md

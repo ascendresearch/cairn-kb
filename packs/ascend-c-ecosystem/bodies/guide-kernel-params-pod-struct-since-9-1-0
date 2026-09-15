@@ -1,0 +1,6 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/编程模型/AI-Core-SIMD编程/核函数.md (old text: only pointer or primitive-type parameters.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/编程模型/AI-Core-SIMD编程/核函数.md (其他规则: void return; the parameter list follows 函数参数列表限制.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/技术附录/CPP标准支持/语法限制/函数.md (核函数参数列表限制: basic data types; POD structs of basic types, nested allowed; pointers to basic types (GM).)
+
+Distilled from: guide:编程指南/编程模型/AI-Core-SIMD编程/核函数.md

@@ -1,0 +1,32 @@
+Pattern:
+
+```cpp
+SetFlag<HardEvent::V_MTE2>(EVENT_ID0); SetFlag<HardEvent::V_MTE2>(EVENT_ID1);
+SetFlag<HardEvent::MTE3_V>(EVENT_ID0); SetFlag<HardEvent::MTE3_V>(EVENT_ID1);
+for (uint32_t i = 0; i < loops; ++i) {
+    int32_t id = (i & 1) ? EVENT_ID1 : EVENT_ID0;
+    LocalTensor<float>& in  = (i & 1) ? inPong : inPing;
+    LocalTensor<float>& out = (i & 1) ? outPong : outPing;
+    uint32_t len = (total - i * tile < tile) ? total - i * tile : tile;
+    WaitFlag<HardEvent::V_MTE2>(id);         // slot's previous compute read its input
+    DataCopy(in, xGm[i * tile], len);
+    SetFlag<HardEvent::MTE2_V>(id);  WaitFlag<HardEvent::MTE2_V>(id);
+    WaitFlag<HardEvent::MTE3_V>(id);         // slot's previous copy-out read its output
+    Abs(out, in, len);
+    SetFlag<HardEvent::V_MTE2>(id);
+    SetFlag<HardEvent::V_MTE3>(id);  WaitFlag<HardEvent::V_MTE3>(id);
+    DataCopy(yGm[i * tile], out, len);
+    SetFlag<HardEvent::MTE3_V>(id);
+}
+WaitFlag<HardEvent::V_MTE2>(EVENT_ID0); WaitFlag<HardEvent::V_MTE2>(EVENT_ID1);
+WaitFlag<HardEvent::MTE3_V>(EVENT_ID0); WaitFlag<HardEvent::MTE3_V>(EVENT_ID1);
+```
+
+Why: HardEvent <src>_<dst> makes the destination pipe wait for the source pipe. V_MTE2 protects a slot's input from the next copy-in until compute has read it; MTE3_V protects its output from the next compute until copy-out has read it.
+
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/编程模型/AI-Core-SIMD编程/SIMD编程/静态Tensor编程.md (old example: one MTE3_MTE2 reverse event per slot.)
+- gitcode.com/cann/asc-devkit v9.1.0-beta.2:docs/guide/编程指南/编程模型/AI-Core-SIMD编程/基于Tensor的C++编程/静态Tensor编程.md (流水优化: DoubleBuffer example with SetFlag<V_MTE2> and SetFlag<MTE3_V> on EVENT_ID0/1 before the loop, per-slot waits and sets, tail length curLen, final waits on all four.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/编程模型/AI-Core-SIMD编程/基于Tensor的CPP编程/静态Tensor编程.md (same example (half data, MAX_DATA_COPY_LEN tensors); unchanged from beta.2 apart from wording)
+
+Distilled from: guide:编程指南/编程模型/AI-Core-SIMD编程/SIMD编程/静态Tensor编程.md

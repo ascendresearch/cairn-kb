@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/附录/CPP标准支持/语法限制/特性.md (特性: unsupported: virtual functions, virtual inheritance, run-time recursion, dynamic malloc and new/free, STL, run-time typeid, file-system IO, standard-library tuple and algorithm operations (the related library calls need the aicore mark))
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/技术附录/CPP标准支持/语法限制/特性.md (unchanged (moved from 编程指南/附录/CPP标准支持/语法限制/特性.md))
+
+Distilled from: guide:编程指南/附录/CPP标准支持/语法限制/特性.md

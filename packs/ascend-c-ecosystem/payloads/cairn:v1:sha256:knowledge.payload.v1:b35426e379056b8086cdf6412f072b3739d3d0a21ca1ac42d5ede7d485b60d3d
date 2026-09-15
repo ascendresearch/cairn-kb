@@ -1,0 +1,25 @@
+Pattern:
+
+```cpp
+#include "kernel_operator.h"
+#include "simt_api/asc_simt.h"          // dim3, threadIdx, blockIdx, asc_* SIMT functions
+constexpr uint32_t THREADS = 256;
+__simt_vf__ __launch_bounds__(THREADS) inline void exp_vf(__gm__ float* y, __gm__ float* x, uint32_t n)
+{
+    uint32_t i = blockIdx.x * blockDim.x + threadIdx.x;   // blockIdx.x == GetBlockIdx() here
+    if (i < n) { y[i] = expf(x[i]); }
+}
+extern "C" __global__ __aicore__ void exp_kernel(GM_ADDR y, GM_ADDR x, uint32_t n)
+{
+    KERNEL_TASK_TYPE_DEFAULT(KERNEL_TYPE_AIV_ONLY);
+    asc_vf_call<exp_vf>(dim3(THREADS), (__gm__ float*)y, (__gm__ float*)x, n);
+}
+// host: exp_kernel<<<blocks, nullptr, stream>>>(y, x, n);   built without --enable-simt
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/编程模型/AI-Core-SIMD编程/SIMD与SIMT混合编程.md (编程示例 and 核函数的定义: __simt_vf__ __launch_bounds__(N) inline void f(...), started with asc_vf_call<f>(dim3(N), ...) from a __global__ __aicore__ kernel)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/编程模型/AI-Core-SIMD编程/SIMD与SIMT混合编程.md (no longer at this path in v9.1.1 (the chapter was reorganised))
+- cairn deployment probe ascend-distill/probes/simt/simt_hybrid.asc (VARIANT 0-4), Ascend 950PR card 7, CANN 9.1.0-beta.1 build image sha256:17b6708374dd (2026-09-15; no SIMT header: 'use of undeclared identifier 'dim3'; did you mean 'cce::dim3'?'; cce::dim3: 'kernel_common.h:51:17: error: too many arguments to function call, expected 3, have 4'; braced {n,1,1}: 'no matching function for call to 'asc_vf_call''; with simt_api/asc_simt.h or asc_simt.h: built and ran correctly)
+
+Distilled from: guide:编程指南/编程模型/AI-Core-SIMD编程/SIMD与SIMT混合编程.md, central:probe

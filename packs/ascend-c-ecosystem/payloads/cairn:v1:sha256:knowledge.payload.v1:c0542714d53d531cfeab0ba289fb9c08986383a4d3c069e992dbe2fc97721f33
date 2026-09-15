@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/附录/CPP标准支持/概述.md (概述: host side matches clang15 with the full C/C++ standard; device side supports C++11 by default and C++14, C++17, C++20 when specified; some C++ run-time capabilities are unsupported because of hardware limits)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/技术附录/CPP标准支持/概述.md (unchanged (moved from 编程指南/附录/CPP标准支持/概述.md))
+
+Distilled from: guide:编程指南/附录/CPP标准支持/概述.md

@@ -1,0 +1,23 @@
+Pattern:
+
+```cpp
+template <uint32_t M, uint32_t K, uint32_t N>
+__global__ __cube__ void mmad_kernel(__gm__ uint8_t* a, __gm__ uint8_t* b, __gm__ uint8_t* c)
+{
+    AscendC::InitSocState();
+    CopyInA(a1); CopyInB(b1);        // DataCopy GM -> L1, ND -> NZ
+    AscendC::PipeBarrier<PIPE_ALL>();
+    LoadA(a1, a2); LoadB(b1, b2);    // Load2D L1 -> L0A / L0B
+    AscendC::PipeBarrier<PIPE_ALL>();
+    Compute(c0, a2, b2);             // Mmad -> L0C
+    AscendC::PipeBarrier<PIPE_ALL>();
+    CopyOut(c0);                     // Fixpipe L0C -> GM, NZ -> ND
+    AscendC::PipeBarrier<PIPE_ALL>();
+}
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMD算子实现/矩阵编程（基础API）/分离模式.md (分离模式 at the pinned tag: the chapter is marked not supported on Ascend 950PR/950DT and shows only the differences from coupled mode)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMD算子实现/矩阵编程（基础API）/分离模式.md (rewritten from v9.1.0 (commit 2be13a77): no 950 exclusion; __cube__ kernel with InitSocState and PipeBarrier<PIPE_ALL>; 'the four stages run on different pipelines, so a barrier is needed between stages'; Fixpipe L0C -> L1/GM/UB with quantisation and format conversion)
+
+Distilled from: guide:算子实践参考/SIMD算子实现/矩阵编程（基础API）/分离模式.md

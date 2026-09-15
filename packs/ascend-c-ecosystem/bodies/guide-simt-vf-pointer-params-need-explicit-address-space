@@ -1,0 +1,6 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/附录/CPP标准支持/语法限制/函数.md (SIMT VF constraints say only that arrays may not be used as parameters; no address-space rule and no error text at this tag)
+- gitcode.com/cann/asc-devkit v9.1.0:docs/guide/技术附录/CPP标准支持/语法限制/函数.md (SIMT VF函数限制: stack arrays may not be passed to a SIMT VF function; its pointer parameters must explicitly use __gm__ or __ubuf__; the example's compile error is quoted)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/技术附录/CPP标准支持/语法限制/函数.md (unchanged from v9.1.0)
+
+Distilled from: guide:编程指南/附录/CPP标准支持/语法限制/函数.md

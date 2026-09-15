@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+DataCopy(bias1Local, biasGM, n);                        // GM -> L1 (C1)
+DataCopy(bias2Local, bias1Local,
+         {1, (uint16_t)(n * sizeof(float) / 64), 0, 0});    // L1 -> C2 (bias table)
+AscendC::MmadParams p;
+p.m = m; p.n = n; p.k = k;
+p.cmatrixInitVal = false;
+Mmad(c1Local, a2Local, b2Local, bias2Local, p);          // A*B + bias in L0C
+// accumulating a further product onto the result, still in L0C
+Mmad(c1Local, a2Next, b2Next, c1Local, p);
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMD算子性能优化/矩阵计算/通过BT-Buffer实现高效的bias计算.md (通过BT Buffer实现高效的bias计算: bias moved GM -> C1 -> C2 and one Mmad with the bias operand, instead of L0C -> workspace -> UB and a vector op per repetition)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMD算子性能优化/矩阵计算/通过BT-Buffer实现高效的bias计算.md (figure numbering only)
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMD算子性能优化/矩阵计算/通过L0C-Buffer数据暂存实现高效的矩阵乘结果累加.md (通过L0C Buffer数据暂存实现高效的矩阵乘结果累加: keep the previous product in CO1 and pass it to Mmad with cmatrixInitVal = false; saves n L0C->workspace and workspace->UB transfers and n vector ops)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMD算子性能优化/矩阵计算/通过L0C-Buffer数据暂存实现高效的矩阵乘结果累加.md (figure numbering only)
+
+Distilled from: guide:算子实践参考/SIMD算子性能优化/矩阵计算/通过BT-Buffer实现高效的bias计算.md, guide:算子实践参考/SIMD算子性能优化/矩阵计算/通过L0C-Buffer数据暂存实现高效的矩阵乘结果累加.md

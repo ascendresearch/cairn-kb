@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/附录/FAQ/核函数运行验证时算子存在精度问题.md (定位步骤: NPU results disagree with the golden; gdb and printf show tileLength 1024 half elements (2048 bytes) against an input LocalTensor of 1024 bytes, GetSize() 512, so the lengths do not match)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/附录/FAQ/核函数运行验证时算子存在精度问题.md (unchanged (trailing blank line removed))
+
+Distilled from: guide:编程指南/附录/FAQ/核函数运行验证时算子存在精度问题.md

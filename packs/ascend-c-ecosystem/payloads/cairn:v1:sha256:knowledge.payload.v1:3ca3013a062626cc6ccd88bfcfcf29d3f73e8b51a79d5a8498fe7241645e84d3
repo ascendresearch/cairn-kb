@@ -1,0 +1,7 @@
+Why: The destination of a per-repeat reduction is shorter than its source, so a stride unit of one DataBlock would no longer describe the step between two repeats' results.
+
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/类库API/基础API/常用操作速查指导/如何使用归约计算API.md (Page 如何使用归约计算API (how to use the reduction APIs): beta.1 states the same unit rule under the names WholeReduce*, BlockReduce* and PairReduce.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/类库API/基础API/常用操作速查指导/如何使用归约计算API.md (Text names ReduceRepeat, ReduceDataBlock and ReducePairElem with ReduceType; destination repeatStride in units of one repeat's reduced length, no destination dataBlockStride, repeatTime at most 255; first carried by v9.1.0.)
+
+Distilled from: guide:编程指南/类库API/基础API/常用操作速查指导/如何使用归约计算API.md

@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/优秀实践/Matmul性能调优案例/Matmul高阶API使能Tiling全量常量化.md (Matmul高阶API使能Tiling全量常量化: run-time tiling costs scalar time at init and between iterations; compile-time tiling via GetMatmulApiTiling cut init 3.536 -> 2.185 us, scalar 6.32 -> 3.38 us, total 10.62 -> 7.87 us (-25.9%).)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/优秀实践/Matmul性能调优案例/Matmul高阶API使能Tiling全量常量化.md (wording and link changes only (使能 -> 开启, sample links moved to the 9.1.0 branch); statements and numbers unchanged)
+
+Distilled from: guide:算子实践参考/优秀实践/Matmul性能调优案例/Matmul高阶API使能Tiling全量常量化.md

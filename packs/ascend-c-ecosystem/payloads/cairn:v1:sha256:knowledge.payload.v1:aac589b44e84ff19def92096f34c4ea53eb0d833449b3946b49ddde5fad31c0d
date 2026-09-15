@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/优秀实践/SIMT实现InsertHashTable算子案例.md (SIMT实现InsertHashTable算子案例, 背景知识 and 算法分析 > 多线程写冲突问题: SIMT cannot use locks, so buckets carry a flag claimed with asc_atomic_cas (DEFAULT/HOLD/WRITE states); only one thread's CAS succeeds; hash tables suit SIMT rather than SIMD because of scattered access and branches.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/优秀实践/SIMT实现InsertHashTable算子案例.md (pseudo-code and example sizes corrected (first in v9.1.0); the claim protocol is unchanged)
+
+Distilled from: guide:算子实践参考/优秀实践/SIMT实现InsertHashTable算子案例.md

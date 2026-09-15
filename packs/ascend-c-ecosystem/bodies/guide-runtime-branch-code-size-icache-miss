@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/附录/工程化算子开发/Host侧Tiling实现/基本流程.md (TilingKey note: large if/else kernels exceed 16-32K of code (chip dependent) and suffer icache misses; TILING_KEY_IS branches are compiled as separate kernel entries with the condition constant-folded, reducing icache misses and scalar time)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/高级编程/Aclnn算子工程化开发/Host侧Tiling实现/基本流程.md (unchanged (moved under 高级编程/Aclnn算子工程化开发))
+
+Distilled from: guide:编程指南/附录/工程化算子开发/Host侧Tiling实现/基本流程.md

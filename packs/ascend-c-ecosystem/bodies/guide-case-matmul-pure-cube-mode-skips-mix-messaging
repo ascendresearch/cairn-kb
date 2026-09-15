@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/优秀实践/Matmul性能调优案例/Matmul高阶API使能纯Cube模式.md (Matmul高阶API使能纯Cube模式: MIX mode relays AIV messages to the AIC at scalar cost; ASCENDC_CUBE_ONLY, AIC core count for tiling and launch, and an AIV early return give 17.85 -> 11.21 us and scalar 15.02 -> 5.17 us.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/优秀实践/Matmul性能调优案例/Matmul高阶API使能纯Cube模式.md (wording and link changes only (使能 -> 开启, sample links moved to the 9.1.0 branch); statements and numbers unchanged)
+
+Distilled from: guide:算子实践参考/优秀实践/Matmul性能调优案例/Matmul高阶API使能纯Cube模式.md

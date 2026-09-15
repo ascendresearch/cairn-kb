@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/优秀实践/FlashAttention算子性能调优案例.md (FlashAttention算子性能调优案例, 优化点三 每个核负载均衡: row-wise split put 1 block on core 1 and 8 on core 8; spreading the 36 computed blocks at 4 per core doubled performance (Atlas A2).)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/优秀实践/FlashAttention算子性能调优案例.md (unchanged (figure numbering only))
+
+Distilled from: guide:算子实践参考/优秀实践/FlashAttention算子性能调优案例.md

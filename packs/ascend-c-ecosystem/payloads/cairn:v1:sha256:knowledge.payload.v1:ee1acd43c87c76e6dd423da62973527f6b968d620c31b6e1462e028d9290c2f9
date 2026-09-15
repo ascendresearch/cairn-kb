@@ -1,0 +1,10 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/硬件实现/架构规格/NPU架构版本351x.md (存储单元 / 各存储单元的最小访问粒度: AIC Fixpipe Buffer 64Byte对齐 (BiasTable 64, L0C 64, L0A/L0B 512, L1 32, UB 32).)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/高级编程/硬件实现/架构规格/NPU架构版本3510.md (unchanged)
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/硬件实现/架构规格/NPU架构版本220x.md (存储单元: Fixpipe Buffer 64Byte对齐 for 220x.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/高级编程/硬件实现/架构规格/NPU架构版本2201.md (unchanged)
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/硬件实现/硬件约束/NPU架构版本220x.md (表1 内存访问: Fixpipe Buffer：128Byte对齐.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/高级编程/硬件实现/硬件约束/NPU架构版本2201.md (unchanged)
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/api/context/通用说明和约束.md (通用地址对齐约束 表2: Fixpipe Buffer 64Byte对齐.)
+
+Distilled from: guide:编程指南/硬件实现/架构规格/NPU架构版本351x.md, guide:编程指南/硬件实现/架构规格/NPU架构版本220x.md, guide:编程指南/硬件实现/硬件约束/NPU架构版本220x.md

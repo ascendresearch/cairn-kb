@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+AscendC::LoopModeParams lp;
+lp.loop1Size = 2; lp.loop1SrcStride = 96;  lp.loop1DstStride = 128;  // bytes
+lp.loop2Size = 2; lp.loop2SrcStride = 192; lp.loop2DstStride = 288;
+AscendC::DataCopyParams cp;
+cp.blockCount = 2; cp.blockLen = 48; cp.srcStride = 0; cp.dstStride = 0;
+AscendC::DataCopyPadParams pp;                       // isPad = 0
+AscendC::SetLoopModePara(lp, AscendC::DataCopyMVType::OUT_TO_UB);
+AscendC::DataCopyPad<T, AscendC::PaddingMode::Compact>(xLocal, xGm, cp, pp);
+AscendC::ResetLoopModePara(AscendC::DataCopyMVType::OUT_TO_UB);
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMD算子性能优化/内存访问/非连续搬运场景减少搬运次数.md (非连续搬运场景减少搬运次数 (950PR/950DT): DataCopyPad Loop mode replaces four DataCopyPad calls for 8 blocks of 48 B; multi-dimensional DataCopy replaces two padded DataCopyPad calls)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMD算子性能优化/内存访问/非连续搬运场景减少搬运次数.md (API link changed to DataCopy_GMToUB_NDDMA; text otherwise unchanged)
+
+Distilled from: guide:算子实践参考/SIMD算子性能优化/内存访问/非连续搬运场景减少搬运次数.md

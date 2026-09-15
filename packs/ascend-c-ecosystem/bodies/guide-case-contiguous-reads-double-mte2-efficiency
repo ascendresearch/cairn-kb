@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/优秀实践/FlashAttention算子性能调优案例.md (FlashAttention算子性能调优案例, 优化点五 MTE2优化: MTE2-bound (share 0.52) with abnormal copies; changing the input layout from BSH to BNSD made reads contiguous, doubled transfer efficiency and gave +30%.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/优秀实践/FlashAttention算子性能调优案例.md (unchanged (figure numbering only))
+
+Distilled from: guide:算子实践参考/优秀实践/FlashAttention算子性能调优案例.md

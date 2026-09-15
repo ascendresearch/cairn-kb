@@ -1,0 +1,14 @@
+Pattern:
+
+```cpp
+set(CMAKE_ASC_ARCHITECTURES "dav-3510" CACHE STRING "NPU architecture")
+set(CMAKE_ASC_ENABLE_SIMT ON)   # SIMT sources only
+find_package(ASC)
+project(kernel_samples LANGUAGES ASC)
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/编译与运行/AI-Core-SIMD编译/通过CMake编译.md (beta.1 CMake example sets the architecture per target with $<$<COMPILE_LANGUAGE:ASC>:--npu-arch=...> and names no CMAKE_ASC_ARCHITECTURES variable.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/编译与运行/算子编译/AI-Core算子编译基本用法.md (Section CMake方式编译: CMAKE_ASC_ARCHITECTURES defaults to dav-2201 and is injected as --npu-arch; CMAKE_ASC_ENABLE_SIMT adds --enable-simt; a caution says such variables must be set before find_package(ASC) or with -D; first carried by v9.1.0.)
+
+Distilled from: guide:编程指南/编译与运行/AI-Core-SIMD编译/通过CMake编译.md, guide:编程指南/编译与运行/算子编译/AI-Core算子编译基本用法.md

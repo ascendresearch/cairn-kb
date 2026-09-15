@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/附录/FAQ/Kernel编译时报错-error-out-of-jump-jumpc-imm-range.md (现象/根因/处理步骤: compile fails with 'error: out of jump/jumpc imm range' because the kernel code is too large and a jump offset exceeds the int16_t range; adding -mllvm -cce-aicore-jump-expand=true through add_ops_compile_options uses indirect jumps and the operator compiles)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/附录/FAQ/Kernel编译时报错-error-out-of-jump-jumpc-imm-range.md (unchanged except the add_ops_compile_options link target)
+
+Distilled from: guide:编程指南/附录/FAQ/Kernel编译时报错-error-out-of-jump-jumpc-imm-range.md

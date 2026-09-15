@@ -1,0 +1,27 @@
+Pattern:
+
+```cpp
+class KernelExample {
+public:
+    __aicore__ inline void Init(GM_ADDR x, GM_ADDR y, AscendC::TPipe* pipeIn) {
+        pipe = pipeIn;
+        pipe->InitBuffer(inQueue, BUFFER_NUM, tileBytes);
+    }
+private:
+    AscendC::TPipe* pipe;        // a pointer, not a TPipe member
+};
+extern "C" __global__ __aicore__ void example_kernel(GM_ADDR x, GM_ADDR y) {
+    AscendC::TPipe pipe;         // created in the entry
+    KernelExample op;
+    op.Init(x, y, &pipe);
+    op.Process();
+}
+```
+
+Why: The TPipe constructor publishes a global pointer into the object, so the object escapes and its members can no longer be treated as constants.
+
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMD算子性能优化/头尾开销优化/避免TPipe在对象内创建和初始化.md (避免TPipe在对象内创建和初始化: TPipe construction sets a global pointer and blocks scalar constant folding of the class; create it in the kernel entry; 281 us -> 236 us, scalar ratio 21% -> 17%)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMD算子性能优化/头尾开销优化/避免TPipe在对象内创建和初始化.md (figure numbering only)
+
+Distilled from: guide:算子实践参考/SIMD算子性能优化/头尾开销优化/避免TPipe在对象内创建和初始化.md

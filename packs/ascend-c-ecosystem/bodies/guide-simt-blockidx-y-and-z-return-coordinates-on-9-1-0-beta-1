@@ -1,0 +1,7 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/语言扩展层/SIMT-BuiltIn关键字.md (内置变量: blockIdx.y and blockIdx.z range over gridDim - 1 but 'currently can only return 0')
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/语言扩展层/SIMT-BuiltIn关键字.md (rewritten in v9.1.1: blockIdx.y and blockIdx.z lose 'currently can only return 0', per-dimension index formulas are added, the launch arguments are renamed blocks_per_grid (at most 65535 blocks) and threads_per_block, and the SIMT VF built-ins move to a new page SIMD与SIMT混合编程BuiltIn关键字.md, which says gridDim.y and gridDim.z must be 1 inside a VF)
+- cairn deployment probe ascend-distill/probes/simt/simt_pure.asc (pure), Ascend 950PR card 7, CANN 9.1.0-beta.1 build image sha256:17b6708374dd (2026-09-15; grid (4, 2), block (32, 2): slots 4-7 written by blocks with blockIdx.y = 1, no slot untouched, gridDim reported 4 x 2)
+- cairn deployment probe ascend-distill/probes/simt/simt_pure3.asc (grid3), Ascend 950PR card 7, CANN 9.1.0-beta.1 build image sha256:17b6708374dd (2026-09-15; grid (2, 2, 2), block (8, 2, 2): each of the 8 slots written by the block with the matching (x, y, z))
+
+Distilled from: guide:编程指南/语言扩展层/SIMT-BuiltIn关键字.md, central:probe

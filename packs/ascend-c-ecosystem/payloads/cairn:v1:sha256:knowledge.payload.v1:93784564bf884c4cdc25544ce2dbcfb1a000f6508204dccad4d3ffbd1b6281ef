@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/优秀实践/FlashAttention算子性能调优案例.md (FlashAttention算子性能调优案例, 分析主要瓶颈点 and 优化点一 调整tiling基本块: InitBuffer sizes sum to 158 KB < UB size; enlarging the tile from (64,128) to (128,128) cut loops 32 -> 16 and doubled performance (Atlas A2).)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/优秀实践/FlashAttention算子性能调优案例.md (unchanged (figure numbering only))
+
+Distilled from: guide:算子实践参考/优秀实践/FlashAttention算子性能调优案例.md

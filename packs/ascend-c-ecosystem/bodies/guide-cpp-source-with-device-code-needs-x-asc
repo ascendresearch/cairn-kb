@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+bisheng -x asc kernel.cpp -o demo --npu-arch=dav-3510
+# CMake
+project(kernel_samples LANGUAGES ASC CXX)
+set_source_files_properties(kernel.cpp PROPERTIES LANGUAGE ASC)
+target_compile_options(demo PRIVATE $<$<COMPILE_LANGUAGE:ASC>:--npu-arch=dav-3510>)
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/编译与运行/AI-Core-SIMD编译/通过bisheng命令行编译.md (Section 程序的编译与执行: .asc sources compile as Ascend C; .cpp/.c sources can be compiled too but need the -x asc option; shows executable, -shared and -lib forms.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/编译与运行/算子编译/毕昇编译器.md (Source-file table: .c and .cpp/.cc/.cxx are host-only code, .h/.hpp and .asc may hold device, host or mixed code; -x asc is still listed among the options.)
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/编译与运行/AI-Core-SIMD编译/通过CMake编译.md (CMake example: set_source_files_properties(... PROPERTIES LANGUAGE ASC) switches .cpp files to the ASC language; .asc files use ASC by default.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/编译与运行/算子编译/AI-Core算子编译基本用法.md (The CMake examples now list only .asc sources; the variable table adds CMAKE_ASC_SOURCE_FILE_EXTENSIONS (default asc).)
+
+Distilled from: guide:编程指南/编译与运行/AI-Core-SIMD编译/通过bisheng命令行编译.md, guide:编程指南/编译与运行/AI-Core-SIMD编译/通过CMake编译.md

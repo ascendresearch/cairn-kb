@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+mm.SetTensorA(gmA);
+mm.SetTensorB(gmB);
+mm.SetWorkspace(workspace, singleCoreM * singleCoreN * sizeof(float));
+while (mm.template Iterate<false>()) {
+    auto cInUB = qVecIn.AllocTensor<float>();
+    mm.GetTensorC(cInUB);
+    qVecIn.EnQue(cInUB);
+    // ... vector epilogue ...
+}
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMD算子性能优化/流水编排/使能Iterate或IterateAll异步接口避免AIC-AIV同步依赖.md (使能Iterate或IterateAll异步接口避免AIC/AIV同步依赖: in MIX kernels Iterate<true> sends a message per call, Iterate<false> only on the first; asynchronous mode needs SetWorkspace)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMD算子性能优化/流水编排/使能Iterate或IterateAll异步接口避免AIC-AIV同步依赖.md (wording only (使能 -> 开启))
+
+Distilled from: guide:算子实践参考/SIMD算子性能优化/流水编排/使能Iterate或IterateAll异步接口避免AIC-AIV同步依赖.md

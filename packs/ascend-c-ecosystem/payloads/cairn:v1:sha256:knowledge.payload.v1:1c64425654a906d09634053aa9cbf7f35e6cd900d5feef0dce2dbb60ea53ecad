@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+constexpr uint32_t BUFFER_NUM = 2;
+// host: usable UB blocks made even so the same tiling serves BUFFER_NUM 1 and 2
+uint32_t maxBlocks = UB_BLOCK_NUM / BUFFER_NUM * BUFFER_NUM;
+// kernel
+tileLength = tiling.tileLength / BUFFER_NUM;   // main tiles halved
+lastTileLength = tiling.lastTileLength;        // tail kept whole
+pipe.InitBuffer(inQ, BUFFER_NUM, AscendC::Std::max(tileLength, lastTileLength) * sizeof(T));
+uint32_t loops = tiling.tileNum * BUFFER_NUM;
+for (uint32_t i = 0; i < loops; ++i) { CopyIn(i, tileLength); Compute(i, tileLength); CopyOut(i, tileLength); }
+if (lastTileLength > 0) { CopyIn(loops, lastTileLength); Compute(loops, lastTileLength); CopyOut(loops, lastTileLength); }
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMD算子实现/矢量编程/DoubleBuffer场景.md (DoubleBuffer场景, Tiling实现 and 算子类实现: even UB block count, tileLength / BUFFER_NUM, loop count tileNum * BUFFER_NUM, 'the tail cannot be guaranteed to meet the DoubleBuffer condition, so it is not split')
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMD算子实现/矢量编程/DoubleBuffer场景.md (loop body reduced to comments (same CopyIn/Compute/CopyOut per tile, tail after the loop); link targets changed; rules unchanged)
+
+Distilled from: guide:算子实践参考/SIMD算子实现/矢量编程/DoubleBuffer场景.md

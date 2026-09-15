@@ -1,0 +1,6 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/语言扩展层/SIMT-BuiltIn关键字.md (函数执行空间限定符 table 1: __host__ (or none), __aicore__ and __global__; no __device__)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/语言扩展层/SIMT-BuiltIn关键字.md (rewritten in v9.1.1: blockIdx.y and blockIdx.z lose 'currently can only return 0', per-dimension index formulas are added, the launch arguments are renamed blocks_per_grid (at most 65535 blocks) and threads_per_block, and the SIMT VF built-ins move to a new page SIMD与SIMT混合编程BuiltIn关键字.md, which says gridDim.y and gridDim.z must be 1 inside a VF)
+- cairn deployment probe ascend-distill/probes/simt/simt_warp.asc (ARM=3 and ARM=4), Ascend 950PR card 7, CANN 9.1.0-beta.1 build image sha256:17b6708374dd (2026-09-15; __device__ float twice(float): 'simt_warp.asc:9:1: error: unknown type name '__device__''; __aicore__ float twice(float): built, 0 wrong of 1024)
+
+Distilled from: guide:编程指南/语言扩展层/SIMT-BuiltIn关键字.md, central:probe

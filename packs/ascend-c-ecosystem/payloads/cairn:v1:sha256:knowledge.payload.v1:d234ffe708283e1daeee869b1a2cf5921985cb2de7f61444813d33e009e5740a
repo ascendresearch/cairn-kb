@@ -1,0 +1,7 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/硬件实现/硬件约束/NPU架构版本220x.md (表1 流水同步（核内）: set/wait同步不匹配，状态会残留，影响后续算子; detect with 孪生调试/mssanitizer.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/高级编程/硬件实现/硬件约束/NPU架构版本2201.md (unchanged)
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/硬件实现/架构规格/NPU架构版本351x.md (同步控制 / 核内同步: SetFlag and WaitFlag must pair with identical template argument and event ID, otherwise the current core may compute abnormally or the next operator is affected and times out; the same EventID must not be set consecutively.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/高级编程/硬件实现/架构规格/NPU架构版本3510.md (unchanged apart from formatting)
+
+Distilled from: guide:编程指南/硬件实现/硬件约束/NPU架构版本220x.md, guide:编程指南/硬件实现/架构规格/NPU架构版本351x.md

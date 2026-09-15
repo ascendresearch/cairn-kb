@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/附录/工程化算子开发/Host侧Tiling实现/使用标准CPP语法定义Tiling结构体.md (使用约束: no member functions (device needs __aicore__, host compile rejects it), no pointer or reference members (host cannot pass pointers to the device), POD only without virtual functions or virtual inheritance; bool, arrays and struct arrays supported)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/高级编程/Aclnn算子工程化开发/Host侧Tiling实现/使用标准CPP语法定义Tiling结构体.md (moved under 高级编程/Aclnn算子工程化开发; the example is rewritten, the constraints section is unchanged)
+
+Distilled from: guide:编程指南/附录/工程化算子开发/Host侧Tiling实现/使用标准CPP语法定义Tiling结构体.md

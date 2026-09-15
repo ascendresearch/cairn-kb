@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "pack": "ascend-c-ecosystem",
-  "version": "2026-09-12",
+  "version": "2026-09-15",
   "provenance": {
     "author": "the Cairn builder, distilling the Ascend C ecosystem with verified citations",
-    "upstream": "ascend-distill snapshot merged.jsonl sha256:3286b01ad96805d3, refuted-claims.jsonl sha256:1d8e9c19c9b27af1, corroboration.jsonl sha256:77037e171648cb1f; 36 repositories and their issue, MR and comment histories, distilled 2026-09-11..12"
+    "upstream": "ascend-distill snapshot merged.jsonl sha256:3286b01ad968, refuted-claims.jsonl sha256:1d8e9c19c9b2, corroboration.jsonl sha256:77037e171648; 36 repositories and their issue, MR and comment histories, distilled 2026-09-11..12; the asc-devkit programming guide at v9.1.0-beta.1 (docs/guide, 250 pages), distilled 2026-09-15 with SIMT probes on the 950PR"
   },
   "license": "Statements are original summaries with citations; quoted code sketches come from the cited upstream repositories under their own licences, mostly Apache-2.0",
   "applies_to": [],

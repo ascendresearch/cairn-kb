@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/优秀实践/Matmul性能调优案例/Matmul高阶API使能L2-Cache切分.md (Matmul高阶API使能L2-Cache切分: L2 192 MB with 3-4x GM read bandwidth; when data exceeds L2, split into L2-sized rounds with the smallest tail and diagonal core assignment: 867 -> 805.6 us (-7.1%), MTE2 -10.7%.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/优秀实践/Matmul性能调优案例/Matmul高阶API使能L2-Cache切分.md (wording and link changes only (使能 -> 开启, sample links moved to the 9.1.0 branch); statements and numbers unchanged)
+
+Distilled from: guide:算子实践参考/优秀实践/Matmul性能调优案例/Matmul高阶API使能L2-Cache切分.md

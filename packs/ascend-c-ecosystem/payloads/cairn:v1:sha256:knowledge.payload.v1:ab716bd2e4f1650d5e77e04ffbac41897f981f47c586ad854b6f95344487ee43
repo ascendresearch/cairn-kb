@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+// kernel entry: every core finishes one L2-sized slice before the next
+for (int32_t pass = 0; pass < PASS_NUM; ++pass) {
+    // GM offset = pass * PASS_LEN + GetBlockIdx() * BLOCK_LEN
+    op.Init(x, y, pass);
+    op.Process();          // repeated reads of this slice now hit L2
+}
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMD算子性能优化/内存访问/L2-Cache切分.md (L2 Cache切分: when input plus output exceed L2, enable an L2 split in tiling; example of a 2x-L2 input on 20 cores, 4 GM reads per core unsplit versus 2 GM + 2 L2 reads split)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMD算子性能优化/内存访问/L2-Cache切分.md (wording (使能 -> 开启) and sample link only)
+
+Distilled from: guide:算子实践参考/SIMD算子性能优化/内存访问/L2-Cache切分.md

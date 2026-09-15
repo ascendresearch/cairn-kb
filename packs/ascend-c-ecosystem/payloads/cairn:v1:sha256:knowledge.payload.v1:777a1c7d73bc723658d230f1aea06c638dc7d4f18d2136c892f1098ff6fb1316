@@ -1,0 +1,6 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/编程模型/AI-Core-SIMD编程/核函数.md (old text: second argument l2ctrl, reserved, nullptr.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/编程模型/AI-Core-SIMD编程/核函数.md (核函数的调用: kernel_name<<<numBlocks, dynUBufSize, stream>>>; dynUBufSize 配置UB动态内存分配的空间大小（仅限UB），单位bytes，默认0; stream 默认nullptr.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/语言扩展层/SIMD-BuiltIn关键字.md (核函数配置: the same three parameters and defaults.)
+
+Distilled from: guide:编程指南/编程模型/AI-Core-SIMD编程/核函数.md

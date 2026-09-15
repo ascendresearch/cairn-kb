@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+struct Slot { int64_t payload; uint32_t ready; };
+// writer thread
+slot->payload = value;
+asc_threadfence();   // payload visible before the flag
+slot->ready = 1;
+// reader thread, any core
+while (*reinterpret_cast<volatile uint32_t*>(&slot->ready) != 1) {}
+int64_t v = *reinterpret_cast<volatile int64_t*>(&slot->payload);
+```
+
+Why: asc_threadfence orders this thread's writes as other threads observe them without blocking; a volatile load bypasses the per-core Data Cache, which is not coherent with GM.
+
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/优秀实践/SIMT实现InsertHashTable算子案例.md (SIMT实现InsertHashTable算子案例, 算法分析 > 核间数据同步问题: SIMT uses a weak memory model and Data Cache is not coherent with GM; the writer stores the key, calls asc_threadfence(), then sets state = 1; the reader spins on a volatile read of state and reads the key through volatile.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/优秀实践/SIMT实现InsertHashTable算子案例.md (pseudo-code corrected (volatile read of &bucket->key, state read as volatile uint32_t), value length 4 -> 32 floats, thread numbering fixed, all first in v9.1.0; the rule is unchanged)
+
+Distilled from: guide:算子实践参考/优秀实践/SIMT实现InsertHashTable算子案例.md

@@ -1,0 +1,7 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/优秀实践/FlashAttention算子性能调优案例.md (FlashAttention算子性能调优案例, 优化点四 FIXPIPE优化: FixPipe share 81% with many abnormal 128 B transfers because workspace addresses were not 512 B aligned; aligning them halved FixPipe time and gave +45% (share 0.8 -> 0.55).)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/优秀实践/FlashAttention算子性能调优案例.md (unchanged (figure numbering only))
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/优秀实践/Matmul性能调优案例/Matmul算子优化Tiling策略.md (Matmul算子优化Tiling策略, 优化点二 优化基本块: with base [64,64,256] and ND fp32 output each result tile is offset by 256 B, so Fixpipe GM writes are not 512 B aligned; [128,256,64] and [128,128,128] keep them aligned.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/优秀实践/Matmul性能调优案例/Matmul算子优化Tiling策略.md (wording and link changes only (使能 -> 开启, sample links moved to the 9.1.0 branch); statements and numbers unchanged)
+
+Distilled from: guide:算子实践参考/优秀实践/FlashAttention算子性能调优案例.md, guide:算子实践参考/优秀实践/Matmul性能调优案例/Matmul算子优化Tiling策略.md

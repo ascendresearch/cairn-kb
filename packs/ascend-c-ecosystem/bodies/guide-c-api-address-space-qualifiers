@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/编程模型/AI-Core-SIMD编程/SIMD编程/基于语言扩展层C-API编程.md (内存管理 表1: __gm__, __ubuf__, __cbuf__, __ca__, __cb__, __cc__; one address-space qualifier per type; GM from aclrtMalloc; UB declared in the kernel with the qualifier, no automatic garbage collection; asc_get_phy_buf_addr example.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/编程模型/AI-Core-SIMD编程/基于指针的C语言编程/基于语言扩展层C-API编程.md (moved to 基于指针的C语言编程; unchanged apart from a variable rename and a typo fix in samples)
+
+Distilled from: guide:编程指南/编程模型/AI-Core-SIMD编程/SIMD编程/基于语言扩展层C-API编程.md

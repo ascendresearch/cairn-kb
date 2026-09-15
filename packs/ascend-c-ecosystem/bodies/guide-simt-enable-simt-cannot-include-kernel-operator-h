@@ -1,0 +1,6 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/编译与运行/AI-Core-SIMT编译/通过bisheng命令行编译.md (通过bisheng命令行编译: the SIMT sample includes acl/acl.h and asc_simt.h only)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/编译与运行/AI-Core-SIMT编译/通过bisheng命令行编译.md (the SIMT compile chapter is folded into 编程指南/编译与运行/算子编译/AI-Core算子编译基本用法.md in v9.1.1, which still says SIMT sources compile with the SIMD command plus --enable-simt)
+- cairn deployment probe ascend-distill/probes/simt/simt_hybrid.asc (hybrid_flag), Ascend 950PR card 7, CANN 9.1.0-beta.1 build image sha256:17b6708374dd (2026-09-15; kernel_operator.h with --enable-simt: 'kernel_operator.h:22:10: fatal error: 'kernel_tpipe.h' file not found', '1 error generated when compiling for dav-c310-vec')
+
+Distilled from: guide:编程指南/编译与运行/AI-Core-SIMT编译/通过bisheng命令行编译.md, central:probe

@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMD算子性能优化/矢量计算/VF性能优化/指令双发优化.md (指令双发优化, 避免寄存器数量超限: 32 RegTensor, 8 MaskReg, 4 UnalignRegForLoad and 4 UnalignRegForStore per VF; exceeding them spills and degrades performance)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMD算子性能优化/矢量计算/VF性能优化/指令双发优化.md (changed: more than 4 UnalignRegForLoad/UnalignRegForStore now 'directly causes compilation failure'; 8-AddrReg limit added; #pragma unroll documented)
+
+Distilled from: guide:算子实践参考/SIMD算子性能优化/矢量计算/VF性能优化/指令双发优化.md

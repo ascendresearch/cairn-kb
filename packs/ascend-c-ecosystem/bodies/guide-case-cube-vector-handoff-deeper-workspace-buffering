@@ -1,0 +1,7 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/优秀实践/GroupedMatmul算子性能调优案例.md (GroupedMatmul算子性能调优案例, 设计优化方案 and 验证: with 2 workspace copies cube and vector wait on each other; 4 copies (cube skips the first 4 waits) cut 154.2 -> 131.8 us (Atlas A2).)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/优秀实践/GroupedMatmul算子性能调优案例.md (unchanged apart from the profiler's name (msprof op -> msopprof) and figure numbering)
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/优秀实践/FlashAttention算子性能调优案例.md (FlashAttention算子性能调优案例, 优化点二 CV流水并行: matmul computes several base blocks ahead into GM (SetTail multiples of baseM/baseN) and next-iteration vector work fills the vector side's waits for the cube.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/优秀实践/FlashAttention算子性能调优案例.md (unchanged (figure numbering only))
+
+Distilled from: guide:算子实践参考/优秀实践/FlashAttention算子性能调优案例.md, guide:算子实践参考/优秀实践/GroupedMatmul算子性能调优案例.md

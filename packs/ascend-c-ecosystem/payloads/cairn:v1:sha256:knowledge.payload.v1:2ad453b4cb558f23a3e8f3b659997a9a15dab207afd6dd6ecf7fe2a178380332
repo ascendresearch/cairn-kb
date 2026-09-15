@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+mm.SetTensorA(gm_a);
+mm.SetTensorB(gm_b);
+mm.SetBias(gm_bias);
+mm.IterateAll(gm_d, 1);            // enAtomic = 1: C is accumulated onto D in GM
+// or: while (mm.Iterate()) { mm.GetTensorC(gm_d, 1); }
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMD算子性能优化/矩阵计算/Matmul使能AtomicAdd选项.md (Matmul使能AtomicAdd选项: IterateAll/GetTensorC enAtomic = 1 accumulates C onto D in GM; 154181 -> 135054 cycles (12.4%) at M=64, N=256, K=256)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMD算子性能优化/矩阵计算/Matmul使能AtomicAdd选项.md (wording only (使能 -> 开启))
+
+Distilled from: guide:算子实践参考/SIMD算子性能优化/矩阵计算/Matmul使能AtomicAdd选项.md

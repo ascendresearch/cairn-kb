@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+TBuf<TPosition::VECCALC> sharedBuf;
+pipe.InitBuffer(sharedBuf, max(softmaxTmpBytes, scratchElems * sizeof(T)));
+for (int i = 0; i < loops; ++i) {
+    LocalTensor<uint8_t> tmp = sharedBuf.Get<uint8_t>(softmaxTmpBytes);
+    SoftMax<T, true, true>(dst, sumT, maxT, src, tmp, tiling);
+    // ... next operand copied in ...
+    LocalTensor<T> scratch = sharedBuf.Get<T>(scratchElems);  // same bytes again
+    Mul<T>(scratch, src0, src1, count);
+}
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMD算子性能优化/内存访问/算子与高阶API共享临时Buffer.md (算子与高阶API共享临时Buffer: SoftMax's temporary buffer shared with the operator's own temporary; 512/32 = 16 transfers separate versus 512/64 = 8 shared)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMD算子性能优化/内存访问/算子与高阶API共享临时Buffer.md (unchanged)
+
+Distilled from: guide:算子实践参考/SIMD算子性能优化/内存访问/算子与高阶API共享临时Buffer.md

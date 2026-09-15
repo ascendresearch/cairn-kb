@@ -1,0 +1,17 @@
+Pattern:
+
+```cpp
+// (16, 64) float tile: one repeat = 64 floats = 8 blocks of 32 B
+AscendC::UnaryRepeatParams p;
+p.dstBlkStride = 1;             // not 8: stride 8 puts a whole repeat in one bank
+p.srcBlkStride = 1;
+for (uint16_t row = 0; row < 16; ++row) {
+    AscendC::Muls(dst[row * 64], src[row * 64], factor, (uint64_t)64, 1, p);
+}
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMD算子性能优化/内存访问/避免UB的bank冲突/避免bank冲突（Ascend-950PR-Ascend-950DT）.md (避免bank冲突（Ascend 950PR/Ascend 950DT）: 256 KB UB, 16 banks in 8 groups of 2; read-write, write-write and read-read conflict rules; blk_stride 8 puts a repeat in one bank (8 cycles); row-wise instead of column-wise computation)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMD算子性能优化/内存访问/避免UB的bank冲突/avoid_bank_conflict_npu_arch_3510.md (file renamed to avoid_bank_conflict_npu_arch_3510.md; text unchanged apart from figure and table numbering)
+
+Distilled from: guide:算子实践参考/SIMD算子性能优化/内存访问/避免UB的bank冲突/避免bank冲突（Ascend-950PR-Ascend-950DT）.md

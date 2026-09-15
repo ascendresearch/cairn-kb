@@ -1,0 +1,7 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMD算子实现/矩阵编程（基础API）/分离模式.md (分离模式, header note: '如下章节内容暂不支持Ascend 950PR/Ascend 950DT'; CopyIn via Nd2NzParams DataCopy, CopyOut via Fixpipe with FixpipeParamsV220)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMD算子实现/矩阵编程（基础API）/分离模式.md (950 exclusion note removed and the chapter rewritten from v9.1.0 (commit 2be13a77); see the since-9.1.0 entry)
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMD算子实现/矩阵编程（基础API）/耦合模式.md (耦合模式, header note: same 950PR/950DT exclusion; five stages CopyIn/Split/Compute/Aggregate/CopyOut with NZ->ZZ (A2), NZ->ZN (B2), CO1->CO2 and a manual NZ->ND copy)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMD算子实现/矩阵编程（基础API）/耦合模式.md (950 exclusion note removed from v9.1.0 (commit 2be13a77); stage description otherwise unchanged)
+
+Distilled from: guide:算子实践参考/SIMD算子实现/矩阵编程（基础API）/分离模式.md, guide:算子实践参考/SIMD算子实现/矩阵编程（基础API）/耦合模式.md

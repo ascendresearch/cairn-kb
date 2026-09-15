@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/类库API/基础API/常用操作速查指导/如何使用归约计算API.md (Page 如何使用归约计算API (how to use the reduction APIs): ReduceMax/ReduceMin/ReduceSum handle repeatTime above 255 internally (up to the int32_t range); their destination supports no repeatStride or dataBlockStride and their source no dataBlockStride.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/类库API/基础API/常用操作速查指导/如何使用归约计算API.md (unchanged for ReduceMax/ReduceMin/ReduceSum (the other family is renamed in the text))
+
+Distilled from: guide:编程指南/类库API/基础API/常用操作速查指导/如何使用归约计算API.md

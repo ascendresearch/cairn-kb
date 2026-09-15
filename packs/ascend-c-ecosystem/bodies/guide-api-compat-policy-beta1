@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/兼容性迁移指南/兼容性说明.md (Table 1 (API compatibility policy): high-level APIs compatible on all architectures; basic APIs split into compatible and ISASI APIs, the latter not guaranteed (LoadData, Mmad); framework APIs compatible; compiler BuiltIn APIs not guaranteed; 220x programs must be recompiled for 351x.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/跨代迁移兼容性指南/Ascend-C-API兼容策略.md (Renamed Ascend-C-API兼容策略.md and reworded: high-level APIs compatible within a domain, domain-specific extensions not guaranteed; framework-API row replaced by a language-extension C API row (SIMD C API architecture-specific only); first carried by v9.1.0-beta.2 (commit 3908bfa4e).)
+
+Distilled from: guide:兼容性迁移指南/兼容性说明.md

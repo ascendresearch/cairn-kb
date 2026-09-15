@@ -1,0 +1,19 @@
+Pattern:
+
+```cpp
+uint32_t b = AscendC::GetBlockIdx();
+for (uint32_t m = 0; m < fullMBlocks; ++m) {      // whole groups of numBlocks
+    uint32_t group = (m / numBlocks) * numBlocks;
+    uint32_t cur = group + (m + b) % numBlocks;    // cores start on different blocks
+    // copy block `cur` (GM offset cur * blockElems) and process it
+}
+```
+
+Why: Two requests inside one aligned 512-byte window are treated as the same address and serialised to keep the data coherent.
+
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMD算子性能优化/内存访问/避免同地址访问.md (避免同地址访问 (products: A3, A2 only): GM requests handled in 512 B units, concurrent requests in one window serialised; remedies: adjust access order ((i + blockIdx) % loops) or change the split)
+- gitcode.com/cann/asc-devkit v9.1.0:docs/guide/算子实践参考/SIMD算子性能优化/内存访问/避免同地址访问.md (first tag listing Ascend 950PR/950DT; the change-the-split remedy removed; example rewritten as a 48-core [6144, 512] half GM->UB load rotated by (mBlockIdx + blockIdx) % numBlocks within block groups)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMD算子性能优化/内存访问/避免同地址访问.md (same as v9.1.0: 950PR/950DT listed; only the access-order remedy, 48-core GM->UB rotation example; profiler renamed)
+
+Distilled from: guide:算子实践参考/SIMD算子性能优化/内存访问/避免同地址访问.md

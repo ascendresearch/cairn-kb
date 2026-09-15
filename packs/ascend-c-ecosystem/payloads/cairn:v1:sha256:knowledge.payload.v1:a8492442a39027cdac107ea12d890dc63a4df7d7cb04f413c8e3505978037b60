@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+const __gm__ char* g_str = "g_string";      // namespace scope: unsupported
+__aicore__ void func()
+{
+    const __gm__ char* str = "device_string"; // inside a device function: supported
+}
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/编译与运行/AI-Core-SIMD编译/约束说明.md (Constraints page (约束说明) for heterogeneous bisheng compilation of AI Core SIMD kernels: the beta.1 page has no item on string literals.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/编译与运行/算子编译/约束说明.md (New item: device-side string literals may not be defined or used outside function scope (global example unsupported, in-function example supported); first carried by v9.1.0.)
+
+Distilled from: guide:编程指南/编译与运行/AI-Core-SIMD编译/约束说明.md, guide:编程指南/编译与运行/算子编译/约束说明.md

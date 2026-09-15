@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/优秀实践/GroupedMatmul算子性能调优案例.md (GroupedMatmul算子性能调优案例, 设计优化方案 and 验证优化方案性能收益: vector-bound at AIC:AIV 1:1; launching 1:2 with AIV0/AIV1 alternating rows cut 218.1 -> 154.2 us (Atlas A2).)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/优秀实践/GroupedMatmul算子性能调优案例.md (unchanged apart from the profiler's name (msprof op -> msopprof) and figure numbering)
+
+Distilled from: guide:算子实践参考/优秀实践/GroupedMatmul算子性能调优案例.md

@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/编程模型/AI-Core-SIMD编程/核函数.md (核函数定义和调用 / 其他规则或建议: void return; only pointer or primitive-type parameters; GM_ADDR macro recommended.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/编程模型/AI-Core-SIMD编程/核函数.md (rules now point to the kernel argument list constraint, which allows POD structs (commit e7152c7 of 2026-05-21, first carried in v9.1.0))
+
+Distilled from: guide:编程指南/编程模型/AI-Core-SIMD编程/核函数.md

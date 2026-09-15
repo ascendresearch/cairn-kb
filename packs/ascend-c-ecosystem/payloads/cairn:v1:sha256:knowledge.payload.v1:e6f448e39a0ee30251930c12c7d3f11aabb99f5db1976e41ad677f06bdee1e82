@@ -1,0 +1,22 @@
+Pattern:
+
+```cpp
+// host, per core: share L (elements), tile T (elements), alignNum = 32 / sizeof(T)
+tileNum = L / T;
+if (tileNum == 0)      { tileLength = 0; lastTileLength = (L + alignNum - 1) / alignNum * alignNum; }
+else if (L % T == 0)   { tileLength = T; lastTileLength = 0; }
+else                   { tileLength = T; lastTileLength = L - tileNum * T; }
+// kernel
+uint32_t bufLen = AscendC::Std::max(tileLength, lastTileLength);
+pipe.InitBuffer(inQ, BUFFER_NUM, bufLen * sizeof(T));
+for (uint32_t i = 0; i < tileNum; ++i) Step(i, tileLength);   // offset i * tileLength
+if (lastTileLength > 0) Step(tileNum, lastTileLength);
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMD算子实现/矢量编程/多核-Tiling切分/尾块Tiling.md (尾块Tiling: the tail-only case (tileNum 0, tileLength 0, lastTileLength 240 for 238 half) and 'take the larger of tileLength and lastTileLength to allocate memory')
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMD算子实现/矢量编程/多核-Tiling切分/尾块Tiling.md (unchanged)
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMD算子实现/矢量编程/多核-Tiling切分/尾核-尾块.md (尾核&尾块: the same tile/tail calculation run separately for the bigger (former) and smaller (tail) cores; InitBuffer with max(tileLength, lastTileLength) because tileLength is 0 in the tail-only case)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMD算子实现/矢量编程/多核-Tiling切分/尾核-尾块.md (unchanged)
+
+Distilled from: guide:算子实践参考/SIMD算子实现/矢量编程/多核-Tiling切分/尾块Tiling.md, guide:算子实践参考/SIMD算子实现/矢量编程/多核-Tiling切分/尾核-尾块.md

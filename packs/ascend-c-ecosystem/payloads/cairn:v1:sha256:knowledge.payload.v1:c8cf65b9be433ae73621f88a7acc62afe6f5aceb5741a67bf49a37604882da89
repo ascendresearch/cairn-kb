@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/优秀实践/Matmul性能调优案例/Matmul高阶API使能NBuffer33模板.md (Matmul高阶API使能NBuffer33模板: 3x3 A blocks resident in L1 with 3x1 B blocks double-buffered; constraints (MDL, GM inputs, pure Cube, IterateAll, steps <= 3); 34.01 -> 32.66 us.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/优秀实践/Matmul性能调优案例/Matmul高阶API使能NBuffer33模板.md (sample object declaration changed from MatmulImpl to Matmul (first in v9.1.0); constraints and numbers unchanged)
+
+Distilled from: guide:算子实践参考/优秀实践/Matmul性能调优案例/Matmul高阶API使能NBuffer33模板.md

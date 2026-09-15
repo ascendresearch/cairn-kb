@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+// fusable: count form on the same tile
+AscendC::Mul(yLocal, xLocal, xLocal, count);
+AscendC::Exp(yLocal, yLocal, count);
+// not fused in the vendor example: mask/repeat form
+// AscendC::Mul(yLocal, xLocal, xLocal, mask, 4, {1, 1, 1, 8, 8, 8});
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMD算子性能优化/矢量计算/VF性能优化/VF融合优化.md (VF融合优化: the compiler fuses control-flow-equivalent hardware-loop VFs and inserts conservative syncs; continuous (count) basic API calls fuse, high-dimensional (mask/repeat) calls do not)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMD算子性能优化/矢量计算/VF性能优化/VF融合优化.md (v9.1.0 adds a note listing fusion's gains (VF launch, load/store elimination, loop fusion) and losses (register overflow, fewer dual issues, icache misses); code fences only otherwise)
+
+Distilled from: guide:算子实践参考/SIMD算子性能优化/矢量计算/VF性能优化/VF融合优化.md

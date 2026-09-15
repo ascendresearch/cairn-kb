@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+#define ASCENDC_CUBE_ONLY            // pure-Cube kernel, before the Matmul header
+#include "lib/matmul_intf.h"
+// bare MIX kernel that also defines it:
+KERNEL_TASK_TYPE_DEFAULT(KERNEL_TYPE_MIX_AIC_1_2);
+if ASCEND_IS_AIC { /* Matmul API; then AscendC::CrossCoreSetFlag<mode, pipe>(flagId) */ }
+if ASCEND_IS_AIV { /* AscendC::CrossCoreWaitFlag(flagId); then the vector work */ }
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMD算子实现/矩阵编程（高阶API）/算子实现.md (算子实现, 创建Matmul对象: define ASCENDC_CUBE_ONLY in pure-Cube mode to avoid extra overhead (code comment: before #include "lib/matmul_intf.h"); in MIX mode, if defined, isolate with ASCEND_IS_AIC/ASCEND_IS_AIV)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMD算子实现/矩阵编程（高阶API）/算子实现.md (bullets unchanged; the code comment 'must be set before #include "lib/matmul_intf.h"' is absent from v9.1.0-beta.2 on (commit 2f489ead))
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMD算子实现/融合算子编程/CV融合/算子实现.md (CV融合 算子实现, closing note on bare-mix coding: ASCEND_IS_AIV/ASCEND_IS_AIC isolation, own AIC/AIV synchronisation, ASCENDC_CUBE_ONLY so Matmul runs on the AIC only, KERNEL_TYPE_MIX_xxx)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMD算子实现/融合算子编程/CV融合/算子实现.md (note unchanged; kernel sample restructured)
+
+Distilled from: guide:算子实践参考/SIMD算子实现/矩阵编程（高阶API）/算子实现.md, guide:算子实践参考/SIMD算子实现/融合算子编程/CV融合/算子实现.md

@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMD算子实现/矩阵编程（高阶API）/特性场景/MxMatmul场景.md (MxMatmul场景: 32-element blocks with fp8_e8m0 shared scale; SCALE_FORMAT/SCALE_ISTRANS ND shapes with Ceil(K/64) and 2; 约束说明 on odd Ceil(singleKIn, 32) padding, even multiples of 32, fp4 even inner axis)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMD算子实现/矩阵编程（高阶API）/特性场景/MxMatmul场景.md (wording ('使能' -> '开启') and links only)
+
+Distilled from: guide:算子实践参考/SIMD算子实现/矩阵编程（高阶API）/特性场景/MxMatmul场景.md

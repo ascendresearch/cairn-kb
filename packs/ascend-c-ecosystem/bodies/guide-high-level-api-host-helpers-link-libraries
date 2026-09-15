@@ -1,0 +1,7 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/编译与运行/AI-Core-SIMD编译/通过CMake编译.md (Table 1 (common link libraries): high-level API tiling interfaces need libtiling_api.a, libregister.so and libgraph_base.so; PlatformAscendC needs libplatform.so; Table 2 lists the default-linked libraries.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/编译与运行/算子编译/AI-Core算子编译基本用法.md (Sections 内置链接库 and 高阶API常用链接库 keep the same lists, with paths under ${ASCEND_HOME_PATH}/lib64.)
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/类库API/编程接口概述.md (Note on library files: basic APIs need none; high-level APIs come with host tiling interfaces and need libtiling_api.a.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/类库API/编程接口概述.md (unchanged apart from links)
+
+Distilled from: guide:编程指南/编译与运行/AI-Core-SIMD编译/通过CMake编译.md, guide:编程指南/类库API/编程接口概述.md

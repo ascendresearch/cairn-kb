@@ -1,0 +1,7 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/硬件实现/架构规格/NPU架构版本351x.md (搬运单元 / 搬运时的对齐要求: UB copies DataBlock-aligned, other buffers by fractal; L1->L0A copies sized in whole fractals; if L1's remainder is less than one fractal the hardware raises an exception.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/高级编程/硬件实现/架构规格/NPU架构版本3510.md (unchanged apart from the link target)
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/硬件实现/架构规格/NPU架构版本220x.md (搬运单元: the same rule for 220x (NZ to ZZ for L0A).)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/高级编程/硬件实现/架构规格/NPU架构版本2201.md (moved; unchanged)
+
+Distilled from: guide:编程指南/硬件实现/架构规格/NPU架构版本351x.md, guide:编程指南/硬件实现/架构规格/NPU架构版本220x.md

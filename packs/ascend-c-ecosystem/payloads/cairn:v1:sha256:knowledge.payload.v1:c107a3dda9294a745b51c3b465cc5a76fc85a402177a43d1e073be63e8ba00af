@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/附录/基于样例工程完成Kernel直调.md (算子Kernel侧实现 note: one operator kernel implementation file supports defining only one kernel function; the page's header note says the sample-project method is no longer evolved)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/附录/基于样例工程完成Kernel直调.md (unchanged except links, figure captions and the removed sample link)
+
+Distilled from: guide:编程指南/附录/基于样例工程完成Kernel直调.md

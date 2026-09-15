@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/编译与运行/AI-Core-SIMD编译/约束说明.md (Constraints page (约束说明) for heterogeneous bisheng compilation of AI Core SIMD kernels, item 'KERNEL_TASK_TYPE_DEFAULT接口需在核函数中进行调用': the macro must be called in the kernel function.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/编译与运行/算子编译/约束说明.md (The item is replaced: kernels should be marked __cube__/__vector__/__mix__(cube, vec) and KERNEL_TASK_TYPE_DEFAULT is about to be deprecated (commit b95888b99, first carried by v9.1.0-beta.2).)
+
+Distilled from: guide:编程指南/编译与运行/AI-Core-SIMD编译/约束说明.md

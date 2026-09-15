@@ -1,0 +1,10 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/语言扩展层/SIMT语言扩展层C-API.md (SIMT语言扩展层C API: synchronisation, math, precision conversion, comparison, atomic, warp, type conversion, vector-type, cache-hint load/store and printf API groups)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/语言扩展层/SIMT语言扩展层C-API.md (changed in v9.1.1 (10 insertions(+), 12 deletions(-)))
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/编程模型/AI-Core-SIMT编程/同步机制.md (同步机制: asc_syncthreads, asc_threadfence, asc_threadfence_block)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/编程模型/AI-Core-SIMT编程/同步机制.md (changed in v9.1.1 (19 insertions(+), 25 deletions(-)))
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/api/context (asc_shfl, asc_shfl_up, asc_shfl_down, asc_shfl_xor, asc_ballot, asc_all, asc_any, asc_activemask, asc_reduce_add/max/min, asc_atomic_*) (prototypes: __simt_callee__ inline T asc_shfl_down(T var, uint32_t delta, int32_t width = warpSize); uint32_t asc_ballot(int32_t predicate); asc_atomic_* on __ubuf__ and __gm__ addresses)
+- cairn deployment probe CANN 9.1.0-beta.1 build image: x86_64-linux/asc/include/simt_api/device_sync_functions.h:24 (2026-09-15; inline void asc_threadfence_block(); is declared)
+- cairn deployment probe ascend-distill/probes/simt/simt_warp.asc (ARM=1 and ARM=2), Ascend 950PR card 7, CANN 9.1.0-beta.1 build image sha256:17b6708374dd (2026-09-15; 4 blocks x 256 threads: shfl_down sum wrong 0, reduce_add wrong 0, ballot wrong 0 of 32 warps; __ubuf__ atomic counts 256 per block; global asc_atomic_add total 1024)
+
+Distilled from: guide:编程指南/语言扩展层/SIMT语言扩展层C-API.md, guide:编程指南/编程模型/AI-Core-SIMT编程/同步机制.md, central:probe

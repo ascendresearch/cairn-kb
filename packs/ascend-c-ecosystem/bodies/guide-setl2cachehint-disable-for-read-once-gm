@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+xGm.SetGlobalBuffer((__gm__ half *)x + offset, len);
+yGm.SetGlobalBuffer((__gm__ half *)y + offset, len);
+zGm.SetGlobalBuffer((__gm__ half *)z + offset, len);
+// inputs read once: keep them out of L2
+xGm.SetL2CacheHint(AscendC::CacheMode::CACHE_MODE_DISABLE);
+yGm.SetL2CacheHint(AscendC::CacheMode::CACHE_MODE_DISABLE);
+```
+
+Why: L2 is write-back and coherent with GM, so admitting data that is never reused evicts useful lines and makes GM absorb their write-back.
+
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMD算子性能优化/内存访问/设置合理的L2-CacheMode.md (设置合理的L2 CacheMode (products 950PR/950DT, A3, A2): L2 replacement writes old data back to GM; set read-once GlobalTensors to CACHE_MODE_DISABLE; 384 MB into L2 versus 128 MB)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMD算子性能优化/内存访问/设置合理的L2-CacheMode.md (profiler renamed msprof -> msOpProf and sample link moved; guidance unchanged)
+
+Distilled from: guide:算子实践参考/SIMD算子性能优化/内存访问/设置合理的L2-CacheMode.md

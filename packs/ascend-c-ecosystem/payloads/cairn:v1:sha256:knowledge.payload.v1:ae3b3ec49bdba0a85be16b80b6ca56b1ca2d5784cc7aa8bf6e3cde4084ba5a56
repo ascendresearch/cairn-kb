@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/概念原理和术语/性能优化技术原理/DoubleBuffer.md (DoubleBuffer: MTE and Vector queues are independent; utilisation 1/3 when the three stages are serial; 需要注意: small gain when copy time is short and compute long; counterproductive when the data is small and one vector pass completes it.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/技术附录/概念原理和术语/性能优化技术原理/DoubleBuffer.md (moved to 技术附录; unchanged)
+
+Distilled from: guide:编程指南/概念原理和术语/性能优化技术原理/DoubleBuffer.md

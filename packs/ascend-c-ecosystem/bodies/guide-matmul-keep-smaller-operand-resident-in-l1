@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMD算子性能优化/矩阵计算/较小矩阵长驻L1-Buffer-仅分次搬运较大矩阵.md (较小矩阵长驻L1 Buffer，仅分次搬运较大矩阵: keep the smaller matrix resident in L1; A 992 KB and B 16 KB with a 512 KB L1 go from repeated B loads to 3 transfers)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMD算子性能优化/矩阵计算/较小矩阵长驻L1-Buffer-仅分次搬运较大矩阵.md (unchanged)
+
+Distilled from: guide:算子实践参考/SIMD算子性能优化/矩阵计算/较小矩阵长驻L1-Buffer-仅分次搬运较大矩阵.md

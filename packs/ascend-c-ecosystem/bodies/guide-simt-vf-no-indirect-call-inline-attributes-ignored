@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/附录/CPP标准支持/语法限制/函数.md (函数: indirect calls through function pointers are not supported, the called __simt_vf__ function must be determined at compile time; inline behaviour is decided by the compiler and added always_inline or noinline is ignored)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/技术附录/CPP标准支持/语法限制/函数.md (unchanged (moved to 技术附录))
+
+Distilled from: guide:编程指南/附录/CPP标准支持/语法限制/函数.md

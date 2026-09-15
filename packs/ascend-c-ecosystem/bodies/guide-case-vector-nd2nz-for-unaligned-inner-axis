@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/优秀实践/Matmul性能调优案例/AIV核上的ND2NZ格式转换.md (AIV核上的ND2NZ格式转换: on-the-fly ND2NZ has low bandwidth when the inner axis is not 256 B aligned; converting on the AIV (DataCopyPad, Duplicate, row-wise Copy to an NZ workspace) cut 149.82 -> 93.76 us; small matrices get slower from the added synchronisation.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/优秀实践/Matmul性能调优案例/AIV核上的ND2NZ格式转换.md (wording and link changes only (使能 -> 开启, sample links moved to the 9.1.0 branch); statements and numbers unchanged)
+
+Distilled from: guide:算子实践参考/优秀实践/Matmul性能调优案例/AIV核上的ND2NZ格式转换.md

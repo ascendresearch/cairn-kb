@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/优秀实践/Matmul性能调优案例/Matmul算子优化Tiling策略.md (Matmul算子优化Tiling策略, 分析主要瓶颈点 and 优化点二 优化基本块: transfer volume (N/baseN)*M*K + (M/baseM)*K*N; [128,256,64] has a better compute-to-transfer ratio than [128,128,128] (512 cycles per 48 KB vs 64 KB); MTE2 2452 -> 808 us, theory 2.7x (Atlas A2).)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/优秀实践/Matmul性能调优案例/Matmul算子优化Tiling策略.md (wording and link changes only (使能 -> 开启, sample links moved to the 9.1.0 branch); statements and numbers unchanged)
+
+Distilled from: guide:算子实践参考/优秀实践/Matmul性能调优案例/Matmul算子优化Tiling策略.md

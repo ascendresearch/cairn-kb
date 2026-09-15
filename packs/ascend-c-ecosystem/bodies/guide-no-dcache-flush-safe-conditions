@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMD算子性能优化/头尾开销优化/设置DCI编译选项来减少算子尾开销.md (设置DCI编译选项来减少算子尾开销 (950PR/950DT): --cce-no-dcache-flush inserts DCI instead of the default DCCI at the kernel tail; usable when scalar GM writes are absent or cleaned with DataCacheCleanAndInvalid)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMD算子性能优化/头尾开销优化/设置DCI编译选项来减少算子尾开销.md (unchanged)
+
+Distilled from: guide:算子实践参考/SIMD算子性能优化/头尾开销优化/设置DCI编译选项来减少算子尾开销.md

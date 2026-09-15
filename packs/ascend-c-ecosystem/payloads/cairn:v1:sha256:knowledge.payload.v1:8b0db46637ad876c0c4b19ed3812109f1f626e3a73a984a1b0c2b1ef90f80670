@@ -1,0 +1,26 @@
+Pattern:
+
+```cpp
+#include "acl/acl.h"
+#include "asc_simt.h"
+__global__ void exp_kernel(const float* x, float* y, uint32_t n)   // no __aicore__; pointers are GM
+{
+    uint32_t i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i < n) { y[i] = expf(x[i]); }
+}
+// host code in the same file: exp_kernel<<<blocks, 256, 0, stream>>>(dx, dy, n);
+// bisheng -x asc k.asc -o k --npu-arch=dav-3510 --enable-simt
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/编程模型/AI-Core-SIMT编程/核函数.md (核函数的定义: __global__ void kernel_name(argument list), void return, basic types and pointers to GM; called from the host with <<<numBlocks, threadsPerBlock, dynUBufSize, stream>>>)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/编程模型/AI-Core-SIMT编程/核函数.md (changed in v9.1.1 (77 insertions(+), 13 deletions(-)))
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/编译与运行/AI-Core-SIMT编译/常用的编译选项.md (常用的编译选项: --npu-arch required, --enable-simt required for SIMT)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/编译与运行/AI-Core-SIMT编译/常用的编译选项.md (the SIMT compile chapter is folded into 编程指南/编译与运行/算子编译/AI-Core算子编译基本用法.md in v9.1.1, which still says SIMT sources compile with the SIMD command plus --enable-simt)
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/编译与运行/AI-Core-SIMT编译/通过CMake编译.md (通过CMake编译: find_package(ASC), LANGUAGES ASC CXX, $<$<COMPILE_LANGUAGE:ASC>:--npu-arch=dav-3510> and --enable-simt)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/编译与运行/AI-Core-SIMT编译/通过CMake编译.md (the SIMT compile chapter is folded into 编程指南/编译与运行/算子编译/AI-Core算子编译基本用法.md in v9.1.1, which still says SIMT sources compile with the SIMD command plus --enable-simt)
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/编译与运行/AI-Core-SIMT编译/通过bisheng命令行编译.md (通过bisheng命令行编译: bisheng -x asc f.asc -o demo --npu-arch=dav-3510 --enable-simt, host and device in one file, sample includes acl/acl.h and asc_simt.h)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/编译与运行/AI-Core-SIMT编译/通过bisheng命令行编译.md (the SIMT compile chapter is folded into 编程指南/编译与运行/算子编译/AI-Core算子编译基本用法.md in v9.1.1, which still says SIMT sources compile with the SIMD command plus --enable-simt)
+- cairn deployment probe ascend-distill/probes/simt/simt_pure.asc (pure and pure_noflag), Ascend 950PR card 7, CANN 9.1.0-beta.1 build image sha256:17b6708374dd (2026-09-15; with --enable-simt the kernel built and ran; without it: 'error: expecting global function report requires the __aicore__ or __aicpu__ qualifier' and 'use of undeclared identifier' for blockIdx and gridDim)
+
+Distilled from: guide:编程指南/编程模型/AI-Core-SIMT编程/核函数.md, guide:编程指南/编译与运行/AI-Core-SIMT编译/常用的编译选项.md, guide:编程指南/编译与运行/AI-Core-SIMT编译/通过CMake编译.md, guide:编程指南/编译与运行/AI-Core-SIMT编译/通过bisheng命令行编译.md, central:probe

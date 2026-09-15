@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/硬件实现/硬件约束/NPU架构版本220x.md (表1 内存访问（GM）: 单次搬运数据长度16KB以上时，可发挥带宽的最佳性能; 根据实测经验; 不同芯片不一样.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/高级编程/硬件实现/硬件约束/NPU架构版本2201.md (unchanged)
+
+Distilled from: guide:编程指南/硬件实现/硬件约束/NPU架构版本220x.md

@@ -1,0 +1,21 @@
+Pattern:
+
+```cpp
+// P sequential passes, B blocks per pass, C cores
+uint32_t b = AscendC::GetBlockIdx();
+uint32_t base = B / C, extra = B % C;
+for (uint32_t p = 0; p < P; ++p) {
+    uint32_t r = (b + C - (p * extra) % C) % C;   // rank rotated per pass
+    uint32_t count = base + (r < extra ? 1 : 0);
+    uint32_t first = r * base + (r < extra ? r : extra);
+    // process blocks [first, first + count) of pass p
+}
+```
+
+Why: A pass lasts as long as its busiest core, so leftovers placed on the same cores every pass add one block time per pass; rotating them spreads the extra work over more cores.
+
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMD算子性能优化/Tiling策略/核间负载均衡.md (核间负载均衡: after an L2 split, 25 blocks per pass on 20 cores leave cores 1-5 with an extra block each pass; moving the tail cores gives cores 1-10 one extra block overall)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMD算子性能优化/Tiling策略/核间负载均衡.md (figure numbering only)
+
+Distilled from: guide:算子实践参考/SIMD算子性能优化/Tiling策略/核间负载均衡.md

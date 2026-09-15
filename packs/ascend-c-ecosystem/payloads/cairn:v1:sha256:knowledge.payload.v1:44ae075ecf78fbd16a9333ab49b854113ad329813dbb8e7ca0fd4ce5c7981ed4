@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/编程模型/AI-Core-SIMD编程/SIMD编程/静态Tensor编程.md (使用约束和限制: no TPipe/TQue/TQueBind/TBufPool, mixing is undefined; only APIs in 支持的API范围 because others allocate event IDs through TPipe; event IDs 6 and 7 excluded; InitSocState at entry. 表4 lists the Ascend 950PR/950DT APIs.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/编程模型/AI-Core-SIMD编程/基于Tensor的CPP编程/静态Tensor编程.md (moved to 基于Tensor的CPP编程; constraints unchanged plus PipeBarrier<PIPE_ALL>() before kernel end; 950 list revised (Cast、Truncate, Select, SetDeqScale, Interleave/DeInterleave) by commit e40193d, first carried in v9.1.0)
+
+Distilled from: guide:编程指南/编程模型/AI-Core-SIMD编程/SIMD编程/静态Tensor编程.md

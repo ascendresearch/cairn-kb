@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/附录/CPP标准支持/语法限制/函数.md (函数: a __simt_vf__ function's scalar parameters may not be pointers or references; arrays may not be parameters; with multi-level pointers the inner stack-address pointer may not be dereferenced; struct parameters are not allowed (error examples for each))
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/技术附录/CPP标准支持/语法限制/函数.md (moved to 技术附录; these bullets unchanged except blockIdx corrected to blockIdx.x; a kernel argument list section was added and the array bullet reworded in v9.1.0 (separate entries))
+
+Distilled from: guide:编程指南/附录/CPP标准支持/语法限制/函数.md

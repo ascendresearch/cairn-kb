@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/硬件实现/架构规格/NPU架构版本351x.md (计算单元 / Vector计算单元: supports U8, U16, U32, S8, S16, S32, BF16, FP16, FP32; 256 bytes per cycle; sources from Register. Scalar单元: U16/S16/U32/S32/U64/S64/FP64.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/高级编程/硬件实现/架构规格/NPU架构版本3510.md (moved to 高级编程/硬件实现/架构规格/NPU架构版本3510.md; Vector and Scalar lists unchanged (Cube list gained FP8_E5M2))
+
+Distilled from: guide:编程指南/硬件实现/架构规格/NPU架构版本351x.md

@@ -1,0 +1,12 @@
+Pattern:
+
+```cpp
+#define K_MAX_SHAPE_DIM 0       // before any Ascend C header
+#include "kernel_operator.h"
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMD算子性能优化/内存访问/通过缩减Tensor-ShapeInfo维度-优化栈空间.md (通过缩减Tensor ShapeInfo维度，优化栈空间: ShapeInfo arrays of K_MAX_SHAPE_DIM (default 8); define it as 0 before including the Ascend C header when ShapeInfo is unused)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMD算子性能优化/内存访问/通过缩减Tensor-ShapeInfo维度-优化栈空间.md (unchanged)
+
+Distilled from: guide:算子实践参考/SIMD算子性能优化/内存访问/通过缩减Tensor-ShapeInfo维度-优化栈空间.md

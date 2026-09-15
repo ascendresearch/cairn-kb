@@ -1,0 +1,28 @@
+Pattern:
+
+```cpp
+SetFlag<HardEvent::MTE3_MTE2>(EVENT_ID0);
+SetFlag<HardEvent::MTE3_MTE2>(EVENT_ID1);
+for (uint32_t i = 0; i < loops; ++i) {
+    int32_t id = (i & 1) ? EVENT_ID1 : EVENT_ID0;
+    LocalTensor<float>& in  = (i & 1) ? inPong : inPing;
+    LocalTensor<float>& out = (i & 1) ? outPong : outPing;
+    WaitFlag<HardEvent::MTE3_MTE2>(id);      // slot's previous copy-out done
+    DataCopy(in, xGm[i * TILE], TILE);
+    SetFlag<HardEvent::MTE2_V>(id);  WaitFlag<HardEvent::MTE2_V>(id);
+    Abs(out, in, TILE);
+    SetFlag<HardEvent::V_MTE3>(id);  WaitFlag<HardEvent::V_MTE3>(id);
+    DataCopy(yGm[i * TILE], out, TILE);
+    SetFlag<HardEvent::MTE3_MTE2>(id);
+}
+WaitFlag<HardEvent::MTE3_MTE2>(EVENT_ID0);  // leave no flag set
+WaitFlag<HardEvent::MTE3_MTE2>(EVENT_ID1);
+```
+
+Why: HardEvent <src>_<dst> makes the destination pipe wait for the source pipe. MTE3_MTE2 orders the next copy-in into a slot after that slot's copy-out, and transitively after its compute, so both write-after-read hazards of the slot are covered.
+
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/编程模型/AI-Core-SIMD编程/SIMD编程/静态Tensor编程.md (同步管理: forward MTE2_V and V_MTE3, reverse V_MTE2 and MTE3_V; 流水优化: double-buffer example with ping/pong tensors, SetFlag<MTE3_MTE2> on EVENT_ID0/1 before the loop, per-iteration wait/set, and final WaitFlag on both IDs.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/编程模型/AI-Core-SIMD编程/基于Tensor的CPP编程/静态Tensor编程.md (double-buffer example replaced: V_MTE2 and MTE3_V per slot instead of MTE3_MTE2; first carried in v9.1.0-beta.2 (commit 34c6d5a))
+
+Distilled from: guide:编程指南/编程模型/AI-Core-SIMD编程/SIMD编程/静态Tensor编程.md

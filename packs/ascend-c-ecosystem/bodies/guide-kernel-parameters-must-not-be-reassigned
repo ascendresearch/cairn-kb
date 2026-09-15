@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/功能调试/精度正常.md (精度正常, 禁止修改Kernel函数参数: kernel parameters (pointers) must not be reassigned; inputs' pointees are read-only, outputs' pointees may be written; the tiling pointer and its contents must not be modified, for static compilation; wrong and right examples given.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/功能调试/精度正常.md (wording and link changes only (使能 -> 开启, sample links moved to the 9.1.0 branch); statements and numbers unchanged; the rule is unchanged)
+
+Distilled from: guide:算子实践参考/功能调试/精度正常.md

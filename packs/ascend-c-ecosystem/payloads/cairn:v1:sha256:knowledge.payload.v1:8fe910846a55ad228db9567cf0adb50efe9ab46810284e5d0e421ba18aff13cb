@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+AscendC::SetMaskCount();
+AscendC::SetVectorMask<float>(0, 256);
+AscendC::BlockReduceSum<float, false>(tmp, x, 1, AscendC::MASK_PLACEHOLDER,
+    DEFAULT_BLK_STRIDE, DEFAULT_BLK_STRIDE, DEFAULT_REP_STRIDE);   // 32 partial sums
+AscendC::SetVectorMask<float>(0, 32);
+AscendC::WholeReduceSum<float, false>(z, tmp, 1, AscendC::MASK_PLACEHOLDER,
+    DEFAULT_BLK_STRIDE, DEFAULT_BLK_STRIDE, DEFAULT_REP_STRIDE);   // one value
+AscendC::SetMaskNorm();
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMD算子性能优化/矢量计算/选择低延迟指令-优化归约操作性能.md (选择低延迟指令，优化归约操作性能, BlockReduceSum和WholeReduceSum归约方案对比: 256 floats, 2x WholeReduceSum 13 us, 3x BlockReduceSum 13.94 us, BlockReduceSum + WholeReduceSum 8.44 us (100 runs))
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMD算子性能优化/矢量计算/选择低延迟指令-优化归约操作性能.md (changed: the instructions are renamed ReduceDataBlock and ReduceRepeat throughout (commit 305969706, 'rename legacy api in docs'); numbers unchanged)
+
+Distilled from: guide:算子实践参考/SIMD算子性能优化/矢量计算/选择低延迟指令-优化归约操作性能.md

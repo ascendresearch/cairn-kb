@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/硬件实现/硬件约束/NPU架构版本220x.md (表1 Vector: Reduce接口half比float性能差; half写回UB时存在非32Byte对齐导致性能劣化，建议把half转float计算.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/高级编程/硬件实现/硬件约束/NPU架构版本2201.md (unchanged)
+
+Distilled from: guide:编程指南/硬件实现/硬件约束/NPU架构版本220x.md

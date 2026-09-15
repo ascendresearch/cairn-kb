@@ -2928,6 +2928,254 @@
    "must_surface": [
     "flexible-scalar-slot-takes-one-element-of-a-tensor-on-3510"
    ]
+  },
+  {
+   "name": "symptom reaches guide-out-of-jump-imm-range-needs-jump-expand",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... out of jump/jumpc imm range ..."
+   },
+   "must_surface": [
+    "guide-out-of-jump-imm-range-needs-jump-expand"
+   ]
+  },
+  {
+   "name": "symptom reaches guide-simt-device-qualifier-is-refused",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... unknown type name '__device__' ..."
+   },
+   "must_surface": [
+    "guide-simt-device-qualifier-is-refused"
+   ]
+  },
+  {
+   "name": "symptom reaches guide-simt-enable-simt-cannot-include-kernel-operator-h",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... 'kernel_tpipe.h' file not found ..."
+   },
+   "must_surface": [
+    "guide-simt-enable-simt-cannot-include-kernel-operator-h"
+   ]
+  },
+  {
+   "name": "symptom reaches guide-simt-hybrid-file-needs-simt-api-header-for-dim3",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... did you mean 'cce::dim3'? ..."
+   },
+   "must_surface": [
+    "guide-simt-hybrid-file-needs-simt-api-header-for-dim3"
+   ]
+  },
+  {
+   "name": "symptom reaches guide-simt-hybrid-file-needs-simt-api-header-for-dim3",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... no matching function for call to 'asc_vf_call' ..."
+   },
+   "must_surface": [
+    "guide-simt-hybrid-file-needs-simt-api-header-for-dim3"
+   ]
+  },
+  {
+   "name": "symptom reaches guide-simt-hybrid-file-needs-simt-api-header-for-dim3",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... use of undeclared identifier 'dim3' ..."
+   },
+   "must_surface": [
+    "guide-simt-hybrid-file-needs-simt-api-header-for-dim3"
+   ]
+  },
+  {
+   "name": "symptom reaches guide-simt-pure-kernel-needs-enable-simt",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... requires the __aicore__ or __aicpu__ qualifier ..."
+   },
+   "must_surface": [
+    "guide-simt-pure-kernel-needs-enable-simt"
+   ]
+  },
+  {
+   "name": "symptom reaches guide-simt-pure-kernel-needs-enable-simt",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... use of undeclared identifier 'blockIdx' ..."
+   },
+   "must_surface": [
+    "guide-simt-pure-kernel-needs-enable-simt"
+   ]
+  },
+  {
+   "name": "symptom reaches guide-simt-pure-kernel-needs-enable-simt",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "[toolchain output] ... use of undeclared identifier 'threadIdx' ..."
+   },
+   "must_surface": [
+    "guide-simt-pure-kernel-needs-enable-simt"
+   ]
+  },
+  {
+   "name": "a pure SIMT kernel built without --enable-simt: the compiler's own first line reaches the entry that names the flag",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "simt_pure.asc:7:17: error: expecting global function report requires the __aicore__ or __aicpu__ qualifier"
+   },
+   "must_surface": [
+    "guide-simt-pure-kernel-needs-enable-simt"
+   ]
+  },
+  {
+   "name": "kernel_operator.h under --enable-simt: the compiler's own line reaches the entry that says the two do not mix",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "/usr/local/Ascend/cann-9.1.0-beta.1/x86_64-linux/asc/include/kernel_operator.h:22:10: fatal error: 'kernel_tpipe.h' file not found"
+   },
+   "must_surface": [
+    "guide-simt-enable-simt-cannot-include-kernel-operator-h"
+   ]
+  },
+  {
+   "name": "dim3 undeclared in a hybrid file: the compiler's own line reaches the entry that names the missing header",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "simt_hybrid.asc:17:28: error: use of undeclared identifier 'dim3'; did you mean 'cce::dim3'?"
+   },
+   "must_surface": [
+    "guide-simt-hybrid-file-needs-simt-api-header-for-dim3"
+   ]
+  },
+  {
+   "name": "CUDA's __device__ qualifier: the compiler's own line reaches the entry with the Ascend C spelling",
+   "request": {
+    "kind": "symptom",
+    "source": "compiler-diagnostic",
+    "observation": "simt_warp.asc:9:1: error: unknown type name '__device__'"
+   },
+   "must_surface": [
+    "guide-simt-device-qualifier-is-refused"
+   ]
+  },
+  {
+   "name": "the explorer looked threadIdx up last round and got nothing; a lookup reaches the SIMT index built-ins",
+   "request": {
+    "kind": "subject",
+    "name": "threadIdx"
+   },
+   "must_surface": [
+    "guide-simt-index-builtins-and-limits"
+   ]
+  },
+  {
+   "name": "a lookup of blockIdx reaches the built-ins and the measured y and z behaviour",
+   "request": {
+    "kind": "subject",
+    "name": "blockIdx"
+   },
+   "must_surface": [
+    "guide-simt-index-builtins-and-limits",
+    "guide-simt-blockidx-y-and-z-return-coordinates-on-9-1-0-beta-1"
+   ]
+  },
+  {
+   "name": "the explorer looked LAUNCH_BOUND up last round and got nothing; a lookup reaches the entry that says it is the same macro as __launch_bounds__",
+   "request": {
+    "kind": "subject",
+    "name": "LAUNCH_BOUND"
+   },
+   "must_surface": [
+    "guide-simt-launch-bounds-is-not-checked-at-launch"
+   ]
+  },
+  {
+   "name": "a lookup of __launch_bounds__ reaches what a launch beyond it does",
+   "request": {
+    "kind": "subject",
+    "name": "__launch_bounds__"
+   },
+   "must_surface": [
+    "guide-simt-launch-bounds-is-not-checked-at-launch"
+   ]
+  },
+  {
+   "name": "a lookup of __device__ reaches the entry that Ascend C refuses it",
+   "request": {
+    "kind": "subject",
+    "name": "__device__"
+   },
+   "must_surface": [
+    "guide-simt-device-qualifier-is-refused"
+   ]
+  },
+  {
+   "name": "a lookup of dim3 reaches its declaration and the header a hybrid file needs for it",
+   "request": {
+    "kind": "subject",
+    "name": "dim3"
+   },
+   "must_surface": [
+    "api-type-dim3",
+    "guide-simt-hybrid-file-needs-simt-api-header-for-dim3"
+   ]
+  },
+  {
+   "name": "a lookup of CUDA's __shfl_down_sync reaches its Ascend C name",
+   "request": {
+    "kind": "subject",
+    "name": "__shfl_down_sync"
+   },
+   "must_surface": [
+    "guide-simt-cuda-warp-vote-atomic-names"
+   ]
+  },
+  {
+   "name": "a lookup of --enable-simt reaches what it excludes and what needs it",
+   "request": {
+    "kind": "subject",
+    "name": "--enable-simt"
+   },
+   "must_surface": [
+    "guide-simt-enable-simt-cannot-include-kernel-operator-h",
+    "guide-simt-pure-kernel-needs-enable-simt"
+   ]
+  },
+  {
+   "name": "a lookup of __expf reaches its measured accuracy on the target",
+   "request": {
+    "kind": "subject",
+    "name": "__expf"
+   },
+   "must_surface": [
+    "guide-simt-expf-and-fast-expf-accuracy-on-9-1-0-beta-1"
+   ]
+  },
+  {
+   "name": "the guide batches' duplicates dropped at reconciliation are not in supply",
+   "request": {
+    "kind": "supply"
+   },
+   "must_not_surface": [
+    "guide-kernel-argument-list-allowed-types",
+    "guide-numblocks-logical-range-and-mix-group-cap",
+    "guide-gm-transfer-size-16kb-for-bandwidth",
+    "guide-simt-translation-unit-type-and-syntax-limits"
+   ]
   }
  ]
 }

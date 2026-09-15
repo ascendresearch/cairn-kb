@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/优秀实践/Matmul性能调优案例/Matmul高阶API使能UnitFlag.md (Matmul高阶API使能UnitFlag: UnitFlag gives MMAD and FIXPIPE 512 B fine-grained synchronisation; 37.39 -> 34.66 us (7.3%); little gain if hidden by MTE2; constraints on templates, output paths and L0C accumulation with Iterate/GetTensorC.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/优秀实践/Matmul性能调优案例/Matmul高阶API使能UnitFlag.md (wording and link changes only (使能 -> 开启, sample links moved to the 9.1.0 branch); statements and numbers unchanged)
+
+Distilled from: guide:算子实践参考/优秀实践/Matmul性能调优案例/Matmul高阶API使能UnitFlag.md

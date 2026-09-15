@@ -1,0 +1,10 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/语言扩展层/SIMT-BuiltIn关键字.md (核函数配置: __launch_bounds__(N), default 1024, 1 <= N <= 2048, N >= dimx*dimy*dimz, table 5 of registers per thread)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/语言扩展层/SIMT-BuiltIn关键字.md (rewritten in v9.1.1: blockIdx.y and blockIdx.z lose 'currently can only return 0', per-dimension index formulas are added, the launch arguments are renamed blocks_per_grid (at most 65535 blocks) and threads_per_block, and the SIMT VF built-ins move to a new page SIMD与SIMT混合编程BuiltIn关键字.md, which says gridDim.y and gridDim.z must be 1 inside a VF)
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMT算子实现/算子实现.md (算子实现: __global__ __launch_bounds__(MAX_THREAD_COUNT) with 2048; raising the bound above the default 1024 helps kernels with few temporaries)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMT算子实现/算子实现.md (changed in v9.1.1 (30 insertions(+), 31 deletions(-)))
+- cairn deployment probe ascend-distill/probes/simt/simt_bounds.asc (over, default2048, bounds2048), Ascend 950PR card 7, CANN 9.1.0-beta.1 build image sha256:17b6708374dd (2026-09-15; values tagged per VF: bound 32 with 64 threads wrote 64 of 64; unbounded with 2048 wrote 2048 of 2048; bound 2048 with 2048 wrote 2048; aclrtSynchronizeStream returned 0 each time)
+- cairn deployment probe ascend-distill/probes/simt/simt_pure3.asc (wide_default, wide_bounded), Ascend 950PR card 7, CANN 9.1.0-beta.1 build image sha256:17b6708374dd (2026-09-15; pure SIMT __global__ with 2048 threads per block, with and without __launch_bounds__(2048): 2048 of 2048 written in both blocks)
+- cairn deployment probe CANN 9.1.0-beta.1 build image: tools/bisheng_compiler/lib/clang/15.0.5/include/__clang_cce_defines.h:39-40 (2026-09-15; #define LAUNCH_BOUND(N) __attribute__((cce_launch_bounds(N))) and #define __launch_bounds__(N) __attribute__((cce_launch_bounds(N))))
+
+Distilled from: guide:编程指南/语言扩展层/SIMT-BuiltIn关键字.md, guide:算子实践参考/SIMT算子实现/算子实现.md, central:probe

@@ -1,0 +1,20 @@
+Pattern:
+
+```cpp
+TQue<TPosition::VECIN, 0> inQ;  TQue<TPosition::VECOUT, 0> outQ;   // depth 0: in-place
+LocalTensor<half> xL, yL;                                        // members, reused
+// CopyIn
+inQ.AllocTensor<half>(xL); DataCopy(xL, xG[i * TILE], TILE); inQ.EnQue(xL);
+// Compute
+inQ.DeQue<half>(xL); outQ.AllocTensor<half>(yL);
+Muls(yL, xL, (half)2.0, TILE);
+outQ.EnQue<half>(yL); inQ.FreeTensor(xL);
+// CopyOut
+outQ.DeQue<half>(yL); DataCopy(yG[i * TILE], yL, TILE); outQ.FreeTensor(yL);
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/附录/常用操作/如何使用Tensor原地操作提升算子性能.md (Tensor原地操作: TQue depth 0 enables in-place mode; AllocTensor and DeQue have in-place overloads, FreeTensor and EnQue do not differ; fewer LocalTensor stack changes and queue scalar instructions; EnQue/DeQue kept for memory read/write synchronisation; suits many loop iterations despite higher InitBuffer cost)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/附录/常用操作/如何使用Tensor原地操作提升算子性能.md (unchanged except API link targets and a figure caption)
+
+Distilled from: guide:编程指南/附录/常用操作/如何使用Tensor原地操作提升算子性能.md

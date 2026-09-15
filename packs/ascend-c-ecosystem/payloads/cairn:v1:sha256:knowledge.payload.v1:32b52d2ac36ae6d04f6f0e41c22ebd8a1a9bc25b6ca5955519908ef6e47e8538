@@ -1,0 +1,6 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMD算子性能优化/矢量计算/选择低延迟指令-优化归约操作性能.md (before the rename: the same comparison with BlockReduceSum and WholeReduceSum)
+- gitcode.com/cann/asc-devkit v9.1.0:docs/guide/算子实践参考/SIMD算子性能优化/矢量计算/选择低延迟指令-优化归约操作性能.md (first tag with the renamed instructions ReduceDataBlock and ReduceRepeat; 13 us, 13.94 us, 8.44 us unchanged)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMD算子性能优化/矢量计算/选择低延迟指令-优化归约操作性能.md (same as v9.1.0)
+
+Distilled from: guide:算子实践参考/SIMD算子性能优化/矢量计算/选择低延迟指令-优化归约操作性能.md

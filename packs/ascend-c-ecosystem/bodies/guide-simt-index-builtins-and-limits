@@ -1,0 +1,12 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/语言扩展层/SIMT-BuiltIn关键字.md (内置变量: dim3, blockDim, gridDim (product <= 65535), blockIdx, threadIdx with the linear-id formulas, warpSize fixed at 32)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/语言扩展层/SIMT-BuiltIn关键字.md (rewritten in v9.1.1: blockIdx.y and blockIdx.z lose 'currently can only return 0', per-dimension index formulas are added, the launch arguments are renamed blocks_per_grid (at most 65535 blocks) and threads_per_block, and the SIMT VF built-ins move to a new page SIMD与SIMT混合编程BuiltIn关键字.md, which says gridDim.y and gridDim.z must be 1 inside a VF)
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/编程模型/AI-Core-SIMT编程/线程架构.md (线程架构: one AIV runs one thread block at a time, at most 2048 threads per block, warps of 32, four warp schedulers per AIV)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/编程模型/AI-Core-SIMT编程/线程架构.md (changed in v9.1.1 (70 insertions(+), 7 deletions(-)))
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/编程模型/AI-Core-SIMT编程/编程示例.md (编程示例: global index blockIdx.x * blockDim.x + threadIdx.x)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/编程模型/AI-Core-SIMT编程/编程示例.md (changed in v9.1.1 (29 insertions(+), 14 deletions(-)))
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/编程模型/AI-Core-SIMD编程/SIMD与SIMT混合编程.md (编程示例: asc_vf_call<simt_gather>(dim3(THREAD_COUNT), ...); the sample says 'blockIdx will be supported later' and 'numBlocks only supports one dimension currently')
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/编程模型/AI-Core-SIMD编程/SIMD与SIMT混合编程.md (no longer at this path in v9.1.1 (the chapter was reorganised))
+- cairn deployment probe ascend-distill/probes/simt/simt_hybrid.asc (VARIANT=2 and 4), Ascend 950PR card 7, CANN 9.1.0-beta.1 build image sha256:17b6708374dd (2026-09-15; a __simt_vf__ started with dim3(64) in each of 6 blocks saw blockIdx.x = GetBlockIdx() = 0..5, gridDim.x = GetBlockNum() = 6, blockDim.x = 64, warpSize = 32; every thread wrote its slot)
+
+Distilled from: guide:编程指南/语言扩展层/SIMT-BuiltIn关键字.md, guide:编程指南/编程模型/AI-Core-SIMT编程/线程架构.md, guide:编程指南/编程模型/AI-Core-SIMT编程/编程示例.md, guide:编程指南/编程模型/AI-Core-SIMD编程/SIMD与SIMT混合编程.md, central:probe

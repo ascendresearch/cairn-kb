@@ -1,0 +1,7 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/优秀实践/Matmul性能调优案例/Matmul算子优化Tiling策略.md (Matmul算子优化Tiling策略, 优化点三 使能大包搬运: CFG_MDL loads several base blocks per copy; MTE2 808 -> 591 us, bandwidth 2491 -> 3406 GB/s, rule of thumb 20%+ MTE2 gain when MTE2-bound (Atlas A2).)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/优秀实践/Matmul性能调优案例/Matmul算子优化Tiling策略.md (wording and link changes only (使能 -> 开启, sample links moved to the 9.1.0 branch); statements and numbers unchanged)
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/优秀实践/Matmul性能调优案例/Matmul高阶API使能MDL模板.md (Matmul高阶API使能MDL模板: Norm loads one base block per MTE2 (small head cost, early MTE1); MDL loads stepM*stepKa / stepN*stepKb blocks (higher bandwidth, later MTE1); 83.68 -> 53.4 us, MTE2 75.64 -> 46.24 us.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/优秀实践/Matmul性能调优案例/Matmul高阶API使能MDL模板.md (wording and link changes only (使能 -> 开启, sample links moved to the 9.1.0 branch); statements and numbers unchanged)
+
+Distilled from: guide:算子实践参考/优秀实践/Matmul性能调优案例/Matmul算子优化Tiling策略.md, guide:算子实践参考/优秀实践/Matmul性能调优案例/Matmul高阶API使能MDL模板.md

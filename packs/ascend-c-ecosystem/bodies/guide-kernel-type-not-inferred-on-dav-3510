@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+__global__ __vector__ void vec_kernel(GM_ADDR x, GM_ADDR y);   // AIV only
+__global__ __cube__ void cube_kernel(GM_ADDR a, GM_ADDR c);    // AIC only
+__global__ __vector__ __aicore__ void scalar_only(__gm__ uint8_t* p) { p[1] = p[0]; }
+// or, in the beta.1 wording, inside the kernel body:
+__global__ __aicore__ void k(GM_ADDR x) {
+    KERNEL_TASK_TYPE_DEFAULT(KERNEL_TYPE_AIV_ONLY);
+    /* ... */
+}
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/编译与运行/AI-Core-SIMD编译/约束说明.md (Constraints page (约束说明) for heterogeneous bisheng compilation of AI Core SIMD kernels: no kernel-type inference with several kernels in one compilation unit, and on 950PR/950DT and Atlas inference none at all; pure-scalar kernels cannot be inferred and should be marked __vector__.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/编译与运行/算子编译/约束说明.md (Page moved; the inference items are unchanged; the line on where KERNEL_TASK_TYPE_DEFAULT is called is replaced by a recommendation to use __cube__/__vector__/__mix__ (from v9.1.0-beta.2).)
+
+Distilled from: guide:编程指南/编译与运行/AI-Core-SIMD编译/约束说明.md

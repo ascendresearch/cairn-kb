@@ -1,0 +1,25 @@
+Pattern:
+
+```cpp
+__global__ __mix__(1, 2) void mm_epilogue(__gm__ uint8_t* a, __gm__ uint8_t* b, __gm__ uint8_t* c,
+    __kfc_workspace__ __gm__ uint8_t* workspace, AscendC::tiling::TCubeTiling tiling)
+{
+    AscendC::TPipe pipe;
+    REGIST_MATMUL_OBJ(&pipe, GetSysWorkSpacePtr(), mm, &tiling);
+    mm.SetTensorA(aGm); mm.SetTensorB(bGm);
+    while (mm.template Iterate<true>()) {
+        auto t = outQ.AllocTensor<float>();
+        mm.template GetTensorC<true>(t, false, true);   // baseM x baseN tile into UB
+        /* vector epilogue on t, EnQue/DeQue, DataCopy to C, FreeTensor */
+    }
+    mm.End();
+}
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMD算子实现/融合算子编程/CV融合/基础知识.md (CV融合 基础知识, 编程范式: five-step Matmul + vector paradigm; kernel entry __global__ __mix__(1, 2) ('mix, AIC:AIV = 1:2') with __kfc_workspace__ workspace)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMD算子实现/融合算子编程/CV融合/基础知识.md (sample restructured, parameters now __gm__ uint8_t*; paradigm unchanged)
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMD算子实现/融合算子编程/CV融合/算子实现.md (CV融合 算子实现, Tiling策略设计: baseM * baseN must not exceed UB when GetTensorC targets UB; TPosition::LCM equals VECCALC; framework handles AIC/AIV isolation and sync)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMD算子实现/融合算子编程/CV融合/算子实现.md (sample restructured (issue 1472 link fix in v9.1.1); rules unchanged)
+
+Distilled from: guide:算子实践参考/SIMD算子实现/融合算子编程/CV融合/基础知识.md, guide:算子实践参考/SIMD算子实现/融合算子编程/CV融合/算子实现.md

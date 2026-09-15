@@ -1,0 +1,18 @@
+Pattern:
+
+```cpp
+TQueBind<TPosition::VECIN, TPosition::VECOUT, BUFFER_NUM> queBind;
+// per tile
+auto t = queBind.AllocTensor<T>();
+DataCopy(t, inGm[i * tileLen], tileLen);
+queBind.EnQue(t);
+t = queBind.DeQue<T>();
+DataCopyPad(outGm[i * tileLen], t, copyParams);   // no UB->UB DataCopy
+queBind.FreeTensor(t);
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMD算子性能优化/内存访问/纯搬运类算子VECIN和VECOUT建议复用.md (纯搬运类算子VECIN和VECOUT建议复用: replace the LocalTensor->LocalTensor DataCopy between VECIN and VECOUT queues with TQueBind; aiv_vec_time nearly 0 afterwards)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMD算子性能优化/内存访问/纯搬运类算子VECIN和VECOUT建议复用.md (figure numbering only)
+
+Distilled from: guide:算子实践参考/SIMD算子性能优化/内存访问/纯搬运类算子VECIN和VECOUT建议复用.md

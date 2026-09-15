@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/附录/FAQ/含有Matmul高阶API的算子精度问题.md (six-step triage for Matmul-API precision problems: CPU-twin errors, TCubeTiling constraint check (depthA1 = stepM*stepKa or x2), remove vector compute, single-core run (wrong offsetC, missing SetTail on the tail core), API/template constraints (IterateBatch Norm only, doMTE2Preload needs full K), golden script)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/附录/FAQ/含有Matmul高阶API的算子精度问题.md (unchanged except API link targets)
+
+Distilled from: guide:编程指南/附录/FAQ/含有Matmul高阶API的算子精度问题.md

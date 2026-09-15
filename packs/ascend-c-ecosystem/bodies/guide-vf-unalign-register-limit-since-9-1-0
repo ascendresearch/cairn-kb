@@ -1,0 +1,6 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMD算子性能优化/矢量计算/VF性能优化/指令双发优化.md (before the change: exceeding the unaligned-register limit spills and degrades performance)
+- gitcode.com/cann/asc-devkit v9.1.0:docs/guide/算子实践参考/SIMD算子性能优化/矢量计算/VF性能优化/指令双发优化.md (first tag carrying the change: more than 4 UnalignRegForLoad or UnalignRegForStore causes compilation failure; MaskReg and AddrReg limits 8 each)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMD算子性能优化/矢量计算/VF性能优化/指令双发优化.md (same as v9.1.0)
+
+Distilled from: guide:算子实践参考/SIMD算子性能优化/矢量计算/VF性能优化/指令双发优化.md

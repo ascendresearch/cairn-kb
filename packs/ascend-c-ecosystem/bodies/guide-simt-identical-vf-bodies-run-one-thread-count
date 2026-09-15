@@ -1,0 +1,8 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/编程模型/AI-Core-SIMD编程/SIMD与SIMT混合编程.md (调用层级: a simt vf function is marked __simt_vf__ and started by a kernel through asc_vf_call; nothing restricts two VFs with the same body)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/编程模型/AI-Core-SIMD编程/SIMD与SIMT混合编程.md (no longer at this path in v9.1.1 (the chapter was reorganised))
+- cairn deployment probe ascend-distill/probes/simt/simt_merge.asc (SAME=1 and SAME=0), Ascend 950PR card 7, CANN 9.1.0-beta.1 build image sha256:17b6708374dd (2026-09-15; SAME=1: launch of kernel_b (vf_b, dim3(2048)) wrote 64 of 2048 per block; SAME=0 (vf_b body tagged): 2048 of 2048; kernel_a wrote 64 in both)
+- cairn deployment probe ascend-distill/probes/simt/simt_bounds.asc (first build, untagged bodies), Ascend 950PR card 7, CANN 9.1.0-beta.1 build image sha256:17b6708374dd (2026-09-15; three VFs with the body out[base + threadIdx.x] = threadIdx.x and bounds 32, none and 2048: the launch starting 64 threads under bound 32 wrote 2048 slots; after tagging the bodies it wrote 64)
+- cairn deployment probe ascend-distill/probes/simt/simt_samevf.asc (a and b), Ascend 950PR card 7, CANN 9.1.0-beta.1 build image sha256:17b6708374dd (2026-09-15; one VF started from kernel_a with dim3(64) and kernel_b with dim3(2048): 64 and 2048 written)
+
+Distilled from: guide:编程指南/编程模型/AI-Core-SIMD编程/SIMD与SIMT混合编程.md, central:probe

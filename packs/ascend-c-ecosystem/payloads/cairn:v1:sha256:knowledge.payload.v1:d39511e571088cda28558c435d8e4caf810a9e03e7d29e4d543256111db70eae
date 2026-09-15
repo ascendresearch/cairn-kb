@@ -1,0 +1,11 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/调试调优/功能调试/NPU域上板调试.md (NPU域上板调试: printf prints scalars and strings and is supported in SIMT and SIMD; DumpTensor is SIMD-only; msDebug supports only SIMD programs; printf and DumpTensor affect performance and are for debugging.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/调试调优/功能调试/NPU域上板调试.md (API links changed; adds that msSanitizer supports only SIMD, adds msSanitizer and msDebug build/usage examples and drops the invocation-mode list (first in v9.1.0); the printf, DumpTensor and msDebug statements are unchanged)
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/调试调优/概述.md (概述, 表1 调试调优方法: DumpTensor only supports SIMD programming; the on-board debugger (msDebug) does not support SIMT yet.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/调试调优/概述.md (profiler renamed msOpProf; otherwise unchanged)
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/调试调优/功能调试/CPU域孪生调试.md (CPU域孪生调试: CPU-side kernel verification, gdb and printf; the SIMT programming scenario is not supported.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/调试调优/功能调试/CPU域孪生调试.md (adds a caution that the CPU twin defines the SIMD/SIMT built-in keywords (__aicore__, __simt_vf__, __gm__ and others) as empty; SIMT still unsupported)
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/调试调优/性能调优.md (性能调优, NPU域性能仿真: pipeline simulation with msprof op simulator supports only SIMD programming, not SIMT.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/调试调优/性能调优.md (rewritten around msopprof and msopprof simulator (tool renamed); simulation still SIMD only)
+
+Distilled from: guide:编程指南/调试调优/功能调试/CPU域孪生调试.md, guide:编程指南/调试调优/功能调试/NPU域上板调试.md, guide:编程指南/调试调优/性能调优.md, guide:编程指南/调试调优/概述.md

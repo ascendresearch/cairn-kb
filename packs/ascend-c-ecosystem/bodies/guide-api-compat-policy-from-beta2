@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/兼容性迁移指南/兼容性说明.md (beta.1 Table 1 promises high-level APIs on all architectures and lists a framework-API row.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/跨代迁移兼容性指南/Ascend-C-API兼容策略.md (Table 1: high-level APIs compatible within the same domain, domain-specific extension features not guaranteed; basic APIs compatible vs ISASI; language-extension C API compatible vs architecture-specific, SIMD C API architecture-specific only; builtins not guaranteed; first carried by v9.1.0-beta.2.)
+
+Distilled from: guide:兼容性迁移指南/兼容性说明.md, guide:跨代迁移兼容性指南/Ascend-C-API兼容策略.md

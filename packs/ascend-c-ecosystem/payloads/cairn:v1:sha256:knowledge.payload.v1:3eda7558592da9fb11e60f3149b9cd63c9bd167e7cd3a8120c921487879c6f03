@@ -1,0 +1,6 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/编程模型/AI-Core-SIMD编程/核函数.md (核函数定义和调用: kernel_name<<<numBlocks, l2ctrl, stream>>>; l2ctrl 保留参数，暂时设置为固定值nullptr; the launch is asynchronous, aclrtSynchronizeStream waits.)
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/编程模型/AI-Core-SIMD编程/SIMD与SIMT混合编程.md (same release, SIMD与SIMT混合编程: kernel_name<<<numBlocks, dynUBufSize, stream>>>, dynUBufSize specifies the dynamic UB size.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/编程模型/AI-Core-SIMD编程/核函数.md (second argument renamed dynUBufSize (UB bytes, default 0) by commit 74a9254, first carried in v9.1.0)
+
+Distilled from: guide:编程指南/编程模型/AI-Core-SIMD编程/核函数.md

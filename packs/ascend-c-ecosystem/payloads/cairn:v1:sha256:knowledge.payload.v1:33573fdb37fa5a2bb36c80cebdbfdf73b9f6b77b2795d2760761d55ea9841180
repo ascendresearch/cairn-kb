@@ -1,0 +1,25 @@
+Pattern:
+
+```cpp
+__global__ void block_sum(const float* in, float* out)   // launched <<<blocks, 256, 0, stream>>>
+{
+    __ubuf__ static float part[256];                     // CUDA: __shared__ float part[256]
+    int32_t t = threadIdx.x;
+    part[t] = in[blockIdx.x * 256 + t];
+    asc_syncthreads();                                   // CUDA: __syncthreads()
+    for (int32_t s = 128; s > 0; s >>= 1) {
+        if (t < s) { part[t] += part[t + s]; }
+        asc_syncthreads();
+    }
+    if (t == 0) { out[blockIdx.x] = part[0]; }
+}
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/编程模型/AI-Core-SIMT编程/内存层级.md (共享内存（Unified Buffer）: static __ubuf__ arrays and extern __ubuf__ char dynamicBuf[] sized by dynUBufSize; UB 256 KB = static + dynamic + 8 KB reserved + data cache (32-128 KB), a check error below 32 KB)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/编程模型/AI-Core-SIMT编程/内存层级.md (changed in v9.1.1 (71 insertions(+), 104 deletions(-)))
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/编程模型/AI-Core-SIMT编程/同步机制.md (同步机制: asc_syncthreads waits for every thread of the block)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/编程模型/AI-Core-SIMT编程/同步机制.md (changed in v9.1.1 (19 insertions(+), 25 deletions(-)))
+- cairn deployment probe ascend-distill/probes/simt/simt_shared.asc (static, dynamic, nosync), Ascend 950PR card 7, CANN 9.1.0-beta.1 build image sha256:17b6708374dd (2026-09-15; 64 blocks x 256 threads, 5 runs each: static 0 wrong, dynamic 0 wrong, no barriers 34, 53, 61, 61, 61 wrong blocks)
+
+Distilled from: guide:编程指南/编程模型/AI-Core-SIMT编程/内存层级.md, guide:编程指南/编程模型/AI-Core-SIMT编程/同步机制.md, central:probe

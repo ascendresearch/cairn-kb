@@ -1,0 +1,6 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/语言扩展层/SIMT语言扩展层C-API.md (SIMT语言扩展层C API: a math-function group (数学函数) and precision conversions are available to SIMT code)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/语言扩展层/SIMT语言扩展层C-API.md (changed in v9.1.1 (10 insertions(+), 12 deletions(-)))
+- cairn deployment probe ascend-distill/probes/simt/simt_warp.asc (ARM=5, built with -lm), Ascend 950PR card 7, CANN 9.1.0-beta.1 build image sha256:17b6708374dd (2026-09-15; x = -10 + 0.02 i, i < 1024: expf max rel err 8.24e-08, __expf 8.24e-08, sinf max abs err 5.43e-08, sqrtf(x + 11) max rel err 1.14e-07; without -lm the host link failed: 'ld.lld: error: undefined symbol: exp')
+
+Distilled from: guide:编程指南/语言扩展层/SIMT语言扩展层C-API.md, central:probe

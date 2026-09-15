@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMD算子实现/矩阵编程（高阶API）/特性场景/MxMatmul场景.md (MxMatmul场景, 约束说明: UB inputs' inner axis aligned up to 32 bytes; ND scale inputs need UB scratch via SetLocalWorkspace with the given size formula; 参数说明: TSCM positions only with NZ)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMD算子实现/矩阵编程（高阶API）/特性场景/MxMatmul场景.md (wording and links only)
+
+Distilled from: guide:算子实践参考/SIMD算子实现/矩阵编程（高阶API）/特性场景/MxMatmul场景.md

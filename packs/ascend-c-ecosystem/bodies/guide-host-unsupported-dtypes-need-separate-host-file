@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/编译与运行/AI-Core-SIMD编译/约束说明.md (Constraints page (约束说明) for heterogeneous bisheng compilation of AI Core SIMD kernels: bfloat16_t and similar types are unsupported on the host, so host and device cannot share an implementation file; lists the types per product (950PR/950DT: eight types; A2/A3: bfloat16_t).)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/编译与运行/算子编译/约束说明.md (Reworded: these types may be defined and declared on the host only as C++ templates (same type lists); absent at v9.1.0-beta.2 and v9.1.0-beta.3, present from v9.1.0.)
+
+Distilled from: guide:编程指南/编译与运行/AI-Core-SIMD编译/约束说明.md

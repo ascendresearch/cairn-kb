@@ -1,0 +1,16 @@
+Pattern:
+
+```cpp
+for (uint16_t i = 0; i < e1; i++)
+  for (uint16_t j = 0; j < e2; j++)
+    for (uint16_t k = 0; k < e3; k++)
+      for (uint16_t m = 0; m < e4; m++)
+        AscendC::Reg::LoadAlign(srcReg, srcAddr + i * c1 + j * c2 + k * c3 + m * c4);
+// compiled as CreateAddrReg(i, c1, j, c2, k, c3, m, c4) with no scalar offset math
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMD算子性能优化/矢量计算/VF性能优化/VF循环优化.md (VF循环优化, 循环内地址管理优化: address registers support up to 4 loop levels; affine LoadAlign/StoreAlign addresses let the compiler generate AddrReg; hand-written AddrReg may limit optimisation)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMD算子性能优化/矢量计算/VF性能优化/VF循环优化.md (wording (struct or class members), the StoreAlign example call corrected; address-register guidance unchanged)
+
+Distilled from: guide:算子实践参考/SIMD算子性能优化/矢量计算/VF性能优化/VF循环优化.md

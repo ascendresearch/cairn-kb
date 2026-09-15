@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/功能调试/精度正常.md (精度正常, 正确插入同步 > 核间同步: with multi-core synchronisation the logical core count NumBlocks must not exceed the AI processor's core count or the framework-inserted sync misbehaves and the kernel hangs; counter-example SetBlockDim(CoreNum + 1), fix SetBlockDim(CoreNum).)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/功能调试/精度正常.md (wording and link changes only (使能 -> 开启, sample links moved to the 9.1.0 branch); statements and numbers unchanged; the rule is unchanged)
+
+Distilled from: guide:算子实践参考/功能调试/精度正常.md

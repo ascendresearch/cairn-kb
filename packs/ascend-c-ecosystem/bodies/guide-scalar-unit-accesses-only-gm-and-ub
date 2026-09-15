@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/概念原理和术语/内存访问原理/Scalar读写数据.md (Scalar读写数据 introduction: Scalar supports reads and writes of Global Memory and Unified Buffer only, not L1/L0A/L0B/L0C Buffer.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/技术附录/概念原理和术语/内存访问原理/Scalar读写数据.md (moved to 技术附录; this statement unchanged (elsewhere 使能 reworded to 开启))
+
+Distilled from: guide:编程指南/概念原理和术语/内存访问原理/Scalar读写数据.md

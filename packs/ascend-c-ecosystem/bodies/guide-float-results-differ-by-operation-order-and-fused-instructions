@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/功能调试/精度正常.md (精度正常, 浮点数计算: floating-point arithmetic is not associative so parallel results can differ from sequential ones; Ascend processors follow IEEE 754 with small exceptions, e.g. the compound-instruction API Axpy may differ slightly from separate multiply and add; results should not be expected bit-exact.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/功能调试/精度正常.md (wording and link changes only (使能 -> 开启, sample links moved to the 9.1.0 branch); statements and numbers unchanged; the section is unchanged)
+
+Distilled from: guide:算子实践参考/功能调试/精度正常.md

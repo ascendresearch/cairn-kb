@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/语言扩展层/SIMD-BuiltIn关键字.md (地址空间限定符: table 2 of qualifiers to physical memories, where qualifiers may not appear, pointer sizes may differ, __ca__ may not qualify a kernel argument)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/语言扩展层/SIMD-BuiltIn关键字.md (changed in v9.1.1 (114 insertions(+), 61 deletions(-)))
+
+Distilled from: guide:编程指南/语言扩展层/SIMD-BuiltIn关键字.md

@@ -1,0 +1,5 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/性能分析/分析性能数据.md (分析性能数据, 理论参数 and 查找瓶颈 方法一: theoretical transfer time = bytes / bandwidth, MTE2 and MTE3 sharing GM bandwidth are summed, small copies fall short of theoretical bandwidth; compute time = elements / peak; an 8192x8192 fp32 operator at 335.5 us theoretical vs 350 us duration is MTE2-bound and tuned.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/性能分析/分析性能数据.md (unchanged (figure numbering only))
+
+Distilled from: guide:算子实践参考/性能分析/分析性能数据.md

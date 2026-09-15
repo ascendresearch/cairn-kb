@@ -1,0 +1,6 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/编程模型/AI-Core-SIMD编程/核函数.md (核函数定义和调用 / numBlocks 说明: logical cores, range [1,65535], usually the physical core count or a multiple; separated mode rules for vector, cube and fused kernels; fused numBlocks must not exceed physical cores; stream resource limit.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/编程模型/AI-Core-SIMD编程/核函数.md (numBlocks rules moved to the language-extension page)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/语言扩展层/SIMD-BuiltIn关键字.md (核函数配置: the same numBlocks text, unchanged.)
+
+Distilled from: guide:编程指南/编程模型/AI-Core-SIMD编程/核函数.md

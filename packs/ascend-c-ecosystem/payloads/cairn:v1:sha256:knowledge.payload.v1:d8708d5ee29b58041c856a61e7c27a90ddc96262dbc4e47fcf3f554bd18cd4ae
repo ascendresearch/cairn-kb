@@ -1,0 +1,7 @@
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/硬件实现/架构规格/NPU架构版本351x.md (同步控制 / 核间同步: modes 0, 1, 2 and 4; flagId counter semantics; flagId取值范围是0-10; must pair, identical template args, no consecutive set, Matmul conflict, at most 15 sets, CrossCoreWaitFlag defaults to PIPE_S.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/高级编程/硬件实现/架构规格/NPU架构版本3510.md (unchanged apart from links)
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/编程指南/硬件实现/架构规格/NPU架构版本220x.md (同步控制 / 核间同步: modes 0-2, flagId取值范围是0-10, same notes.)
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/编程指南/高级编程/硬件实现/架构规格/NPU架构版本2201.md (unchanged apart from formatting)
+
+Distilled from: guide:编程指南/硬件实现/架构规格/NPU架构版本351x.md, guide:编程指南/硬件实现/架构规格/NPU架构版本220x.md

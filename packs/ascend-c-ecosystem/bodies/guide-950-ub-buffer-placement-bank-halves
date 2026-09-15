@@ -1,0 +1,15 @@
+Pattern:
+
+```cpp
+constexpr uint32_t N = 4096;                 // floats per buffer (16 KB)
+constexpr uint32_t HALF_UB = 128 * 1024;     // the page's BANKGROUP_SIZE
+pipe.InitBuffer(inQueueX, 1, N * sizeof(float));            // 0x00000
+pipe.InitBuffer(inQueueY, 1, HALF_UB - N * sizeof(float));   // 0x04000, padded
+pipe.InitBuffer(outQueueZ, 1, N * sizeof(float));            // 0x20000
+```
+
+Evidence:
+- gitcode.com/cann/asc-devkit v9.1.0-beta.1:docs/guide/算子实践参考/SIMD算子性能优化/内存访问/避免UB的bank冲突/避免bank冲突（Ascend-950PR-Ascend-950DT）.md (避免bank冲突（Ascend 950PR/Ascend 950DT）, bank conflict examples (0x10000 bank0, 0x10020 bank1, 0x10100 and 0x10120 same-bank cases) and 优化地址分配 (z moved to 0x20000 with BANKGROUP_SIZE = 1024 * 128))
+- gitcode.com/cann/asc-devkit v9.1.1:docs/guide/算子实践参考/SIMD算子性能优化/内存访问/避免UB的bank冲突/avoid_bank_conflict_npu_arch_3510.md (file renamed to avoid_bank_conflict_npu_arch_3510.md; text unchanged apart from figure and table numbering)
+
+Distilled from: guide:算子实践参考/SIMD算子性能优化/内存访问/避免UB的bank冲突/避免bank冲突（Ascend-950PR-Ascend-950DT）.md
