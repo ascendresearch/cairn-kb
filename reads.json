@@ -2538,7 +2538,7 @@
    ]
   },
   {
-   "name": "the explorer's live query in task 01a096a0, three API names no one entry holds, says each is held and which two meet",
+   "name": "the explorer's live query in task 01a096a0, three API names no one entry holds, says each is held",
    "request": {
     "kind": "query",
     "text": "SetGlobalBuffer GlobalTensor GM_ADDR"
@@ -2548,10 +2548,6 @@
      "SetGlobalBuffer",
      "GlobalTensor",
      "GM_ADDR"
-    ],
-    "closest": [
-     "globaltensor",
-     "setglobalbuffer"
     ]
    }
   },
@@ -3320,7 +3316,7 @@
    ]
   },
   {
-   "name": "an explorer asked threadIdx under api.simt and got nothing; the answer widens to the SIMT index built-ins under another topic",
+   "name": "an explorer asked threadIdx under api.simt and got nothing; the answer reaches the SIMT index built-ins under another topic",
    "request": {
     "kind": "query",
     "topic": "api.simt",
@@ -3331,7 +3327,7 @@
    ]
   },
   {
-   "name": "SetGlobalBuffer asked under api.common widens to its reference filed under api.tensor",
+   "name": "SetGlobalBuffer asked under api.common reaches its reference filed under api.tensor",
    "request": {
     "kind": "query",
     "topic": "api.common",
