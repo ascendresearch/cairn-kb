@@ -3416,6 +3416,16 @@
    "must_surface": [
     "api-tque-c6f261"
    ]
+  },
+  {
+   "name": "a lookup of PairReduceSum names the general alignment rule its page points at",
+   "request": {
+    "kind": "subject",
+    "name": "PairReduceSum"
+   },
+   "must_surface": [
+    "api-7a96dd-e3ae75"
+   ]
   }
  ]
 }
