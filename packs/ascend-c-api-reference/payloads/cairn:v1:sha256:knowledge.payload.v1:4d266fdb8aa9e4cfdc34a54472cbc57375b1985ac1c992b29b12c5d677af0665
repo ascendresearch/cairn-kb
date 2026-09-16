@@ -4,6 +4,11 @@
 
 **表 1** 模板参数说明
 
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | T |  | 类型T可以支持基础数据类型以及TensorTrait类型，但需要遵循使用此LocalTensor接口的数据类型支持情况。 特别地，针对根据指定的逻辑位置/地址/长度，返回Tensor对象的构造函数，类型T仅支持基础数据类型。 |
+
 ## 来源
 asc-devkit v9.1.0-beta.1 `docs/api/context/LocalTensor简介.md` (sha256 50a65c54933d240b). Header check at the same tag: 0 of 0 prototypes match a declaration by name and parameter count
 CANN window from the headers: since unknown

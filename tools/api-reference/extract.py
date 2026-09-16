@@ -203,7 +203,7 @@ def api_of(title, prototypes):
 
     Most titles are the API's own name, perhaps with an ASCII qualifier such as (ISASI), and keep the
     name they always had. A title written in Chinese carries the identifier with a full-width
-    qualifier or a suffix (Adds（灵活标量位置）, Acosh接口, TQue简介, TPipe构造函数), or names only the
+    qualifier or a suffix (Adds（灵活标量位置）, Acosh接口, TQue简介, TPipe构造函数, Matmul模板参数), or names only the
     operation (基础数据搬运): then the identifier is the one the page's own declarations define. A
     lookup is by the name the headers spell, so a Chinese title is never a subject.
     """
@@ -212,7 +212,7 @@ def api_of(title, prototypes):
         return name
     names = declared_names(prototypes)
     lead = re.match(r'[A-Za-z_][A-Za-z0-9_]*', re.sub(r'\s*（[^）]*）$', '', name))
-    if lead and (lead.group(0) in names or name[lead.end():] in ('简介', '接口', '构造函数')):
+    if lead and (lead.group(0) in names or name[lead.end():] in ('简介', '接口', '构造函数', '模板参数')):
         return lead.group(0)
     if names:
         counts = {n: names.count(n) for n in names}
@@ -297,7 +297,8 @@ def record(path):
     # A class is documented by its template parameters (TQue简介 declares
     # `template <TPosition pos, int32_t depth, auto mask = 0> class TQue`), not by a function
     # prototype; that declaration is its prototype when the page has no function prototype.
-    if 'prototype' not in text and re.search(r'\b(class|struct)\b', text.get('template', '')):
+    from_template = 'prototype' not in text and re.search(r'\b(class|struct)\b', text.get('template', ''))
+    if from_template:
         text['prototype'] = text['template']
     proto = text.get('prototype', '')
     product_rows = [r for t in tables(text.get('products', '')) for r in t['rows'][1:]]
@@ -311,8 +312,10 @@ def record(path):
         'description': prose(text.get('description', '')),
         'prototypes': [d for f in fences(proto) for d in declarations_in(f)],
         'prototype_notes': prose(proto),
-        'parameters': parameters(tables(text.get('parameters', ''))),
-        'parameter_tables': len(tables(text.get('parameters', ''))),
+        # A class page describes its template parameters in the same section that declares it, and
+        # has no 参数说明 of its own: TQue's pos, depth and mask are its parameters.
+        'parameters': parameters(tables(text.get('parameters') or (text['template'] if from_template else ''))),
+        'parameter_tables': len(tables(text.get('parameters') or (text['template'] if from_template else ''))),
         'constraints': prose(text.get('constraints', '')),
         'returns': prose(text.get('returns', '')),
         'example': (fences(text.get('example', '')) or [None])[0],

@@ -3396,6 +3396,26 @@
    "must_surface": [
     "api-35e0c7-a91f87"
    ]
+  },
+  {
+   "name": "a lookup of Matmul reaches the class's template parameters, not only A_TYPE",
+   "request": {
+    "kind": "subject",
+    "name": "Matmul"
+   },
+   "must_surface": [
+    "api-matmul-bf2380"
+   ]
+  },
+  {
+   "name": "a lookup of TQue says what its template parameters mean",
+   "request": {
+    "kind": "subject",
+    "name": "TQue"
+   },
+   "must_surface": [
+    "api-tque-c6f261"
+   ]
   }
  ]
 }

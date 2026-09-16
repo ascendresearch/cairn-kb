@@ -1,0 +1,21 @@
+# TQueBind简介
+
+## 函数原型
+```
+template <TPosition src, TPosition dst, int32_t depth, auto mask = 0> class TQueBind {...};
+```
+
+**表 2** 模板参数说明
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | src |  | 源逻辑位置，支持的TPosition可以为VECIN、VECOUT、A1、A2、B1、B2、CO1、CO2。关于TPosition的具体介绍请参考TPosition。支持的src和dst组合请参考表1。 |
+| 模板参数说明 | dst |  | 目的逻辑位置，TPosition可以为VECIN、VECOUT、A1、A2、B1、B2、CO1、CO2。 |
+| 模板参数说明 | depth |  | TQue的深度，一般不超过4。 |
+| 模板参数说明 | mask |  | 如果用户在某一个Que上，数据搬运的时候需要做转换，可以设置为0或1。一般不需要用户配置，默认为0。 设置为0，代表数据格式从ND转换为NZ，目前仅支持TPosition为A1或B1。 |
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/TQueBind简介.md` (sha256 c806a0abc79d6c73). Header check at the same tag: 0 of 0 prototypes match a declaration by name and parameter count
+CANN window from the headers: since unknown
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

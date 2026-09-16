@@ -1,0 +1,16 @@
+# Layout简介
+
+## 函数原型
+
+**表 3** 模板参数说明
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | ShapeType |  | Std::tuple结构类型，用于定义数据的逻辑形状，例如二维矩阵的行数和列数或多维张量的各维度大小。 |
+| 模板参数说明 | StrideType |  | Std::tuple结构类型，用于定义各维度在内存中的步长，即同维度相邻元素在内存中的间隔，间隔的单位为元素，与Shape的维度信息一一对应。 |
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/Layout简介.md` (sha256 08d1e4a086457a99). Header check at the same tag: 0 of 0 prototypes match a declaration by name and parameter count
+CANN window from the headers: since unknown
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

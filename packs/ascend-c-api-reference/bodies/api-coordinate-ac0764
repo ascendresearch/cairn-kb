@@ -4,6 +4,11 @@
 
 **表 1** 模板参数说明
 
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | Coords |  | 表示输入数据类型的形参包，参数个数范围为[0，64]。 输入的数据类型支持size_t和Std::Int。 |
+
 ## 来源
 asc-devkit v9.1.0-beta.1 `docs/api/context/Coordinate简介.md` (sha256 856d077aad959b47). Header check at the same tag: 0 of 0 prototypes match a declaration by name and parameter count
 CANN window from the headers: since unknown
