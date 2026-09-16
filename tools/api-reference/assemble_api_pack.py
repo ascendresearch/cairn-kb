@@ -17,7 +17,7 @@ SKUs with their core counts, clocks, L2 and memory, and the per-core buffer size
 
 usage: assemble_api_pack.py RECORDS.jsonl LINEAGE.json UMBRELLAS.json TYPES.json ACL_HOST.json PLATFORM.json MODEL.jsonl LICENSE_TEXT OUT_PACK_DIR CAIRN_CLI
 """
-import hashlib, json, os, re, shutil, subprocess, sys
+import collections, hashlib, json, os, re, shutil, subprocess, sys
 from decl import outline, clip_lines
 
 RECORDS, LINEAGE, UMBRELLAS, TYPES, ACL_HOST, PLATFORM, MODEL, LICENSE, OUT, CLI = sys.argv[1:11]
@@ -74,6 +74,20 @@ def family(header):
     stem = re.sub(r'^(kernel_operator_|kernel_)', '', stem)
     stem = re.sub(r'(_intf|_impl)$', '', stem)
     return clip('api.' + slug(stem or 'other'), 48).rstrip('-.')
+
+
+def parameter_types(prototype):
+    """What a declaration takes, as the vendor wrote it: `Init(const TCubeTiling* __restrict, TPipe*)`.
+
+    What tells apart the pages that share a name. The vendor documents one page per class method, so
+    the library holds twelve `Init` pages and nine `GetTiling` pages, each the reference for a
+    different class, and their titles are all the bare method name. The parameter list is copied
+    rather than reduced to types, because reducing it means guessing which word is a name.
+    """
+    if '(' not in prototype:
+        return ''
+    inside = prototype[prototype.find('(') + 1:prototype.rfind(')')]
+    return ' '.join(inside.split())
 
 
 def general_topic(page):
@@ -283,6 +297,15 @@ def main():
     }
     SCALAR_ACCESS = {'GetValue', 'SetValue'}
     documented = {r['api'] for r in records if r['status'] not in ('overview', 'guide')}
+    # Subjects several pages share: their attribute says which declaration each page documents, so a
+    # lookup of Init does not answer with twelve entries that read alike.
+    shared = {name for name, count in collections.Counter(
+        r['api'] for r in records if r['status'] != 'guide').items() if count > 1}
+    # The vendor documents some APIs at two or three paths with the same text (SetGradOutput at
+    # three, GetTiling's Conv3DBackpropInput overload at two). A page whose entry would repeat one
+    # already written, in every field a reader sees, is left out rather than shown again.
+    page_written = {}
+    stats['page_repeats'] = 0
     pairs = {simt: vec for simt, vec in VECTOR_COUNTERPARTS.items() if simt in documented and vec in documented}
     for simt, vec in sorted(VECTOR_COUNTERPARTS.items()):
         if (simt, vec) not in pairs.items():
@@ -405,6 +428,10 @@ def main():
             + (f" Constraints: {constraints}" if constraints else '')
             + (f" Filled by model extraction: {', '.join(filled)}." if filled else ''), BOUNDARY_BYTES)
         header = checked['declaring_headers'][0] if checked['declaring_headers'] else None
+        attribute = 'reference: ' + rec['title']
+        if rec['api'] in shared:
+            takes = parameter_types(rec['prototypes'][0]) if rec['prototypes'] else ''
+            attribute += f" ({takes})" if takes else ' (no parameters)'
         entry = {
             'anchors': [],
             'applies_to': applies,
@@ -412,7 +439,7 @@ def main():
             'boundary': boundary,
             'claim': {'kind': 'capability', 'reference': 'authority'},
             'id': eid,
-            'key': {'subject': clip(rec['api'], 120), 'attribute': clip('reference: ' + rec['title'], 120)},
+            'key': {'subject': clip(rec['api'], 120), 'attribute': clip(attribute, 120)},
             'lineage': None,
             'provenance': clip(f"asc-devkit {rec['tag']} {rec['page']} sha256:{rec['page_sha256'][:16]}; declarations checked against the same tag's include/ and impl/", 480),
             'stages': [],
@@ -421,6 +448,15 @@ def main():
             'tier': 'platform',
             'topics': [family(header)],
         }
+        repeated = hashlib.sha256(json.dumps(
+            [entry['key'], entry['statement'], entry['boundary'], entry['topics'], entry['applies_to']],
+            ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+        if repeated in page_written:
+            stats['page_repeats'] += 1
+            ids.discard(eid)
+            print(f"page repeated at another path, left out: {rec['page']} (already {page_written[repeated]})")
+            continue
+        page_written[repeated] = eid
         json.dump(entry, open(f"{OUT}/entries/{eid}.json", 'w'), ensure_ascii=False, indent=1)
         open(f"{OUT}/bodies/{eid}", 'w').write(body(rec, window, check_line, where))
         stats['entries'] += 1
