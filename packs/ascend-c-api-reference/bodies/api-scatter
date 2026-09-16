@@ -1,0 +1,51 @@
+# Scatter
+
+## 功能说明
+给定源操作数的寄存器张量和索引张量，以及结果操作数在UB中的基地址，Scatter指令将源操作数按元素根据索引位置分散到UB中。分散过程如下图所示：
+
+## 函数原型
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | T |  | 目的操作数和源操作数的数据类型。 |
+| 模板参数说明 | U |  | 索引的数据类型。 |
+| 模板参数说明 | S |  | 源操作数的RegTensor类型，例如RegTensor<half>，由编译器自动推导，用户不需要填写。 |
+| 模板参数说明 | V |  | 索引值的RegTensor类型，例如RegTensor<uint16_t>，由编译器自动推导，用户不需要填写。 |
+| 函数参数说明 | baseAddr | 输出 | 目的操作数在UB中的基地址。 类型为UB指针。 Ascend 950PR/Ascend 950DT，支持的数据类型详见表3。 |
+| 函数参数说明 | srcReg | 输入 | 源操作数。 类型为RegTensor。 Ascend 950PR/Ascend 950DT，支持的数据类型详见表3。 |
+| 函数参数说明 | index | 输入 | srcReg中的每个元素在UB中相对于baseAddr的索引位置。索引值要大于等于0。 类型为RegTensor。 IndexT数据类型需要与目的操作数和源操作数的数据类型T配套使用。类型配套对应表详见约束说明。 Ascend 950PR/Ascend 950DT，支持的数据类型详见表3。 |
+| 函数参数说明 | mask | 输入 | src element操作有效指示，详细说明请参考MaskReg。 |
+
+## 约束说明
+- 目的操作数和源操作数的数据类型T和U数据类型需要配套使用。类型配套对应表如下：
+ **表 3** Scatter操作数数据类型对应表
+- 当T为b64数据类型时，T，U，V数据类型只支持以下组合：
+- 当T为int8或者uint8数据类型时，源操作数Tensor中仅偶数位Byte有效。最终存入UB结果地址的数据仅为源操作数Tensor偶数位Byte，即srcReg中的第0，2，4，...， 252，254位置数据会被分散存储到目的操作数中。
+- index中不能有相同的值。若有2个或者2个以上的index中的数据相同，则只有其中一个值对应的数据是有效的，具体哪一个数据可能是未知的。
+- 索引位置需要按照dtype_size（单个元素的Byte数）对齐，否则可能会造成数据分散结果错乱。
+
+## 调用示例
+```
+template<typename T, typename U>
+ __simd_vf__ inline void ScatterVF(__ubuf__ T* dstAddr, __ubuf__ T* src0Addr, __ubuf__ U* src1Addr, uint32_t count, uint32_t oneRepeatSize, uint16_t repeatTimes)
+{
+    AscendC::Reg::RegTensor<T> srcReg0;
+    AscendC::Reg::RegTensor<U> srcReg1;
+    AscendC::Reg::MaskReg mask;
+    for (uint16_t i = 0; i < repeatTimes; i++) {
+        mask = AscendC::Reg::UpdateMask<T>(count);
+        AscendC::Reg::LoadAlign(srcReg0, src0Addr + i * oneRepeatSize);
+        AscendC::Reg::LoadAlign(srcReg1, src1Addr + i * oneRepeatSize);
+        AscendC::Reg::Scatter(dstAddr, srcReg0, srcReg1, mask);
+    }
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/Scatter.md` (sha256 ca9134b8467f5dc9). Header check at the same tag: 0 of 0 prototypes match a declaration by name and parameter count
+CANN window from the headers: since unknown
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

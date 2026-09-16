@@ -1,0 +1,9 @@
+数据结构 — Tensor API
+asc-devkit v9.1.0-beta.1 docs/api/context/tensor_api/tensor_api_list.md
+
+### 基础结构
+### Atom原子操作
+### Layout结构
+结构名 | 说明; Shape | 定义Shape; Stride | 定义Stride; Coord | 定义Coord; Layout | 定义Layout; LocalTensor | 定义LocalTensor; Pointer | 定义迭代器; ViewEngine | 定义视图引擎; Tile | 张量分块
+结构名 | 说明; CopyAtom | 数据搬运原子操作; CopyTraits | 数据搬运特征配置; MmadAtom | 矩阵乘加原子操作; MmadTraits | 矩阵乘加特征配置
+结构名 | 说明; DNLayoutFormat | DN Layout格式; L0CLayoutFormat | L0C Layout格式; NDLayoutFormat | ND Layout格式; NnLayoutFormat | Nn Layout格式; NzLayoutFormat | Nz Layout格式; ScaleADNLayoutFormat | ScaleA DN Layout格式; ScaleANDLayoutFormat | ScaleA ND Layout格式; ScaleBDNLayoutFormat | ScaleB DN Layout格式; ScaleBNDLayoutFormat | ScaleB ND Layout格式; ZnLayoutFormat | Zn Layout格式; ZzLayoutFormat | Zz Layout格式

@@ -1,0 +1,10 @@
+功能图示 — TBufPool简介
+asc-devkit v9.1.0-beta.1 docs/api/context/TBufPool简介.md
+
+下图展示了资源池划分的过程：
+1. 通过TPipe::InitBuffer接口可以申请Buffer内存并使用队列进行管理；
+2. 通过TPipe::InitBufPool可以划分出资源池BufPool1；
+3. 通过TPipe::InitBufPool可以指定BufPool1与BufPool3地址和长度复用;
+4. 通过TBufPool::InitBuffer及TBufPool::InitBufPool接口继续将BufPool1及BufPool3划分成Buffer或TBufPool资源池。
+**图 1** BufPool资源池划分 
+如图示的嵌套关系，最外层TBufPool(BufPool1与BufPool3)需要通过TPipe::InitBufPool申请并初始化，内层TBufPool(BufPool2)可以通过TBufPool::InitBufPool申请并初始化。

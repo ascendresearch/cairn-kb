@@ -1,0 +1,5 @@
+缓存控制 — C API
+asc-devkit v9.1.0-beta.1 docs/api/context/c_api/c_api_list.md
+
+缓存控制类API，单独使用时可以引入cache_ctrl.h，此类API列表如下：
+API名称 | 说明; asc_datacache_preload | 从源地址所在的特定GM地址预加载数据到Data Cache中。; asc_dcci | 用于刷新Cache， 保证Cache的一致性。; asc_dci | 数据缓存失效，使整个数据缓存无效化。; asc_get_icache_preload_status | 获取ICache的Preload的状态。; asc_icache_preload | 从指令所在DDR地址预加载数据到对应的cacheline中。

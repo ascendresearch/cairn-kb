@@ -1,0 +1,45 @@
+# Squeeze
+
+## 功能说明
+将传入的srcReg中被mask选择的有效元素依次复制到dstReg中，有效元素在dstReg中从低到高连续排列。dstReg中剩余位置元素置为0。
+
+## 函数原型
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | T |  | 目的操作数和源操作数的数据类型。 Ascend 950PR/Ascend 950DT，支持的数据类型为：uint8_t/int8_t/uint16_t/int16_t/uint32_t/int32_t/half/float |
+| 模板参数说明 | store |  | GatherMaskMode选择是否将有效元素的总字节数存入AR寄存器，AR寄存器描述参考表1。 NO_STORE_REG，有效元素的总字节数不存入AR寄存器；STORE_REG，有效元素的总字节数存入AR寄存器。 |
+| 模板参数说明 | U |  | srcReg/dstReg RegTensor类型， 例如RegTensor<uint32_t>，由编译器自动推导，用户不需要填写。 |
+| 函数参数说明 | dstReg | 输出 | 目的操作数。 类型为RegTensor。 |
+| 函数参数说明 | srcReg | 输入 | 源操作数。 类型为RegTensor |
+| 函数参数说明 | mask | 输入 | mask用于控制每次迭代内参与计算的元素。 |
+
+## 约束说明
+当store取值为STORE_REG时，由于硬件约束，StoreUnAlign指令和Squeeze指令必须交替使用，例如：
+
+## 调用示例
+```
+template<typename T>
+__simd_vf__ inline void SqueezeVF(__ubuf__ T* dstAddr, __ubuf__ T* srcAddr, uint32_t oneRepeatSize, uint16_t repeatTimes)
+{
+    AscendC::Reg::RegTensor<T> srcReg0;
+    AscendC::Reg::RegTensor<T> srcReg1;
+    AscendC::Reg::UnalignRegForStore ureg;
+    AscendC::Reg::MaskReg sqzMask = AscendC::Reg::CreateMask<T, AscendC::Reg::MaskPattern::H>();
+    for (uint16_t i = 0; i < repeatTimes; ++i) {
+        AscendC::Reg::LoadAlign<T, AscendC::Reg::PostLiteral::POST_MODE_UPDATE>(srcReg0, srcAddr, oneRepeatSize);
+        AscendC::Reg::Squeeze<T, AscendC::Reg::GatherMaskMode::STORE_REG>(srcReg1, srcReg0, sqzMask);
+        AscendC::Reg::StoreUnAlign<T, AscendC::Reg::PostLiteral::POST_MODE_UPDATE>(dstAddr, srcReg1, ureg);
+     }
+     AscendC::Reg::StoreUnAlignPost(dstAddr, ureg);
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/Squeeze.md` (sha256 8aee3ef70eb1b6fb). Header check at the same tag: 0 of 0 prototypes match a declaration by name and parameter count
+CANN window from the headers: since unknown
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

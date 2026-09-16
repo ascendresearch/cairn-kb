@@ -23,6 +23,9 @@ from decl import outline, clip_lines
 RECORDS, LINEAGE, UMBRELLAS, TYPES, ACL_HOST, PLATFORM, MODEL, LICENSE, OUT, CLI = sys.argv[1:11]
 PACK = 'ascend-c-api-reference'
 STATEMENT_BYTES = 1_900
+# Fewest bytes a section the API shape has no name for needs before it is an entry. Below it a
+# heading carries a sentence of navigation; above it, the page's own material.
+GENERAL_SECTION_BYTES = 300
 BOUNDARY_BYTES = 1_900
 
 PRODUCTS = [
@@ -71,6 +74,15 @@ def family(header):
     stem = re.sub(r'^(kernel_operator_|kernel_)', '', stem)
     stem = re.sub(r'(_intf|_impl)$', '', stem)
     return clip('api.' + slug(stem or 'other'), 48).rstrip('-.')
+
+
+def general_topic(page):
+    """Where a page of general material is filed: by the API directory it sits in, else api.general."""
+    parts = page.split('/')
+    for directory in ('c_api', 'simt_api', 'tensor_api', 'aicpu_api'):
+        if directory in parts:
+            return 'api.' + slug(directory.replace('_api', ''))
+    return 'api.general'
 
 
 def socs(products):
@@ -294,8 +306,14 @@ def main():
 
     for rec in records:
         if rec['status'] == 'overview':
-            stats['skipped_overview'] += 1
-            continue
+            # A page with no prototype section still documents its API when it carries the sections
+            # that describe one. Twenty-four pages do, Gather, Scatter, Reduce and MatmulPolicy
+            # among them, and dropping them dropped 15 KB of Gather's constraints with them.
+            if not (rec['description'] or rec['parameters'] or rec['constraints']
+                    or rec['returns'] or rec['example']):
+                stats['skipped_overview'] += 1
+                continue
+            stats['prototype_less'] = stats.get('prototype_less', 0) + 1
         if rec['status'] == 'guide':
             stats['skipped_guide'] += 1
             print(f"guide page, not one API's reference: {rec['page']} ({rec['title']})")
@@ -375,7 +393,9 @@ def main():
                              + (f"\nValues or fields: {params}" if params else '')
                              + f" Description: {' '.join(rec['description'].split())[:500]}", STATEMENT_BYTES)
         else:
-            statement = clip(f"{rec['api']}: {note}{where}Prototypes: {protos}"
+            statement = clip(f"{rec['api']}: {note}{where}"
+                             + (f"Prototypes: {protos}" if protos
+                                else "The vendor's page for it states no prototype.")
                              + (f" Parameters: {params}" if params else '')
                              + f" Description: {' '.join(rec['description'].split())[:500]}", STATEMENT_BYTES)
         constraints = ' '.join(rec['constraints'].split())
@@ -404,6 +424,65 @@ def main():
         json.dump(entry, open(f"{OUT}/entries/{eid}.json", 'w'), ensure_ascii=False, indent=1)
         open(f"{OUT}/bodies/{eid}", 'w').write(body(rec, window, check_line, where))
         stats['entries'] += 1
+    # One entry per section of a page the API shape has no name for: the alignment table, the
+    # address-overlap rule, the pipeline types, the built-in types, the worked examples. Hundreds of
+    # API pages point at this material by its heading ("通用地址重叠约束" is named by 140 entries and
+    # "通用地址对齐约束" by 213), and until now the heading led nowhere.
+    stats['general_sections'] = 0
+    stats['general_repeats'] = 0
+    # The vendor ships some general material at two paths (更多样例-27.md and 更多样例-84.md are the
+    # same four examples). A section whose heading and text repeat one already written is the same
+    # material at another path, and is left out rather than shown twice.
+    written = {}
+    for rec in records:
+        if rec['status'] != 'overview':
+            continue
+        for section in rec.get('sections', []):
+            if section['bytes'] < GENERAL_SECTION_BYTES:
+                continue
+            repeated = hashlib.sha256((section['heading'] + section['text']).encode()).hexdigest()
+            if repeated in written:
+                stats['general_repeats'] += 1
+                print(f"section repeated at another path, left out: {rec['page']} {section['heading']} "
+                      f"(already {written[repeated]})")
+                continue
+            named = slug(section['heading']) or hashlib.sha256(section['heading'].encode()).hexdigest()[:6]
+            eid = (entry_id(rec['page'], rec['api'] or rec['title']) + '-' + named)[:120].strip('-')
+            while eid in ids:
+                eid = eid[:110] + '-' + hashlib.sha256((rec['page'] + section['heading']).encode()).hexdigest()[:6]
+            ids.add(eid)
+            supported = socs(rec['products'])
+            applies = [{'dimension': 'cann', 'comparator': {'kind': 'version-range', 'since': rec['tag'][1:], 'before': None}}]
+            if supported:
+                applies.append({'dimension': 'soc', 'comparator': {'kind': 'one-of', 'values': supported} if len(supported) > 1 else {'kind': 'is', 'value': supported[0]}})
+            entry = {
+                'anchors': [],
+                'applies_to': applies,
+                'body': None,
+                'boundary': clip(
+                    f"Vendor documentation of asc-devkit {rec['tag']}: the section {section['heading']} of {rec['title']}. "
+                    f"The page states no API prototype; it is the general material the API pages refer to by this "
+                    f"heading, and where an API page states its own rule that page's rule governs. "
+                    f"Products: {'; '.join(rec['products']) or 'not stated'}.", BOUNDARY_BYTES),
+                'claim': {'kind': 'capability', 'reference': 'authority'},
+                'id': eid,
+                'key': {'subject': clip(section['heading'], 120), 'attribute': clip('reference: ' + rec['title'], 120)},
+                'lineage': None,
+                'provenance': clip(f"asc-devkit {rec['tag']} {rec['page']} sha256:{rec['page_sha256'][:16]}; the section "
+                                   f"{section['heading']}, which the page's API shape has no name for", 480),
+                'stages': [],
+                'statement': clip(f"{section['heading']} ({rec['title']}): {section['text']}", STATEMENT_BYTES),
+                'symptoms': [],
+                'tier': 'platform',
+                'topics': [general_topic(rec['page'])],
+            }
+            json.dump(entry, open(f"{OUT}/entries/{eid}.json", 'w'), ensure_ascii=False, indent=1)
+            open(f"{OUT}/bodies/{eid}", 'w').write(
+                f"{section['heading']} — {rec['title']}\nasc-devkit {rec['tag']} {rec['page']}\n\n{section['text']}\n")
+            written[repeated] = eid
+            stats['general_sections'] += 1
+            stats['entries'] += 1
+
     stats['header_types'] = 0
     for name, t in sorted(types['types'].items()):
         for group in t['groups']:

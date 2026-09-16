@@ -1,0 +1,4 @@
+数据结构 — C API
+asc-devkit v9.1.0-beta.1 docs/api/context/c_api/c_api_list.md
+
+结构名 | 说明; asc_load3d_v2_config | Load3Dv2接口的repeat参数; asc_store_atomic_config | 原子操作使能位与原子操作类型的值; asc_fill_value_config | fill_value的初始化参数结构体，包含asc_fill_l0a/asc_fill_l0b/asc_fill_l1接口需要配置的各种初始化参数。

@@ -1,0 +1,29 @@
+# 简介
+
+## 函数原型
+
+## 调用示例
+```
+// 构造KernelContext
+auto kernelContextHolder = context_ascendc::ContextBuilder()
+    .Inputs(...)
+    .Outputs(...)
+    .BuildKernelRunContext();
+gert::KernelContext* tilingParseContext = kernelContextHolder->GetContext<gert::KernelContext>();
+
+// 构造TilingContext
+auto tilingContextHolder = context_ascendc::ContextBuilder()
+    .SetOpNameType(...,...)
+    .NodeIoNum(...)
+    .IrInstanceNum(...)
+    .AddInputTd(...)
+    .AddOutputTd(...)
+    .AddAttr(...)
+    .BuildTilingContext(...);
+gert::TilingContext* tilingContext = tilingContextHolder->GetContext<gert::TilingContext>();
+```
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/简介-146.md` (sha256 28b837e03d9f1dbe). Header check at the same tag: 0 of 0 prototypes match a declaration by name and parameter count
+CANN window from the headers: since unknown
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

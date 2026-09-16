@@ -1,0 +1,109 @@
+样例二 — 更多样例
+asc-devkit v9.1.0-beta.1 docs/api/context/更多样例-27.md
+
+下面的样例展示了数学库Kernel侧API和PlatformAscendC::ReserveLocalMemory的配合使用方法，流程如下：
+Host侧调用ReserveLocalMemory接口预留Unified Buffer内存空间，并通过GetCoreMemSize接口获取实际可用的Unified Buffer内存大小。基于实际可用的内存大小计算能够支持的最大Shape（最大数据规模）。这种方式可以避免多次调用GetXXXTmpMaxMinSize接口来获取合适的临时空间大小。
+Host侧Tiling API使用样例：
+Kernel侧通过读取TilingData，获取相应的计算规模参数。随后，Kernel调用数学库提供的不带临时空间的API，执行多种数学运算：
+#include <vector>
+
+#include "register/op_def_registry.h"
+#include "register/tilingdata_base.h"
+#include "tiling/tiling_api.h"
+
+namespace optiling {
+
+BEGIN_TILING_DATA_DEF(MathCustomTilingData)
+  TILING_DATA_FIELD_DEF(uint32_t, calSize);
+END_TILING_DATA_DEF;
+
+static ge::graphStatus TilingFunc(gert::TilingContext* context)
+{
+    auto platformInfo = context->GetPlatformInfo();
+    auto ascendcPlatform = platform_ascendc::PlatformAscendC(platformInfo);
+    uint64_t tailSize = 0; // Unified Buffer剩余空间大小
+    ascendcPlatform.ReserveLocalMemory(platform_ascendc::ReservedSize::RESERVED_SIZE_8K);
+    ascendcPlatform.GetCoreMemSize(platform_ascendc::CoreMemType::UB, tailSize);
+    
+    uint64_t calSize = tailSize / (3 * 4); // src + dst + tmp float type
+    MathCustomTilingData tiling;
+    tiling.set_calSize(calSize);
+    context->SetBlockDim(1);
+    tiling.SaveToBuffer(context->GetRawTilingData()->GetData(), context->GetRawTilingData()->GetCapacity());
+    context->GetRawTilingData()->SetDataSize(tiling.GetDataSize());
+    context->SetTilingKey(1);
+    return ge::GRAPH_SUCCESS;
+}
+} // namespace optiling
+#include "kernel_operator.h"
+
+template <typename srcType>
+class KernelMath
+{
+public:
+    __aicore__ inline KernelMath() {}
+    __aicore__ inline void Init(GM_ADDR srcGm, GM_ADDR dstGm, uint32_t srcSize)
+    {
+        srcGlobal.SetGlobalBuffer(reinterpret_cast<__gm__ srcType *>(srcGm), srcSize);
+        dstGlobal.SetGlobalBuffer(reinterpret_cast<__gm__ srcType *>(dstGm), srcSize);
+
+        pipe.InitBuffer(inQueue, 1, srcSize * sizeof(srcType));
+        pipe.InitBuffer(outQueue, 1, srcSize * sizeof(srcType));
+        pipe.InitBuffer(tmpBuf, srcSize * sizeof(srcType));
+        bufferSize = srcSize;
+    }
+    __aicore__ inline void Process()
+    {
+        CopyIn();
+        Compute();
+        CopyOut();
+    }
+
+private:
+    __aicore__ inline void CopyIn()
+    {
+        AscendC::LocalTensor<srcType> srcLocal = inQueue.AllocTensor<srcType>();
+        AscendC::DataCopy(srcLocal, srcGlobal, bufferSize);
+        inQueue.EnQue(srcLocal);
+    }
+    __aicore__ inline void Compute()
+    {
+        AscendC::LocalTensor<srcType> dstLocal = outQueue.AllocTensor<srcType>();
+
+        AscendC::LocalTensor<srcType> srcLocal = inQueue.DeQue<srcType>();
+        AscendC::LocalTensor<srcType> tmp = tmpBuf.Get<srcType>();
+        AscendC::Asin<srcType, false>(tmp, srcLocal, bufferSize);
+        AscendC::PipeBarrier<PIPE_V>();
+        AscendC::Sin<srcType, false>(dstLocal, tmp, bufferSize);
+
+        outQueue.EnQue<srcType>(dstLocal);
+        inQueue.FreeTensor(srcLocal);
+    }
+    __aicore__ inline void CopyOut()
+    {
+        AscendC::LocalTensor<srcType> dstLocal = outQueue.DeQue<srcType>();
+        AscendC::DataCopy(dstGlobal, dstLocal, bufferSize);
+        outQueue.FreeTensor(dstLocal);
+    }
+
+private:
+    AscendC::GlobalTensor<srcType> srcGlobal;
+    AscendC::GlobalTensor<srcType> dstGlobal;
+
+    AscendC::TPipe pipe;
+    AscendC::TQue<AscendC::TPosition::VECIN, 1> inQueue;
+    AscendC::TBuf<AscendC::TPosition::VECCALC> tmpBuf;
+    AscendC::TQue<AscendC::TPosition::VECOUT, 1> outQueue;
+    uint32_t bufferSize = 0;
+};
+
+extern "C" __global__ __aicore__ void math_custom(GM_ADDR srcGm, GM_ADDR dstGm, GM_ADDR workspace, GM_ADDR tiling)
+{
+    GET_TILING_DATA(tilingData, tiling);
+    KernelMath<float> op;
+    op.Init(srcGm, dstGm, tilingData.calSize);
+    if (TILING_KEY_IS(1))
+    {
+        op.Process();
+    }
+}

@@ -1,0 +1,5 @@
+标量操作 — C API
+asc-devkit v9.1.0-beta.1 docs/api/context/c_api/c_api_list.md
+
+标量操作类API，单独使用时可以引入scalar_compute.h，此类API列表如下：
+API名称 | 说明; asc_clz | 计算参数前导零的数量（二进制从最高位到第一个1共有多少个0）。; asc_set_nthbit | 计算一个uint64_t类型数字的指定二进制位置为1，其余位保持不变。; asc_sflbits | 计算一个int64_t类型数字的二进制中，从最高数值位开始与符号位相同的连续比特位的个数。; asc_clear_nthbit | 位操作函数，用于将一个uint64_t整数bits的第idx位设置为0。; asc_ffs | FindFirstSet接口，输入数据的二进制表示中从最低位向最高位查找第一个值为1的位，并返回其位置，如果没找到则返回-1。; asc_ffz | 获取一个uint64_t类型数字的二进制表示中从最低有效位开始的第一个0出现的位置，如果没找到则返回-1。; asc_popc | 获取一个uint64_t类型数字的二进制中1的个数。; asc_zero_bits_cnt | 获取一个uint64_t类型数字的二进制中0的个数。

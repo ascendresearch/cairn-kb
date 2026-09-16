@@ -1,0 +1,16 @@
+数据接口 — Tensor API
+asc-devkit v9.1.0-beta.1 docs/api/context/tensor_api/tensor_api_list.md
+
+基础结构类API，可以高效地管理内存，进行复杂的张量操作。此类API列表如下：
+### Shape和Stride
+### Coord
+### Layout
+### Tensor
+### Tile
+### Pointer
+API名称 | 说明; MakeShape | 构造Shape; MakeStride | 构造Stride; GetShape | 获取Shape; GetStride | 获取Stride
+API名称 | 说明; MakeCoord | 构造Coord
+API名称 | 说明; MakeLayout | 构造Layout; MakeDNLayout | 构造DN Layout; MakeNDLayout | 构造ND Layout; MakeNnLayout | 构造Nn Layout; MakeNzLayout | 构造Nz Layout; MakeZnLayout | 构造Zn Layout; MakeZzLayout | 构造Zz Layout; MakeL0CLayout | 构造L0C Layout; MakeScaleADNLayout | 构造ScaleA DN Layout; MakeScaleANDLayout | 构造ScaleA ND Layout; MakeScaleBDNLayout | 构造ScaleB DN Layout; MakeScaleBNDLayout | 构造ScaleB ND Layout; Capacity | 返回Layout的容量; Coshape | 返回实际Shape空间; Cosize | 返回实际占用的内存; is_layout | 判断Layout; Get | 构造子Layout; Select | 构造子Layout; Rank | 返回Layout中的秩; Size | 返回Shape的总大小
+API名称 | 说明; MakeTensor | 构造LocalTensor; Crd2Idx | Coordinate转Index
+API名称 | 说明; MakeTile | 构造Tile
+API名称 | 说明; MakeBiasmemPtr | 构造BiasTable Buffer上的Pointer迭代器; MakeFixbufmemPtr | 构造Fixpipe Buffer上的Pointer迭代器; MakeGMmemPtr | 构造GM上的Pointer迭代器; MakeL0AmemPtr | 构造L0A上的Pointer迭代器; MakeL0BmemPtr | 构造L0B上的Pointer迭代器; MakeL0CmemPtr | 构造L0C上的Pointer迭代器; MakeL1memPtr | 构造L1上的Pointer迭代器; MakeUBmemPtr | 构造UB上的Pointer迭代器

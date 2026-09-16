@@ -1,0 +1,17 @@
+# TilingData结构体
+
+## 功能说明
+在算子实现中，由Tiling组装通信配置项，核函数实现时将Tiling配置项通过入参传递给Kernel侧通信API做通信计算。本节TilingData结构体包括Mc2InitTiling和Mc2CcTiling，这两个结构体均通过调用GetTiling接口返回。其中，Mc2CcTiling为具体每个通信任务的参数配置，当算子中有多个通信任务时，可定义多个Mc2CcTiling参数（最多支持定义8个）。
+
+## 函数原型
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| Mc2InitTiling参数说明 | reserved |  | 初始化通信任务配置。uint8_t *类型，支持最大长度64字节，该结构体仅支持通过接口GetTiling获取。 |
+| Mc2CcTiling参数说明 | reserved |  | 各通信域中每个通信任务的参数配置。uint8_t *类型，支持最大长度280字节，该结构体仅支持通过接口GetTiling获取。注意，最多支持配置8个通信任务。 |
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/TilingData结构体.md` (sha256 372c4e4248d0dbc3). Header check at the same tag: 0 of 0 prototypes match a declaration by name and parameter count
+CANN window from the headers: since unknown
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

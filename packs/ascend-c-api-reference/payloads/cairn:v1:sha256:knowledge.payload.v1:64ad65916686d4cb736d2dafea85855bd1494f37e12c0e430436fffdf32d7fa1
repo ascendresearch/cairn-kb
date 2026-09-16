@@ -1,0 +1,41 @@
+# Unsqueeze
+
+## 功能说明
+将dstReg中数据根据mask进行解压缩。解压缩方式：dstReg中第0个元素置为0，dstReg中的第i个元素等于mask中从第0个到第(i-1)个元素中1的数量。mask最高位被忽略不参与统计。以uint8_t类型为例，算法逻辑表示如下：
+其中AscendC::GetVecLen() / sizeof(uint8_t)为dstReg包含的元素个数。
+
+## 函数原型
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| 模板参数说明 | T |  | 目的操作数的数据类型。 Ascend 950PR/Ascend 950DT，支持的数据类型为：int8_t、uint8_t、int16_t、uint16_t、int32_t、uint32_t。 |
+| 模板参数说明 | U |  | 目的操作数的RegTensor类型，由编译器自动推导，用户不需要填写。 |
+| 函数参数说明 | dstReg | 输出 | 目的操作数和源操作数。 类型为RegTensor。 |
+| 函数参数说明 | mask | 输入 | mask用于提供dstReg解压缩信息。 类型为MaskReg。 |
+
+## 约束说明
+无
+
+## 调用示例
+```
+template<typename T>
+__simd_vf__ inline void UnsqueezeVF(__ubuf__ T* dstAddr, uint32_t oneRepeatSize, uint16_t repeatTimes)
+{
+    AscendC::Reg::RegTensor<T> dstReg;
+    AscendC::Reg::MaskReg mask;
+    mask = AscendC::Reg::CreateMask<T>();
+    for (uint16_t i = 0; i < repeatTimes; i++) {
+        AscendC::Reg::Unsqueeze(dstReg, mask);
+        AscendC::Reg::StoreAlign(dstAddr + i * oneRepeatSize, dstReg, mask);
+    }
+}
+```
+
+## 产品支持情况
+Ascend 950PR/Ascend 950DT
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/Unsqueeze.md` (sha256 5a77edc33b642c37). Header check at the same tag: 0 of 0 prototypes match a declaration by name and parameter count
+CANN window from the headers: since unknown
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

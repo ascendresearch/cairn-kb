@@ -1,0 +1,12 @@
+矢量数据寄存器 — reg数据类型定义
+asc-devkit v9.1.0-beta.1 docs/api/context/c_api/reg/reg数据类型定义.md
+
+矢量数据寄存器用于存储矢量数据，其位宽为VL（Vector Length），可存储VL/sizeof(T)的数据（T表示数据类型）。在Ascend 950PR/Ascend 950DT版本中， VL = 256B。例如对于矢量数据类型vector_float，该寄存器可存储的元素数量为256B / sizeof(float) = 64个。
+以下是以位宽为分类，列举的所有矢量数据寄存器的数据类型：
+**注意：**
+vector_int4x2_t、vector_fp4x2_e2m1_t、vector_fp4x2_e1m2_t这三个矢量数据类型在内存中的排布需要将两个元素打包为一个字节的存储单元。
+### 调用示例
+位宽 | 矢量数据类型; b8 | vector_int8_t/vector_uint8_t/vector_int4x2_t/vector_fp4x2_e2m1_t/vector_fp4x2_e1m2_t/vector_hifloat8_t/vector_fp8_e4m3fn_t/vector_fp8_e5m2_t/vector_fp8_e8m0_t; b16 | vector_int16_t/vector_uint16_t/vector_half/vector_bfloat16_t; b32 | vector_int32_t/vector_uint32_t/vector_float; b64 | vector_int64_t/vector_uint64_t
+vector_half dst;
+half index = 0;
+asc_arange(dst, index);

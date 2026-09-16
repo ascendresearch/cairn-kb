@@ -1,0 +1,16 @@
+逻辑位置和物理存储的映射关系 — 通用说明和约束
+asc-devkit v9.1.0-beta.1 docs/api/context/通用说明和约束.md
+
+Ascend C API的操作数通常为GlobalTensor和LocalTensor，Tensor数据的存储位置均使用逻辑位置（TPosition）来表达，从而隐藏了硬件架构的差异。TPosition类型包括：VECIN、VECOUT、VECCALC、A1、A2、B1、B2、CO1、CO2等，其与物理内存的映射关系如下表所示。
+**表 1** TPosition与物理内存映射关系
+TPosition与物理内存映射关系: TPosition | 物理内存; GM | Global Memory; VECIN | Unified Buffer; VECCALC | Unified Buffer; VECOUT | Unified Buffer; A1 | L1 Buffer; A2 | L0A Buffer; B1 | L1 Buffer; B2 | L0B Buffer; C1 | Ascend 950PR/Ascend 950DT，L1 Buffer。
+Atlas A2 训练系列产品/Atlas A2 推理系列产品，L1 Buffer。
+Atlas A3 训练系列产品/Atlas A3 推理系列产品，L1 Buffer。; C2 | Ascend 950PR/Ascend 950DT，BiasTable Buffer。
+Atlas A2 训练系列产品/Atlas A2 推理系列产品，BiasTable Buffer。
+Atlas A3 训练系列产品/Atlas A3 推理系列产品，BiasTable Buffer。; CO1 | L0C Buffer; CO2 | Ascend 950PR/Ascend 950DT，Global Memory。
+Atlas A2 训练系列产品/Atlas A2 推理系列产品，Global Memory。
+Atlas A3 训练系列产品/Atlas A3 推理系列产品，Global Memory。; TSCM | L1 Buffer; SPM | Ascend 950PR/Ascend 950DT，Global Memory。
+Atlas A2 训练系列产品/Atlas A2 推理系列产品，Global Memory。
+Atlas A3 训练系列产品/Atlas A3 推理系列产品，Global Memory。; C2PIPE2GM | Ascend 950PR/Ascend 950DT，Fixpipe Buffer。
+Atlas A2 训练系列产品/Atlas A2 推理系列产品，Fixpipe Buffer。
+Atlas A3 训练系列产品/Atlas A3 推理系列产品，Fixpipe Buffer。

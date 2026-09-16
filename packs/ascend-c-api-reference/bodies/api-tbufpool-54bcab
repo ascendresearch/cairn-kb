@@ -1,0 +1,15 @@
+# TBufPool简介
+
+## 函数原型
+
+## 约束说明
+1. TBufPool必须通过TPipe::InitBufPool或TBufPool::InitBufPool接口进行划分和初始化；资源池只能整体划分成部分，无法部分拼接为整体；
+2. 不同TBufPool资源池切换进行计算时，需要调用TBufPool::Reset()接口清空已完成计算的TBufPool，清空后的TBufPool资源池及分配的Buffer和数据默认无效；
+3. 不同资源池间分配的Buffer无法混用避免数据踩踏；
+4. AllocTensor/FreeTensor、EnQue/DeQue在切分TBufPool资源池时必须成对匹配使用，自动确保同步；
+5. 切换资源池的时候，若手写同步，Ascend C不保证地址读写复用同步，因此不推荐手写同步。
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/TBufPool简介.md` (sha256 1422005baea6f428). Header check at the same tag: 0 of 0 prototypes match a declaration by name and parameter count
+CANN window from the headers: since unknown
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

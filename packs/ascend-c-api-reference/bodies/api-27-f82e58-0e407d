@@ -1,0 +1,122 @@
+样例一 — 更多样例
+asc-devkit v9.1.0-beta.1 docs/api/context/更多样例-27.md
+
+下面的样例展示了数学库kernel侧API和Tiling API GetXxxMaxMinTmpSize的配套使用方法，具体流程如下：
+Host侧调用Tiling接口，获取所需临时空间的大小，并将其写入tiling data中；kernel侧再读取tiling data，获取相应的临时空间大小，并根据此分配临时空间。
+Host侧Tiling API使用样例:
+kernel侧读取tiling data，获取相应的临时空间大小，并根据此分配临时空间：
+#include <vector>
+
+#include "register/op_def_registry.h"
+#include "register/tilingdata_base.h"
+#include "tiling/tiling_api.h"
+
+namespace optiling {
+
+BEGIN_TILING_DATA_DEF(AsinCustomTilingData)
+  TILING_DATA_FIELD_DEF(uint32_t, srcSize);
+  TILING_DATA_FIELD_DEF(uint32_t, tmpBufferSize);
+END_TILING_DATA_DEF;
+
+static ge::graphStatus TilingFunc(gert::TilingContext* context)
+{
+    // Input source shapes.
+    auto shape_input = context->GetInputTensor(0)->GetOriginShape();    
+    std::vector<int64_t> srcDims = {shape_input.GetDim(0), shape_input.GetDim(1)};
+    uint32_t srcSize = 1;
+    for (auto dim : srcDims) {
+        srcSize *= dim;
+    }
+    uint32_t typeSize = 2;
+    ge::Shape shape(srcDims);
+    uint32_t minValue = 0;
+    uint32_t maxValue = 0;
+    AscendC::GetAsinMaxMinTmpSize(shape, typeSize, false, maxValue, minValue);
+
+    auto platformInfo = context->GetPlatformInfo();
+    auto ascendcPlatform = platform_ascendc::PlatformAscendC(platformInfo);
+    uint64_t tailSize = 0; // ub剩余空间大小
+    ascendcPlatform.GetCoreMemSize(platform_ascendc::CoreMemType::UB, tailSize); // 本样例中使用完整的ub空间，实际情况下tailSize需要减掉用户已使用的ub空间
+    auto tmpSize = tailSize >= maxValue ? maxValue : tailSize;
+
+    AsinCustomTilingData tiling;
+    tiling.set_srcSize(srcSize);
+    tiling.set_tmpBufferSize(tmpSize);
+    context->SetBlockDim(1);
+    tiling.SaveToBuffer(context->GetRawTilingData()->GetData(), context->GetRawTilingData()->GetCapacity());
+    context->GetRawTilingData()->SetDataSize(tiling.GetDataSize());
+    context->SetTilingKey(1);
+
+    return ge::GRAPH_SUCCESS;
+}
+} // namespace optiling
+#include "kernel_operator.h"
+
+template <typename srcType>
+class KernelAsin
+{
+public:
+    __aicore__ inline KernelAsin() {}
+    __aicore__ inline void Init(GM_ADDR srcGm, GM_ADDR dstGm, uint32_t srcSize, uint32_t tmpBufferSize)
+    {
+        srcGlobal.SetGlobalBuffer(reinterpret_cast<__gm__ srcType *>(srcGm), srcSize);
+        dstGlobal.SetGlobalBuffer(reinterpret_cast<__gm__ srcType *>(dstGm), srcSize);
+
+        pipe.InitBuffer(inQueue, 1, srcSize * sizeof(srcType));
+        pipe.InitBuffer(outQueue, 1, srcSize * sizeof(srcType));
+        pipe.InitBuffer(tmpBuf, tmpBufferSize);
+        bufferSize = srcSize;
+    }
+    __aicore__ inline void Process()
+    {
+        CopyIn();
+        Compute();
+        CopyOut();
+    }
+
+private:
+    __aicore__ inline void CopyIn()
+    {
+        AscendC::LocalTensor<srcType> srcLocal = inQueue.AllocTensor<srcType>();
+        AscendC::DataCopy(srcLocal, srcGlobal, bufferSize);
+        inQueue.EnQue(srcLocal);
+    }
+    __aicore__ inline void Compute()
+    {
+        AscendC::LocalTensor<srcType> dstLocal = outQueue.AllocTensor<srcType>();
+
+        AscendC::LocalTensor<srcType> srcLocal = inQueue.DeQue<srcType>();
+        AscendC::LocalTensor<uint8_t> sharedTmpBuffer = tmpBuf.Get<uint8_t>();
+        AscendC::Asin<srcType, false>(dstLocal, srcLocal, sharedTmpBuffer, bufferSize);
+
+        outQueue.EnQue<srcType>(dstLocal);
+        inQueue.FreeTensor(srcLocal);
+    }
+    __aicore__ inline void CopyOut()
+    {
+        AscendC::LocalTensor<srcType> dstLocal = outQueue.DeQue<srcType>();
+        AscendC::DataCopy(dstGlobal, dstLocal, bufferSize);
+        outQueue.FreeTensor(dstLocal);
+    }
+
+private:
+    AscendC::GlobalTensor<srcType> srcGlobal;
+    AscendC::GlobalTensor<srcType> dstGlobal;
+
+    AscendC::TPipe pipe;
+    AscendC::TQue<AscendC::TPosition::VECIN, 1> inQueue;
+    AscendC::TBuf<AscendC::TPosition::VECCALC> tmpBuf;
+    AscendC::TQue<AscendC::TPosition::VECOUT, 1> outQueue;
+    uint32_t bufferSize = 0;
+};
+
+extern "C" __global__ __aicore__ void asin_custom(GM_ADDR srcGm, GM_ADDR dstGm, GM_ADDR workspace, GM_ADDR tiling)
+{
+    GET_TILING_DATA(tilingData, tiling);
+    KernelAsin<half> op;
+    op.Init(srcGm, dstGm, tilingData.srcSize, tilingData.tmpBufferSize);
+    if (TILING_KEY_IS(1))
+    {
+        op.Process();
+    }
+}

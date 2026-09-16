@@ -1,0 +1,8 @@
+掩码寄存器 — reg数据类型定义
+asc-devkit v9.1.0-beta.1 docs/api/context/c_api/reg/reg数据类型定义.md
+
+掩码寄存器的数据类型为vector_bool，用于矢量计算中选择参与计算的元素，其位宽为VL/8。
+### 调用示例
+uint32_t length = 255;
+vector_bool mask = asc_create_mask_b16(PAT_ALL); // 创建一个所有元素为True的掩码寄存器
+vector_bool mask = asc_update_mask_b16(length); // 根据矢量计算需要操作的元素的具体数量，生成对应的掩码寄存器

@@ -3336,6 +3336,66 @@
    "must_surface": [
     "api-setglobalbuffer"
    ]
+  },
+  {
+   "name": "an API page's reference to the general address-overlap rule now reaches the rule itself",
+   "request": {
+    "kind": "query",
+    "text": "地址重叠约束"
+   },
+   "must_surface": [
+    "api-7a96dd-0d7549"
+   ]
+  },
+  {
+   "name": "the general alignment rule answers what alignment a buffer needs",
+   "request": {
+    "kind": "query",
+    "text": "地址对齐 UB 对齐要求"
+   },
+   "must_surface": [
+    "api-7a96dd-e3ae75"
+   ]
+  },
+  {
+   "name": "the pipeline types behind manual synchronisation are reachable",
+   "request": {
+    "kind": "query",
+    "text": "硬件流水类型"
+   },
+   "must_surface": [
+    "api-3b47fe-4c1a2f"
+   ]
+  },
+  {
+   "name": "the mask rules of the high-dimension slicing APIs are reachable",
+   "request": {
+    "kind": "query",
+    "text": "掩码操作"
+   },
+   "must_surface": [
+    "api-c-api-general-instruction-840b3f"
+   ]
+  },
+  {
+   "name": "a lookup of Gather reaches the page the assembler used to drop",
+   "request": {
+    "kind": "subject",
+    "name": "Gather"
+   },
+   "must_surface": [
+    "api-gather-51"
+   ]
+  },
+  {
+   "name": "the built-in floating-point types are reachable",
+   "request": {
+    "kind": "query",
+    "text": "浮点数 数据类型"
+   },
+   "must_surface": [
+    "api-35e0c7-a91f87"
+   ]
   }
  ]
 }

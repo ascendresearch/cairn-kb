@@ -1,0 +1,4 @@
+数据类型的产品支持情况 — 内置数据类型
+asc-devkit v9.1.0-beta.1 docs/api/context/内置数据类型.md
+
+产品 | 支持的数据类型; Ascend 950PR/Ascend 950DT | bool、int8_t、uint8_t、fp4x2_e2m1_t、fp4x2_e1m2_t、hifloat8_t、fp8_e5m2_t、fp8_e4m3fn_t、fp8_e8m0_t、int4x2_t、int16_t、uint16_t、half、bfloat16_t、int32_t、uint32_t、float、complex32、int64_t、uint64_t、double、complex64。; Atlas A3 训练系列产品/Atlas A3 推理系列产品 | int8_t、uint8_t、int16_t、uint16_t、int32_t、uint32_t、int64_t、uint64_t、half、bfloat16_t、float、double。; Atlas A2 训练系列产品/Atlas A2 推理系列产品 | int8_t、uint8_t、int16_t、uint16_t、int32_t、uint32_t、int64_t、uint64_t、half、bfloat16_t、float、double。

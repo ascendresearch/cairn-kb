@@ -1,0 +1,23 @@
+# RegTensor
+
+## 功能说明
+Reg矢量计算基本单元，RegTensor位宽为VL（Vector Length），具体值可能因不同AI处理器型号而异。
+
+## 函数原型
+
+## 约束说明
+无
+
+## 调用示例
+```
+AscendC::Reg::RegTensor<uint32_t> reg;
+AscendC::Reg::MaskReg mask = AscendC::Reg::CreateMask<uint32_t>();
+AscendC::Reg::LoadAlign(reg, src, 0);
+AscendC::Reg::Adds(reg, reg, 1);
+AscendC::Reg::StoreAlign(dst, reg, 0, mask);
+```
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/RegTensor.md` (sha256 b5c9c07890766ef9). Header check at the same tag: 0 of 0 prototypes match a declaration by name and parameter count
+CANN window from the headers: since unknown
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

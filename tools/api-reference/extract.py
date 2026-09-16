@@ -252,6 +252,20 @@ def type_record(rec, raw, name, fence):
     return rec
 
 
+def section_text(body):
+    """One section the API shape has no name for, as text: its prose, its tables, then its code.
+
+    Its tables are the content on a page like the alignment table, and its fences are the content on
+    a page of worked examples, so neither is dropped the way prose cleaning drops them elsewhere.
+    """
+    parts = [prose(body)]
+    for table in tables(body):
+        rows = '; '.join(' | '.join(cell for cell in row) for row in table['rows'])
+        parts.append((f"{table['caption']}: " if table['caption'] else '') + rows)
+    parts += fences(body)
+    return '\n'.join(part for part in parts if part and part.strip())
+
+
 def record(path):
     raw = git('show', f'{TAG}:{path}').decode('utf-8', errors='replace')
     lines = raw.splitlines()
@@ -259,15 +273,26 @@ def record(path):
     title = unescape_md(re.sub(r'<a name="[^"]*"></a>', '', title_line[2:])).strip()
     topic = re.search(r'ZH-CN_TOPIC_\d+', title_line)
     sections, current = {}, None
+    # Sections the API shape has no name for. A page of general material (the alignment table, the
+    # address-overlap rule, the pipeline types, the built-in types) has nothing but these, and the
+    # API pages refer to them by heading, so a page whose headings are all unnamed used to be read
+    # as an empty overview and dropped whole.
+    general, unnamed = [], None
     for line in lines:
         heading = re.match(r'^##\s+([^<#]+)', line)
         if heading and not line.startswith('###'):
-            current = SECTION.get(heading.group(1).strip())
+            named = heading.group(1).strip()
+            current = SECTION.get(named)
+            unnamed = None if current else named
             if current and current not in sections:
                 sections[current] = []
+            if unnamed:
+                general.append((unnamed, []))
             continue
         if current:
             sections[current].append(line)
+        elif unnamed:
+            general[-1][1].append(line)
     text = {name: '\n'.join(body) for name, body in sections.items()}
     # A class is documented by its template parameters (TQue简介 declares
     # `template <TPosition pos, int32_t depth, auto mask = 0> class TQue`), not by a function
@@ -292,6 +317,8 @@ def record(path):
         'returns': prose(text.get('returns', '')),
         'example': (fences(text.get('example', '')) or [None])[0],
         'products': [r[0] for r in product_rows if len(r) > 1 and '√' in r[1]],
+        'sections': [{'heading': heading, 'text': section_text(body), 'bytes': len(body.encode())}
+                     for heading, body in ((h, '\n'.join(b)) for h, b in general)],
         'bytes': len(raw.encode()),
     }
     if 'prototype' not in text:

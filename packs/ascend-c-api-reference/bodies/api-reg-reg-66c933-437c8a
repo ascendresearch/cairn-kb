@@ -1,0 +1,25 @@
+地址寄存器 — reg数据类型定义
+asc-devkit v9.1.0-beta.1 docs/api/context/c_api/reg/reg数据类型定义.md
+
+地址寄存器的数据类型为iter_reg，用于存储地址偏移量。iter_reg通过asc_create_iter_reg初始化，然后在循环之中使用iter_reg存储地址偏移量。iter_reg在每层循环中根据所设置的步长进行自增。
+### 调用示例
+constexpr uint32_t one_repeat_size = 256 / sizeof(int8_t); // VL / sizeof(T)
+uint32_t total_length = 256;
+uint32_t repeat_time = total_length / one_repeat_size;
+__simd_vf__ inline void add_vf(__ubuf__ int8_t* dst_addr, __ubuf__ int8_t* src0_addr, __ubuf__ int8_t* src1_addr, uint32_t count,
+    uint32_t one_repeat_size, uint16_t repeat_time)
+{
+    vector_int8_t src0;
+    vector_int8_t src1;
+    vector_int8_t dst;
+    vector_bool mask;
+    iter_reg addr_reg;
+    for (uint16_t i = 0; i < repeat_time; ++i) {
+        addr_reg = asc_create_iter_reg_b8(one_repeat_size); // 通过初始化iter_reg，每一次循环，地址偏移one_repeat_size
+        mask = asc_update_mask_b8(count);
+        asc_loadalign(src0, src0_addr, addr_reg);
+        asc_loadalign(src1, src1_addr, addr_reg);
+        asc_add(dst, src0, src1, mask);
+        asc_storealign(dst_addr, dst, addr_reg, mask);
+    }
+}

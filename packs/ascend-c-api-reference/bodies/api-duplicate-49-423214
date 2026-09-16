@@ -1,0 +1,12 @@
+定义原型 — Duplicate
+asc-devkit v9.1.0-beta.1 docs/api/context/Duplicate-49.md
+
+- 将scalarValue广播到寄存器，不支持mask
+- 将scalarValue广播到寄存器，支持mask
+- 将srcReg的最低位元素广播到寄存器
+template <typename T = DefaultType, typename U, typename S>
+__simd_callee__ inline void Duplicate(S& dstReg, U scalarValue);
+template <typename T = DefaultType, MaskMergeMode mode = MaskMergeMode::ZEROING, typename U, typename S>
+__simd_callee__ inline void Duplicate(S& dstReg, U scalarValue, MaskReg& mask);
+template <typename T = DefaultType, HighLowPart pos = HighLowPart::LOWEST, MaskMergeMode mode = MaskMergeMode::ZEROING, typename S>
+__simd_callee__ inline void Duplicate(S& dstReg, S& srcReg, MaskReg& mask)

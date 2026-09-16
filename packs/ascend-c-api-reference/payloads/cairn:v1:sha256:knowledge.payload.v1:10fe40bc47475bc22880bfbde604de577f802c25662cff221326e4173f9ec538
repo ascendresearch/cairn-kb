@@ -1,0 +1,9 @@
+定义原型 — Gather
+asc-devkit v9.1.0-beta.1 docs/api/context/Gather-51.md
+
+- 收集UB中的元素
+- 收集RegTensor中的元素
+template <typename T0 = DefaultType, typename T1, typename T2 = DefaultType, typename T3, typename T4>
+__simd_callee__ inline void Gather(T3& dstReg, __ubuf__ T1* baseAddr, T4& index, MaskReg& mask)
+template <typename T = DefaultType, typename U = DefaultType, typename S, typename V>
+__simd_callee__ inline void Gather(S& dstReg, S& srcReg, V& indexReg)

@@ -25,6 +25,17 @@ python3 assemble_api_pack.py records.jsonl lineage.json umbrellas.json types.jso
   the name the page's declarations define most often (`基础数据搬运` is DataCopy). A class page without a
   function prototype takes its template declaration. A page with a prototype section and no identifier is
   a `guide` and is skipped by name. Ids of Chinese-named pages lead with the API and end in the page hash.
+- **Pages with no prototype.** A page with no `函数原型` section used to be read as an overview and
+  dropped whole. One that still carries a description, parameters or constraints is that API's
+  reference without a prototype and says so in its statement (`Gather`, `Scatter`, `Reduce`,
+  `MatmulPolicy`: 24 pages, one of them holding 15 KB of constraints).
+- **Sections the API shape has no name for.** A page of general material has nothing else: the
+  address-alignment table, the address-overlap rule, the pipeline types, the built-in types, the
+  mask rules, the Layout notation, the register types, four worked examples. Hundreds of API pages
+  point at this material by heading (213 entries name `通用地址对齐约束`, 140 name `通用地址重叠约束`),
+  so each section of 300 bytes or more is an entry keyed by its heading, with its tables flattened
+  and its code kept, its whole text in the body. A section whose heading and text repeat one already
+  written is the same material at a second path and is left out.
 - **Type pages.** A page with no prototype section whose fence declares the type its title names
   (`TPosition`, `UnaryRepeatParams`) is that type's reference: the fence is its declaration, outlined
   line by line, and the table of its values or fields its parameters.

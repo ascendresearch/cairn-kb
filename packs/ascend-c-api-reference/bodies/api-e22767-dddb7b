@@ -1,0 +1,6 @@
+矩阵计算 — 预留接口
+asc-devkit v9.1.0-beta.1 docs/api/context/预留接口.md
+
+- template void Fixpipe(const LocalTensor& dstLocal, const LocalTensor& srcLocal, const FixpipeParamsV220& intriParams);
+- template void Fixpipe(const LocalTensor& dstLocal, const LocalTensor& srcLocal, const LocalTensor& cbufWorkspace, const FixpipeParamsV220& intriParams);
+- template __aicore__ inline __inout_pipe__(V) void BroadCastVecToMM(const LocalTensor &dstLocal, const LocalTensor &srcLocal, const int32_t blockCount, const uint8_t blockLen, const uint8_t srcGap, const uint8_t dstGap);

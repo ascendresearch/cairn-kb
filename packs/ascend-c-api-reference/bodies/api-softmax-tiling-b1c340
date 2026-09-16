@@ -1,0 +1,18 @@
+# SoftMax Tiling使用说明
+
+## 函数原型
+
+## 调用示例
+```
+BEGIN_TILING_DATA_DEF(TilingData)               // 注册一个tiling的类，以tiling的名字作为入参
+  TILING_DATA_FIELD_DEF(uint32_t, totalLength); // 添加tiling字段，总计算数据量
+  TILING_DATA_FIELD_DEF(uint32_t, tileNum);     // 添加tiling字段，每个核上总计算数据分块个数
+  ...                                           // 添加其他tiling字段
+  TILING_DATA_FIELD_DEF_STRUCT(SoftMaxTiling, softmaxTilingData); // 将SoftMaxTiling结构体参数增加至TilingData结构体
+END_TILING_DATA_DEF;
+```
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/SoftMax-Tiling使用说明.md` (sha256 22cb9a5e696ad73d). Header check at the same tag: 0 of 0 prototypes match a declaration by name and parameter count
+CANN window from the headers: since unknown
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

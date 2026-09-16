@@ -1,0 +1,18 @@
+复数 — 内置数据类型
+asc-devkit v9.1.0-beta.1 docs/api/context/内置数据类型.md
+
+Ascend C提供了复数数据类型，complex32和complex64。
+定义是：
+其中Complex定义结构见complex32/complex64。
+complex32即实部和虚部都是half类型的复数，
+complex64即实部和虚部都是float类型的复数。
+示例：
+当前仅昇腾910_95 AI处理器支持。
+using complex32 = AscendC::Complex<half>;
+using complex64 = AscendC::Complex<float>;
+complex32 value0(1, 2);
+value0将代表实部为1，虚部为2的复数，即1+2j
+complex32 value1(3);
+value1将代表实部为3，虚部为0的复数，即3+0j
+complex64 value2 = 4;
+value2将代表实部为4，虚部为0的复数，即4+0j

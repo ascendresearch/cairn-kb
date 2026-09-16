@@ -1,0 +1,10 @@
+Layout — Layout和层次化表述法
+asc-devkit v9.1.0-beta.1 docs/api/context/tensor_api/Layout和层次化表述法.md
+
+我们使用Shape和Stride来表达Layout排布格式，比如下图中的行优先和列优先排布：
+Shape用于表达Tensor形状，Stride则用于区分不同的排布：
+- 行优先:Shape (2, 4) Stride (4, 1)
+- 列优先:Shape (2, 4) Stride (1, 2)
+图中每个方格中的数字表示该位置元素在内存中按顺序排列时的下标。对于相同的矩阵位置，排布方式不同时，其在内存中的顺序可能是不同的，例如，矩阵坐标 (1, 0) 在行优先和列优先的情况下，对应元素在内存中的顺序分别是4和1。
+**图 1** 行优先排布
+**图 2** 列优先排布

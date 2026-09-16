@@ -1,0 +1,26 @@
+非对齐寄存器 — reg数据类型定义
+asc-devkit v9.1.0-beta.1 docs/api/context/c_api/reg/reg数据类型定义.md
+
+非对齐寄存器包括vector_load_unalign和vector_store_unalign。这些寄存器作为缓冲区，用于在UB和矢量数据寄存器之间进行连续的非对齐数据搬运，其中非对齐特指数据起始地址未按32字节对齐。在搬运过程中，非对齐数据首先被加载到专用的非对齐寄存器，随后通过相应的搬运接口完成数据的分块读取或写入。
+在读非对齐地址前，vector_load_unalign应该通过asc_loadunalign_pre初始化，然后再使用asc_loadunalign。在写非对齐地址时，应先使用asc_storeunalign，再使用asc_storeunalign_post进行处理。
+### 调用示例
+constexpr uint32_t one_repeat_size = 256 / sizeof(int8_t); // VL / sizeof(T)
+uint32_t total_length = 255;
+uint32_t repeat_time = (total_length + one_repeat_size - 1) / one_repeat_size;
+__simd_vf__ inline void neg_vf(__ubuf__ int8_t* dst_addr, __ubuf__ int8_t* src_addr, uint32_t count,
+    uint32_t one_repeat_size, uint16_t repeat_time)
+{
+    vector_int8_t src;
+    vector_int8_t dst;
+    vector_load_unalign ureg0;
+    vector_store_unalign ureg1;
+    vector_bool mask;
+    for (uint16_t i = 0; i < repeat_time; ++i) {
+        mask = asc_update_mask_b8(count);
+        asc_loadunalign_pre(ureg0, src_addr + i * one_repeat_size); // 非对齐搬入前的初始化
+        asc_loadunalign(src, ureg0, src_addr + i * one_repeat_size); // 配合vector_load_unalign的使用，非对齐搬入源数据
+        asc_neg(dst, src, mask);
+        asc_storeunalign(dst_addr + i * one_repeat_size, ureg1, dst, one_repeat_size); // 配合vector_store_unalign的使用，非对齐搬出目的数据
+        asc_storeunalign_post(dst_addr + i * one_repeat_size, ureg1, 0); // 处理非对齐搬出的尾块
+    }
+}

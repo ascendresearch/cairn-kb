@@ -1,0 +1,151 @@
+# v1版本TilingData（废弃）
+
+## 功能说明
+AI CPU启动下发通信任务前，需获取固定的通信配置Mc2Msg。在算子实现中，由Tiling组装通信配置项，通过配置固定参数和固定参数顺序的Tiling Data，将通信配置信息在调用AI CPU通信接口时传递给AI CPU。
+
+## 函数原型
+
+## 参数说明
+| 表 | 参数 | 输入/输出 | 含义 |
+|---|---|---|---|
+| Mc2Msg参数说明 | preparePosition |  | 设置服务端组装任务的方式，用户需要在Tiling中显式赋值，uint32_t类型，当前支持的取值如下： 1：AI CPU与AI Core通过通信任务机制实现消息传递和任务下发；由AI Core侧通过消息通知时设置为1，即算子中使用HCCL时设置为1。 |
+| Mc2Msg参数说明 | sendOff |  | 预留参数，不可配置。 |
+| Mc2Msg参数说明 | recvOff |  | 预留参数，不可配置。 |
+| Mc2Msg参数说明 | tailSendOff |  | 预留参数，不可配置。 |
+| Mc2Msg参数说明 | tailRecvOff |  | 预留参数，不可配置。 |
+| Mc2Msg参数说明 | sendCnt |  | 预留参数，不可配置。 |
+| Mc2Msg参数说明 | recvCnt |  | 预留参数，不可配置。 |
+| Mc2Msg参数说明 | tailSendCnt |  | 预留参数，不可配置。 |
+| Mc2Msg参数说明 | tailRecvCnt |  | 预留参数，不可配置。 |
+| Mc2Msg参数说明 | totalCnt |  | 预留参数，不可配置。 |
+| Mc2Msg参数说明 | turnNum |  | 预留参数，不可配置。 |
+| Mc2Msg参数说明 | tailNum |  | 预留参数，不可配置。 |
+| Mc2Msg参数说明 | stride |  | 预留参数，不可配置。 |
+| Mc2Msg参数说明 | workspaceOff |  | 预留参数，不可配置。 |
+| Mc2Msg参数说明 | notifyOff |  | 预留参数，不可配置。 |
+| Mc2Msg参数说明 | notifyBeginCnt |  | 预留参数，不可配置。 |
+| Mc2Msg参数说明 | notifyEndCnt |  | 预留参数，不可配置。 |
+| Mc2Msg参数说明 | useBufferType |  | 设置通信算法获取输入数据的位置，uint8_t类型，参数取值如下： 0：默认值，默认通信输入不放在windows中，其中windows为其他卡可访问的共享缓冲区。1：通信输入不放在windows中，当前该参数取值1与取值0的功能一致。2：通信输入放在windows中，仅适用于AllReduce算法。 |
+| Mc2Msg参数说明 | funID |  | 预留参数，不可配置。 |
+| Mc2Msg参数说明 | dataType |  | 预留参数，不可配置。 |
+| Mc2Msg参数说明 | groupNum |  | 预留参数，不可配置。 |
+| Mc2Msg参数说明 | reuseMode |  | 预留参数，不可配置。 |
+| Mc2Msg参数说明 | commType |  | 预留参数，不可配置。 |
+| Mc2Msg参数说明 | reduceOp |  | 预留参数，不可配置。 |
+| Mc2Msg参数说明 | commOrder |  | 预留参数，不可配置。 |
+| Mc2Msg参数说明 | waitPolicy |  | 预留参数，不可配置。 |
+| Mc2Msg参数说明 | rspPolicy |  | 预留参数，不可配置。 |
+| Mc2Msg参数说明 | exitPolicy |  | 预留参数，不可配置。 |
+| Mc2Msg参数说明 | commAlg |  | 设置具体通信算法，用户需要在Tiling中显式赋值，uint8_t类型，当前支持的取值如下： 1：FullMesh算法，即NPU之间的全连接，任意两个NPU之间可以直接进行数据收发。 |
+| Mc2Msg参数说明 | taskType |  | 预留参数，不可配置。 |
+| Mc2Msg参数说明 | debugMode |  | 预留参数，不可配置。 |
+| Mc2Msg参数说明 | stepSize |  | 预留参数，不可配置。 |
+| Mc2Msg参数说明 | sendArgIndex |  | 预留参数，不可配置。 |
+| Mc2Msg参数说明 | recvArgIndex |  | 预留参数，不可配置。 |
+| Mc2Msg参数说明 | commOutArgIndex |  | 预留参数，不可配置。 |
+| Mc2Msg参数说明 | hasCommOut |  | 本卡的通信算法的计算结果是否输出到recvBuf（目的数据buffer地址）。仅AllGather算法与AlltoAll算法支持配置该参数。uint8_t类型，参数取值如下： 0：不输出本卡通信算法的计算结果。在无需输出通信结果时，配置参数值为0，此时不会拷贝本卡的通信结果数据，可提升算子性能。例如，在8卡场景下，本卡只取其他卡的部分数据，这时可配置本参数为0。1：输出本卡通信算法的计算结果。 |
+| Mc2Msg参数说明 | reserve |  | 保留字段。 |
+| Mc2Msg参数说明 | reserve2 |  | 保留字段。 |
+
+## 约束说明
+- 算子的Tiling Data结构需要按顺序完整包含Mc2Msg参数。
+- AI CPU需获取固定数据结构的通信配置，算子注册Tiling Data时保持该结构的一致性。
+- Atlas A3 训练系列产品/Atlas A3 推理系列产品暂不支持该版本TilingData。
+
+## 调用示例
+```
+[
+    {
+        "op": "AllGatherMatmulCustom",
+        "input_desc": [
+            {
+                "name": "x1",
+                "param_type": "required",
+                "format": [
+                    "ND",
+		    "ND"
+                ],
+                "type": [
+                    "float16",
+                    "bfloat16"
+                ]
+            },
+            {
+                "name": "x2",
+                "param_type": "required",
+                "format": [
+                    "ND",
+		    "ND"
+                ],
+                "type": [
+                    "float16",
+                    "bfloat16"
+                ]
+            },
+            {
+                "name": "bias",
+                "param_type": "optional",
+                "format": [
+                    "ND",
+		    "ND"
+                ],
+                "type": [
+                    "float16",
+                    "bfloat16"
+                ]
+            }
+        ],
+        "output_desc":[
+            {
+                "name": "y",
+                "param_type": "required",
+                "format": [
+                    "ND",
+		    "ND"
+                ],
+                "type": [
+                    "float16",
+                    "bfloat16"
+                ]
+            },
+            {
+                "name": "gather_out",
+                "param_type": "required",
+                "format": [
+                    "ND",
+		    "ND"
+                ],
+                "type": [
+                    "float16",
+                    "bfloat16"
+                ]
+            }
+        ],
+        "attr": [
+            {
+                "name": "group",
+                "type": "string",
+                "default_value":"",
+                "param_type":"required"
+            },
+            {
+                "name": "rank_size",
+                "type": "int",
+                "default_value":0,
+                "param_type":"optional"
+            },
+            {
+                "name": "is_gather_out",
+                "type": "bool",
+                "default_value":true,
+                "param_type":"optional"
+            }
+        ]
+    }
+]
+```
+
+## 来源
+asc-devkit v9.1.0-beta.1 `docs/api/context/v1版本TilingData（废弃）.md` (sha256 a9dc7bfec1423d26). Header check at the same tag: 0 of 0 prototypes match a declaration by name and parameter count
+CANN window from the headers: since unknown
+Huawei documentation, redistributed under the CANN Open Software License Agreement Version 2.0 (LICENSE beside this pack).

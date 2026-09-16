@@ -1,0 +1,8 @@
+数据搬运 — Tensor API
+asc-devkit v9.1.0-beta.1 docs/api/context/tensor_api/tensor_api_list.md
+
+数据搬运类API，此类API列表如下：
+### 通用搬运接口
+### 底层搬运接口
+API名称 | 说明; Copy | 通用数据搬运算法，封装多级存储间的数据传输
+API名称 | 说明; DataCopyGM2L1 | CUBE计算，支持GM2L1搬运处理; DataCopyFromL1 | CUBE计算，支持L12BIAS/L12FIXBUF搬运处理; LoadData | CUBE计算，支持L12L0A/L12L0B搬运处理; Fixpipe | CUBE计算，支持L0C2GM/L0C2UB搬运处理
