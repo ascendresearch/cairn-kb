@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "target": {
+    "architecture": "dav-2201",
+    "cann": "9.1.0-beta.1",
+    "soc": "ascend-950pr"
+  },
+  "exposure": [
+    "organic-reasoning-safe"
+  ],
+  "cases": [
+    {
+      "name": "find exemplar-hybrid-absolute-difference",
+      "request": {
+        "kind": "query",
+        "text": "hybrid absolute difference executable example"
+      },
+      "must_not_surface": [
+        "exemplar-hybrid-absolute-difference"
+      ]
+    },
+    {
+      "name": "find exemplar-queue-absolute",
+      "request": {
+        "kind": "query",
+        "text": "queue absolute executable example"
+      },
+      "must_not_surface": [
+        "exemplar-queue-absolute"
+      ]
+    },
+    {
+      "name": "find workflow-cast",
+      "request": {
+        "kind": "query",
+        "text": "Diagnose off-by-one quantization near half-way values"
+      },
+      "must_not_surface": [
+        "workflow-cast"
+      ]
+    },
+    {
+      "name": "find workflow-copy-padding",
+      "request": {
+        "kind": "query",
+        "text": "Copy an unaligned row without shifted data"
+      },
+      "must_not_surface": [
+        "workflow-copy-padding"
+      ]
+    },
+    {
+      "name": "find workflow-copy-sync",
+      "request": {
+        "kind": "query",
+        "text": "Review buffer reuse between copies and computation"
+      },
+      "must_not_surface": [
+        "workflow-copy-sync"
+      ]
+    },
+    {
+      "name": "find workflow-core-split",
+      "request": {
+        "kind": "query",
+        "text": "Partition work across cores without gaps"
+      },
+      "must_not_surface": [
+        "workflow-core-split"
+      ]
+    },
+    {
+      "name": "find workflow-device-exception",
+      "request": {
+        "kind": "query",
+        "text": "Isolate failures after a device exception"
+      },
+      "must_not_surface": [
+        "workflow-device-exception"
+      ]
+    },
+    {
+      "name": "find workflow-dtype",
+      "request": {
+        "kind": "query",
+        "text": "Diagnose failure of only one dtype"
+      },
+      "must_not_surface": [
+        "workflow-dtype"
+      ]
+    },
+    {
+      "name": "find workflow-first-kernel",
+      "request": {
+        "kind": "query",
+        "text": "Writing a first kernel: choose a route"
+      },
+      "must_not_surface": [
+        "workflow-first-kernel"
+      ]
+    },
+    {
+      "name": "find workflow-hang",
+      "request": {
+        "kind": "query",
+        "text": "Investigate a kernel timeout after adding synchronization"
+      },
+      "must_not_surface": [
+        "workflow-hang"
+      ]
+    },
+    {
+      "name": "find workflow-histogram",
+      "request": {
+        "kind": "query",
+        "text": "Plan a histogram with block-local accumulation"
+      },
+      "must_not_surface": [
+        "workflow-histogram"
+      ]
+    },
+    {
+      "name": "find workflow-hybrid-params",
+      "request": {
+        "kind": "query",
+        "text": "Pass scalar parameters through UB to a SIMT function"
+      },
+      "must_not_surface": [
+        "workflow-hybrid-params"
+      ]
+    },
+    {
+      "name": "find workflow-last-tile",
+      "request": {
+        "kind": "query",
+        "text": "Handle partial and exactly full final tiles"
+      },
+      "must_not_surface": [
+        "workflow-last-tile"
+      ]
+    },
+    {
+      "name": "find workflow-matmul-l1",
+      "request": {
+        "kind": "query",
+        "text": "Feed a preloaded L1 matrix to Matmul"
+      },
+      "must_not_surface": [
+        "workflow-matmul-l1"
+      ]
+    },
+    {
+      "name": "find workflow-profile",
+      "request": {
+        "kind": "query",
+        "text": "Choose the next optimization after correctness"
+      },
+      "must_not_surface": [
+        "workflow-profile"
+      ]
+    },
+    {
+      "name": "find workflow-queue-buffers",
+      "request": {
+        "kind": "query",
+        "text": "Build a queue pipeline with two buffers"
+      },
+      "must_not_surface": [
+        "workflow-queue-buffers"
+      ]
+    },
+    {
+      "name": "find workflow-reduce-tail",
+      "request": {
+        "kind": "query",
+        "text": "Choose padding for a reduction over a partial row"
+      },
+      "must_not_surface": [
+        "workflow-reduce-tail"
+      ]
+    },
+    {
+      "name": "find workflow-reference-shapes",
+      "request": {
+        "kind": "query",
+        "text": "Choose tests that reveal indexing errors"
+      },
+      "must_not_surface": [
+        "workflow-reference-shapes"
+      ]
+    },
+    {
+      "name": "find workflow-scan",
+      "request": {
+        "kind": "query",
+        "text": "Compute prefix offsets across several blocks"
+      },
+      "must_not_surface": [
+        "workflow-scan"
+      ]
+    },
+    {
+      "name": "find workflow-shared-memory",
+      "request": {
+        "kind": "query",
+        "text": "Port shared memory and thread barriers"
+      },
+      "must_not_surface": [
+        "workflow-shared-memory"
+      ]
+    },
+    {
+      "name": "find workflow-transpose",
+      "request": {
+        "kind": "query",
+        "text": "Make transpose memory accesses contiguous"
+      },
+      "must_not_surface": [
+        "workflow-transpose"
+      ]
+    },
+    {
+      "name": "find workflow-ub-budget",
+      "request": {
+        "kind": "query",
+        "text": "Choose a tile that fits queues and scratch"
+      },
+      "must_not_surface": [
+        "workflow-ub-budget"
+      ]
+    },
+    {
+      "name": "workflow content is queried, not pushed every authoring episode",
+      "request": {
+        "kind": "stage",
+        "stages": [
+          "authoring"
+        ]
+      },
+      "must_not_surface": [
+        "exemplar-hybrid-absolute-difference",
+        "exemplar-queue-absolute",
+        "workflow-cast",
+        "workflow-copy-padding",
+        "workflow-copy-sync",
+        "workflow-core-split",
+        "workflow-device-exception",
+        "workflow-dtype",
+        "workflow-first-kernel",
+        "workflow-hang",
+        "workflow-histogram",
+        "workflow-hybrid-params",
+        "workflow-last-tile",
+        "workflow-matmul-l1",
+        "workflow-profile",
+        "workflow-queue-buffers",
+        "workflow-reduce-tail",
+        "workflow-reference-shapes",
+        "workflow-scan",
+        "workflow-shared-memory",
+        "workflow-transpose",
+        "workflow-ub-budget"
+      ]
+    }
+  ]
+}

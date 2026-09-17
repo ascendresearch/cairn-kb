@@ -1,0 +1,21 @@
+Partition work across cores without gaps
+
+To partition work across cores, choose a DMA-aligned work unit and distribute the quotient plus one extra unit to the first remainder cores. Compute valid work separately from allocation alignment. Check that the core intervals cover the input without gaps or duplicate output writes. A core with no work may skip computation, but cannot skip a counting barrier reached by working cores.
+
+Sources (inspect their applicability and provenance; these links do not grant trust):
+[
+  {
+    "entry": "nn-multicore-split-head-tail",
+    "revision": "cairn:v1:sha256:knowledge.entry-revision.v1:20a3d97bf188328d96d2d3c3321d9d6c7bd2adcd3db5ceabdbba598599b1db6f",
+    "subject": "splitting N elements across cores",
+    "boundary": "Read from ops-nn kernels (dynamic_quant, sigmoid, softmax_v2) built for arch22 and arch35 (CANN 9.x master 2026-09); no timing comparison between the two patterns is given. The 512-element alignment is one operator's choice, not a rule.",
+    "source_body": "cairn:v1:sha256:knowledge.payload.v1:ac5e3c4bdd252b6bcac726feeca962903ec71b09fc0e8cabeb2560d3adea83ba"
+  },
+  {
+    "entry": "nn-sync-early-return-before-syncall-deadlock",
+    "revision": "cairn:v1:sha256:knowledge.entry-revision.v1:948592b91e484ff7aed26b2b85350818494019c4a308ad0aa6d6954badbd1567",
+    "subject": "SyncAll with cores that have no work",
+    "boundary": "Holds for any counting barrier on any architecture: the swiglu fix is on a 910B path and MoeInitRoutingV3 on arch35. Read from vendor fix commits.",
+    "source_body": "cairn:v1:sha256:knowledge.payload.v1:06aaa46a18170b6f108992f6b8f572e95067b29ddb64bff2af86b48c8c7ac1f3"
+  }
+]

@@ -1,0 +1,226 @@
+[
+  {
+    "name": "first-kernel",
+    "question": "I am writing my first kernel how do I choose SIMD SIMT or hybrid",
+    "needed": [
+      "skill-arch35-kernel-route-choice"
+    ]
+  },
+  {
+    "name": "core-split",
+    "question": "How do I split work across cores without dropping elements",
+    "needed": [
+      "nn-multicore-split-head-tail"
+    ]
+  },
+  {
+    "name": "ub-budget",
+    "question": "How much tile data fits with input output queues and temporary storage",
+    "needed": [
+      "nn-elewise-tiling-buffer-divisor"
+    ]
+  },
+  {
+    "name": "last-tile",
+    "question": "Only the last few elements are wrong for odd sizes",
+    "needed": [
+      "tail-iteration-must-use-current-tile-size-not-nominal-factor"
+    ]
+  },
+  {
+    "name": "last-full-tile",
+    "question": "Last chunk missing when length is an exact multiple",
+    "needed": [
+      "tail-by-modulo-is-zero-on-exact-multiple-drops-last-chunk"
+    ]
+  },
+  {
+    "name": "padding",
+    "question": "How do I copy an unaligned row and account for padding",
+    "needed": [
+      "datacopypad-rightpadding-semantics"
+    ]
+  },
+  {
+    "name": "queue-buffers",
+    "question": "How do I use two buffers without confusing queue depth",
+    "needed": [
+      "tque-depth-is-not-double-buffer"
+    ]
+  },
+  {
+    "name": "copy-sync",
+    "question": "How do I order copies and vector computation when reusing a buffer",
+    "needed": [
+      "sync-hardevent-hazard-map"
+    ]
+  },
+  {
+    "name": "hang",
+    "question": "Kernel hangs after I added synchronization flags",
+    "needed": [
+      "sync-setflag-waitflag-pairing-hang"
+    ]
+  },
+  {
+    "name": "empty-cores",
+    "question": "Kernel hangs only when fewer elements than launched cores",
+    "needed": [
+      "nn-sync-early-return-before-syncall-deadlock"
+    ]
+  },
+  {
+    "name": "shared-memory",
+    "question": "How do I port shared memory and thread barriers",
+    "needed": [
+      "guide-simt-shared-memory-is-ubuf-with-asc-syncthreads"
+    ]
+  },
+  {
+    "name": "hybrid-params",
+    "question": "How do I pass values from scalar code to SIMT through UB",
+    "needed": [
+      "nn-a35-simt-param-ub-needs-datasyncbarrier"
+    ]
+  },
+  {
+    "name": "reduce-tail",
+    "question": "Max reduction of negative values unexpectedly returns zero",
+    "needed": [
+      "nn-mem-pad-value-must-be-reduction-identity"
+    ]
+  },
+  {
+    "name": "scan",
+    "question": "How do I compute prefix offsets across multiple thread blocks",
+    "needed": [
+      "sparse-multi-launch-scan-for-offsets"
+    ]
+  },
+  {
+    "name": "histogram",
+    "question": "Histogram counts are too low or slower with more threads",
+    "needed": [
+      "apitpl-arch35-simt-atomics-hierarchical"
+    ]
+  },
+  {
+    "name": "transpose",
+    "question": "How do I make matrix transpose reads and writes contiguous",
+    "needed": [
+      "devkit-commits-simt-transpose-numbers"
+    ]
+  },
+  {
+    "name": "cast",
+    "question": "Quantized output differs by one near half way values",
+    "needed": [
+      "cbs-double-rounding-two-stage-cast"
+    ]
+  },
+  {
+    "name": "dtype",
+    "question": "Half works but bfloat16 gives completely wrong output",
+    "needed": [
+      "cannops-dtype-tiling-key-never-set-accuracy-failure"
+    ]
+  },
+  {
+    "name": "matmul",
+    "question": "How do I feed a preloaded L1 matrix to Matmul",
+    "needed": [
+      "guide-matmul-api-tscm-input-fully-resident"
+    ]
+  },
+  {
+    "name": "profile",
+    "question": "Correct kernel is slow should I add double buffering",
+    "needed": [
+      "guide-double-buffer-when-it-does-not-pay"
+    ]
+  },
+  {
+    "name": "sym-random",
+    "question": "Random garbage output changes between runs without a Cast",
+    "needed": [
+      "corrects-fp32-kernels-have-no-sync-problem"
+    ]
+  },
+  {
+    "name": "sym-scratch",
+    "question": "Results break after adding a temporary buffer",
+    "needed": [
+      "implicit-tmp-buffer-from-remaining-ub"
+    ]
+  },
+  {
+    "name": "sym-crash-chain",
+    "question": "All later test cases fail after the first device exception",
+    "needed": [
+      "cbs-sticky-stream-after-device-exception"
+    ]
+  },
+  {
+    "name": "sym-small-only",
+    "question": "Small inputs wrong large ones pass temporary overlap",
+    "needed": [
+      "hand-carved-ub-regions-overlap-causes-unstable-results"
+    ]
+  },
+  {
+    "name": "sym-tail-pad",
+    "question": "Last columns are shifted when the row is not aligned",
+    "needed": [
+      "datacopypad-rightpadding-semantics"
+    ]
+  },
+  {
+    "name": "sym-full-tail",
+    "question": "Output missing on exactly divisible input length",
+    "needed": [
+      "tail-by-modulo-is-zero-on-exact-multiple-drops-last-chunk"
+    ]
+  },
+  {
+    "name": "sym-odd-tail",
+    "question": "Last few rows read past input on odd dimensions",
+    "needed": [
+      "tail-iteration-must-use-current-tile-size-not-nominal-factor"
+    ]
+  },
+  {
+    "name": "sym-deadlock",
+    "question": "Timeout inside a loop after changing event IDs",
+    "needed": [
+      "sync-setflag-waitflag-pairing-hang"
+    ]
+  },
+  {
+    "name": "sym-matrix",
+    "question": "Square matrix tests pass rectangular matrix gives wrong answers",
+    "needed": [
+      "equal-dims-hide-transposed-state-indexing"
+    ]
+  },
+  {
+    "name": "sym-pad-garbage",
+    "question": "Padding bytes contain garbage instead of zeros",
+    "needed": [
+      "datacopypad-padding-values-are-dummy"
+    ]
+  },
+  {
+    "name": "sym-depth",
+    "question": "Increasing TQue depth to two does not enable ping pong buffers",
+    "needed": [
+      "tque-depth-is-not-double-buffer"
+    ]
+  },
+  {
+    "name": "sym-cast",
+    "question": "Rounding via fp16 produces off by one quantization",
+    "needed": [
+      "cbs-double-rounding-two-stage-cast"
+    ]
+  }
+]

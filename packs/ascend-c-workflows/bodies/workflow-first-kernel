@@ -1,0 +1,14 @@
+Writing a first kernel: choose a route
+
+Before writing a first kernel, classify contiguous versus indexed memory accesses, uniform versus data-dependent control, and operations missing from the vector API. Use these observations to choose SIMD, SIMT or hybrid; do not choose from whichever sample appears first. For regular data, SIMD stages tiles through UB; hybrid keeps those copies and moves irregular computation into a VF. Direct GM SIMT is an explicit simplicity tradeoff, not a throughput claim.
+
+Sources (inspect their applicability and provenance; these links do not grant trust):
+[
+  {
+    "entry": "skill-arch35-kernel-route-choice",
+    "revision": "cairn:v1:sha256:knowledge.entry-revision.v1:b3c8acd008872b122412a6010ca3cbd3c16768ee07585613da3d01a8cb156ee3",
+    "subject": "route of an Ascend C kernel on dav-3510",
+    "boundary": "The rule is the vendor's (hybrid programming guide and API-choice guide); the measured contrast is the vendor's own floor_mod case. The three shapes are sketches, not probed kernels, and the hybrid shape is described rather than written out. dav-3510 only: other architectures have no SIMT route. The block count concerns using the card, not correctness. The statement carries the decision's essentials because pushed skill bodies were measured to go unopened. A skill written by the builder; it has not been reviewed.",
+    "source_body": "cairn:v1:sha256:knowledge.payload.v1:ef8a49357cfc5106e2db5e253b06f2d7799b1319822a5c2a532582d3a5643816"
+  }
+]

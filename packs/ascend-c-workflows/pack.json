@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "pack": "ascend-c-workflows",
+  "version": "2026-09-16",
+  "provenance": {
+    "author": "Cairn builder, source-cited workflow synthesis",
+    "upstream": "Entry revisions and upstream citations in each body; retrieval evaluation kept outside the pack"
+  },
+  "license": "Original workflow text: MIT. Referenced source material retains its upstream licence.",
+  "applies_to": [],
+  "requested_exposure": "organic-reasoning-safe"
+}

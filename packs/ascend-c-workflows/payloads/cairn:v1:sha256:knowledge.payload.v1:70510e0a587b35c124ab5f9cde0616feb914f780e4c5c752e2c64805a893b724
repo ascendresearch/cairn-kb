@@ -1,0 +1,21 @@
+Feed a preloaded L1 matrix to Matmul
+
+Before feeding an L1-resident operand to Matmul, establish who owns the GM-to-L1 transfer and whether the entire matrix fits. An input declared at TPosition::TSCM is read from the passed L1 address; the API does not perform that copy. Populate and hand off the queue-managed tensor before SetTensorA or SetTensorB. For mixed cube/vector asynchronous iteration, separately provide the documented output workspace and verify its per-core extent.
+
+Sources (inspect their applicability and provenance; these links do not grant trust):
+[
+  {
+    "entry": "guide-matmul-api-tscm-input-fully-resident",
+    "revision": "cairn:v1:sha256:knowledge.entry-revision.v1:9b6f74d6156588de633d9724f9f8b9f80778b0f3d417c4619180e006c6a55d64",
+    "subject": "Matmul high-level API input in TPosition::TSCM (L1)",
+    "boundary": "Vendor guide page (v9.1.0-beta.1, links only in v9.1.1); no product is named, and the API reference documents no page for TSCM. Read, not run.",
+    "source_body": "cairn:v1:sha256:knowledge.payload.v1:a4ca6ce9eec538a5d1de1a9f5f98552754efcebcecec286d2d75eeef9fe3b118"
+  },
+  {
+    "entry": "guide-mix-matmul-iterate-async-needs-workspace",
+    "revision": "cairn:v1:sha256:knowledge.entry-revision.v1:1b943977e22dd77559480a3d336f217f8e92358a6a458fb55cb82653acb5453d",
+    "subject": "Matmul Iterate<false> / IterateAll<false> in a mixed AIC+AIV kernel",
+    "boundary": "No timing is given and the page names no product. The workspace size shown is for a float C of one core's singleCoreM x singleCoreN; other C types scale with their element size. Kernels that are pure cube or pure vector are not affected. Not re-run on this deployment.",
+    "source_body": "cairn:v1:sha256:knowledge.payload.v1:da8c2a4c2bc5bbda6c638255514d1af4cd80a821c15a6f9da475ed5523253efe"
+  }
+]

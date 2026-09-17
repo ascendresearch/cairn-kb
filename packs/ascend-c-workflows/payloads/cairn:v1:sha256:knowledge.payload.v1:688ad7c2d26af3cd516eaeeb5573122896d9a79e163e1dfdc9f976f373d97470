@@ -1,0 +1,14 @@
+Port shared memory and thread barriers
+
+When porting thread-block shared memory, Ascend C SIMT uses UB storage and asc_syncthreads for a block-local barrier. Keep static, dynamic and cache reservations within the applicable UB budget. Do not independently allocate the same dynamic UB range through extern arrays and TPipe or LocalMemAllocator. A hybrid VF should receive the caller-owned UB address. A block barrier does not synchronize different blocks.
+
+Sources (inspect their applicability and provenance; these links do not grant trust):
+[
+  {
+    "entry": "guide-simt-shared-memory-is-ubuf-with-asc-syncthreads",
+    "revision": "cairn:v1:sha256:knowledge.entry-revision.v1:0f14747bb7c448649f4c8002c9371fa4ea8b3cf5b86babcb94ab53ac5b9516b4",
+    "subject": "__ubuf__ array shared by a SIMT thread block",
+    "boundary": "Measured on card 7 of this deployment's 950PR, pinned CANN 9.1.0-beta.1 build image, with inputs whose sums are exact in fp32. asc_syncthreads orders only threads of one block. Do not mix the extern array with TPipe or LocalMemAllocator for dynamic UB; all three start after static UB and overlap. Hybrid VFs receive UB through __ubuf__ pointer parameters instead.",
+    "source_body": "cairn:v1:sha256:knowledge.payload.v1:33573fdb37fa5a2bb36c80cebdbfdf73b9f6b77b2795d2760761d55ea9841180"
+  }
+]

@@ -1,0 +1,14 @@
+Review buffer reuse between copies and computation
+
+When reviewing copy and compute synchronization, name the producer and consumer of each buffer and the pipe for each access. Cover forward MTE2-to-V and V-to-MTE3 handoffs, and reverse V-to-MTE2 and MTE3-to-V edges before reuse. Queue-managed handoffs and manually allocated TBuf storage have different responsibilities. A barrier on an unrelated pipe is not evidence that the required edge exists; audit a second iteration as well as the first.
+
+Sources (inspect their applicability and provenance; these links do not grant trust):
+[
+  {
+    "entry": "sync-hardevent-hazard-map",
+    "revision": "cairn:v1:sha256:knowledge.entry-revision.v1:c93624377ad86879a2476451b47d004ada719ce6fe5c2a189240b4150ee177f6",
+    "subject": "HardEvent <source>_<destination> in a vector (AIV) kernel",
+    "boundary": "The legal-pair table is published for 2201, and kernel_event.h defines the same AIV events for 3510 (asc-devkit, 2026-09, CANN 9.1). AIV only: cube-side events (M_MTE1, MTE1_M, M_FIX, FIX_M) are not covered. Read from documentation and headers; not probed pair by pair on this deployment.",
+    "source_body": "cairn:v1:sha256:knowledge.payload.v1:418e986642a2721d2f8761e062bb7dddcd7c0bdf07b51a16c095652269c48254"
+  }
+]

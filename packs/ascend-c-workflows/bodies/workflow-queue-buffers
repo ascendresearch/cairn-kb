@@ -1,0 +1,21 @@
+Build a queue pipeline with two buffers
+
+For a two-buffer queue pipeline, distinguish TQue depth from InitBuffer buffer count: depth limits consecutive enqueues, while num=2 allocates the two rotating buffers. Keep AllocTensor, EnQue, DeQue and FreeTensor balanced across iterations. Budget both buffers, including the largest tail allocation; splitting main tiles in half does not guarantee that the tail can be split in half. Check odd and exactly divisible sizes before discussing overlap.
+
+Sources (inspect their applicability and provenance; these links do not grant trust):
+[
+  {
+    "entry": "tque-depth-is-not-double-buffer",
+    "revision": "cairn:v1:sha256:knowledge.entry-revision.v1:ab32f843fcda06f3126084e4ded6c3c65d640822e10c7c1570620ff8a6c4bca1",
+    "subject": "TQue template depth",
+    "boundary": "Read from asc-devkit master API documentation (2026-08) for dav-3510 and dav-c220; the CANN range was not established. The performance benefit of depth 1 is the vendor's statement, not a measurement. Not re-run on this deployment.",
+    "source_body": "cairn:v1:sha256:knowledge.payload.v1:6c151fca12b7bf3762f33acf4d92b66a3e7329fc75a4017d0b3ac77ee5cbe3fa"
+  },
+  {
+    "entry": "guide-double-buffer-halves-main-tiles-keeps-tail-whole",
+    "revision": "cairn:v1:sha256:knowledge.entry-revision.v1:6527bb4b29d263f1dccfc46ca75e18433d082dbc6f0e30fc89c2e99a5d8ab3c6",
+    "subject": "Double buffering (BUFFER_NUM = 2) a tiled vector loop with a tail tile",
+    "boundary": "Vendor guide page (v9.1.0-beta.1; v9.1.1 reduces the loop body to comments with the same structure); no product is named and no timing is given, so the gain is not established here. Whether the plain loop overlaps is disputed between vendor documents (cbs-perf-double-buffer-loop-shape-contradiction); this page uses the plain loop. Not stated by the page: because the tail stays whole, two buffers of max(half tile, tail) can need up to twice the UB of one full tile when the tail is longer than half a tile, so budget UB for that case. Read, not run.",
+    "source_body": "cairn:v1:sha256:knowledge.payload.v1:1c64425654a906d09634053aa9cbf7f35e6cd900d5feef0dce2dbb60ea53ecad"
+  }
+]

@@ -129,3 +129,10 @@ stops startup rather than being imported.
 | `cairn-observed` | Toolchain facts about building Ascend C on `dav-3510` under CANN `9.1.0-beta.1` | This deployment's own recorded build receipts |
 | `ascend-factory-seed` | The predecessor project's platform constants, measurements and skills (99 entries since 2026-09-12, when an entry describing evaluation-side material was withdrawn) | ascend-factory `kb/` and `skills/`, as of 2026-07 |
 | `ascend-c-ecosystem` | Hazards, facts, cases and skills distilled from 36 Ascend C repositories and their issue, merge-request and comment histories, plus corrections of vendor claims that probes refuted. 1,038 entries under 18 topics; 31 pushed while a candidate is written, the rest pushed after a refusal of the matching kind or reached by query | The ascend-distill snapshot named in its `pack.json`; probes on the 950PR |
+
+## Task workflows and examples
+
+`packs/ascend-c-workflows` provides 20 source-cited task guides and two executable examples.
+The 21 reader-vocabulary overlays and the full reproduction/verification commands are documented
+in [tools/workflows/README.md](tools/workflows/README.md). Retrieval measurements are kept in
+`measurements/2026-09-16-workflows/`, outside importable packs.

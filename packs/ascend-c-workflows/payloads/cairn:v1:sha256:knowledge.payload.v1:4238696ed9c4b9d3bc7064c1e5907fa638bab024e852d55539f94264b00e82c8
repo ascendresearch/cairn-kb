@@ -1,0 +1,21 @@
+Investigate a kernel timeout after adding synchronization
+
+If a kernel times out after synchronization changes, pair every SetFlag with one WaitFlag of the same event and ID along every executed path. Check loop entry, loop exit and empty partitions; a conditional wait cannot consume a flag that was never set. For cross-core barriers check that every launched core reaches the same barrier sequence. Separate a device or runtime failure from this hypothesis before changing synchronization.
+
+Sources (inspect their applicability and provenance; these links do not grant trust):
+[
+  {
+    "entry": "sync-setflag-waitflag-pairing-hang",
+    "revision": "cairn:v1:sha256:knowledge.entry-revision.v1:291ac51058dcf64d4cb9c70a5d27606658521302f8f0a3799ae629e620d273fa",
+    "subject": "SetFlag<E>(id) / WaitFlag<E>(id)",
+    "boundary": "From the asc-devkit SetFlag/WaitFlag documentation (CANN 9.1 docs, 2026-09) and the 3510 architecture spec; not probed. Intra-core flags only; cross-core flags (CrossCoreSetFlag) have their own limits.",
+    "source_body": "cairn:v1:sha256:knowledge.payload.v1:2a977a63a5d6ba5092769b8355b6029e07c374d8e171b99a69ea57ac83edfee2"
+  },
+  {
+    "entry": "nn-sync-early-return-before-syncall-deadlock",
+    "revision": "cairn:v1:sha256:knowledge.entry-revision.v1:948592b91e484ff7aed26b2b85350818494019c4a308ad0aa6d6954badbd1567",
+    "subject": "SyncAll with cores that have no work",
+    "boundary": "Holds for any counting barrier on any architecture: the swiglu fix is on a 910B path and MoeInitRoutingV3 on arch35. Read from vendor fix commits.",
+    "source_body": "cairn:v1:sha256:knowledge.payload.v1:06aaa46a18170b6f108992f6b8f572e95067b29ddb64bff2af86b48c8c7ac1f3"
+  }
+]

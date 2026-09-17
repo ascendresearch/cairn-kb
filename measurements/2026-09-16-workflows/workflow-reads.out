@@ -1,0 +1,156 @@
+index: 131 topics, 99 entries without one; withheld 424 (outside target 424, unresolved 0, exposure 0)
+  api.acl                             4
+  api.adv.activation                 34
+  api.adv.conv                       36
+  api.adv.conv-backprop              15
+  api.adv.filter                      2
+  api.adv.hccl                       25
+  api.adv.index                       3
+  api.adv.math                      152
+  api.adv.matmul                     79
+  api.adv.normalization              20
+  api.adv.pad                         6
+  api.adv.quantization               18
+  api.adv.reduce                     24
+  api.adv.select                      7
+  api.adv.sort                        6
+  api.adv.transpose                   5
+  api.adv.utils                       2
+  api.aicpu                           7
+  api.atomic                          5
+  api.block-sync                     10
+  api.c                             278
+  api.cache                           4
+  api.common                         22
+  api.conv2d                          1
+  api.cube-group                     11
+  api.cube-group-info                 2
+  api.data-copy                      16
+  api.determine-compute-sync          3
+  api.dump-tensor                     3
+  api.dump-tensor-intf                1
+  api.event                           3
+  api.fixpipe                         5
+  api.gemm                            1
+  api.general                        23
+  api.group-barrier                   3
+  api.kfc-comm                        1
+  api.layout                         15
+  api.limits                         12
+  api.list-tensor                     3
+  api.local-tensor                    1
+  api.mad                             1
+  api.mm                             23
+  api.mm-base                         1
+  api.mm-bitmode                     10
+  api.other                         184
+  api.platform                        2
+  api.pointer                         8
+  api.prof-trace                      2
+  api.proposal                       12
+  api.reg                             3
+  api.reg-compute-addrreg             1
+  api.reg-compute-common              2
+  api.reg-compute-copy                2
+  api.reg-compute-datacopy            8
+  api.reg-compute-histograms          1
+  api.reg-compute-maskreg             6
+  api.reg-compute-membar              1
+  api.reg-compute-struct              2
+  api.reg-compute-utils              35
+  api.reg-compute-vec-binary          2
+  api.reg-compute-vec-binary-scalar    2
+  api.reg-compute-vec-fused           1
+  api.scalar                         11
+  api.set-atomic                      5
+  api.simt                          299
+  api.struct-aipp                     8
+  api.struct-binary                   2
+  api.struct-brcb                     1
+  api.struct-conv2d                   4
+  api.struct-data-copy               15
+  api.struct-fixpipe                  6
+  api.struct-gather                   3
+  api.struct-mm                       5
+  api.struct-proposal                 2
+  api.struct-transpose                3
+  api.struct-vdeq                     1
+  api.swap-mem                        1
+  api.sys-var                        15
+  api.tensor                         36
+  api.tensor-base                     3
+  api.tpipe                          51
+  api.type                            2
+  api.utils                          47
+  api.utils-ceil-oom-que              2
+  api.utils-constants                 4
+  api.utils-macros                    7
+  api.utils-mode                      8
+  api.utils-mode-cpu                  1
+  api.utils-struct-confusion-pad      3
+  api.utils-struct-dma-params         3
+  api.utils-struct-norm-sort          2
+  api.vec-bilinearinterpolation       1
+  api.vec-binary                     35
+  api.vec-binary-scalar              20
+  api.vec-brcb                        1
+  api.vec-cmpsel                      8
+  api.vec-createvecindex              1
+  api.vec-duplicate                   3
+  api.vec-gather                      2
+  api.vec-gather-mask                 1
+  api.vec-mulcast                     1
+  api.vec-reduce                     11
+  api.vec-scatter                     1
+  api.vec-transpose                   1
+  api.vec-unary                      14
+  api.vec-vconv                       6
+  api.vec-vpadding                    1
+  arch35.porting                    132
+  arch35.programming-model          111
+  build.toolchain                    39
+  debug.method                       18
+  fusion.design                      40
+  matmul                              1
+  memory.alignment                   90
+  memory.copy                         1
+  memory.ub-budget                   40
+  numerics.precision                138
+  numerics.special-values            54
+  other                              45
+  perf.other                         37
+  perf.pipelining                     8
+  perf.vectorisation                 22
+  performance                         1
+  precision                           2
+  queue.lifecycle                    11
+  runtime                             1
+  sync.cross-core                    55
+  sync.intra-core                   219
+  tiling.core-split                   1
+  tiling.multicore                   40
+  tiling.tail                        44
+pass find exemplar-hybrid-absolute-difference: returned 20 (14 named), 15778 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 115, other request 2819), truncated; words: absolute 24 [numerics.precision 13, arch35.porting 6, sync.intra-core 5, numerics.special-values 2, tiling.tail 2, arch35.programming-model 1]; difference 18 [numerics.precision 6, arch35.porting 4, numerics.special-values 3, sync.intra-core 3, memory.alignment 1, other 1]; example 77 [sync.intra-core 17, memory.alignment 9, tiling.multicore 9, arch35.porting 8, fusion.design 8, arch35.programming-model 6]; executable 4 [arch35.porting 3, sync.intra-core 2, build.toolchain 1, debug.method 1]; hybrid 16 [arch35.porting 7, arch35.programming-model 7, build.toolchain 4, numerics.precision 2, api.c 1, memory.alignment 1]
+pass find exemplar-queue-absolute: returned 20 (14 named), 16238 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 152, other request 2782), truncated; words: absolute 24 [numerics.precision 13, arch35.porting 6, sync.intra-core 5, numerics.special-values 2, tiling.tail 2, arch35.programming-model 1]; example 77 [sync.intra-core 17, memory.alignment 9, tiling.multicore 9, arch35.porting 8, fusion.design 8, arch35.programming-model 6]; executable 4 [arch35.porting 3, sync.intra-core 2, build.toolchain 1, debug.method 1]; queue 74 [sync.intra-core 42, memory.ub-budget 8, queue.lifecycle 7, arch35.porting 4, other 4, arch35.programming-model 3]
+pass find workflow-cast: returned 20 (14 named), 16904 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 1611, other request 1323), truncated; words: by 634 [sync.intra-core 99, numerics.precision 59, arch35.porting 57, arch35.programming-model 48, memory.alignment 36, api.reg-compute-utils 35]; diagnose 4 [arch35.porting 2, debug.method 1, precision 1]; half 640 [api.adv.math 133, api.simt 87, api.c 77, api.adv.activation 34, api.other 26, numerics.precision 26]; near 38 [numerics.precision 16, sync.intra-core 6, numerics.special-values 5, arch35.porting 4, arch35.programming-model 4, other 2]; off 50 [sync.intra-core 19, sync.cross-core 9, numerics.precision 6, arch35.porting 4, debug.method 3, memory.ub-budget 3]; one 635 [sync.intra-core 101, numerics.precision 62, api.c 54, arch35.programming-model 52, memory.alignment 50, arch35.porting 49]; quantization 20 [api.adv.quantization 18, numerics.precision 1, precision 1]; values 138 [api.other 26, numerics.precision 26, sync.intra-core 20, arch35.porting 13, memory.alignment 12, other 11]; way 45 [numerics.precision 10, sync.intra-core 10, arch35.porting 9, sync.cross-core 5, fusion.design 4, numerics.special-values 3]
+pass find workflow-copy-padding: returned 20 (14 named), 16973 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 860, other request 2074), truncated; words: an 581 [sync.intra-core 108, arch35.porting 67, numerics.precision 67, memory.alignment 47, arch35.programming-model 41, sync.cross-core 32]; copy 165 [sync.intra-core 54, memory.alignment 25, sync.cross-core 13, arch35.porting 12, arch35.programming-model 11, perf.other 9]; data 208 [sync.intra-core 47, memory.alignment 24, arch35.programming-model 22, arch35.porting 19, numerics.precision 19, sync.cross-core 11]; row 160 [memory.alignment 29, sync.intra-core 24, api.other 22, arch35.programming-model 16, numerics.precision 13, tiling.tail 11]; shifted 4 [memory.alignment 2, memory.copy 1, numerics.precision 1, numerics.special-values 1]; unaligned 34 [memory.alignment 16, numerics.precision 4, sync.intra-core 4, arch35.porting 2, other 2, arch35.programming-model 1]; without 120 [sync.intra-core 33, arch35.porting 14, arch35.programming-model 14, memory.alignment 10, numerics.precision 10, sync.cross-core 8]
+pass find workflow-copy-sync: returned 20 (14 named), 16327 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 1218, other request 1716), truncated; words: and 1116 [sync.intra-core 213, numerics.precision 135, arch35.porting 129, arch35.programming-model 107, memory.alignment 89, sync.cross-core 55]; between 123 [sync.intra-core 43, sync.cross-core 14, memory.alignment 12, arch35.porting 11, arch35.programming-model 9, numerics.precision 8]; buffer 312 [sync.intra-core 68, api.c 31, memory.alignment 23, memory.ub-budget 21, api.adv.matmul 17, arch35.porting 15]; computation 21 [numerics.precision 4, sync.intra-core 4, fusion.design 3, tiling.tail 3, arch35.porting 2, memory.alignment 2]; copies 53 [sync.intra-core 18, memory.alignment 10, arch35.programming-model 8, arch35.porting 6, sync.cross-core 3, debug.method 2]; reuse 24 [sync.intra-core 12, sync.cross-core 5, arch35.programming-model 2, memory.alignment 2, other 2, arch35.porting 1]; review 28 [sync.intra-core 12, numerics.special-values 3, arch35.porting 2, fusion.design 2, other 2, tiling.tail 2]
+pass find workflow-core-split: returned 20 (14 named), 16214 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 362, other request 2572), truncated; words: across 98 [sync.intra-core 21, arch35.porting 13, numerics.precision 13, arch35.programming-model 8, tiling.multicore 6, other 5]; cores 142 [tiling.multicore 29, sync.intra-core 27, sync.cross-core 19, arch35.programming-model 15, arch35.porting 8, perf.other 8]; gaps 10 [sync.intra-core 4, memory.alignment 3, perf.other 2, perf.vectorisation 1, tiling.core-split 1]; partition 6 [arch35.porting 1, build.toolchain 1, numerics.special-values 1, sync.intra-core 1, tiling.core-split 1, tiling.multicore 1]; without 120 [sync.intra-core 33, arch35.porting 14, arch35.programming-model 14, memory.alignment 10, numerics.precision 10, sync.cross-core 8]; work 109 [sync.intra-core 25, arch35.porting 18, tiling.multicore 13, arch35.programming-model 12, tiling.tail 9, sync.cross-core 6]
+pass find workflow-device-exception: returned 20 (14 named), 16549 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 1218, other request 1716), truncated; words: a 1220 [sync.intra-core 214, numerics.precision 132, arch35.porting 123, arch35.programming-model 105, memory.alignment 85, sync.cross-core 55]; after 182 [sync.intra-core 65, memory.alignment 17, sync.cross-core 17, arch35.porting 13, arch35.programming-model 13, numerics.precision 13]; device 136 [sync.intra-core 25, arch35.porting 22, numerics.precision 15, arch35.programming-model 13, build.toolchain 9, memory.alignment 9]; exception 26 [sync.intra-core 9, memory.alignment 3, arch35.porting 2, numerics.precision 2, sync.cross-core 2, tiling.tail 2]; failures 29 [memory.alignment 5, numerics.precision 5, sync.intra-core 4, fusion.design 3, tiling.multicore 3, arch35.porting 2]; isolate 6 [arch35.programming-model 2, numerics.precision 2, memory.alignment 1, runtime 1]
+pass find workflow-dtype: returned 20 (14 named), 16496 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 1082, other request 1852), truncated; words: diagnose 4 [arch35.porting 2, debug.method 1, precision 1]; dtype 110 [numerics.precision 26, arch35.porting 10, memory.alignment 10, sync.intra-core 10, api.adv.conv 7, other 7]; failure 53 [numerics.precision 10, sync.intra-core 10, memory.alignment 7, arch35.porting 4, numerics.special-values 4, build.toolchain 3]; of 713 [sync.intra-core 137, numerics.precision 103, arch35.porting 77, memory.alignment 71, arch35.programming-model 70, sync.cross-core 37]; one 635 [sync.intra-core 101, numerics.precision 62, api.c 54, arch35.programming-model 52, memory.alignment 50, arch35.porting 49]; only 428 [sync.intra-core 88, arch35.porting 66, numerics.precision 56, arch35.programming-model 40, memory.alignment 34, sync.cross-core 30]
+pass find workflow-first-kernel: returned 20 (14 named), 16923 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 1423, other request 1511), truncated; words: a 1220 [sync.intra-core 214, numerics.precision 132, arch35.porting 123, arch35.programming-model 105, memory.alignment 85, sync.cross-core 55]; choose 27 [arch35.programming-model 5, arch35.porting 4, numerics.precision 3, other 3, sync.intra-core 3, memory.alignment 2]; first 185 [sync.intra-core 61, arch35.programming-model 18, arch35.porting 17, memory.alignment 12, numerics.precision 11, numerics.special-values 10]; kernel 787 [sync.intra-core 134, api.adv.math 92, arch35.porting 77, numerics.precision 71, arch35.programming-model 60, build.toolchain 33]; route 101 [api.simt 26, api.adv.math 22, sync.intra-core 9, api.vec-unary 7, api.limits 6, arch35.porting 6]; writing 36 [arch35.programming-model 8, sync.intra-core 5, numerics.precision 4, tiling.tail 4, arch35.porting 3, fusion.design 3]
+pass find workflow-hang: returned 20 (14 named), 16133 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 1418, other request 1516), truncated; words: a 1220 [sync.intra-core 214, numerics.precision 132, arch35.porting 123, arch35.programming-model 105, memory.alignment 85, sync.cross-core 55]; adding 33 [sync.intra-core 9, arch35.porting 8, memory.ub-budget 5, sync.cross-core 3, arch35.programming-model 2, fusion.design 2]; after 182 [sync.intra-core 65, memory.alignment 17, sync.cross-core 17, arch35.porting 13, arch35.programming-model 13, numerics.precision 13]; investigate 4 [sync.intra-core 2, arch35.porting 1, build.toolchain 1, numerics.precision 1]; kernel 787 [sync.intra-core 134, api.adv.math 92, arch35.porting 77, numerics.precision 71, arch35.programming-model 60, build.toolchain 33]; synchronization 4 [sync.intra-core 3, arch35.porting 1]; timeout 22 [sync.intra-core 8, memory.alignment 4, debug.method 3, numerics.special-values 3, build.toolchain 2, perf.vectorisation 2]
+pass find workflow-histogram: returned 20 (14 named), 16692 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 1255, other request 1679), truncated; words: a 1220 [sync.intra-core 214, numerics.precision 132, arch35.porting 123, arch35.programming-model 105, memory.alignment 85, sync.cross-core 55]; accumulation 46 [numerics.precision 14, sync.intra-core 7, arch35.porting 6, fusion.design 4, numerics.special-values 4, arch35.programming-model 3]; block 171 [memory.alignment 26, sync.intra-core 23, arch35.programming-model 21, arch35.porting 20, sync.cross-core 15, tiling.multicore 14]; histogram 7 [arch35.porting 2, arch35.programming-model 1, fusion.design 1, sync.cross-core 1, sync.intra-core 1, tiling.multicore 1]; local 47 [arch35.porting 9, sync.intra-core 7, arch35.programming-model 5, numerics.precision 3, numerics.special-values 3, perf.other 3]; plan 7 [arch35.programming-model 2, tiling.tail 2, arch35.porting 1, numerics.precision 1, tiling.multicore 1]; with 779 [sync.intra-core 162, numerics.precision 106, arch35.porting 93, arch35.programming-model 80, memory.alignment 71, numerics.special-values 44]
+pass find workflow-hybrid-params: returned 18 (12 named), 16941 bytes, withheld 3360 (outside target 424, unresolved 0, exposure 0, beyond limit 2634, other request 302), truncated; words: a 1220 [sync.intra-core 214, numerics.precision 132, arch35.porting 123, arch35.programming-model 105, memory.alignment 85, sync.cross-core 55]; function 155 [arch35.programming-model 27, api.simt 26, api.adv.math 22, arch35.porting 17, numerics.precision 15, build.toolchain 14]; parameters 1521 [api.simt 295, api.c 230, api.adv.math 152, api.other 139, api.adv.matmul 69, api.tpipe 44]; pass 112 [sync.intra-core 20, numerics.precision 13, arch35.porting 12, arch35.programming-model 12, tiling.multicore 9, tiling.tail 8]; scalar 172 [sync.intra-core 54, arch35.programming-model 26, arch35.porting 17, memory.alignment 10, numerics.precision 9, perf.other 9]; simt 221 [arch35.programming-model 67, api.simt 27, api.adv.math 22, arch35.porting 22, sync.intra-core 21, numerics.precision 15]; through 126 [sync.intra-core 33, arch35.programming-model 23, arch35.porting 20, numerics.precision 15, sync.cross-core 13, numerics.special-values 10]; to 747 [sync.intra-core 141, numerics.precision 107, arch35.porting 94, arch35.programming-model 77, memory.alignment 57, numerics.special-values 43]; ub 439 [sync.intra-core 73, memory.alignment 48, arch35.porting 41, arch35.programming-model 33, memory.ub-budget 32, api.simt 26]
+pass find workflow-last-tile: returned 20 (14 named), 15994 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 1110, other request 1824), truncated; words: and 1116 [sync.intra-core 213, numerics.precision 135, arch35.porting 129, arch35.programming-model 107, memory.alignment 89, sync.cross-core 55]; exactly 73 [numerics.precision 14, sync.intra-core 11, arch35.porting 8, memory.alignment 6, sync.cross-core 6, arch35.programming-model 5]; final 27 [sync.intra-core 9, arch35.programming-model 5, numerics.precision 4, sync.cross-core 3, tiling.tail 3, memory.alignment 2]; full 71 [sync.intra-core 11, tiling.tail 11, arch35.porting 7, memory.alignment 7, numerics.special-values 5, tiling.multicore 5]; handle 16 [sync.intra-core 6, tiling.tail 3, other 2, arch35.porting 1, fusion.design 1, numerics.precision 1]; partial 40 [tiling.tail 10, numerics.precision 7, arch35.porting 5, sync.cross-core 5, memory.alignment 3, sync.intra-core 3]; tiles 68 [sync.intra-core 14, arch35.porting 12, memory.alignment 8, numerics.precision 7, tiling.multicore 5, arch35.programming-model 4]
+pass find workflow-matmul-l1: returned 20 (14 named), 16618 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 1359, other request 1575), truncated; words: a 1220 [sync.intra-core 214, numerics.precision 132, arch35.porting 123, arch35.programming-model 105, memory.alignment 85, sync.cross-core 55]; feed 4 [arch35.porting 1, matmul 1, numerics.precision 1, sync.intra-core 1]; l1 143 [sync.intra-core 23, api.c 20, api.adv.matmul 19, arch35.porting 12, memory.alignment 10, fusion.design 7]; matmul 209 [api.adv.matmul 77, sync.intra-core 22, fusion.design 17, sync.cross-core 17, arch35.porting 10, memory.alignment 10]; matrix 32 [numerics.precision 6, sync.intra-core 6, arch35.porting 5, arch35.programming-model 4, fusion.design 3, memory.ub-budget 2]; preloaded 2 [arch35.porting 1, matmul 1]; to 747 [sync.intra-core 141, numerics.precision 107, arch35.porting 94, arch35.programming-model 77, memory.alignment 57, numerics.special-values 43]
+pass find workflow-profile: returned 20 (14 named), 16723 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 1340, other request 1594), truncated; words: after 182 [sync.intra-core 65, memory.alignment 17, sync.cross-core 17, arch35.porting 13, arch35.programming-model 13, numerics.precision 13]; choose 27 [arch35.programming-model 5, arch35.porting 4, numerics.precision 3, other 3, sync.intra-core 3, memory.alignment 2]; correctness 24 [sync.intra-core 5, arch35.porting 3, other 3, fusion.design 2, arch35.programming-model 1, build.toolchain 1]; next 75 [sync.intra-core 31, sync.cross-core 9, arch35.porting 5, memory.alignment 5, tiling.tail 5, arch35.programming-model 4]; optimization 2 [arch35.programming-model 1, performance 1]; the 1355 [sync.intra-core 219, numerics.precision 138, arch35.porting 131, arch35.programming-model 110, memory.alignment 89, api.c 55]
+pass find workflow-queue-buffers: returned 20 (14 named), 16698 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 1242, other request 1692), truncated; words: a 1220 [sync.intra-core 214, numerics.precision 132, arch35.porting 123, arch35.programming-model 105, memory.alignment 85, sync.cross-core 55]; buffers 87 [sync.intra-core 24, memory.ub-budget 12, arch35.porting 11, arch35.programming-model 7, memory.alignment 6, queue.lifecycle 5]; build 76 [arch35.porting 20, sync.intra-core 15, build.toolchain 13, numerics.precision 11, debug.method 5, memory.ub-budget 4]; pipeline 44 [sync.intra-core 23, arch35.porting 4, arch35.programming-model 3, sync.cross-core 3, debug.method 2, api.c 1]; queue 74 [sync.intra-core 42, memory.ub-budget 8, queue.lifecycle 7, arch35.porting 4, other 4, arch35.programming-model 3]; two 248 [sync.intra-core 60, arch35.porting 30, numerics.precision 30, sync.cross-core 27, memory.alignment 17, tiling.tail 15]; with 779 [sync.intra-core 162, numerics.precision 106, arch35.porting 93, arch35.programming-model 80, memory.alignment 71, numerics.special-values 44]
+pass find workflow-reduce-tail: returned 20 (14 named), 17125 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 1389, other request 1545), truncated; words: a 1220 [sync.intra-core 214, numerics.precision 132, arch35.porting 123, arch35.programming-model 105, memory.alignment 85, sync.cross-core 55]; choose 27 [arch35.programming-model 5, arch35.porting 4, numerics.precision 3, other 3, sync.intra-core 3, memory.alignment 2]; for 873 [sync.intra-core 136, numerics.precision 95, arch35.porting 93, arch35.programming-model 62, memory.alignment 62, api.reg-compute-utils 35]; over 214 [sync.intra-core 29, api.simt 26, api.adv.math 22, numerics.precision 21, arch35.porting 19, arch35.programming-model 17]; padding 54 [memory.alignment 12, api.struct-data-copy 5, api.c 4, arch35.porting 4, perf.other 3, tiling.tail 3]; partial 40 [tiling.tail 10, numerics.precision 7, arch35.porting 5, sync.cross-core 5, memory.alignment 3, sync.intra-core 3]; reduction 74 [numerics.precision 14, arch35.programming-model 13, sync.intra-core 11, tiling.tail 7, arch35.porting 6, memory.alignment 6]; row 160 [memory.alignment 29, sync.intra-core 24, api.other 22, arch35.programming-model 16, numerics.precision 13, tiling.tail 11]
+pass find workflow-reference-shapes: returned 20 (14 named), 15971 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 594, other request 2340), truncated; words: choose 27 [arch35.programming-model 5, arch35.porting 4, numerics.precision 3, other 3, sync.intra-core 3, memory.alignment 2]; errors 47 [sync.intra-core 11, numerics.precision 8, arch35.porting 6, numerics.special-values 6, memory.alignment 3, arch35.programming-model 2]; indexing 9 [other 2, fusion.design 1, memory.alignment 1, numerics.precision 1, numerics.special-values 1, precision 1]; reveal 1 [precision 1]; tests 36 [numerics.precision 7, sync.intra-core 6, arch35.porting 3, arch35.programming-model 3, fusion.design 3, memory.alignment 3]; that 569 [sync.intra-core 125, arch35.porting 66, numerics.precision 64, memory.alignment 52, arch35.programming-model 43, sync.cross-core 38]
+pass find workflow-scan: returned 20 (14 named), 16531 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 338, other request 2596), truncated; words: across 98 [sync.intra-core 21, arch35.porting 13, numerics.precision 13, arch35.programming-model 8, tiling.multicore 6, other 5]; blocks 81 [sync.intra-core 18, memory.alignment 11, arch35.porting 10, arch35.programming-model 10, tiling.multicore 10, sync.cross-core 8]; compute 130 [sync.intra-core 28, numerics.precision 15, arch35.programming-model 11, memory.alignment 11, sync.cross-core 10, tiling.tail 10]; offsets 45 [memory.alignment 9, arch35.porting 7, arch35.programming-model 7, numerics.special-values 5, sync.intra-core 5, fusion.design 4]; prefix 13 [other 3, arch35.programming-model 2, fusion.design 2, sync.intra-core 2, tiling.tail 2, arch35.porting 1]; several 62 [sync.intra-core 14, arch35.porting 9, memory.alignment 7, tiling.multicore 6, memory.ub-budget 5, numerics.special-values 5]
+pass find workflow-shared-memory: returned 18 (12 named), 15747 bytes, withheld 3360 (outside target 424, unresolved 0, exposure 0, beyond limit 1224, other request 1712), truncated; words: and 1116 [sync.intra-core 213, numerics.precision 135, arch35.porting 129, arch35.programming-model 107, memory.alignment 89, sync.cross-core 55]; barriers 16 [sync.intra-core 7, arch35.porting 4, arch35.programming-model 3, debug.method 1, memory.ub-budget 1, other 1]; memory 145 [api.c 18, sync.intra-core 17, api.simt 15, arch35.programming-model 13, api.adv.matmul 12, arch35.porting 12]; port 46 [arch35.porting 13, sync.intra-core 12, numerics.precision 9, numerics.special-values 3, other 3, sync.cross-core 3]; shared 53 [sync.cross-core 12, sync.intra-core 8, memory.alignment 5, arch35.porting 4, arch35.programming-model 4, memory.ub-budget 3]; thread 117 [arch35.programming-model 31, api.simt 26, api.adv.math 22, api.vec-unary 7, api.limits 6, arch35.porting 6]
+pass find workflow-transpose: returned 20 (14 named), 15266 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 243, other request 2691), truncated; words: accesses 16 [sync.intra-core 6, arch35.porting 3, arch35.programming-model 2, debug.method 2, memory.alignment 2, build.toolchain 1]; contiguous 58 [arch35.programming-model 11, memory.alignment 10, arch35.porting 5, sync.intra-core 5, tiling.multicore 5, numerics.precision 4]; make 37 [sync.intra-core 8, arch35.programming-model 5, memory.alignment 4, numerics.precision 4, tiling.tail 4, arch35.porting 2]; memory 145 [api.c 18, sync.intra-core 17, api.simt 15, arch35.programming-model 13, api.adv.matmul 12, arch35.porting 12]; transpose 28 [api.adv.transpose 5, arch35.porting 5, arch35.programming-model 4, api.struct-transpose 2, fusion.design 2, other 2]
+pass find workflow-ub-budget: returned 20 (14 named), 17965 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 1346, other request 1588), truncated; words: a 1220 [sync.intra-core 214, numerics.precision 132, arch35.porting 123, arch35.programming-model 105, memory.alignment 85, sync.cross-core 55]; and 1116 [sync.intra-core 213, numerics.precision 135, arch35.porting 129, arch35.programming-model 107, memory.alignment 89, sync.cross-core 55]; choose 27 [arch35.programming-model 5, arch35.porting 4, numerics.precision 3, other 3, sync.intra-core 3, memory.alignment 2]; fits 23 [sync.intra-core 5, arch35.porting 4, arch35.programming-model 3, memory.ub-budget 3, perf.other 3, perf.vectorisation 2]; queues 25 [sync.intra-core 9, memory.ub-budget 4, sync.cross-core 3, arch35.programming-model 2, memory.alignment 2, perf.pipelining 2]; scratch 20 [memory.ub-budget 8, memory.alignment 6, sync.intra-core 3, arch35.porting 2, build.toolchain 1, numerics.precision 1]; that 569 [sync.intra-core 125, arch35.porting 66, numerics.precision 64, memory.alignment 52, arch35.programming-model 43, sync.cross-core 38]; tile 174 [sync.intra-core 41, arch35.porting 18, memory.alignment 18, memory.ub-budget 13, sync.cross-core 12, arch35.programming-model 11]
+pass workflow content is queried, not pushed every authoring episode: returned 32 (0 named), 50779 bytes, withheld 3346 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2922)
+23 of 23 read cases pass

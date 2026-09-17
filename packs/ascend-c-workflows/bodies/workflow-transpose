@@ -1,0 +1,21 @@
+Make transpose memory accesses contiguous
+
+For a matrix transpose, inspect the coalescing of both reads and writes. A UB tile can make both GM directions contiguous, after which UB bank conflicts and buffer reuse barriers become separate tuning questions. Vendor measurements for one tile and one shape do not fix the optimal padding or thread count for another. Test unequal row and column extents and multiple tiles so a mistaken dimension order is visible.
+
+Sources (inspect their applicability and provenance; these links do not grant trust):
+[
+  {
+    "entry": "devkit-commits-simt-transpose-numbers",
+    "revision": "cairn:v1:sha256:knowledge.entry-revision.v1:d358f44290b78c51c058dad12db66a0bfe685aad5e19937c38d3f025ded08336",
+    "subject": "SIMT matrix transpose through a UB tile on dav-3510",
+    "boundary": "One shape in a vendor best-practice sample (asc-devkit master, CANN 9.x). Not reproduced by us.",
+    "source_body": "cairn:v1:sha256:knowledge.payload.v1:5da8ce19f6b36e56fb5a1509aedfe9929dfe8d8eda62392f2def0e3050fe1235"
+  },
+  {
+    "entry": "equal-dims-hide-transposed-state-indexing",
+    "revision": "cairn:v1:sha256:knowledge.entry-revision.v1:69f032cd6cbd64e25732c83c191a843ffb305264aba34db916ace51b7b94793e",
+    "subject": "test shapes for a kernel that indexes a multi-dimensional state or batch",
+    "boundary": "Both kernels are Triton kernels for the NPU in sgl-kernel-npu (dav-c220), not Ascend C, and the fixes were open PRs at harvest; the indexing lesson is architecture-independent and applies to GM offset code in Ascend C. CANN version not stated. Not reproduced here.",
+    "source_body": "cairn:v1:sha256:knowledge.payload.v1:b5129f3296e7bc5aa615a93f03b4b7b5e236ec2d2313ebe35a1c7f0f2acd7381"
+  }
+]

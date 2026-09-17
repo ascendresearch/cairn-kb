@@ -1,0 +1,146 @@
+index: 121 topics, 0 entries without one; withheld 1427 (outside target 1427, unresolved 0, exposure 0)
+  api.acl                             4
+  api.adv.activation                 34
+  api.adv.conv                       36
+  api.adv.conv-backprop              15
+  api.adv.filter                      2
+  api.adv.hccl                       25
+  api.adv.index                       3
+  api.adv.math                      152
+  api.adv.matmul                     79
+  api.adv.normalization              20
+  api.adv.pad                         6
+  api.adv.quantization               18
+  api.adv.reduce                     24
+  api.adv.select                      7
+  api.adv.sort                        6
+  api.adv.transpose                   5
+  api.adv.utils                       2
+  api.aicpu                           7
+  api.atomic                          5
+  api.block-sync                     10
+  api.c                             278
+  api.cache                           4
+  api.common                         22
+  api.conv2d                          1
+  api.cube-group                     11
+  api.cube-group-info                 2
+  api.data-copy                      16
+  api.determine-compute-sync          3
+  api.dump-tensor                     3
+  api.dump-tensor-intf                1
+  api.event                           3
+  api.fixpipe                         5
+  api.gemm                            1
+  api.general                        23
+  api.group-barrier                   3
+  api.kfc-comm                        1
+  api.layout                         15
+  api.limits                         12
+  api.list-tensor                     3
+  api.local-tensor                    1
+  api.mad                             1
+  api.mm                             23
+  api.mm-base                         1
+  api.mm-bitmode                     10
+  api.other                         184
+  api.platform                        2
+  api.pointer                         8
+  api.prof-trace                      2
+  api.proposal                       12
+  api.reg                             3
+  api.reg-compute-addrreg             1
+  api.reg-compute-common              2
+  api.reg-compute-copy                2
+  api.reg-compute-datacopy            8
+  api.reg-compute-histograms          1
+  api.reg-compute-maskreg             6
+  api.reg-compute-membar              1
+  api.reg-compute-struct              2
+  api.reg-compute-utils              35
+  api.reg-compute-vec-binary          2
+  api.reg-compute-vec-binary-scalar    2
+  api.reg-compute-vec-fused           1
+  api.scalar                         11
+  api.set-atomic                      5
+  api.simt                          299
+  api.struct-aipp                     8
+  api.struct-binary                   2
+  api.struct-brcb                     1
+  api.struct-conv2d                   4
+  api.struct-data-copy               15
+  api.struct-fixpipe                  6
+  api.struct-gather                   3
+  api.struct-mm                       5
+  api.struct-proposal                 2
+  api.struct-transpose                3
+  api.struct-vdeq                     1
+  api.swap-mem                        1
+  api.sys-var                        15
+  api.tensor                         36
+  api.tensor-base                     3
+  api.tpipe                          51
+  api.type                            2
+  api.utils                          47
+  api.utils-ceil-oom-que              2
+  api.utils-constants                 4
+  api.utils-macros                    7
+  api.utils-mode                      8
+  api.utils-mode-cpu                  1
+  api.utils-struct-confusion-pad      3
+  api.utils-struct-dma-params         3
+  api.utils-struct-norm-sort          2
+  api.vec-bilinearinterpolation       1
+  api.vec-binary                     35
+  api.vec-binary-scalar              20
+  api.vec-brcb                        1
+  api.vec-cmpsel                      8
+  api.vec-createvecindex              1
+  api.vec-duplicate                   3
+  api.vec-gather                      2
+  api.vec-gather-mask                 1
+  api.vec-mulcast                     1
+  api.vec-reduce                     11
+  api.vec-scatter                     1
+  api.vec-transpose                   1
+  api.vec-unary                      14
+  api.vec-vconv                       6
+  api.vec-vpadding                    1
+  arch35.porting                     15
+  arch35.programming-model            3
+  build.toolchain                     7
+  debug.method                        2
+  fusion.design                       4
+  memory.alignment                    7
+  memory.ub-budget                    1
+  numerics.precision                 31
+  numerics.special-values            12
+  other                              14
+  perf.other                          4
+  sync.intra-core                    17
+  tiling.multicore                    3
+  tiling.tail                         4
+pass find exemplar-hybrid-absolute-difference: returned 20 (14 named), 16271 bytes, withheld 3358 (outside target 1427, unresolved 0, exposure 0, beyond limit 8, other request 1923), truncated; words: absolute 12 [numerics.precision 8, numerics.special-values 2, arch35.porting 1, fusion.design 1, sync.intra-core 1, tiling.tail 1]; difference 3 [numerics.precision 1, numerics.special-values 1, other 1]; example 7 [numerics.precision 2, build.toolchain 1, fusion.design 1, other 1, sync.intra-core 1, tiling.multicore 1]; executable 1 [build.toolchain 1, debug.method 1]; hybrid 1 [api.c 1]
+pass find exemplar-queue-absolute: returned 20 (14 named), 15950 bytes, withheld 3358 (outside target 1427, unresolved 0, exposure 0, beyond limit 5, other request 1926), truncated; words: absolute 12 [numerics.precision 8, numerics.special-values 2, arch35.porting 1, fusion.design 1, sync.intra-core 1, tiling.tail 1]; example 7 [numerics.precision 2, build.toolchain 1, fusion.design 1, other 1, sync.intra-core 1, tiling.multicore 1]; executable 1 [build.toolchain 1, debug.method 1]; queue 1 [memory.ub-budget 1, tiling.multicore 1]
+pass find workflow-cast: returned 20 (14 named), 18003 bytes, withheld 3358 (outside target 1427, unresolved 0, exposure 0, beyond limit 880, other request 1051), truncated; words: by 208 [api.reg-compute-utils 35, numerics.precision 18, api.struct-data-copy 15, api.mm-bitmode 10, sync.intra-core 10, api.struct-aipp 8]; diagnose 0 []; half 566 [api.adv.math 133, api.simt 87, api.c 77, api.adv.activation 34, api.other 26, api.vec-binary 22]; near 10 [numerics.precision 7, numerics.special-values 2, arch35.porting 1, fusion.design 1, other 1]; off 4 [numerics.precision 2, api.c 1, sync.intra-core 1]; one 196 [api.c 54, api.simt 30, api.adv.math 22, numerics.precision 16, sync.intra-core 8, api.vec-unary 7]; quantization 18 [api.adv.quantization 18]; values 46 [api.other 26, other 6, numerics.precision 5, api.acl 2, arch35.porting 2, arch35.programming-model 1]; way 2 [numerics.precision 2, numerics.special-values 1]
+pass find workflow-copy-padding: returned 20 (14 named), 16737 bytes, withheld 3358 (outside target 1427, unresolved 0, exposure 0, beyond limit 187, other request 1744), truncated; words: an 140 [api.reg-compute-utils 21, numerics.precision 18, other 8, sync.intra-core 8, api.utils-mode 7, arch35.porting 7]; copy 15 [sync.intra-core 4, memory.alignment 3, api.data-copy 2, numerics.precision 2, api.struct-data-copy 1, api.tensor 1]; data 34 [numerics.precision 5, other 4, sync.intra-core 4, api.c 3, api.other 3, arch35.porting 3]; row 35 [api.other 22, numerics.special-values 3, numerics.precision 2, sync.intra-core 2, api.adv.math 1, api.tensor 1]; shifted 0 []; unaligned 7 [memory.alignment 4, numerics.precision 2, other 1]; without 13 [sync.intra-core 4, numerics.precision 3, other 2, arch35.programming-model 1, memory.alignment 1, numerics.special-values 1]
+pass find workflow-copy-sync: returned 20 (14 named), 16600 bytes, withheld 3358 (outside target 1427, unresolved 0, exposure 0, beyond limit 302, other request 1629), truncated; words: and 207 [api.c 54, numerics.precision 31, sync.intra-core 16, arch35.porting 15, other 13, numerics.special-values 12]; between 10 [sync.intra-core 3, numerics.precision 2, numerics.special-values 2, other 2, arch35.porting 1]; buffer 123 [api.c 31, api.adv.matmul 17, api.simt 11, api.adv.reduce 10, api.tpipe 9, api.adv.hccl 8]; computation 6 [numerics.precision 3, arch35.porting 1, fusion.design 1, numerics.special-values 1]; copies 2 [memory.alignment 1, sync.intra-core 1]; reuse 2 [memory.alignment 1, sync.intra-core 1]; review 6 [sync.intra-core 2, numerics.special-values 1, other 1, perf.other 1, tiling.tail 1]
+pass find workflow-core-split: returned 20 (14 named), 18276 bytes, withheld 3358 (outside target 1427, unresolved 0, exposure 0, beyond limit 14, other request 1917), truncated; words: across 9 [numerics.precision 3, memory.alignment 1, numerics.special-values 1, other 1, perf.other 1, sync.intra-core 1]; cores 9 [tiling.multicore 3, api.acl 2, api.platform 1, memory.alignment 1, memory.ub-budget 1, other 1]; gaps 1 [memory.alignment 1]; partition 1 [sync.intra-core 1]; without 13 [sync.intra-core 4, numerics.precision 3, other 2, arch35.programming-model 1, memory.alignment 1, numerics.special-values 1]; work 5 [tiling.multicore 2, arch35.porting 1, numerics.special-values 1, sync.intra-core 1, tiling.tail 1]
+pass find workflow-device-exception: returned 19 (13 named), 15843 bytes, withheld 3359 (outside target 1427, unresolved 0, exposure 0, beyond limit 314, other request 1618), truncated; words: a 329 [api.simt 32, numerics.precision 31, api.adv.math 22, api.adv.matmul 22, sync.intra-core 17, arch35.porting 15]; after 16 [sync.intra-core 6, memory.alignment 3, arch35.porting 2, build.toolchain 2, numerics.precision 2, debug.method 1]; device 28 [numerics.precision 8, sync.intra-core 6, arch35.porting 5, api.acl 3, build.toolchain 2, fusion.design 2]; exception 2 [numerics.precision 1, sync.intra-core 1]; failures 7 [memory.alignment 2, numerics.precision 2, fusion.design 1, sync.intra-core 1, tiling.tail 1]; isolate 1 [numerics.precision 1]
+pass find workflow-dtype: returned 19 (13 named), 16392 bytes, withheld 3359 (outside target 1427, unresolved 0, exposure 0, beyond limit 250, other request 1682), truncated; words: diagnose 0 []; dtype 43 [numerics.precision 13, api.adv.conv 7, other 6, api.utils 3, arch35.porting 3, memory.alignment 3]; failure 17 [numerics.precision 7, sync.intra-core 3, api.acl 2, fusion.design 1, memory.alignment 1, numerics.special-values 1]; of 96 [numerics.precision 24, other 11, arch35.porting 10, sync.intra-core 10, numerics.special-values 9, memory.alignment 7]; one 196 [api.c 54, api.simt 30, api.adv.math 22, numerics.precision 16, sync.intra-core 8, api.vec-unary 7]; only 50 [numerics.precision 11, arch35.porting 10, other 6, sync.intra-core 6, numerics.special-values 4, build.toolchain 3]
+pass find workflow-first-kernel: returned 20 (14 named), 15070 bytes, withheld 3358 (outside target 1427, unresolved 0, exposure 0, beyond limit 506, other request 1425), truncated; words: a 329 [api.simt 32, numerics.precision 31, api.adv.math 22, api.adv.matmul 22, sync.intra-core 17, arch35.porting 15]; choose 2 [arch35.porting 1, other 1]; first 22 [sync.intra-core 6, numerics.special-values 3, api.adv.math 2, arch35.programming-model 2, numerics.precision 2, other 2]; kernel 278 [api.adv.math 92, numerics.precision 17, api.adv.activation 15, arch35.porting 14, api.adv.quantization 12, sync.intra-core 12]; route 68 [api.simt 26, api.adv.math 22, api.vec-unary 7, api.limits 6, api.tensor 4, arch35.porting 2]; writing 1 [arch35.porting 1]
+pass find workflow-hang: returned 20 (14 named), 16070 bytes, withheld 3358 (outside target 1427, unresolved 0, exposure 0, beyond limit 505, other request 1426), truncated; words: a 329 [api.simt 32, numerics.precision 31, api.adv.math 22, api.adv.matmul 22, sync.intra-core 17, arch35.porting 15]; adding 1 [memory.ub-budget 1, tiling.multicore 1]; after 16 [sync.intra-core 6, memory.alignment 3, arch35.porting 2, build.toolchain 2, numerics.precision 2, debug.method 1]; investigate 1 [numerics.precision 1]; kernel 278 [api.adv.math 92, numerics.precision 17, api.adv.activation 15, arch35.porting 14, api.adv.quantization 12, sync.intra-core 12]; synchronization 0 []; timeout 3 [fusion.design 1, numerics.special-values 1, sync.intra-core 1]
+pass find workflow-histogram: returned 20 (14 named), 16749 bytes, withheld 3358 (outside target 1427, unresolved 0, exposure 0, beyond limit 335, other request 1596), truncated; words: a 329 [api.simt 32, numerics.precision 31, api.adv.math 22, api.adv.matmul 22, sync.intra-core 17, arch35.porting 15]; accumulation 9 [numerics.precision 5, arch35.porting 1, memory.alignment 1, numerics.special-values 1, other 1]; block 23 [api.c 3, memory.alignment 3, api.cube-group 2, numerics.precision 2, sync.intra-core 2, tiling.tail 2]; histogram 0 []; local 18 [api.acl 2, api.c 2, api.general 2, api.tpipe 2, numerics.precision 2, api.adv.matmul 1]; plan 2 [numerics.precision 1, tiling.multicore 1, tiling.tail 1]; with 99 [numerics.precision 23, sync.intra-core 13, arch35.porting 11, numerics.special-values 10, other 9, api.reg-compute-utils 7]
+pass find workflow-hybrid-params: returned 17 (11 named), 14754 bytes, withheld 3361 (outside target 1427, unresolved 0, exposure 0, beyond limit 1696, other request 238), truncated; words: a 329 [api.simt 32, numerics.precision 31, api.adv.math 22, api.adv.matmul 22, sync.intra-core 17, arch35.porting 15]; function 77 [api.simt 26, api.adv.math 22, api.vec-unary 7, api.limits 6, arch35.porting 4, build.toolchain 3]; parameters 1488 [api.simt 295, api.c 230, api.adv.math 152, api.other 139, api.adv.matmul 69, api.tpipe 44]; pass 24 [numerics.precision 7, numerics.special-values 3, other 3, tiling.tail 3, arch35.programming-model 2, fusion.design 2]; scalar 32 [api.adv.math 4, api.tensor 4, sync.intra-core 4, api.adv.matmul 3, api.adv.select 2, api.c 2]; simt 68 [api.simt 27, api.adv.math 22, api.vec-unary 7, api.limits 6, api.aicpu 2, arch35.programming-model 2]; through 9 [numerics.precision 3, other 2, arch35.porting 1, memory.alignment 1, numerics.special-values 1, sync.intra-core 1]; to 95 [numerics.precision 27, sync.intra-core 13, arch35.porting 10, numerics.special-values 10, other 10, tiling.tail 4]; ub 131 [api.simt 26, api.adv.math 22, api.c 18, api.reg-compute-datacopy 8, api.vec-unary 7, api.limits 6]
+pass find workflow-last-tile: returned 20 (14 named), 17004 bytes, withheld 3358 (outside target 1427, unresolved 0, exposure 0, beyond limit 192, other request 1739), truncated; words: and 207 [api.c 54, numerics.precision 31, sync.intra-core 16, arch35.porting 15, other 13, numerics.special-values 12]; exactly 14 [arch35.porting 4, numerics.precision 4, numerics.special-values 2, tiling.tail 2, fusion.design 1, memory.alignment 1]; final 1 [numerics.precision 1]; full 5 [arch35.porting 1, build.toolchain 1, numerics.special-values 1, other 1, sync.intra-core 1, tiling.tail 1]; handle 1 [numerics.precision 1]; partial 2 [memory.alignment 1, memory.ub-budget 1, tiling.multicore 1]; tiles 4 [numerics.precision 2, other 1, tiling.multicore 1]
+pass find workflow-matmul-l1: returned 20 (14 named), 17820 bytes, withheld 3358 (outside target 1427, unresolved 0, exposure 0, beyond limit 427, other request 1504), truncated; words: a 329 [api.simt 32, numerics.precision 31, api.adv.math 22, api.adv.matmul 22, sync.intra-core 17, arch35.porting 15]; feed 1 [numerics.precision 1]; l1 67 [api.c 20, api.adv.matmul 19, api.other 4, api.general 3, api.tpipe 3, api.data-copy 2]; matmul 98 [api.adv.matmul 77, api.other 5, api.adv.conv 4, api.adv.conv-backprop 3, fusion.design 2, numerics.precision 2]; matrix 3 [numerics.precision 2, fusion.design 1]; preloaded 0 []; to 95 [numerics.precision 27, sync.intra-core 13, arch35.porting 10, numerics.special-values 10, other 10, tiling.tail 4]
+pass find workflow-profile: returned 20 (14 named), 16065 bytes, withheld 3358 (outside target 1427, unresolved 0, exposure 0, beyond limit 393, other request 1538), truncated; words: after 16 [sync.intra-core 6, memory.alignment 3, arch35.porting 2, build.toolchain 2, numerics.precision 2, debug.method 1]; choose 2 [arch35.porting 1, other 1]; correctness 7 [other 3, arch35.porting 1, fusion.design 1, perf.other 1, tiling.tail 1]; next 2 [numerics.precision 1, tiling.tail 1]; optimization 0 []; the 409 [api.c 55, api.reg-compute-utils 35, api.simt 31, numerics.precision 31, api.other 30, sync.intra-core 17]
+pass find workflow-queue-buffers: returned 20 (14 named), 16870 bytes, withheld 3358 (outside target 1427, unresolved 0, exposure 0, beyond limit 320, other request 1611), truncated; words: a 329 [api.simt 32, numerics.precision 31, api.adv.math 22, api.adv.matmul 22, sync.intra-core 17, arch35.porting 15]; buffers 13 [sync.intra-core 4, arch35.porting 2, api.platform 1, arch35.programming-model 1, build.toolchain 1, memory.alignment 1]; build 12 [numerics.precision 4, build.toolchain 3, numerics.special-values 3, arch35.porting 2, other 2, debug.method 1]; pipeline 2 [api.c 1, api.other 1]; queue 1 [memory.ub-budget 1, tiling.multicore 1]; two 20 [numerics.precision 3, other 3, arch35.porting 2, memory.alignment 2, sync.intra-core 2, tiling.multicore 2]; with 99 [numerics.precision 23, sync.intra-core 13, arch35.porting 11, numerics.special-values 10, other 9, api.reg-compute-utils 7]
+pass find workflow-reduce-tail: returned 20 (14 named), 17807 bytes, withheld 3358 (outside target 1427, unresolved 0, exposure 0, beyond limit 459, other request 1472), truncated; words: a 329 [api.simt 32, numerics.precision 31, api.adv.math 22, api.adv.matmul 22, sync.intra-core 17, arch35.porting 15]; choose 2 [arch35.porting 1, other 1]; for 257 [api.reg-compute-utils 35, api.other 29, numerics.precision 19, api.struct-data-copy 15, api.mm-bitmode 10, other 9]; over 78 [api.simt 26, api.adv.math 22, api.vec-unary 7, api.limits 6, numerics.precision 4, other 4]; padding 26 [api.struct-data-copy 5, api.c 4, api.adv.conv 2, api.mm 2, api.other 2, api.struct-aipp 2]; partial 2 [memory.alignment 1, memory.ub-budget 1, tiling.multicore 1]; reduction 7 [sync.intra-core 2, arch35.programming-model 1, build.toolchain 1, numerics.precision 1, other 1, tiling.tail 1]; row 35 [api.other 22, numerics.special-values 3, numerics.precision 2, sync.intra-core 2, api.adv.math 1, api.tensor 1]
+pass find workflow-reference-shapes: returned 20 (14 named), 16202 bytes, withheld 3358 (outside target 1427, unresolved 0, exposure 0, beyond limit 62, other request 1869), truncated; words: choose 2 [arch35.porting 1, other 1]; errors 11 [numerics.special-values 3, build.toolchain 2, numerics.precision 2, sync.intra-core 2, debug.method 1, fusion.design 1]; indexing 1 [fusion.design 1]; reveal 0 []; tests 12 [arch35.porting 3, numerics.precision 3, memory.alignment 2, fusion.design 1, numerics.special-values 1, other 1]; that 72 [numerics.precision 16, sync.intra-core 14, other 9, numerics.special-values 8, arch35.porting 7, build.toolchain 5]
+pass find workflow-scan: returned 20 (14 named), 16699 bytes, withheld 3358 (outside target 1427, unresolved 0, exposure 0, beyond limit 15, other request 1916), truncated; words: across 9 [numerics.precision 3, memory.alignment 1, numerics.special-values 1, other 1, perf.other 1, sync.intra-core 1]; blocks 2 [sync.intra-core 1, tiling.multicore 1, tiling.tail 1]; compute 15 [numerics.precision 3, api.acl 2, arch35.porting 2, numerics.special-values 2, other 2, arch35.programming-model 1]; offsets 4 [other 2, arch35.porting 1, memory.alignment 1]; prefix 2 [other 1, tiling.tail 1]; several 6 [numerics.special-values 2, build.toolchain 1, memory.alignment 1, other 1, sync.intra-core 1]
+pass find workflow-shared-memory: returned 20 (14 named), 16679 bytes, withheld 3358 (outside target 1427, unresolved 0, exposure 0, beyond limit 312, other request 1619), truncated; words: and 207 [api.c 54, numerics.precision 31, sync.intra-core 16, arch35.porting 15, other 13, numerics.special-values 12]; barriers 0 []; memory 74 [api.c 18, api.simt 15, api.adv.matmul 12, api.general 3, api.other 3, sync.intra-core 3]; port 8 [numerics.precision 3, sync.intra-core 2, arch35.porting 1, build.toolchain 1, numerics.special-values 1, other 1]; shared 5 [api.platform 1, arch35.programming-model 1, memory.alignment 1, numerics.precision 1, sync.intra-core 1]; thread 63 [api.simt 26, api.adv.math 22, api.vec-unary 7, api.limits 6, api.acl 1, numerics.precision 1]
+pass find workflow-transpose: returned 20 (14 named), 18243 bytes, withheld 3358 (outside target 1427, unresolved 0, exposure 0, beyond limit 79, other request 1852), truncated; words: accesses 1 [sync.intra-core 1]; contiguous 3 [other 1, sync.intra-core 1, tiling.tail 1]; make 7 [numerics.precision 3, memory.alignment 1, other 1, perf.other 1, sync.intra-core 1]; memory 74 [api.c 18, api.simt 15, api.adv.matmul 12, api.general 3, api.other 3, sync.intra-core 3]; transpose 14 [api.adv.transpose 5, api.struct-transpose 2, api.c 1, api.mm-bitmode 1, api.utils-macros 1, arch35.porting 1]
+pass find workflow-ub-budget: returned 20 (14 named), 16747 bytes, withheld 3358 (outside target 1427, unresolved 0, exposure 0, beyond limit 401, other request 1530), truncated; words: a 329 [api.simt 32, numerics.precision 31, api.adv.math 22, api.adv.matmul 22, sync.intra-core 17, arch35.porting 15]; and 207 [api.c 54, numerics.precision 31, sync.intra-core 16, arch35.porting 15, other 13, numerics.special-values 12]; choose 2 [arch35.porting 1, other 1]; fits 1 [tiling.multicore 1, tiling.tail 1]; queues 1 [sync.intra-core 1]; scratch 0 []; that 72 [numerics.precision 16, sync.intra-core 14, other 9, numerics.special-values 8, arch35.porting 7, build.toolchain 5]; tile 21 [api.tensor 6, memory.alignment 3, numerics.precision 3, tiling.multicore 2, api.layout 1, api.other 1]
+pass workflow content is queried, not pushed every authoring episode: returned 2 (0 named), 3014 bytes, withheld 3376 (outside target 1427, unresolved 0, exposure 0, beyond limit 0, other request 1949)
+23 of 23 read cases pass

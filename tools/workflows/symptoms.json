@@ -1,0 +1,23 @@
+{
+  "tail-iteration-must-use-current-tile-size-not-nominal-factor": "Symptoms: only the last few elements or rows are wrong on odd sizes; last columns read past the input.",
+  "tail-by-modulo-is-zero-on-exact-multiple-drops-last-chunk": "Symptoms: last chunk missing, output unwritten on exactly divisible input length; aligned sizes fail while odd sizes pass.",
+  "datacopypad-rightpadding-semantics": "Symptoms: shifted last columns on unaligned rows when leftPadding or rightPadding is wrong.",
+  "tque-depth-is-not-double-buffer": "Question: increasing TQue depth to two does not enable ping pong buffers; how is the number of buffers selected?",
+  "sync-setflag-waitflag-pairing-hang": "Symptoms: kernel hangs or times out after adding synchronization flags, changing event IDs, or changing loop conditions.",
+  "nn-sync-early-return-before-syncall-deadlock": "Symptoms: kernel hangs only with fewer elements than launched cores or with empty core partitions.",
+  "nn-mem-pad-value-must-be-reduction-identity": "Symptoms: max reduction of negative values unexpectedly returns zero; tail padding participates in the result.",
+  "apitpl-arch35-simt-atomics-hierarchical": "Questions: histogram counts too low, or histogram slower with more threads? Check initialization and block barriers as well as atomic contention; a count error is not explained by contention alone.",
+  "cbs-double-rounding-two-stage-cast": "Symptoms: quantized output differs by one near half way values; rounding via fp16 produces off by one quantization.",
+  "cannops-dtype-tiling-key-never-set-accuracy-failure": "Symptoms: half works but bfloat16 gives completely wrong output; one dtype fails while other types pass.",
+  "corrects-fp32-kernels-have-no-sync-problem": "Symptoms: random garbage output changes between runs even without a Cast or precision conversion.",
+  "implicit-tmp-buffer-from-remaining-ub": "Symptoms: results break after adding a temporary buffer or using all UB; investigate scratch allocation before changing tolerance.",
+  "cbs-sticky-stream-after-device-exception": "Symptoms: all later test cases fail after the first device exception, including cases that passed alone.",
+  "hand-carved-ub-regions-overlap-causes-unstable-results": "Symptoms: small inputs wrong while large ones pass; temporary overlap or a missing scratch allocation.",
+  "equal-dims-hide-transposed-state-indexing": "Symptoms: square matrix tests pass but rectangular dimensions give wrong answers; multiple batches expose indexing errors.",
+  "datacopypad-padding-values-are-dummy": "Question: padding bytes contain garbage instead of zeros after a copy; are the padded values defined?",
+  "tque-buffer-count-limit-hang": "Symptoms: VECIN queue allocation hangs after adding queues or enabling double buffering; check hardware event ID exhaustion per position.",
+  "nnd-gm-scalar-getvalue-rule-and-dispute": "Porting CUDA constant memory or scalar parameters: distinguish host-known constants from device-resident runtime data before choosing tiling or a GM read.",
+  "guide-simt-vf-scalar-params-by-value-no-stack-addresses": "Porting CUDA constant memory tables or helper parameters into a hybrid SIMT function: do not pass a scalar stack address to the VF.",
+  "datacopy-count-rounds-down-silently": "Symptoms: the last elements are never copied, with no device error; count-form tail lengths may be rounded down.",
+  "guide-simt-device-qualifier-is-refused": "Symptoms: a CUDA helper marked __device__ does not compile; the correct qualifier differs between pure SIMT and a __simt_vf__ helper."
+}

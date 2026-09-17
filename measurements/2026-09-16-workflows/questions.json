@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "target": {
+    "architecture": "dav-3510",
+    "cann": "9.1.0-beta.1",
+    "soc": "ascend-950pr"
+  },
+  "exposure": [
+    "organic-reasoning-safe"
+  ],
+  "cases": [
+    {
+      "name": "first-kernel",
+      "request": {
+        "kind": "query",
+        "text": "I am writing my first kernel how do I choose SIMD SIMT or hybrid"
+      },
+      "must_surface": []
+    },
+    {
+      "name": "core-split",
+      "request": {
+        "kind": "query",
+        "text": "How do I split work across cores without dropping elements"
+      },
+      "must_surface": []
+    },
+    {
+      "name": "ub-budget",
+      "request": {
+        "kind": "query",
+        "text": "How much tile data fits with input output queues and temporary storage"
+      },
+      "must_surface": []
+    },
+    {
+      "name": "last-tile",
+      "request": {
+        "kind": "query",
+        "text": "Only the last few elements are wrong for odd sizes"
+      },
+      "must_surface": []
+    },
+    {
+      "name": "last-full-tile",
+      "request": {
+        "kind": "query",
+        "text": "Last chunk missing when length is an exact multiple"
+      },
+      "must_surface": []
+    },
+    {
+      "name": "padding",
+      "request": {
+        "kind": "query",
+        "text": "How do I copy an unaligned row and account for padding"
+      },
+      "must_surface": []
+    },
+    {
+      "name": "queue-buffers",
+      "request": {
+        "kind": "query",
+        "text": "How do I use two buffers without confusing queue depth"
+      },
+      "must_surface": []
+    },
+    {
+      "name": "copy-sync",
+      "request": {
+        "kind": "query",
+        "text": "How do I order copies and vector computation when reusing a buffer"
+      },
+      "must_surface": []
+    },
+    {
+      "name": "hang",
+      "request": {
+        "kind": "query",
+        "text": "Kernel hangs after I added synchronization flags"
+      },
+      "must_surface": []
+    },
+    {
+      "name": "empty-cores",
+      "request": {
+        "kind": "query",
+        "text": "Kernel hangs only when fewer elements than launched cores"
+      },
+      "must_surface": []
+    },
+    {
+      "name": "shared-memory",
+      "request": {
+        "kind": "query",
+        "text": "How do I port shared memory and thread barriers"
+      },
+      "must_surface": []
+    },
+    {
+      "name": "hybrid-params",
+      "request": {
+        "kind": "query",
+        "text": "How do I pass values from scalar code to SIMT through UB"
+      },
+      "must_surface": []
+    },
+    {
+      "name": "reduce-tail",
+      "request": {
+        "kind": "query",
+        "text": "Max reduction of negative values unexpectedly returns zero"
+      },
+      "must_surface": []
+    },
+    {
+      "name": "scan",
+      "request": {
+        "kind": "query",
+        "text": "How do I compute prefix offsets across multiple thread blocks"
+      },
+      "must_surface": []
+    },
+    {
+      "name": "histogram",
+      "request": {
+        "kind": "query",
+        "text": "Histogram counts are too low or slower with more threads"
+      },
+      "must_surface": []
+    },
+    {
+      "name": "transpose",
+      "request": {
+        "kind": "query",
+        "text": "How do I make matrix transpose reads and writes contiguous"
+      },
+      "must_surface": []
+    },
+    {
+      "name": "cast",
+      "request": {
+        "kind": "query",
+        "text": "Quantized output differs by one near half way values"
+      },
+      "must_surface": []
+    },
+    {
+      "name": "dtype",
+      "request": {
+        "kind": "query",
+        "text": "Half works but bfloat16 gives completely wrong output"
+      },
+      "must_surface": []
+    },
+    {
+      "name": "matmul",
+      "request": {
+        "kind": "query",
+        "text": "How do I feed a preloaded L1 matrix to Matmul"
+      },
+      "must_surface": []
+    },
+    {
+      "name": "profile",
+      "request": {
+        "kind": "query",
+        "text": "Correct kernel is slow should I add double buffering"
+      },
+      "must_surface": []
+    },
+    {
+      "name": "sym-random",
+      "request": {
+        "kind": "query",
+        "text": "Random garbage output changes between runs without a Cast"
+      },
+      "must_surface": []
+    },
+    {
+      "name": "sym-scratch",
+      "request": {
+        "kind": "query",
+        "text": "Results break after adding a temporary buffer"
+      },
+      "must_surface": []
+    },
+    {
+      "name": "sym-crash-chain",
+      "request": {
+        "kind": "query",
+        "text": "All later test cases fail after the first device exception"
+      },
+      "must_surface": []
+    },
+    {
+      "name": "sym-small-only",
+      "request": {
+        "kind": "query",
+        "text": "Small inputs wrong large ones pass temporary overlap"
+      },
+      "must_surface": []
+    },
+    {
+      "name": "sym-tail-pad",
+      "request": {
+        "kind": "query",
+        "text": "Last columns are shifted when the row is not aligned"
+      },
+      "must_surface": []
+    },
+    {
+      "name": "sym-full-tail",
+      "request": {
+        "kind": "query",
+        "text": "Output missing on exactly divisible input length"
+      },
+      "must_surface": []
+    },
+    {
+      "name": "sym-odd-tail",
+      "request": {
+        "kind": "query",
+        "text": "Last few rows read past input on odd dimensions"
+      },
+      "must_surface": []
+    },
+    {
+      "name": "sym-deadlock",
+      "request": {
+        "kind": "query",
+        "text": "Timeout inside a loop after changing event IDs"
+      },
+      "must_surface": []
+    },
+    {
+      "name": "sym-matrix",
+      "request": {
+        "kind": "query",
+        "text": "Square matrix tests pass rectangular matrix gives wrong answers"
+      },
+      "must_surface": []
+    },
+    {
+      "name": "sym-pad-garbage",
+      "request": {
+        "kind": "query",
+        "text": "Padding bytes contain garbage instead of zeros"
+      },
+      "must_surface": []
+    },
+    {
+      "name": "sym-depth",
+      "request": {
+        "kind": "query",
+        "text": "Increasing TQue depth to two does not enable ping pong buffers"
+      },
+      "must_surface": []
+    },
+    {
+      "name": "sym-cast",
+      "request": {
+        "kind": "query",
+        "text": "Rounding via fp16 produces off by one quantization"
+      },
+      "must_surface": []
+    }
+  ]
+}

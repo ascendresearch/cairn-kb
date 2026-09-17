@@ -1,0 +1,21 @@
+Choose a tile that fits queues and scratch
+
+Before choosing a tile size, list every simultaneously live UB allocation: input and output queues times their buffer counts, intermediates at their actual dtype width, and API scratch. Divide the available byte budget by this per-element cost and respect each allocation alignment. No-tmp math overloads may consume unallocated UB: either reserve their documented requirement or use explicit scratch. Recheck the budget when adding a temporary or changing dtype.
+
+Sources (inspect their applicability and provenance; these links do not grant trust):
+[
+  {
+    "entry": "nn-elewise-tiling-buffer-divisor",
+    "revision": "cairn:v1:sha256:knowledge.entry-revision.v1:4d2b86f9ccf4bb41826b3108b647933ad48c6bcdd595ab945d593e57a85d9ddc",
+    "subject": "UB tile size from the live buffers",
+    "boundary": "Read from vendor tiling code and design documents; the bits-per-element reading of bufferDivisor is inferred from its values. The constants belong to the cited operators and UB sizes (dav-c220 192 KB, dav-3510 248 KB usable); the method carries, the numbers do not.",
+    "source_body": "cairn:v1:sha256:knowledge.payload.v1:2ba429b19f0efd30402eabb8cb5d232671f80946337fa87e4c3f845dcf0a19ad"
+  },
+  {
+    "entry": "implicit-tmp-buffer-from-remaining-ub",
+    "revision": "cairn:v1:sha256:knowledge.entry-revision.v1:3f7f4289daa2ed4be886ce6a4bed33d8c1d9cf5cc9a7315e9e871f82957872e4",
+    "subject": "math APIs called without sharedTmpBuffer (Log, Sqrt, Div, Exp, Reciprocal)",
+    "boundary": "Read from ops-math dav-3510 kernel comments and two commits (2026-07, CANN 9.x); the 2-buffer margin is one kernel's empirical choice. Not probed on this deployment.",
+    "source_body": "cairn:v1:sha256:knowledge.payload.v1:5762f582a43c5474e5bdfda3da85fb0060f218c3e95d375f9cc1fad176d56006"
+  }
+]

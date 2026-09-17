@@ -1,0 +1,21 @@
+Choose tests that reveal indexing errors
+
+To reveal an indexing bug, use unequal extents, more than one batch and non-zero input state; equal dimensions can hide a transpose or collapsed batch index. Include partial tiles and exactly divisible lengths, since those expose different last-iteration mistakes. These are discriminating shapes, not evidence that an arbitrary kernel is correct; keep the independent reference and test the comparator with a wrong output.
+
+Sources (inspect their applicability and provenance; these links do not grant trust):
+[
+  {
+    "entry": "equal-dims-hide-transposed-state-indexing",
+    "revision": "cairn:v1:sha256:knowledge.entry-revision.v1:69f032cd6cbd64e25732c83c191a843ffb305264aba34db916ace51b7b94793e",
+    "subject": "test shapes for a kernel that indexes a multi-dimensional state or batch",
+    "boundary": "Both kernels are Triton kernels for the NPU in sgl-kernel-npu (dav-c220), not Ascend C, and the fixes were open PRs at harvest; the indexing lesson is architecture-independent and applies to GM offset code in Ascend C. CANN version not stated. Not reproduced here.",
+    "source_body": "cairn:v1:sha256:knowledge.payload.v1:b5129f3296e7bc5aa615a93f03b4b7b5e236ec2d2313ebe35a1c7f0f2acd7381"
+  },
+  {
+    "entry": "tail-by-modulo-is-zero-on-exact-multiple-drops-last-chunk",
+    "revision": "cairn:v1:sha256:knowledge.entry-revision.v1:017bb863cc7abcca0452ad009e9020279eadabb84ec603ad8414424e3bc01003",
+    "subject": "Tail size computed as n % f",
+    "boundary": "Integer arithmetic, so independent of architecture and CANN version. Instances come from vendor fixes on 910B and 950 (ops-nn, 2026) and a community review on A2 (sgl-kernel-npu, 2025). Read from issues and commits; not re-run on this deployment.",
+    "source_body": "cairn:v1:sha256:knowledge.payload.v1:1312690f71bebb94de729447f0e546d9a30d11b3c8cdfe95a0d122abbd7a4c50"
+  }
+]

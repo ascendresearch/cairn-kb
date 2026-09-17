@@ -1,0 +1,21 @@
+Handle partial and exactly full final tiles
+
+For every tile derive the current valid count from the remaining work, and use it for copies, computation and output. Distinguish allocated length from valid length. Test both a partial last tile and an exactly divisible length: a remainder of zero does not mean that the last full tile has zero elements. Handle the empty input separately before deriving a last-iteration length.
+
+Sources (inspect their applicability and provenance; these links do not grant trust):
+[
+  {
+    "entry": "tail-iteration-must-use-current-tile-size-not-nominal-factor",
+    "revision": "cairn:v1:sha256:knowledge.entry-revision.v1:52eda4b899d616acfdc55a15e775e66467fd13ec3d7d5e0fddc46446815e3004",
+    "subject": "tail iteration of a tiled loop",
+    "boundary": "One one-line fix in vllm-ascend (arch35 file, CANN 9.0); the same PR claims a separate misalignment for unaligned D that its diff does not show. Loop logic, so the lesson is architecture-independent. Not reproduced here.",
+    "source_body": "cairn:v1:sha256:knowledge.payload.v1:a42c104b1135188c4b15268dc7ad3e2c125aa686880f336994bdbbf672153740"
+  },
+  {
+    "entry": "tail-by-modulo-is-zero-on-exact-multiple-drops-last-chunk",
+    "revision": "cairn:v1:sha256:knowledge.entry-revision.v1:017bb863cc7abcca0452ad009e9020279eadabb84ec603ad8414424e3bc01003",
+    "subject": "Tail size computed as n % f",
+    "boundary": "Integer arithmetic, so independent of architecture and CANN version. Instances come from vendor fixes on 910B and 950 (ops-nn, 2026) and a community review on A2 (sgl-kernel-npu, 2025). Read from issues and commits; not re-run on this deployment.",
+    "source_body": "cairn:v1:sha256:knowledge.payload.v1:1312690f71bebb94de729447f0e546d9a30d11b3c8cdfe95a0d122abbd7a4c50"
+  }
+]

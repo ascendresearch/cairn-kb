@@ -1,0 +1,1485 @@
+{
+  "q000": {
+    "id": "q000",
+    "need": "Before writing its first BlackScholes candidate, the explorer needed the shape of a dav-3510 SIMD elementwise kernel: the __global__ entry and class structure, the TPipe/TQue CopyIn-Compute-CopyOut loop with DataCopy(Pad), and confirmation that dense elementwise math such as Exp/Ln/Sqrt belongs on this route.",
+    "needed": [
+      "vas-kernel-call-layer-rules",
+      "sync-tque-enque-deque-emit-flags",
+      "skill-arch35-kernel-route-choice",
+      "guide-kernel-type-not-inferred-on-dav-3510"
+    ],
+    "helpful": [
+      "cbs-elementwise-ub-tiling-skill",
+      "nn-950-simt-migration-guidance",
+      "guide-count-form-vector-calls-fuse-into-one-vf",
+      "implicit-tmp-buffer-from-remaining-ub"
+    ],
+    "gap": "No entry gives a complete compilable elementwise kernel (entry, per-core GlobalTensor offsets from GetBlockIdx, InitBuffer sizes, tile loop with a DataCopyPad tail, a chain of vector math calls); the structure is split across a sketch and a queue fragment, and the reader then spent three experiments reading headers for signatures.",
+    "confidence": "medium",
+    "why": "The call-layer entry gives the entry/class/CopyIn-Compute-CopyOut skeleton and the queue entry gives the exact Alloc/EnQue/DeQue/Free loop; the route skill confirms SIMD with DataCopyPad and TQue for contiguous elementwise work, and a 950 kernel must declare its type. Without them the reader has only API names."
+  },
+  "q003": {
+    "id": "q003",
+    "need": "Having spent three experiments locating the GM_ADDR typedef, the explorer needed to know how a GM_ADDR kernel argument becomes a typed GlobalTensor: GM_ADDR is __gm__ uint8_t*, reinterpret_cast it to __gm__ T*, and call SetGlobalBuffer(ptr + offset, count).",
+    "needed": [
+      "api-setglobalbuffer",
+      "api-type-gm-addr",
+      "guide-kernel-params-pointer-or-primitive-before-9-1-0",
+      "vas-kernel-call-layer-rules"
+    ],
+    "helpful": [
+      "guide-kernel-parameters-must-not-be-reassigned",
+      "cbs-a5-raw-gm-pointer-datacopy-reads-zeros",
+      "globaltensor-getsize-returns-garbage-without-buffer-size",
+      "api-getblockidx"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "api-setglobalbuffer has the prototypes and a call example with the reinterpret_cast, and api-type-gm-addr gives the exact #define the experiments were hunting for; the parameter-rule and call-layer entries show GM_ADDR arguments cast inside Init. The helpful entries cover per-core offsets and the raw-pointer and missing-size traps."
+  },
+  "q007": {
+    "id": "q007",
+    "need": "While planning the tail tile, the explorer needed to know how to move a length that is not a multiple of 32 bytes exactly between GM and UB with DataCopyPad (byte blockLen, exact UB-to-GM write) rather than with plain DataCopy, which rounds down or, if the count is rounded up by hand, overruns.",
+    "needed": [
+      "datacopypad-ub2gm-exact-bytes",
+      "api-datacopypad-isasi",
+      "datacopy-count-rounds-down-silently",
+      "comp-case-tail-rounded-up-datacopy-writes-past-core-slice"
+    ],
+    "helpful": [
+      "cannbot-uninitialised-pad-lanes-poison-results",
+      "datacopypad-padding-values-are-dummy",
+      "datacopypad-rightpadding-semantics",
+      "nn-mem-ub-address-not-32b-aligned-errcode-340"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "The first entry states that UB-to-GM DataCopyPad writes exactly blockLen bytes and the reference gives the prototypes and field ranges. The two DataCopy cases explain why the tail must not use plain DataCopy, whether the count is rounded down or up. The helpful entries cover what the GM-to-UB pad lanes contain."
+  },
+  "q009": {
+    "id": "q009",
+    "need": "About to write its copy calls, the explorer needed DataCopyPad's prototypes and the DataCopyExtParams/DataCopyPadExtParams fields: blockCount, blockLen in bytes, stride units on each side (bytes on GM, 32-byte blocks on UB), the constructor order and the pad fields.",
+    "needed": [
+      "api-datacopypad-isasi",
+      "api-type-datacopyextparams",
+      "datacopypad-mixed-stride-units",
+      "api-type-datacopypadextparams"
+    ],
+    "helpful": [
+      "datacopypad-ub2gm-exact-bytes",
+      "datacopypad-padding-values-are-dummy",
+      "cannbot-uninitialised-pad-lanes-poison-results",
+      "nn-mem-ub-address-not-32b-aligned-errcode-340"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "The reference has every overload and the vendor field tables. The two struct entries give the header declarations, including the dav-3510 int64 stride constructor. The stride-units entry states the easily confused byte versus 32-byte-block units. This is exactly what the following header-reading experiments tried to recover."
+  },
+  "q010": {
+    "id": "q010",
+    "need": "About to call Exp on UB tiles, the explorer needed the LocalTensor Exp prototype (count form versus mask/repeat form, supported types) and the dav-3510 behaviour that affects results: subnormals flushed to zero unless ExpConfig selects otherwise, and that the count form chains and fuses.",
+    "needed": [
+      "api-exp",
+      "apitpl-arch35-subnormal-ftz-memory-api",
+      "guide-count-form-vector-calls-fuse-into-one-vf"
+    ],
+    "helpful": [
+      "api-exp-82",
+      "cannbot-vector-exp-on-large-arguments",
+      "implicit-tmp-buffer-from-remaining-ub",
+      "catlass-case-exp-overflow-nan-passes-compare"
+    ],
+    "gap": "The Exp/Ln reference pages defer their operand-overlap and alignment rules to the vendor's general address-overlap/alignment constraint pages (\u901a\u7528\u5730\u5740\u91cd\u53e0\u7ea6\u675f/\u901a\u7528\u5730\u5740\u5bf9\u9f50\u7ea6\u675f), which are not in the library, so whether an in-place call such as Exp(x, x, n) is allowed cannot be read from it.",
+    "confidence": "medium",
+    "why": "api-exp is the Level-2 LocalTensor page with the count-form prototype the kernel uses. The FTZ entry explains the dav-3510 subnormal default and ExpConfig, and the fusion entry says to prefer the count form for an elementwise chain. The advanced Taylor-series Exp and the overflow cases are secondary for BlackScholes argument ranges."
+  },
+  "q012": {
+    "id": "q012",
+    "need": "After asking about TPipe/TQue, the explorer needed how the tensor types connect: a GM_ADDR argument cast and bound to a GlobalTensor with SetGlobalBuffer, and LocalTensors obtained from a queue's AllocTensor/DeQue for DataCopy and the vector math.",
+    "needed": [
+      "api-setglobalbuffer",
+      "api-type-gm-addr",
+      "vas-kernel-call-layer-rules",
+      "sync-tque-enque-deque-emit-flags"
+    ],
+    "helpful": [
+      "api-localtensor-9801a1",
+      "cbs-a5-raw-gm-pointer-datacopy-reads-zeros",
+      "guide-kernel-parameters-must-not-be-reassigned",
+      "api-globaltensor-0477f6"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "SetGlobalBuffer's page shows the GM_ADDR cast and a GlobalTensor-to-LocalTensor DataCopy, and GM_ADDR's entry gives the macro. The call-layer entry places both in Init, and the queue entry shows LocalTensors coming from AllocTensor/DeQue. The bare constructor pages add little, so they are only helpful."
+  },
+  "q013": {
+    "id": "q013",
+    "need": "The explorer wanted a worked example of a kernel_operator.h kernel to copy the overall form: entry function, kernel class with Init (SetGlobalBuffer, InitBuffer) and Process (CopyIn/Compute/CopyOut through TQue), and what a 950 kernel must add, such as the kernel type.",
+    "needed": [
+      "vas-kernel-call-layer-rules",
+      "sync-tque-enque-deque-emit-flags",
+      "api-setglobalbuffer",
+      "guide-kernel-type-not-inferred-on-dav-3510"
+    ],
+    "helpful": [
+      "tt-pyasc-pipe-and-queue-init-hoisted-to-entry",
+      "vas-tpipe-buffer-count-and-init-rules",
+      "api-getblockidx",
+      "cbs-elementwise-ub-tiling-skill"
+    ],
+    "gap": "The library has no complete end-to-end example kernel (entry with kernel type, per-core offsets, InitBuffer sizing, tile loop with a DataCopyPad tail, host launch), only fragments in separate entries; the reader next read TPipe/TQue/TBuf class interfaces from headers.",
+    "confidence": "medium",
+    "why": "These four entries together reconstruct an example: the class/entry sketch, the queue loop, SetGlobalBuffer's Init example, and the kernel-type declaration needed on dav-3510. The helpful entries fix where InitBuffer goes and how buffers are counted."
+  },
+  "q017": {
+    "id": "q017",
+    "need": "Looking up DataCopyPad while authoring, the explorer needed its reference (prototypes for GM-to-UB and UB-to-GM, parameter structs), then its constraints (byte blockLen, stride units, 32-byte-aligned UB start), then the hazards (UB-to-GM writes exact bytes; GM-to-UB pad bytes are not zero).",
+    "needed": [
+      "api-datacopypad-isasi",
+      "datacopypad-ub2gm-exact-bytes",
+      "datacopypad-mixed-stride-units",
+      "datacopypad-padding-values-are-dummy"
+    ],
+    "helpful": [
+      "api-type-datacopyextparams",
+      "api-type-datacopypadextparams",
+      "nn-mem-ub-address-not-32b-aligned-errcode-340",
+      "cannbot-uninitialised-pad-lanes-poison-results"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "The reference comes first. The exact-bytes and stride-units entries are the constraints a tail copy depends on. The dummy-padding entry is the hazard for a tile whose pad lanes then feed Ln/Div. The struct declarations and alignment fault add detail."
+  },
+  "q018": {
+    "id": "q018",
+    "need": "Looking up Exp while authoring, the explorer needed the vector Exp reference (the LocalTensor count form it will call), then its dav-3510 behaviour (subnormal flush to zero by default, ExpConfig), then the hazards (count form fuses into one VF; accuracy on large arguments).",
+    "needed": [
+      "api-exp",
+      "apitpl-arch35-subnormal-ftz-memory-api",
+      "guide-count-form-vector-calls-fuse-into-one-vf"
+    ],
+    "helpful": [
+      "api-exp-82",
+      "api-exp-17",
+      "cannbot-vector-exp-on-large-arguments",
+      "implicit-tmp-buffer-from-remaining-ub"
+    ],
+    "gap": "The Exp/Ln reference pages defer their operand-overlap and alignment rules to the vendor's general address-overlap/alignment constraint pages (\u901a\u7528\u5730\u5740\u91cd\u53e0\u7ea6\u675f/\u901a\u7528\u5730\u5740\u5bf9\u9f50\u7ea6\u675f), which are not in the library, so whether an in-place call such as Exp(x, x, n) is allowed cannot be read from it.",
+    "confidence": "medium",
+    "why": "api-exp is the Memory-API page matching a TQue kernel. The FTZ entry is the only dav-3510-specific behaviour of Exp, and the fusion entry decides which call form to write. The Taylor and Reg variants (api-exp-82, api-exp-17) are other APIs with the same name that the reader must not confuse with it."
+  },
+  "q019": {
+    "id": "q019",
+    "need": "Looking up Ln while authoring, the explorer needed the vector Ln reference (count form, half/float), then its dav-3510 behaviour (subnormal inputs flushed so tiny values give -inf unless LnConfig asks otherwise), then the hazard that Ln over uninitialised pad lanes yields NaN/inf.",
+    "needed": [
+      "api-ln",
+      "apitpl-arch35-subnormal-ftz-memory-api",
+      "cannbot-uninitialised-pad-lanes-poison-results"
+    ],
+    "helpful": [
+      "api-ln-19",
+      "api-log-80",
+      "guide-count-form-vector-calls-fuse-into-one-vf",
+      "reciprocal-and-exp-log-rsqrt-lose-precision-use-div-and-sqrt"
+    ],
+    "gap": "The Exp/Ln reference pages defer their operand-overlap and alignment rules to the vendor's general address-overlap/alignment constraint pages (\u901a\u7528\u5730\u5740\u91cd\u53e0\u7ea6\u675f/\u901a\u7528\u5730\u5740\u5bf9\u9f50\u7ea6\u675f), which are not in the library, so whether an in-place call such as Exp(x, x, n) is allowed cannot be read from it. Nor does any entry state what the Memory-API Ln returns for zero or negative inputs (only the Reg Ln page says -0 gives -inf).",
+    "confidence": "medium",
+    "why": "api-ln is the reference. The FTZ entry uses Ln as its worked example (-inf for tiny half inputs, LnConfig fix), and the pad-lanes entry names log over garbage tail lanes and prescribes filling them with 1.0. The Reg Ln and the advanced Log are same-purpose APIs a reader might pick instead."
+  },
+  "s000": {
+    "id": "s000",
+    "need": "About to write a per-tile float sum on the vector unit, the explorer needs ReduceSum's prototypes (count form versus Level-0 mask/repeat form), its sharedTmpBuffer sizing and alignment rules, the traps people hit with its overloads and scratch buffer, and whether a cheaper fold-then-reduce is preferred.",
+    "needed": [
+      "api-reducesum",
+      "cannops-four-arg-reducesum-is-the-count-overload",
+      "ot-mc2-api-tmp-buffer-must-use-size-query",
+      "vec-reduction-binary-add-beats-reduce"
+    ],
+    "helpful": [
+      "api-reducesum-91",
+      "cbs-reduce-level2-dst-8b-aligned",
+      "api-wholereducesum",
+      "blas-regbase-dot-product-register-accumulate"
+    ],
+    "gap": "api-reducesum's body announces a formula for the minimum sharedTmpBuffer size and then omits it (lost in extraction). The count form has no host size query, and the page lists the summation order for A2/A3/Kirin but not for the 950PR.",
+    "confidence": "high",
+    "why": "The reference gives the overloads and alignment. The count-overload case and the tmp-buffer overflow case are the two known ways this call silently goes wrong, and the binary-add entry says when ReduceSum is the slow choice. Without them the reader could pass a repeat count as n or undersize the scratch buffer."
+  },
+  "s001": {
+    "id": "s001",
+    "need": "The explorer is porting a warp's final __shfl_down_sync steps and needs the Ascend SIMT equivalent (asc_shfl_down, no mask argument), its prototype and width/delta rules, whether out-of-range lanes behave as on CUDA, and the one-call warp-sum alternative.",
+    "needed": [
+      "guide-simt-cuda-warp-vote-atomic-names",
+      "api-asc-shfl-down",
+      "warp-shuffle-out-of-range-returns-own-value-on-cuda-and-ascend-simt",
+      "api-asc-reduce-add"
+    ],
+    "helpful": [
+      "apitpl-arch35-simt-model-limits",
+      "guide-simt-shared-memory-is-ubuf-with-asc-syncthreads",
+      "comp-950-scasum-simt-warp-reduce-vs-aiv-reducesum",
+      "api-asc-shfl"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "The mapping entry names the CUDA-to-Ascend correspondence and the dropped mask, the reference gives the prototype and width rules, and the measured out-of-range case shows the CUDA tree carries over unchanged. asc_reduce_add is the device-checked replacement for the whole shuffle ladder. Note that the vendor example in api-asc-shfl-down passes width 31, which its own parameter table forbids."
+  },
+  "s002": {
+    "id": "s002",
+    "need": "Porting the per-block shared-memory tree reduction to pure SIMT, the explorer needs to know that __shared__ becomes a __ubuf__ array and __syncthreads becomes asc_syncthreads, the UB budget, SIMT launch and thread limits, the non-power-of-two halving trap, and the warp-level names for the final steps.",
+    "needed": [
+      "guide-simt-shared-memory-is-ubuf-with-asc-syncthreads",
+      "blas-simt-tree-reduction-non-power-of-two-and-copypad-u16",
+      "apitpl-arch35-simt-model-limits",
+      "guide-simt-cuda-warp-vote-atomic-names"
+    ],
+    "helpful": [
+      "cbs-cuda-simt-port-unsupported-and-rewrites",
+      "api-asc-syncthreads",
+      "comp-950-scasum-simt-warp-reduce-vs-aiv-reducesum",
+      "apitpl-arch35-simt-atomics-hierarchical"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "The first entry is the measured device port of exactly this pattern (declaration, barrier, UB reservation). The second is the known way the halving loop drops partials. The limits entry gives block size, warp size and the fact that the barrier is block-only. The mapping covers the warp-unrolled tail."
+  },
+  "s003": {
+    "id": "s003",
+    "need": "The explorer has one partial per block or core and must produce a single total, so it needs a correct cross-core combine: a second launch ordered by the stream versus in-kernel SyncAll with per-core GM slots, the slot layout, and the determinism trade-off against atomics.",
+    "needed": [
+      "mmf-two-launch-cross-core-reduction",
+      "multicore-reduction-partials-syncall-merge",
+      "math-disc-deterministic-cross-core-reduction",
+      "nn-sync-cross-core-gm-partials-write-whole-32b-blocks"
+    ],
+    "helpful": [
+      "nn-sync-syncall-requires-batch-schedule-mode",
+      "guide-crosscore-sync-needs-block-count-within-core-count",
+      "zero-init-then-atomic-needs-syncall",
+      "nnd-kernel-task-type-mix-for-cross-core-sync"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "These four give the two supported structures (stream-order second launch, SyncAll plus a single-core merge), why fixed-order slots beat atomics for a reproducible reference, and the 32-byte slot rule whose violation makes multi-core sums occasionally wrong. The helpful entries are SyncAll's host and launch preconditions and the atomic alternative's zeroing race."
+  },
+  "s004": {
+    "id": "s004",
+    "need": "The reviser sees a total that differs slightly between runs and must decide whether this is floating-point accumulation-order variation (atomics or core-dependent merge order) or a missing synchronisation, and how to make the sum reproducible or judge it.",
+    "needed": [
+      "float-atomic-accumulation-order-varies-on-cuda-and-ascend-simt",
+      "math-disc-deterministic-cross-core-reduction",
+      "cbs-nondeterminism-triage-order",
+      "nondeterministic-output-means-sync"
+    ],
+    "helpful": [
+      "zero-init-then-atomic-needs-syncall",
+      "nn-sync-cross-core-gm-partials-write-whole-32b-blocks",
+      "nn-mem-workspace-not-zeroed-initialise-before-use",
+      "nnd-skill-repeat-bitwise-determinism"
+    ],
+    "gap": null,
+    "confidence": "medium",
+    "why": "A small run-to-run spread is the signature of atomic float accumulation: the measured entry quantifies it on both devices, and the fixed-order slot entry gives the deterministic fix. The two triage skills cover the other explanation, a race or missing pipe edge. The helpful entries are the cross-core races (zero-fill versus atomic, packed partial slots, unzeroed workspace) that also produce intermittent differences."
+  },
+  "s005": {
+    "id": "s005",
+    "need": "The explorer is looking up the CUDA shuffle used by the scan and needs the Ascend SIMT name (asc_shfl_up without a mask), its prototype and width/delta semantics including what out-of-range lanes return, and the lane guard a Hillis-Steele scan needs.",
+    "needed": [
+      "guide-simt-cuda-warp-vote-atomic-names",
+      "api-asc-shfl-up",
+      "sparse-multi-launch-scan-for-offsets"
+    ],
+    "helpful": [
+      "warp-shuffle-out-of-range-returns-own-value-on-cuda-and-ascend-simt",
+      "apitpl-arch35-simt-model-limits",
+      "api-asc-shfl"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "The mapping and the reference give the name, the prototype and the documented rule that out-of-range lanes return their own value. The ops-sparse entry shows the vendor's in-warp scan loop with asc_shfl_up and its lane >= offset guard. The measured out-of-range case covers only asc_shfl_down (its boundary says asc_shfl_up was not run), so it is helpful but not decisive."
+  },
+  "s006": {
+    "id": "s006",
+    "need": "The explorer is weighing the CumSum vector API for the scan and needs its prototypes, the first-axis versus last-axis semantics and algorithm choice, its constraints (2-D input only, inner*sizeof(T) a multiple of 32 B, half/float), how to size its scratch buffer, and how a per-tile result would be carried across tiles.",
+    "needed": [
+      "api-cumsum",
+      "api-getcumsummaxmintmpsize",
+      "ot-mc2-api-tmp-buffer-must-use-size-query"
+    ],
+    "helpful": [
+      "scan-tail-group-overrun",
+      "sparse-multi-launch-scan-for-offsets",
+      "mmf-scan-along-dim-with-carry-vectors",
+      "cbs-a5-reg-scan-inplace-ub-alias-fails"
+    ],
+    "gap": "No entry shows CumSum used for a long 1-D inclusive scan: how to lay a vector out as [outer, inner], use lastRowTensor or row totals as the carry between tiles and blocks, or handle a length whose inner*sizeof(T) is not 32-byte aligned.",
+    "confidence": "medium",
+    "why": "The reference and the size query answer what the call does, what it accepts and how to size its scratch. The tmp-buffer case records an AI Core error from a heuristically sized CumSum scratch on dav-3510. The helpful entries cover tail handling in vendor cumsum code and the alternative scan structures if CumSum does not fit."
+  },
+  "s007": {
+    "id": "s007",
+    "need": "The explorer must choose how to propagate block sums in a multi-block scan and needs to know which cross-block orderings are safe on the 950: separate launches ordered by the stream, versus in-kernel waits that deadlock when blocks run in waves, and that asc_syncthreads does not cross blocks.",
+    "needed": [
+      "sparse-multi-launch-scan-for-offsets",
+      "mmf-two-launch-cross-core-reduction",
+      "comp-950-mix-kernel-ready-flag-spin-deadlock",
+      "apitpl-arch35-simt-model-limits"
+    ],
+    "helpful": [
+      "guide-crosscore-sync-needs-block-count-within-core-count",
+      "guide-simt-publish-gm-data-with-threadfence-and-volatile-reads",
+      "api-cumsum",
+      "mmf-scan-along-dim-with-carry-vectors"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "The ops-sparse entry is the vendor's own dav-3510 scan structure (block-local scan, one-warp scan of block sums, add pass) and its short-array variant. The two-launch entry establishes stream order as the barrier and its empty-core trap. The spin-deadlock case rules out a single-pass chained or look-back scan when blocks exceed cores, and the limits entry says the block barrier stops at the block."
+  },
+  "s008": {
+    "id": "s008",
+    "need": "Porting the in-warp inclusive scan, the explorer needs the asc_shfl_up prototype and semantics, the CUDA-to-Ascend mapping without a mask, a working Hillis-Steele loop with the lane >= offset guard, and assurance that out-of-range lanes behave as on CUDA.",
+    "needed": [
+      "api-asc-shfl-up",
+      "guide-simt-cuda-warp-vote-atomic-names",
+      "sparse-multi-launch-scan-for-offsets",
+      "warp-shuffle-out-of-range-returns-own-value-on-cuda-and-ascend-simt"
+    ],
+    "helpful": [
+      "apitpl-arch35-simt-model-limits",
+      "guide-simt-shared-memory-is-ubuf-with-asc-syncthreads",
+      "api-asc-shfl"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "The reference and the mapping give the call. The ops-sparse entry carries the exact vendor warp-scan loop on dav-3510. The out-of-range case confirms that CUDA's own-value behaviour holds on Ascend SIMT, measured for down-shuffles only. The helpful entries cover warp size and the __ubuf__ array the sample uses for per-warp sums."
+  },
+  "s009": {
+    "id": "s009",
+    "need": "The scan is correct in block 0 and wrong from block 1 onward, so the reviser needs the causes of lost or stale block-sum propagation: asc_syncthreads not ordering across blocks, other cores' GM writes read stale through the SIMT data cache without a fence and volatile loads, cross-block waits in waves, and the safe structure (separate launches).",
+    "needed": [
+      "apitpl-arch35-simt-model-limits",
+      "guide-simt-publish-gm-data-with-threadfence-and-volatile-reads",
+      "mmf-two-launch-cross-core-reduction",
+      "sparse-multi-launch-scan-for-offsets"
+    ],
+    "helpful": [
+      "apitpl-arch35-gm-cache-coherence-scalar-simt-dci",
+      "comp-950-mix-kernel-ready-flag-spin-deadlock",
+      "nn-mem-workspace-not-zeroed-initialise-before-use",
+      "nnd-mr-simt-gm-cross-thread-visibility"
+    ],
+    "gap": null,
+    "confidence": "medium",
+    "why": "A failure that starts at the second block points at how block totals reach later blocks. The limits entry says the block barrier does not cross blocks, the publish entry explains stale cross-core GM reads in SIMT, and the two structure entries give the stream-order fix and the vendor's multi-launch scan. The library has no case of this exact symptom, so the reader must connect the mechanisms itself."
+  },
+  "q042": {
+    "id": "q042",
+    "need": "A BlackScholes reviser chasing a disagreement wanted to know whether vector Ln on dav-3510 is accurate enough in its default mode, which precision modes exist, and whether it could explain the mismatch.",
+    "needed": [
+      "api-ln",
+      "apitpl-arch35-subnormal-ftz-memory-api",
+      "nn-prec-power-default-intrinsic-vs-double-float",
+      "reciprocal-and-exp-log-rsqrt-lose-precision-use-div-and-sqrt"
+    ],
+    "helpful": [
+      "api-type-lnalgo",
+      "cuda-fast-intrinsics-measured-error",
+      "cbs-skill-read-error-shape-before-editing",
+      "api-ln-19"
+    ],
+    "gap": "No entry gives the measured accuracy (ulp or relative error) of vector Ln on dav-3510 for normal fp32 inputs, under the default INTRINSIC algorithm or PRECISION_1ULP; the only INTRINSIC figure is for Power.",
+    "confidence": "medium",
+    "why": "api-ln shows the LnConfig algo options (INTRINSIC default, PRECISION_1ULP_FTZ_TRUE/FALSE); the FTZ entry says what the default flushes and how to keep subnormals; the Power and Exp/Ln-composition entries are the only accuracy figures for INTRINSIC transcendentals. The reader would still lack a number for Ln itself to compare with its tolerance."
+  },
+  "q043": {
+    "id": "q043",
+    "need": "The same reviser asked again, in other words, how accurate vector Ln is on the 950 and whether a more precise mode exists, to decide whether Ln explains the disagreement with the reference.",
+    "needed": [
+      "api-ln",
+      "apitpl-arch35-subnormal-ftz-memory-api",
+      "nn-prec-power-default-intrinsic-vs-double-float",
+      "reciprocal-and-exp-log-rsqrt-lose-precision-use-div-and-sqrt"
+    ],
+    "helpful": [
+      "api-type-lnalgo",
+      "cuda-fast-intrinsics-measured-error",
+      "cbs-skill-read-error-shape-before-editing",
+      "api-ln-19"
+    ],
+    "gap": "No entry gives the measured accuracy (ulp or relative error) of vector Ln on dav-3510 for normal fp32 inputs, under the default INTRINSIC algorithm or PRECISION_1ULP; the only INTRINSIC figure is for Power.",
+    "confidence": "medium",
+    "why": "Same need as q042: the Ln reference with its algorithm selector, the dav-3510 FTZ default, and the nearest measured INTRINSIC and Exp/Log-composition errors. The CUDA fast-intrinsic entry helps because the CUDA reference itself uses less accurate intrinsics."
+  },
+  "q046": {
+    "id": "q046",
+    "need": "A reviser wanted to know whether Muls (and Adds) may run in place with dst == src on the 950, having just tried to find the general operand-overlap constraint the API page points to.",
+    "needed": [
+      "api-muls",
+      "api-subs",
+      "apitpl-arch35-regbase-memory-api-per-call-roundtrip",
+      "api-muls-445c5e"
+    ],
+    "helpful": [
+      "api-adds",
+      "api-ors",
+      "nn-a35-interleave-src-dst-same-address",
+      "nn-sync-inplace-widening-cast-overwrites-source"
+    ],
+    "gap": "There is no entry for the general address-overlap constraint (\u901a\u7528\u5730\u5740\u91cd\u53e0\u7ea6\u675f) that Adds, Muls and most vector references point to. Its rule (a single repeat may overlap only 100%, never partially; dependent multi-repeat calls may not overlap) is found only copied into the flexible-scalar Subs, Ors, Ands and Divs pages.",
+    "confidence": "medium",
+    "why": "api-muls gives the count-form prototype but only points to the general rule; api-subs is where the rule's text actually appears; the dav-3510 Memory-API entry says each repeat is fenced by LocalMemBar unless NO_OVERLAP_IN_MULTI_REPEAT is defined; the flexible-scalar Muls page forbids overlap when the scalar is a tensor element. Without api-subs the reader cannot settle the question from the library."
+  },
+  "q049": {
+    "id": "q049",
+    "need": "A reviser suspecting a queue race wanted to know whether a kernel may use several TQue queues (one per input and output), how their events are kept apart, and what limit applies.",
+    "needed": [
+      "tque-buffer-count-limit-hang",
+      "sync-tque-enque-deque-emit-flags",
+      "nn-perf-merge-same-lifetime-queues",
+      "tque-depth-is-not-double-buffer"
+    ],
+    "helpful": [
+      "skill-cross-pipe-synchronisation-recipe",
+      "cbs-depth1-queue-nested-lifetime-hang",
+      "api-initbuffer-57",
+      "tque-alloc-without-free-spins"
+    ],
+    "gap": null,
+    "confidence": "medium",
+    "why": "The buffer-count entry says each TPosition holds at most 8 queue buffers because each one holds event IDs, and says what happens past the limit; the EnQue/DeQue entry says which events each queue emits; the merge entry shows several inputs sharing one queue; the depth entry separates depth from buffer count."
+  },
+  "q052": {
+    "id": "q052",
+    "need": "A reviser whose count-form (Level-2) vector calls gave wrong results wanted the known causes: count larger than the tensor, bytes passed as elements, mask mode left in Counter on the 950, or alignment and synchronisation.",
+    "needed": [
+      "guide-vector-api-count-beyond-localtensor-size",
+      "vec-3510-mask-emulated-mode-leak",
+      "vec-when-to-use-level0",
+      "dot-bytes-vs-elements-and-wrong-sizeof"
+    ],
+    "helpful": [
+      "datacopy-alignment-table",
+      "blas-cast-count-rounded-to-repeat-overruns-buffer",
+      "cbs-skill-read-error-shape-before-editing",
+      "vec-mask-normal-vs-counter"
+    ],
+    "gap": null,
+    "confidence": "medium",
+    "why": "These entries name the documented ways a Level-2 call silently gives wrong output: a count past GetSize(), byte/element confusion, the 950's unrestored mask mode. vec-when-to-use-level0 adds that the cause is usually synchronisation or alignment, not the call form."
+  },
+  "q053": {
+    "id": "q053",
+    "need": "The reviser wanted the exact meaning of the count argument of Level-2 vector APIs: an element count over the first n elements, Counter mode internally, and bounded by the tensor size.",
+    "needed": [
+      "vec-mask-normal-vs-counter",
+      "api-muls",
+      "guide-vector-api-count-beyond-localtensor-size",
+      "vec-when-to-use-level0"
+    ],
+    "helpful": [
+      "vec-3510-mask-emulated-mode-leak",
+      "dot-bytes-vs-elements-and-wrong-sizeof",
+      "devkit-disc-count-based-vector-api-is-not-vectorised-on-3510",
+      "vec-level0-repeat-geometry"
+    ],
+    "gap": null,
+    "confidence": "medium",
+    "why": "vec-mask-normal-vs-counter says Level-2 'first n elements' calls use Counter mode, with the count as the total element count; api-muls documents count as \u53c2\u4e0e\u8ba1\u7b97\u7684\u5143\u7d20\u4e2a\u6570 on the API the reader uses; the count-beyond-size entry gives the failure when count exceeds the tensor."
+  },
+  "q054": {
+    "id": "q054",
+    "need": "The reviser returned to Ln precision on dav-3510 (then Log and Sqrt) to decide whether transcendental accuracy, rather than a code defect, explains the remaining mismatch.",
+    "needed": [
+      "api-ln",
+      "apitpl-arch35-subnormal-ftz-memory-api",
+      "nn-prec-power-default-intrinsic-vs-double-float",
+      "reciprocal-and-exp-log-rsqrt-lose-precision-use-div-and-sqrt"
+    ],
+    "helpful": [
+      "api-type-lnalgo",
+      "cuda-fast-intrinsics-measured-error",
+      "devkit-commits-vector-precision-modes-3510",
+      "cbs-skill-read-error-shape-before-editing"
+    ],
+    "gap": "No entry gives the measured accuracy (ulp or relative error) of vector Ln on dav-3510 for normal fp32 inputs, under the default INTRINSIC algorithm or PRECISION_1ULP; the only INTRINSIC figure is for Power.",
+    "confidence": "medium",
+    "why": "Same need as q042: the Ln modes, the FTZ default, and the only measured INTRINSIC and Exp/Log errors. The Div/Sqrt precision-mode entry helps with the Sqrt question the reader asked next."
+  },
+  "q063": {
+    "id": "q063",
+    "need": "A reviser wanted to know how VECIN queues get their event IDs, whether several input queues can collide or run out, and whether the parent's queue handoffs are correct.",
+    "needed": [
+      "sync-tque-enque-deque-emit-flags",
+      "tque-buffer-count-limit-hang"
+    ],
+    "helpful": [
+      "dot-flag-id-shared-by-two-handoffs",
+      "devkit-disc-mutex-ids-are-shared-with-the-queues",
+      "nn-perf-merge-same-lifetime-queues",
+      "catlass-resource-tpipe-destroy"
+    ],
+    "gap": null,
+    "confidence": "medium",
+    "why": "The EnQue/DeQue entry says a VECIN queue's events are MTE2_V forward and V_MTE2 backward and that the queue inserts them itself. The buffer-count entry says event IDs are allocated per queue buffer, at most 8 per TPosition, and that exceeding this hangs. The helpful entries cover collisions when manual flags or mutexes are mixed with queues."
+  },
+  "q067": {
+    "id": "q067",
+    "need": "An explorer about to write BlackScholes as a __simt_vf__ kernel wanted to know how to declare a helper function (the CND polynomial) callable from a __simt_vf__, and how the VF is launched.",
+    "needed": [
+      "nn-a35-simt-api-c-style-and-callee",
+      "apitpl-arch35-hybrid-kernel-structure-and-sync",
+      "api-asc-vf-call",
+      "guide-simt-device-qualifier-is-refused"
+    ],
+    "helpful": [
+      "guide-simt-hybrid-file-needs-simt-api-header-for-dim3",
+      "apitpl-arch35-simt-model-limits",
+      "guide-simt-pure-kernel-needs-enable-simt",
+      "api-logf"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "Helpers called from a __simt_vf__ must be __simt_callee__, and each VF kind calls only its own callee kind; CUDA's __device__ is refused. asc_vf_call gives the launch form and its argument limits (pointers and basic types, no member functions). The helpful entries cover the dim3 header, thread limits, and the pure-SIMT alternative."
+  },
+  "q069": {
+    "id": "q069",
+    "need": "An explorer writing a negate kernel wanted the GM<->UB DataCopy prototype and its constraints (32-byte length and alignment) before its first build, and how to copy a tail that is not aligned.",
+    "needed": [
+      "api-datacopy-c27b02",
+      "datacopy-count-rounds-down-silently",
+      "datacopy-alignment-table",
+      "api-datacopypad-isasi"
+    ],
+    "helpful": [
+      "comp-case-tail-rounded-up-datacopy-writes-past-core-slice",
+      "sync-tque-enque-deque-emit-flags",
+      "datacopypad-ub2gm-exact-bytes",
+      "cbs-a5-raw-gm-pointer-datacopy-reads-zeros"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "api-datacopy-c27b02 is the basic count-form GM<->UB page, not the enhanced, slice or quantising variants that also answer to 'DataCopy'. The rounds-down and alignment entries are the hazards of that call, and DataCopyPad is the route for an unaligned tail."
+  },
+  "s010": {
+    "id": "s010",
+    "need": "Before porting a 2-D fp32 transpose, the explorer needs the Ascend Transpose reference: which overload takes float on the 950 (the 16x16 basic form is 16-bit only; the ConfusionTranspose form's 2-D scenario takes float), its shape and tiling requirements, and the SIMT alternative that ports the CUDA tile directly.",
+    "needed": [
+      "api-transpose-97",
+      "api-transpose",
+      "api-transpose-tiling",
+      "devkit-commits-simt-transpose-numbers"
+    ],
+    "helpful": [
+      "api-type-transposetype",
+      "api-vector-compute-asc-transpose",
+      "guide-simt-shared-memory-is-ubuf-with-asc-syncthreads",
+      "api-type-transposeparamsext"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "The lookup resolves to two Transpose pages. Only api-transpose-97 (scenario 7/13, float allowed, H and W multiples of 16, tiling from Transpose Tiling) takes fp32 2-D data; api-transpose's plain form is 16x16 half/int16 only. The SIMT transpose case shows the direct route, so the reader does not force a float matrix through a 16-bit API."
+  },
+  "s011": {
+    "id": "s011",
+    "need": "The explorer is designing the tiled transpose and needs the 950 route for it: a SIMT UB tile (how __shared__ and __syncthreads map, coalesced GM reads and writes, tile padding, block count) or a SIMD UB transpose, with vendor numbers for each lever.",
+    "needed": [
+      "devkit-commits-simt-transpose-numbers",
+      "guide-simt-shared-memory-is-ubuf-with-asc-syncthreads",
+      "apitpl-arch35-simt-coalescing-and-warp-divergence",
+      "api-transpose-97"
+    ],
+    "helpful": [
+      "cbs-perf-simt-per-thread-width-utilisation",
+      "apitpl-arch35-simt-cache-hints-and-grid-sizing",
+      "nnd-mr-small-axis-transpose-template",
+      "skill-arch35-kernel-route-choice"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "devkit-commits-simt-transpose-numbers is the vendor's version of this very kernel (32x32 UB tile, 34-float rows, blocks = cores, double buffer). The shared-memory entry gives the __ubuf__/asc_syncthreads mapping, the coalescing entry says why both GM sides must be row-contiguous, and api-transpose-97 is the SIMD in-UB alternative."
+  },
+  "s012": {
+    "id": "s012",
+    "need": "To load a column block (a run of columns across many rows) of a row-major matrix into UB, the explorer needs a strided 2-D DMA: DataCopyPad with blockCount = rows, blockLen = bytes per row segment and a GM gap as srcStride, with the stride units and the burst-count limits that silently lose rows.",
+    "needed": [
+      "api-datacopypad-isasi",
+      "datacopypad-mixed-stride-units",
+      "cbs-2d-strided-dma-and-full-tiles-perf",
+      "cbs-datacopypad-strided-blockcount-silent-zero-rows-3510"
+    ],
+    "helpful": [
+      "guide-950-loop-mode-or-nddma-instead-of-repeated-datacopypad",
+      "datacopy-blockcount-4095-limit",
+      "cannops-datacopyparams-blocklen-is-16-bit",
+      "api-datacopy-isasi-4584e6"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "The API page gives the prototype. The units entry says the GM stride is in bytes and the UB stride in 32 B blocks, measured end to end. The 2-D DMA case says to batch the rows into one call. The dav-3510 entry warns that a strided call of more than about 32 rows silently leaves zero rows, which a 32-row tile sits right at."
+  },
+  "s013": {
+    "id": "s013",
+    "need": "The CUDA tile is padded against shared-memory bank conflicts; the explorer needs to know whether UB tiles on the 950 have bank conflicts, how the UB banks map, and whether and by how much to pad a UB tile row.",
+    "needed": [
+      "devkit-commits-simt-transpose-numbers",
+      "apitpl-arch35-ub-bank-layout-changed",
+      "guide-950-ub-bank-conflict-rules-and-block-stride",
+      "cannsamples-ub-bank-mapping-strided-store"
+    ],
+    "helpful": [
+      "guide-950-ub-buffer-placement-bank-halves",
+      "cbs-a5-ub-power-of-two-stride-board-only-slowdown",
+      "dot-a35-ub-bank-conflicts-in-online-softmax"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "The SIMT transpose case answers the exact question (pad 32 to 34 floats for sub-bank column reads, -37%). The geometry and rule entries explain the mapping and the odd-block-stride fix for vector and strided access, and the strided-store entry says the padding stays in UB and never reaches GM."
+  },
+  "s014": {
+    "id": "s014",
+    "need": "A reviser whose transpose is wrong only in the last partial tile of each row needs what makes a width tail go wrong: a DMA count not a multiple of 32 bytes rounded down, burst padding or a stride double-counted on the tail, or the nominal tile width reused for the tail.",
+    "needed": [
+      "datacopypad-rightpadding-semantics",
+      "datacopy-count-rounds-down-silently",
+      "tail-iteration-must-use-current-tile-size-not-nominal-factor"
+    ],
+    "helpful": [
+      "datacopypad-ub2gm-exact-bytes",
+      "cbs-tail-path-reuses-main-core-parameters",
+      "nn-a35-simt-single-writer-for-shared-tail",
+      "api-transpose-97"
+    ],
+    "gap": null,
+    "confidence": "medium",
+    "why": "rightPadding plus dstStride misuse puts shifted values only inside the inner-axis tail tile, which matches the symptom. Plain DataCopy silently drops the unaligned last elements, and a nominal tile size misreads the tail. The helpful entries cover exact-byte copy-out, other tail-parameter reuse, uncovered SIMT elements, and the 16-multiple shape rule of the UB Transpose. The library has no transpose-specific tail entry, but these generic ones explain the failure."
+  },
+  "s015": {
+    "id": "s015",
+    "need": "The explorer looks up CUDA atomicAdd and needs its Ascend SIMT counterpart (asc_atomic_add on __ubuf__ or GM), its supported types and caveats, and how a histogram should use it on the 950.",
+    "needed": [
+      "guide-simt-cuda-warp-vote-atomic-names",
+      "api-asc-atomic-add",
+      "asc-atomic-add-in-simt-since-cann-9-0-0",
+      "apitpl-arch35-simt-atomics-hierarchical"
+    ],
+    "helpful": [
+      "api-atomicadd",
+      "cbs-atomic-add-kernel-global-scope",
+      "nn-simt-scatter-atomic-add",
+      "guide-simt-shared-memory-is-ubuf-with-asc-syncthreads"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "The mapping entry names asc_atomic_add as atomicAdd's SIMT equivalent and records a measured exact count on UB and GM. The API page gives the overloads, the support entry corrects an older guide that says it is unsupported, and the hierarchical entry gives the per-block UB histogram pattern. The case-insensitive name also hits AtomicAdd (the scalar GM atomic) and SetAtomicAdd (the DMA mode), which are listed as helpful alternatives."
+  },
+  "s016": {
+    "id": "s016",
+    "need": "Having found asc_atomic_add, the explorer needs its prototypes (UB and GM, which types), its constraints (supported in SIMT since 9.0.0, no 8-bit type, half/bf16 return values inaccurate) and how to use it cheaply for counting.",
+    "needed": [
+      "api-asc-atomic-add",
+      "asc-atomic-add-in-simt-since-cann-9-0-0",
+      "nn-simt-scatter-atomic-add",
+      "apitpl-arch35-simt-atomics-hierarchical"
+    ],
+    "helpful": [
+      "guide-simt-cuda-warp-vote-atomic-names",
+      "cannsamples-simt-histogram-gridstride-atomics",
+      "apitpl-arch35-simt-model-limits",
+      "float-atomic-accumulation-order-varies-on-cuda-and-ascend-simt"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "The reference gives the 16 overloads, and the two fact entries supply the constraints the page leaves out ('Constraints: none'): SIMT support, inaccurate half/bf16 returns and the missing 8-bit type. The hierarchical entry adds the cost hazards (GM against UB atomics, not consuming the return value)."
+  },
+  "s017": {
+    "id": "s017",
+    "need": "The explorer is designing a 256-bin byte histogram and needs the 950 structure: a SIMT grid-stride loop, per-block UB sub-histograms with barriers and one GM atomic per bin per block, with launch sizing and measured costs.",
+    "needed": [
+      "apitpl-arch35-simt-atomics-hierarchical",
+      "cannsamples-simt-histogram-gridstride-atomics",
+      "guide-simt-shared-memory-is-ubuf-with-asc-syncthreads",
+      "api-asc-atomic-add"
+    ],
+    "helpful": [
+      "api-histograms",
+      "apitpl-arch35-simt-cache-hints-and-grid-sizing",
+      "nn-mem-workspace-not-zeroed-initialise-before-use",
+      "apitpl-arch35-simt-model-limits"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "The two histogram entries are the vendor's version of this kernel (262144 uint8 into 256 bins, per-block UB histogram 53x faster than GM atomics, block sweep), and the shared-memory and API entries give the building blocks. api-histograms (a Reg SIMD uint8 frequency histogram) is a vectorised alternative worth seeing."
+  },
+  "s018": {
+    "id": "s018",
+    "need": "Porting per-block sub-histograms in CUDA shared memory, the explorer needs how __shared__ arrays become __ubuf__ arrays shared by a SIMT block, that asc_atomic_add has __ubuf__ overloads and counts exactly there, and the barrier pattern around the UB histogram.",
+    "needed": [
+      "guide-simt-shared-memory-is-ubuf-with-asc-syncthreads",
+      "apitpl-arch35-simt-atomics-hierarchical",
+      "api-asc-atomic-add",
+      "guide-simt-cuda-warp-vote-atomic-names"
+    ],
+    "helpful": [
+      "cbs-cuda-simt-port-unsupported-and-rewrites",
+      "apitpl-arch35-simt-model-limits",
+      "apitpl-arch35-simt-ub-dcache-silent-corruption",
+      "cannsamples-simt-histogram-gridstride-atomics"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "The shared-memory entry gives the __ubuf__ declaration, the dynamic-UB launch argument and the load-bearing asc_syncthreads. The hierarchical entry is the exact zero, barrier, UB atomics, barrier, GM merge sequence, and the API and mapping entries confirm UB atomics and their measured exactness. The UB-budget entries warn that __ubuf__ arrays share UB with the SIMT data cache."
+  },
+  "s019": {
+    "id": "s019",
+    "need": "A reviser whose histogram undercounts some bins needs the ways contributions get lost: a zero-fill racing other cores' atomic adds, a missing barrier between zeroing the UB sub-histogram and the atomics or before the merge, or input tail elements a DMA never loaded.",
+    "needed": [
+      "zero-init-then-atomic-needs-syncall",
+      "guide-simt-shared-memory-is-ubuf-with-asc-syncthreads",
+      "apitpl-arch35-simt-atomics-hierarchical",
+      "datacopy-count-rounds-down-silently"
+    ],
+    "helpful": [
+      "nn-mem-workspace-not-zeroed-initialise-before-use",
+      "cbs-scalar-read-modify-write-same-ub-lane-nondeterministic",
+      "cbs-nondeterminism-triage-order",
+      "nn-simt-scatter-atomic-add"
+    ],
+    "gap": null,
+    "confidence": "medium",
+    "why": "An in-kernel GM zero-fill landing after another core's adds erases counts. A UB histogram used without asc_syncthreads loses or misses updates (measured: 34-61 of 64 blocks wrong). A plain DataCopy of a byte count not a multiple of 32 never loads the last bytes. The library has no entry on reading byte input as signed char, which would drop bins 128-255; the reader would work that out alone."
+  },
+  "q071": {
+    "id": "q071",
+    "need": "Early in authoring BlackScholes (having looked up both vector Sqrt/Div and SIMT expf/sqrt), the explorer needed the Ascend C absolute-value function for CUDA's fabs on whichever route it picks: the SIMT scalar function and the vector counterpart, with prototypes and includes.",
+    "needed": [
+      "api-fabsf",
+      "api-abs"
+    ],
+    "helpful": [
+      "api-abs-1",
+      "guide-a35-vector-unit-data-types-no-fp64",
+      "cbs-cuda-simt-port-unsupported-and-rewrites",
+      "skill-arch35-kernel-route-choice"
+    ],
+    "gap": null,
+    "confidence": "medium",
+    "why": "fabsf is the SIMT form (simt_api/asc_simt.h) and names Abs as its vector counterpart; Abs gives the LocalTensor prototypes and 950 dtype limits. No entry is keyed by the CUDA name fabs (double), so a name lookup reaches these only through the route text; the fp64 entries explain why the float form is the one to use."
+  },
+  "q077": {
+    "id": "q077",
+    "need": "About to build a pure-SIMT BlackScholes (AIV kernel launching a __simt_vf__), the explorer needed fabsf's prototype and, above all, which header declares the SIMT math functions and dim3 in a kernel_operator.h file (its build then failed exactly on that).",
+    "needed": [
+      "api-fabsf",
+      "guide-simt-hybrid-file-needs-simt-api-header-for-dim3"
+    ],
+    "helpful": [
+      "guide-simt-pure-kernel-needs-enable-simt",
+      "apitpl-arch35-hybrid-kernel-structure-and-sync",
+      "skill-arch35-kernel-route-choice",
+      "api-abs"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "fabsf states Include: simt_api/asc_simt.h and its edge values; the dim3 entry says kernel_operator.h does not declare SIMT names and gives the exact error and fix, which is what the follow-up header-hunting experiment was trying to learn."
+  },
+  "q082": {
+    "id": "q082",
+    "need": "Setting up the BlackScholes SIMD kernel's memory (just after InitBuffer and TBuf lookups), the explorer needed how to construct and use TPipe: one pipe per kernel, where to create it, InitBuffer placement, and the buffer-count and UB-footprint limits of the many TBufs it planned.",
+    "needed": [
+      "api-tpipe-8d0b57",
+      "vas-tpipe-buffer-count-and-init-rules",
+      "api-initbuffer",
+      "tt-pyasc-pipe-and-queue-init-hoisted-to-entry"
+    ],
+    "helpful": [
+      "guide-tpipe-member-blocks-scalar-constant-folding",
+      "tpipe-static-tensor-route-choice",
+      "cbs-static-ub-region-guard-tbuf",
+      "tpipe-destroy-does-not-drain-before-9-1-0-beta-2-on-3510"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "The TPipe page carries the constructor and the one-pipe/not-in-object constraints; the buffer-count entry gives the 64-buffer limit, 32 B rounding and TBufPool bufIDSize the reader later spent experiments on; InitBuffer and the placement entry say how and where to allocate."
+  },
+  "q085": {
+    "id": "q085",
+    "need": "Writing the vector BlackScholes compute chain, the explorer needed the Neg API for LocalTensors: prototype, supported dtypes and constraints.",
+    "needed": [
+      "api-neg-isasi"
+    ],
+    "helpful": [
+      "api-neg",
+      "api-muls"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "Neg(ISASI) is the LocalTensor count-mode form a TPipe kernel calls (950-only page); api-neg is the Reg/RegTensor form for __simd_vf__ code, and Muls by -1 is the alternative if Neg is unavailable. No known hazard entry is specific to Neg."
+  },
+  "q091": {
+    "id": "q091",
+    "need": "Writing the negate kernel's per-core GM view, the explorer needed GlobalTensor's operator[] (offset sub-tensor) and how it combines with SetGlobalBuffer to address a core's slice.",
+    "needed": [
+      "api-operator-5",
+      "api-setglobalbuffer"
+    ],
+    "helpful": [
+      "guide-kernel-parameters-must-not-be-reassigned",
+      "cbs-a5-raw-gm-pointer-datacopy-reads-zeros",
+      "nn-prec-gm-offset-integer-overflow",
+      "api-globaltensor-0477f6"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "api-operator-5 is GlobalTensor::operator[](uint64_t offset) returning a new GlobalTensor; SetGlobalBuffer gives the pointer+size binding. The hazards say to offset through a GlobalTensor rather than the parameter or a raw pointer, and to keep offsets 64-bit."
+  },
+  "q097": {
+    "id": "q097",
+    "need": "Revising BlackScholes with a TBuf-only layout (about 22 VECCALC TBufs), the reviser needed how much UB it may actually allocate on the 950PR (it searched the 245,760 B figure) and what margin the math APIs' implicit scratch and runtime need.",
+    "needed": [
+      "apitpl-arch35-ub-usable-size-248k",
+      "atvoss-950-tbuf-kernel-ub-budget-240kb-leaves-8kb",
+      "implicit-tmp-buffer-from-remaining-ub",
+      "advapi-do-not-hardcode-ub-or-core-count"
+    ],
+    "helpful": [
+      "vas-tpipe-buffer-count-and-init-rules",
+      "nn-elewise-tiling-buffer-divisor",
+      "advapi-ub-overflow-surfaces-as-507035-vec-ub-out-of-bounds",
+      "api-platform-ascend950pr-per-core"
+    ],
+    "gap": null,
+    "confidence": "medium",
+    "why": "The 248 KB entry gives usable UB and its reductions; the ATVOSS entry is the source of 245,760 B and explains it as a TBuf-only budget leaving 8 KB; the implicit-scratch entry says Exp/Ln/Sqrt/Div without tmp buffers take UB left unallocated, which is exactly why a margin is needed; the hard-code entry gives the query and the larger TQue margins."
+  },
+  "q101": {
+    "id": "q101",
+    "need": "Revising the BlackScholes tail load, the reviser needed the DataCopyPadExtParams fields (isPad, leftPadding, rightPadding, paddingValue): units, limits, what rightPadding counts, and what the pad lanes hold without isPad.",
+    "needed": [
+      "api-type-datacopypadextparams",
+      "datacopypad-padding-values-are-dummy",
+      "datacopypad-rightpadding-semantics",
+      "api-datacopypad-isasi"
+    ],
+    "helpful": [
+      "cannbot-uninitialised-pad-lanes-poison-results",
+      "math-disc-datacopypad-nopad-leaves-random-bytes",
+      "datacopypad-3510-compact-mode",
+      "nn-mem-pad-value-must-be-reduction-identity"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "The struct entry gives the exact header field names and the 3510 paddingValue type; the dummy-pad entry says pad bytes are random unless isPad with a value, padding in elements up to 32 B; the rightPadding entry says it pads the burst to 32 B, not the row; the DataCopyPad page carries the prototypes and constraints."
+  },
+  "q103": {
+    "id": "q103",
+    "need": "Revising BlackScholes's compare/select step, the reviser needed whether CompareScalar (scalar compare) requires count*sizeof(T) to be 256-byte aligned and how to handle a tile whose count is not, including what the rounded-up tail lanes contain.",
+    "needed": [
+      "api-compares",
+      "cannbot-uninitialised-pad-lanes-poison-results",
+      "api-compare"
+    ],
+    "helpful": [
+      "api-compares-032250",
+      "api-type-cmpmode",
+      "devkit-commits-repeat-count-floor-drops-tail"
+    ],
+    "gap": "No entry covers CompareScalar by that name (the CMPMODE declaration lists it as a user) or says that Compares is its documented 9.1 form; a reader looking up CompareScalar gets nothing.",
+    "confidence": "medium",
+    "why": "Compares' count must cover a 256-byte-aligned span (and Compare's the same), which answers the 256 question; the pad-lanes entry says a count rounded up to that alignment reads tail lanes that must hold defined values before Select."
+  },
+  "q110": {
+    "id": "q110",
+    "need": "Writing negate's host code, the explorer needed how to read the vector core count with aclrtGetDeviceInfo and ACL_DEV_ATTR_VECTOR_CORE_NUM, to size the block count instead of hard-coding it.",
+    "needed": [
+      "api-acl-aclrtgetdeviceinfo",
+      "api-acl-aclrtdevattr",
+      "never-hardcode-core-counts-read-platform-aic-aiv"
+    ],
+    "helpful": [
+      "api-platform-ascend950pr-skus",
+      "skill-arch35-kernel-route-choice",
+      "guide-numblocks-logical-range-and-physical-limits"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "The two ACL entries give the prototype and the enum value (201, number of vector cores, host only); the core-count entry says to read it at run time and pass it through, and the SKU entry shows why (8 to 72 vector cores under one product name)."
+  },
+  "q111": {
+    "id": "q111",
+    "need": "Writing negate's kernel split, the explorer needed GetBlockIdx's prototype and meaning, with GetBlockNum and the rules for dividing elements across launched blocks.",
+    "needed": [
+      "api-getblockidx",
+      "api-getblocknum",
+      "guide-numblocks-logical-range-and-physical-limits",
+      "tensor-no-arch-api-in-member-initializers"
+    ],
+    "helpful": [
+      "skill-arch35-kernel-route-choice",
+      "nn-mem-idle-core-guard-off-by-one",
+      "nn-prec-gm-offset-integer-overflow",
+      "never-hardcode-core-counts-read-platform-aic-aiv"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "The two reference pages give the int64_t prototypes; the numBlocks entry says what a block is for an AIV-only kernel and the recommended count; the member-initializer entry is a build refusal hit by calling GetBlockIdx in a class default initializer."
+  },
+  "s020": {
+    "id": "s020",
+    "need": "Before writing the cube step of a float matmul, the explorer needs Mmad's prototype, operand positions/alignment and constraints, and the dav-3510 facts that make the vendor page's layouts wrong (L0A is Nz, not ZZ) plus the event protocol around Mmad.",
+    "needed": [
+      "api-mmad",
+      "apitpl-arch35-cube-l0a-nz-and-fixpipe-units",
+      "cube-pipeline-hardevent-flag-protocol",
+      "te-gemm-layout-conventions"
+    ],
+    "helpful": [
+      "api-cube-compute-mmad",
+      "guide-cube-fractal-shape-by-type-width",
+      "ot-attn-case-l0c-reuse-needs-fix-m",
+      "guide-l1-to-l0-copy-needs-whole-fractal"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "api-mmad gives the basic-API prototype, A2/B2/CO1 positions, alignment, m/n/k ranges and the M=1 GEMV trap, but it states the dav-c220 ZZ layout for L0A. The arch35 entry corrects that, the flag protocol shows the GM->L1->L0->Mmad->L0C->Fixpipe hops and their events, and te-gemm-layout-conventions gives the fp32 layouts that passed (C0=16, cmatrixInitVal on the first K step)."
+  },
+  "s021": {
+    "id": "s021",
+    "need": "Deciding whether to use the high-level Matmul API, the explorer needs its template and objects, the launch/entry contract it depends on (MIX, KFC workspace, REGIST_MATMUL_OBJ), and the evidence that it returns zeros under a plain <<<>>> direct launch on 950PR.",
+    "needed": [
+      "matmul-highlevel-api-zeros-in-direct-invoke",
+      "api-a-type-matmul-bf2380",
+      "guide-matmul-api-mix-kernel-entry-mix-1-2-kfc-workspace",
+      "ot-perf-basic-api-matmul-beats-matmulimpl-small"
+    ],
+    "helpful": [
+      "api-regist-matmul-obj",
+      "guide-skill-matmul-kernel-precision-bisection",
+      "cbs-perf-matmul-constant-folding-a2-vs-950",
+      "apitpl-arch35-cube-l0a-nz-and-fixpipe-units"
+    ],
+    "gap": null,
+    "confidence": "medium",
+    "why": "The decisive fact is the refuted direct-invoke route (all zeros, KFC server never started) with a working low-level control. The Matmul template reference, the MIX entry contract and the basic-API comparison give the rest of the choice. The class reference is keyed only as A_TYPE (Matmul\u6a21\u677f\u53c2\u6570), so a reader searching for 'Matmul' would struggle to find it."
+  },
+  "s022": {
+    "id": "s022",
+    "need": "Planning how A/B tiles move GM->L1->L0A/L0B and accumulate in L0C, the explorer needs the 950 buffer budgets (L1 512 KB, L0A/L0B 64 KB, L0C 256 KB), the fp32 tile sizes that fit, the mandatory path, and the fractal padding.",
+    "needed": [
+      "catlass-tileshape-legality-budget",
+      "te-gemm-single-buffer-fills-l1",
+      "cube-pipeline-hardevent-flag-protocol",
+      "guide-cube-fractal-shape-by-type-width"
+    ],
+    "helpful": [
+      "te-gemm-layout-conventions",
+      "apitpl-arch35-datapath-changes-l1-gm-l0-ub",
+      "guide-l1-to-l0-copy-needs-whole-fractal",
+      "cbs-perf-matmul-pipeline-increments-950"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "The budget entry gives the per-buffer inequalities with stage counts and the 950 L0C size. te-gemm-single-buffer-fills-l1 shows that the vendor fp32 tiles (256/256/64, kL1 256) exactly fill L1 and L0, so double buffering needs smaller tiles. The pipeline entry fixes the hops, since dav-3510 has no GM->L0 path, and the fractal entry gives the 16x8 fp32 padding."
+  },
+  "s023": {
+    "id": "s023",
+    "need": "The explorer needs to know whether the 950PR cube multiplies float A and B (and at what rate, layout and precision mode) before choosing a cube route for an fp32 matmul.",
+    "needed": [
+      "te-gemm-layout-conventions",
+      "fp32-gemm-roof-23-tflops",
+      "api-sethf32mode",
+      "guide-cube-fractal-shape-by-type-width"
+    ],
+    "helpful": [
+      "fact-cuda-matmul-te-correct",
+      "te-gemm-512-perf-and-roof-correction",
+      "comp-950-hf32-fails-complex-gemm-precision",
+      "precision-floor-accumulating-kernel-oracle"
+    ],
+    "gap": "No entry states from the vendor's Mmad data-type table that float x float -> float is a supported cube combination on dav-3510, or whether HF32 is on or off by default; the yes is inferred from fp32 GEMMs that passed and from the SetHF32Mode page.",
+    "confidence": "medium",
+    "why": "Passing fp32 cube GEMMs (layouts, C0=16) show the cube does take float. The roof entry says fp32 runs at about 1/16 of fp16 (16x8x16 fractal), SetHF32Mode says fp32 operands are rounded to HF32 when that mode is on, and the fractal entry gives the 32-bit 16x8 block."
+  },
+  "s024": {
+    "id": "s024",
+    "need": "A reviser whose fp32 matmul disagrees by small relative errors needs to tell legitimate accumulation-order or HF32 differences from a defect, and to know what reference and tolerance the cube's fp32 accumulation should be judged against.",
+    "needed": [
+      "precision-floor-accumulating-kernel-oracle",
+      "comp-950-hf32-fails-complex-gemm-precision",
+      "nnd-fp32-long-k-accumulation-vs-gpu",
+      "guide-float-results-differ-by-operation-order-and-fused-instructions"
+    ],
+    "helpful": [
+      "api-sethf32mode",
+      "tensor-restore-mode-registers-on-every-exit",
+      "catlass-precision-triage-skill",
+      "cbs-skill-read-error-shape-before-editing"
+    ],
+    "gap": null,
+    "confidence": "medium",
+    "why": "The oracle entry quantifies cube fp32 against numpy and f64 (rel_l2 about 4e-7 is the floor; HF32 gives about 1e-2), which separates order noise from HF32 or a bug. The HF32 and long-K entries name the two mechanisms that give small errors, and the guide entry says bit equality is not expected. Without them a reviser may chase a correct kernel or loosen the tolerance."
+  },
+  "s025": {
+    "id": "s025",
+    "need": "Designing row-filter tiles with a radius-8 halo, the explorer needs to know how to load a tile plus its halo from an arbitrary GM offset and how to form the 17 shifted input views in UB under the 32-byte alignment rules (or with unaligned Reg loads), and how window reuse cuts loads.",
+    "needed": [
+      "datacopy-alignment-table",
+      "nn-mem-ub-address-not-32b-aligned-errcode-340",
+      "apitpl-arch35-reg-unaligned-stream-registers",
+      "dot-sliding-window-conv-load-once-rotating-accumulators"
+    ],
+    "helpful": [
+      "cbs-2d-strided-dma-and-full-tiles-perf",
+      "skill-arch35-kernel-route-choice",
+      "datacopypad-padding-values-are-dummy",
+      "nn-perf-pad-to-alignment-drop-unaligned-path"
+    ],
+    "gap": "No entry describes halo or overlapping-tile design for a stencil: loading each tile with R extra elements from its neighbours (and across core boundaries), and how to build the 2R+1 shifted operands when Level-2 vector APIs refuse unaligned sub-views (per-tap shifted DataCopyPad from GM, Reg LoadUnAlign, or SIMT).",
+    "confidence": "medium",
+    "why": "The alignment table (GM start 1 byte, UB and vector operands 32 bytes, local[7] invalid) and the errcode-340 entry are what stop the naive shifted-view stencil. The Reg unaligned-stream entry is the in-register alternative, and the sliding-window case gives the load-once reuse pattern. Nothing ties these into a halo recipe."
+  },
+  "s026": {
+    "id": "s026",
+    "need": "The CUDA source keeps the filter coefficients in __constant__ memory; the explorer needs to know where a small read-only coefficient table belongs in an Ascend C kernel and how kernel code reads it.",
+    "needed": [
+      "blas-arch35-tiling-struct-by-value-kernel-arg",
+      "nnd-gm-scalar-getvalue-rule-and-dispute",
+      "guide-host-device-tiling-struct-must-be-pod",
+      "guide-simt-vf-scalar-params-by-value-no-stack-addresses"
+    ],
+    "helpful": [
+      "apitpl-arch35-gm-cache-coherence-scalar-simt-dci",
+      "flexible-scalar-slot-takes-one-element-of-a-tensor-on-3510",
+      "sync-automatic-sync-orders-scalar-access-but-not-copy-to-vector",
+      "guide-scalar-unit-accesses-only-gm-and-ub"
+    ],
+    "gap": "No entry names the Ascend counterpart of CUDA __constant__ memory: that the AI Core has no constant cache, and where a small coefficient table belongs (by-value kernel-argument struct, a GM input copied once to UB, compile-time constants), with the cost of each.",
+    "confidence": "medium",
+    "why": "The by-value tiling struct (arrays allowed, POD) and the ops-nn rule (pass host-known scalars in tiling, otherwise DataCopyPad to UB and read with GetValue) together answer where coefficients can live. The SIMT entry says per-thread constant tables go in UB or GM. The reader has to assemble the mapping from these pieces."
+  },
+  "s027": {
+    "id": "s027",
+    "need": "Reading filter coefficients one element at a time, the explorer needs GetValue's reference for LocalTensor and GlobalTensor, whether the read is ordered after the copy that filled the buffer, and the rule that one-off scalar reads are acceptable but per-element loops are not.",
+    "needed": [
+      "api-getvalue",
+      "api-getvalue-1",
+      "sync-automatic-sync-orders-scalar-access-but-not-copy-to-vector",
+      "nnd-gm-scalar-getvalue-rule-and-dispute"
+    ],
+    "helpful": [
+      "scalar-access-around-dma-needs-mte2-s-and-s-mte3-flags",
+      "apitpl-arch35-gm-cache-coherence-scalar-simt-dci",
+      "flexible-scalar-slot-takes-one-element-of-a-tensor-on-3510",
+      "sync-scalar-loop-cost"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "The two references give the prototypes, the UB-only positions and the DataCacheCleanAndInvalid constraint for GM. The auto-sync entry says the default build orders GetValue after DataCopy, and the ops-nn rule says a few coefficient reads are fine but per-element loops are not. The flexible-scalar entry warns against passing the coefficient tensor into Muls instead of the float read from it."
+  },
+  "s028": {
+    "id": "s028",
+    "need": "Handling image borders for the row filter, the explorer needs to reproduce the reference's out-of-image rule (zero or clamp) when a tile's halo runs past the row start or end, without reading outside GM or feeding undefined pad bytes into the sum.",
+    "needed": [
+      "datacopypad-padding-values-are-dummy",
+      "math-disc-datacopypad-nopad-leaves-random-bytes",
+      "resize-clamp-negative-source-coordinate",
+      "datacopypad-rightpadding-semantics"
+    ],
+    "helpful": [
+      "inf-times-zero-weight-in-interpolation",
+      "advapi-507035-mte-ddr-address-out-of-range-means-gm-overrun",
+      "nn-mem-pad-value-must-be-reduction-identity",
+      "comp-a2-dma-fixed-cost-and-vector-table-build"
+    ],
+    "gap": "No entry covers stencil border handling directly: zero-padding versus clamp-to-edge halos at image borders, and clipping the halo copy to the image extent so the first and last tiles of a row do not read before or after it.",
+    "confidence": "low",
+    "why": "The DataCopyPad entries give the mechanism for defined border values (isPad with paddingValue; left/right padding in elements, at most 32 bytes, which is exactly radius 8 in fp32) and warn that pads are otherwise garbage. The resize case shows border semantics must match the reference, since it fails only in the first row or column. None of them is about stencils, so the reader must transfer the pattern."
+  },
+  "s029": {
+    "id": "s029",
+    "need": "A reviser whose row filter is wrong only in the last columns of each row needs the mechanisms that corrupt only trailing elements: silently rounded-down DataCopy counts, undefined pad bytes read into the right halo, tail tiles sized with the nominal factor, and how to read the error shape.",
+    "needed": [
+      "datacopy-count-rounds-down-silently",
+      "cbs-skill-read-error-shape-before-editing",
+      "math-disc-datacopypad-nopad-leaves-random-bytes",
+      "tail-iteration-must-use-current-tile-size-not-nominal-factor"
+    ],
+    "helpful": [
+      "datacopypad-ub2gm-exact-bytes",
+      "comp-case-tail-rounded-up-datacopy-writes-past-core-slice",
+      "vector-loop-count-from-aligned-not-actual-cols",
+      "datacopypad-padding-values-are-dummy"
+    ],
+    "gap": null,
+    "confidence": "medium",
+    "why": "Plain DataCopy dropping the last count mod 8 fp32 elements with no error is the most likely cause when the row width is not 32-byte aligned. Garbage pad lanes entering the right halo and a tail tile copied at the nominal size are the next two. The error-shape skill tells the reviser that 'only the last k columns' means tail handling. The helpful entries cover the copy-out side and loop-count variants."
+  },
+  "q116": {
+    "id": "q116",
+    "need": "Writing a negate SIMD kernel with a TQue pipeline, the explorer needed EnQue's prototype and return value, then the rule that EnQue/DeQue are the synchronisation and must be paired.",
+    "needed": [
+      "api-enque",
+      "sync-tque-enque-deque-emit-flags",
+      "sync-tque-missing-deque-drops-mte2-v",
+      "devkit-disc-unpaired-enque-hangs-the-card"
+    ],
+    "helpful": [
+      "api-deque",
+      "tque-depth-is-not-double-buffer",
+      "tque-alloc-without-free-spins",
+      "api-enque-67"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "The reference gives the prototype and the false-when-full return value. The three hazard entries say what EnQue actually emits, that the consumer must take the tensor through DeQue, and that an unpaired EnQue can poison the card for later runs."
+  },
+  "q120": {
+    "id": "q120",
+    "need": "Before writing a BlackScholes SIMD kernel, the explorer needed SetGlobalBuffer's prototypes (with and without an element count) and the GM-view hazards: bind GM through GlobalTensor, size each view by its own tensor, and know what GetSize returns.",
+    "needed": [
+      "api-setglobalbuffer",
+      "cbs-a5-raw-gm-pointer-datacopy-reads-zeros",
+      "cbs-950-traps-gm-overrun-910b-tolerated",
+      "globaltensor-getsize-returns-garbage-without-buffer-size"
+    ],
+    "helpful": [
+      "api-type-gm-addr",
+      "api-globaltensor-0477f6",
+      "ot-moe-gm-clear-and-loop-bounds",
+      "guide-kernel-params-pointer-or-primitive-before-9-1-0"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "The reference answers the spelling question the header experiments were chasing. The case entries cover the 950-specific failures of a GM binding: all-zero output from a raw pointer, a 507035 fault on overrun, and a garbage size when no count is given."
+  },
+  "q121": {
+    "id": "q121",
+    "need": "Building a vectorised Black-Scholes (the CND sign branch), the explorer needed the tensor-scalar Compares prototype and its bit-mask output and count alignment, how to feed that mask to Select, and the scalar-slot hazard of Muls/Adds/Compares on dav-3510.",
+    "needed": [
+      "api-compares",
+      "api-select",
+      "flexible-scalar-slot-takes-one-element-of-a-tensor-on-3510",
+      "cannbot-uninitialised-pad-lanes-poison-results"
+    ],
+    "helpful": [
+      "api-compares-032250",
+      "api-type-cmpmode",
+      "cannbot-compare-mode-routes-nan-lanes",
+      "mask-multiply-order-inf-times-zero"
+    ],
+    "gap": null,
+    "confidence": "medium",
+    "why": "api-compares gives the Level-2 prototype, the bit-packed dst and the 256-byte count alignment; Select is how the mask is consumed. The flexible-scalar case is the measured defect for exactly the Muls/Adds/Compares calls it had just looked up (a LocalTensor in the scalar slot uses one element). The pad-lane entry covers compares over a rounded-up count."
+  },
+  "q122": {
+    "id": "q122",
+    "need": "A reviser chasing a BlackScholes run that did not complete needed the TQue causes of a hang: AllocTensor spinning on a never-freed buffer, a depth-1 queue held across an inner loop, too many buffers per TPosition, and a way to audit Set/Wait and Alloc/Free balance.",
+    "needed": [
+      "tque-alloc-without-free-spins",
+      "cbs-depth1-queue-nested-lifetime-hang",
+      "tque-buffer-count-limit-hang",
+      "nnd-hang-no-aic-error-flag-imbalance"
+    ],
+    "helpful": [
+      "devkit-disc-unpaired-enque-hangs-the-card",
+      "cbs-5070xx-hang-vs-fault-signatures",
+      "sync-tque-enque-deque-emit-flags",
+      "reused-ub-buffer-must-cycle-through-queue"
+    ],
+    "gap": null,
+    "confidence": "medium",
+    "why": "These four entries name the concrete TQue mechanisms that turn into an unbounded wait on the NPU, plus the per-path count audit. The actual failure is not in the context, so the entries that classify error codes and explain a poisoned card are only helpful."
+  },
+  "q130": {
+    "id": "q130",
+    "need": "Writing the kernel entry of a single-AIV negate kernel, the explorer needed KERNEL_TASK_TYPE_DEFAULT's form and allowed values on the 950, and that dav-3510 never infers the kernel type, so the macro (or __vector__) must be written inside the kernel body.",
+    "needed": [
+      "api-kernel-task-type-default-kernel-37ec33",
+      "guide-kernel-type-not-inferred-on-dav-3510",
+      "guide-kernel-task-type-default-called-inside-kernel",
+      "guide-vector-only-kernel-declare-kernel-type"
+    ],
+    "helpful": [
+      "api-type-kernelmetatype",
+      "cbs-duplicated-rows-missing-aiv-guard",
+      "nnd-kernel-task-type-mix-for-cross-core-sync"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "The reference gives the prototype and the 950 value list. The guide entries say the declaration is mandatory on dav-3510 and where it must go, and that AIV_ONLY is the choice for a vector-only kernel. The reader looked up KERNEL_TYPE_AIV_ONLY next."
+  },
+  "q133": {
+    "id": "q133",
+    "need": "Weighing a SIMT route for Black-Scholes, the explorer needed to know whether expf exists in Ascend C SIMT, its header and calling context, and how accurate it is compared with the CUDA source's __expf.",
+    "needed": [
+      "api-expf",
+      "guide-simt-expf-and-fast-expf-accuracy-on-9-1-0-beta-1",
+      "apitpl-arch35-simt-fp-precision-flags-and-legacy-math",
+      "guide-simt-hybrid-file-needs-simt-api-header-for-dim3"
+    ],
+    "helpful": [
+      "cuda-fast-intrinsics-measured-error",
+      "guide-simt-pure-kernel-needs-enable-simt",
+      "api-exp",
+      "comp-case-asc-host-libm-and-std-min-in-aicore"
+    ],
+    "gap": null,
+    "confidence": "medium",
+    "why": "api-expf gives the prototype, the header simt_api/asc_simt.h and the __simt_vf__ context. The accuracy entries answer the port question: __expf and expf agree on 9.1, and the default flags flush subnormals. The header entry shows a compiled hybrid kernel that calls expf."
+  },
+  "q136": {
+    "id": "q136",
+    "need": "About to write a hybrid SIMD+SIMT Black-Scholes kernel, the explorer needed how a __simt_vf__ function is declared, what it may take as parameters, which header it needs, and how asc_vf_call launches it from the __aicore__ kernel.",
+    "needed": [
+      "apitpl-arch35-hybrid-kernel-structure-and-sync",
+      "guide-simt-hybrid-file-needs-simt-api-header-for-dim3",
+      "api-asc-vf-call",
+      "guide-simt-vf-scalar-params-by-value-no-stack-addresses"
+    ],
+    "helpful": [
+      "apitpl-arch35-simt-model-limits",
+      "guide-simt-enable-simt-cannot-include-kernel-operator-h",
+      "nn-a35-simt-api-c-style-and-callee",
+      "guide-simt-identical-vf-bodies-run-one-thread-count"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "Together these give the structure (kernel type, __simt_vf__, callee rules, V->MTE3 sync), a measured compiling example with the required include, the launch API with its 2048-thread limit and parameter rules, and the ban on stack addresses and structs. No entry is keyed on __simt_vf__ itself, so the reader reaches it only through these."
+  },
+  "q139": {
+    "id": "q139",
+    "need": "Writing a __simt_vf__ for Black-Scholes, the explorer needed what LAUNCH_BOUND(N) means (register budget, default 1024, at most 2048), whether it is checked at launch, and that one constant should drive both the bound and dim3.",
+    "needed": [
+      "guide-simt-launch-bounds-is-not-checked-at-launch",
+      "cbs-simt-tiling-core-split-constexpr-threads",
+      "apitpl-arch35-simt-model-limits",
+      "guide-simt-identical-vf-bodies-run-one-thread-count"
+    ],
+    "helpful": [
+      "simt-index-width-template-and-launch-bound",
+      "cbs-simt-2048-threads-runtime-limit-and-64bit-atomicmax",
+      "api-asc-vf-call",
+      "nn-a35-simt-dcache-and-thread-count-conventions"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "The measured entry defines the macro, its range and the register table, and shows that a mismatch goes unreported. The tiling entry says how to choose N. The model-limits entry gives the whole thread and register budget, although it says a launch beyond the bound is a runtime error, which the measured entry contradicts. Identical VF bodies are a silent thread-count hazard."
+  },
+  "q140": {
+    "id": "q140",
+    "need": "Porting Black-Scholes' sqrtf into a SIMT VF, the explorer needed its prototype, header and special values, and that the default --cce-prec-sqrt=false and FTZ make it less accurate than CUDA's IEEE sqrtf outside normal inputs.",
+    "needed": [
+      "api-sqrtf",
+      "apitpl-arch35-simt-fp-precision-flags-and-legacy-math",
+      "guide-simt-expf-and-fast-expf-accuracy-on-9-1-0-beta-1"
+    ],
+    "helpful": [
+      "api-rsqrtf",
+      "guide-simt-hybrid-file-needs-simt-api-header-for-dim3",
+      "cuda-use-fast-math-maps-to-intrinsics-and-flushes-subnormals",
+      "api-sqrt"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "The reference answers the lookup: the prototype, simt_api/asc_simt.h, and NaN for x < 0. The precision-flag entry names the compile options that make SIMT sqrtf IEEE. The measured entry shows sqrtf within about 1 ulp on normal inputs with the defaults."
+  },
+  "q145": {
+    "id": "q145",
+    "need": "Writing a SIMT Black-Scholes, the explorer needed confirmation that expf, logf, sqrtf and fabsf exist as SIMT callee functions, with their header, prototypes and special values, and how their accuracy compares with the CUDA source.",
+    "needed": [
+      "api-expf",
+      "api-logf",
+      "api-sqrtf",
+      "api-fabsf"
+    ],
+    "helpful": [
+      "guide-simt-expf-and-fast-expf-accuracy-on-9-1-0-beta-1",
+      "apitpl-arch35-simt-fp-precision-flags-and-legacy-math",
+      "cuda-fast-intrinsics-measured-error",
+      "guide-simt-hybrid-file-needs-simt-api-header-for-dim3"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "Each of the four references is the direct answer: a __simt_callee__ float function from simt_api/asc_simt.h, with special values and a __simt_vf__ example. The precision entries matter because the CUDA BlackScholes uses __expf/__logf, but they are secondary to confirming the names."
+  },
+  "q022": {
+    "id": "q022",
+    "need": "Writing the first candidate, the explorer needed the count-form LocalTensor Select: prototype, the three SELMODE modes and bit-mask semantics, and the hazards of choosing a mode or a scalar operand.",
+    "needed": [
+      "api-select",
+      "cannbot-select-cmpmask-spr-reuses-first-mask",
+      "flexible-scalar-slot-takes-one-element-of-a-tensor-on-3510"
+    ],
+    "helpful": [
+      "api-select-62cbc8",
+      "api-compare",
+      "cannbot-compare-mode-routes-nan-lanes",
+      "mask-multiply-order-inf-times-zero"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "api-select gives the count prototypes, the mode semantics and which selMask bit picks src0. The two cases cover the mistakes people make with it: CMPMASK_SPR mode reuses the first repeat's mask over many repeats, and a LocalTensor in the scalar slot is used as one element. The Reg and byte-mask Select pages (api-select-44/-13/-96) are other routes, not the one being written."
+  },
+  "q024": {
+    "id": "q024",
+    "need": "Mapping the source's exp to Ascend C, the explorer needed the vector Exp count-form reference (which overload, config parameter) and its accuracy hazards on dav-3510.",
+    "needed": [
+      "api-exp",
+      "apitpl-arch35-subnormal-ftz-memory-api",
+      "cannbot-vector-exp-on-large-arguments"
+    ],
+    "helpful": [
+      "api-exp-82",
+      "implicit-tmp-buffer-from-remaining-ub",
+      "cuda-fast-intrinsics-measured-error",
+      "catlass-case-exp-overflow-nan-passes-compare"
+    ],
+    "gap": null,
+    "confidence": "medium",
+    "why": "api-exp is the count-form LocalTensor Exp with ExpConfig, and names expf as its SIMT counterpart. The FTZ entry explains the default subnormal flush and the per-call config, and the large-argument case explains accuracy far from zero. api-exp-82 (the Taylor-expansion Exp, no overlap allowed) is the overload the reader must tell apart from the basic one."
+  },
+  "q026": {
+    "id": "q026",
+    "need": "Having just looked up Ln, the explorer needed to know what 'Log' is in Ascend C beside Ln (the natural-log count API, the advanced Log/Log2/Log10 with its overlap and scratch rules) and the log-specific hazards.",
+    "needed": [
+      "api-ln",
+      "api-log-80",
+      "apitpl-arch35-subnormal-ftz-memory-api",
+      "implicit-tmp-buffer-from-remaining-ub"
+    ],
+    "helpful": [
+      "api-log",
+      "cuda-fast-intrinsics-measured-error",
+      "cannbot-uninitialised-pad-lanes-poison-results"
+    ],
+    "gap": null,
+    "confidence": "medium",
+    "why": "api-ln is the basic natural-log instruction; api-log-80 is the advanced Log (base e, 2, 10) that forbids src/dst overlap and takes a scratch buffer. The FTZ entry covers Ln's subnormal inputs becoming -inf, and the implicit-tmp entry covers where Log without sharedTmpBuffer takes its scratch from. No entry states outright when to prefer Ln over Log; the reader has to compare the two pages."
+  },
+  "q029": {
+    "id": "q029",
+    "need": "Writing the kernel's divisions, the explorer needed the count-form Div reference with its DivConfig, and the fact that default Div on dav-3510 is only 1-ULP faithful, so it knows which algorithm to choose instead of a reciprocal.",
+    "needed": [
+      "api-div",
+      "nn-prec-div-default-is-1ulp-on-3510",
+      "reciprocal-and-exp-log-rsqrt-lose-precision-use-div-and-sqrt"
+    ],
+    "helpful": [
+      "implicit-tmp-buffer-from-remaining-ub",
+      "cuda-fast-intrinsics-measured-error",
+      "cannbot-uninitialised-pad-lanes-poison-results",
+      "apitpl-arch35-subnormal-ftz-memory-api"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "api-div gives the prototypes and the DivConfig template argument. The precision fact says the default INTRINSIC algorithm is 1 ULP and names the 0-ULP configs. The reciprocal case says to divide with Div rather than Reciprocal or scalar-reciprocal Muls. api-div-23 is the Reg form and not the route being written."
+  },
+  "q030": {
+    "id": "q030",
+    "need": "Chasing a first disagreement, the reviser was deciding whether the device's count-form (Level-2) vector calls handle a tail that is not a whole repeat, or whether the tail defect sits elsewhere (copies, garbage pad lanes).",
+    "needed": [
+      "vec-when-to-use-level0",
+      "vec-mask-normal-vs-counter",
+      "cannbot-uninitialised-pad-lanes-poison-results",
+      "datacopy-count-rounds-down-silently"
+    ],
+    "helpful": [
+      "vec-3510-mask-emulated-mode-leak",
+      "api-compare",
+      "datacopypad-ub2gm-exact-bytes",
+      "guide-vector-api-count-beyond-localtensor-size"
+    ],
+    "gap": null,
+    "confidence": "medium",
+    "why": "The two vec- entries say Level-2 count calls handle the tail themselves (Counter mode inside), which clears the vector path. The pad-lane and DataCopy rounding entries name where tail disagreements actually come from. Compare's own rule that a count must span 256 bytes, the one count-form tail trap, is stated only in api-compare's constraints."
+  },
+  "q033": {
+    "id": "q033",
+    "need": "Auditing the parent's arithmetic after a disagreement, the reviser needed Mul's count-form contract (element-wise tensor product, alignment and overlap constraints) and the hazard of using Muls with a tensor where Mul was meant.",
+    "needed": [
+      "api-mul",
+      "flexible-scalar-slot-takes-one-element-of-a-tensor-on-3510"
+    ],
+    "helpful": [
+      "api-muls",
+      "nn-mem-ub-address-not-32b-aligned-errcode-340",
+      "guide-vector-api-count-beyond-localtensor-size",
+      "cannbot-uninitialised-pad-lanes-poison-results"
+    ],
+    "gap": null,
+    "confidence": "medium",
+    "why": "api-mul gives the prototypes and constraints. The flexible-scalar case is the measured silent disagreement in exactly this family: Muls/Adds given a LocalTensor in the scalar slot combine every element with element 0. Mul's overlap constraint points to a general page the library does not hold (see q040)."
+  },
+  "q034": {
+    "id": "q034",
+    "need": "Continuing the same audit, the reviser needed Sub's count-form contract (operand order dst = src0 - src1, constraints) and the scalar-slot hazard of its scalar sibling.",
+    "needed": [
+      "api-sub",
+      "flexible-scalar-slot-takes-one-element-of-a-tensor-on-3510"
+    ],
+    "helpful": [
+      "api-subs",
+      "float-float-expansion-for-small-differences",
+      "nn-mem-ub-address-not-32b-aligned-errcode-340"
+    ],
+    "gap": null,
+    "confidence": "medium",
+    "why": "api-sub is the reference. The flexible-scalar case is the silent wrong-element hazard for the scalar forms used beside it, and api-subs carries the same flexible-scalar overload. Nothing Sub-specific explains an fp32 disagreement beyond generic cancellation, and cbs-half-add-sub applies only to fp16."
+  },
+  "q037": {
+    "id": "q037",
+    "need": "Having just established that DataCopy blockLen is in bytes, the reviser needed InitBuffer's len unit (bytes, rounded up to 32) and the known byte-versus-element and block-count sizing bugs, to check whether the parent's buffers were undersized.",
+    "needed": [
+      "api-initbuffer",
+      "ot-moe-ub-size-bytes-vs-blocks",
+      "dot-bytes-vs-elements-and-wrong-sizeof",
+      "guide-vector-api-count-beyond-localtensor-size"
+    ],
+    "helpful": [
+      "vas-tpipe-buffer-count-and-init-rules",
+      "implicit-tmp-buffer-from-remaining-ub",
+      "nn-mem-queue-buffer-size-is-initbuffer-size",
+      "guide-tail-only-core-has-zero-main-tile-size-buffers-by-max"
+    ],
+    "gap": null,
+    "confidence": "high",
+    "why": "api-initbuffer states len is bytes per block, rounded up to 32. The three cases give the symptoms of getting it wrong: Ceil(bytes,32) used as bytes, element counts passed as bytes, and a count larger than GetSize() that silently corrupts output. The implicit-tmp entry adds that Exp/Ln/Div scratch comes from UB that InitBuffer leaves free."
+  },
+  "q040": {
+    "id": "q040",
+    "need": "The reviser was checking whether the parent's in-place vector calls (dst the same LocalTensor as a source) are legal, so it needed the address-overlap rule for vector APIs and which APIs forbid overlap outright.",
+    "needed": [
+      "api-subs",
+      "nn-sync-inplace-widening-cast-overwrites-source",
+      "api-log-80",
+      "apitpl-arch35-regbase-memory-api-per-call-roundtrip"
+    ],
+    "helpful": [
+      "api-exp-82",
+      "nn-a35-interleave-src-dst-same-address",
+      "api-select-96",
+      "vec-fusedmuladd-inplace-clobbers-reused-input"
+    ],
+    "gap": "The vendor's general address-overlap page (\u901a\u7528\u5730\u5740\u91cd\u53e0\u7ea6\u675f), which every basic vector API page defers to, is not an entry; no entry states whether count-form calls such as Mul, Add, Exp or Ln accept dst identical to a source.",
+    "confidence": "medium",
+    "why": "The flexible-scalar pages (api-subs, also -ands/-divs/-ors) are the only entries that state the rule text: 100% overlap allowed, partial overlap not, no overlap with a dependency across repeats. api-log-80 and api-exp-82 forbid overlap outright, and the widening-Cast and per-repeat LocalMemBar entries explain the mechanism. The reader would still lack the general rule for the count-form calls it was auditing."
+  },
+  "q041": {
+    "id": "q041",
+    "need": "Same investigation re-phrased: the reviser needed to know whether computing a vector op in place (dst = src) is supported and safe for the count-form APIs its parent used.",
+    "needed": [
+      "api-subs",
+      "nn-sync-inplace-widening-cast-overwrites-source",
+      "api-log-80",
+      "apitpl-arch35-regbase-memory-api-per-call-roundtrip"
+    ],
+    "helpful": [
+      "nn-a35-interleave-src-dst-same-address",
+      "api-exp-82",
+      "vec-fusedmuladd-inplace-clobbers-reused-input",
+      "cbs-a5-reg-scan-inplace-ub-alias-fails"
+    ],
+    "gap": "The vendor's general address-overlap page (\u901a\u7528\u5730\u5740\u91cd\u53e0\u7ea6\u675f), which every basic vector API page defers to, is not an entry; no entry states whether count-form calls such as Mul, Add, Exp or Ln accept dst identical to a source.",
+    "confidence": "medium",
+    "why": "As for q040: the rule text exists only inside the flexible-scalar API pages, explicit prohibitions only on Log/Exp-advanced and Interleave, and the in-place cases (widening Cast, Interleave, FusedMulAdd) show the hazard class. Words like 'in-place' mostly hit TQue depth-0 and pass-through queue entries, which do not answer the question."
+  }
+}

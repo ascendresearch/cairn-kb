@@ -1,0 +1,21 @@
+Copy an unaligned row without shifted data
+
+When copying an unaligned row, separate valid bytes, the aligned UB pitch, and any inter-row gap. DataCopyPad rightPadding counts elements to the burst alignment, not all unused space in the UB row. Check the selected overload and direction before converting stride units. Padded bytes are not guaranteed to be zero unless explicitly requested; exclude them from observable results or set the identity required by the computation.
+
+Sources (inspect their applicability and provenance; these links do not grant trust):
+[
+  {
+    "entry": "datacopypad-rightpadding-semantics",
+    "revision": "cairn:v1:sha256:knowledge.entry-revision.v1:d890f7eef5226652f65305c2ce9739b1994ef09e751b6cb86123913dc54e4e6f",
+    "subject": "DataCopyPadExtParams rightPadding on a tail tile",
+    "boundary": "One vendor fix in ops-math (arch35, CANN 9.x master 2026); semantics as used by the fix, not probed here. The allowed range (up to 32 bytes of elements) is from the DataCopyPadExtParams documentation.",
+    "source_body": "cairn:v1:sha256:knowledge.payload.v1:86195c7272002f005d02c4e11d17ca5f0af30922fbf7c221fa2d7e47aec9d89f"
+  },
+  {
+    "entry": "datacopypad-padding-values-are-dummy",
+    "revision": "cairn:v1:sha256:knowledge.entry-revision.v1:5eacadbbcd8ed4de7bc6b46278c299b3a27c2d528eb6f2ac0788730748a5555e",
+    "subject": "DataCopyPad GM-to-UB padding bytes",
+    "boundary": "Read from the asc-devkit DataCopyPad GM-to-UB documentation (CANN 9.1), for dav-3510 Normal mode and dav-c220; in dav-3510 Compact mode only the last block's right side is padded. GM to UB only; UB to GM discards the dummy bytes. Not exercised on hardware here.",
+    "source_body": "cairn:v1:sha256:knowledge.payload.v1:0cdc27e59ae94e115357ab4717949ca8e7231e214628d023cc54f97dcb7834ab"
+  }
+]

@@ -1,0 +1,14 @@
+Compute prefix offsets across several blocks
+
+For a prefix scan spanning several blocks, consider separate local-scan, block-total-scan and add-prefix launches, ordered on the same stream. The launch boundary supplies the global ordering; a block barrier alone cannot publish all block totals. Short arrays may use a single block. Preserve integer width for counts and offsets, and test lengths around block boundaries. The source describes alternatives, not a measured winner for this deployment.
+
+Sources (inspect their applicability and provenance; these links do not grant trust):
+[
+  {
+    "entry": "sparse-multi-launch-scan-for-offsets",
+    "revision": "cairn:v1:sha256:knowledge.entry-revision.v1:e3517f8a92d04f650aa07037a3e151223b22a128c3bd465e1d4763a674081602",
+    "subject": "prefix scan in SIMT kernels on dav-3510",
+    "boundary": "No launch-overhead or timing measurements are published (the multi-launch form costs about 8-10 launches); the single-warp form does not scale to very long arrays. Read from vendor code (CANN 9.0-9.1); not reproduced by us.",
+    "source_body": "cairn:v1:sha256:knowledge.payload.v1:ec585c9768fff9a2ce87529b450e6ba49115b9615dbb9a477ee4ff0dca21a1a4"
+  }
+]

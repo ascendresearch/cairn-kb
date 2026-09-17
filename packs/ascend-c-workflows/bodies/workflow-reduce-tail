@@ -1,0 +1,21 @@
+Choose padding for a reduction over a partial row
+
+Before reducing a partial row, determine whether padded lanes enter the computation. If they do, initialize them to a valid identity for that operation, such as zero for sum or the lowest representable value or negative infinity for maximum. An all-negative maximum test detects accidental zero padding. Index the local row by its actual aligned pitch while keeping the valid count distinct; not every reduction admits a harmless padding value.
+
+Sources (inspect their applicability and provenance; these links do not grant trust):
+[
+  {
+    "entry": "nn-mem-pad-value-must-be-reduction-identity",
+    "revision": "cairn:v1:sha256:knowledge.entry-revision.v1:8f1469f323e8aa22a19847afd8715a896455672220220eec909f9f368e3ea833",
+    "subject": "DataCopyPad padValue for lanes that enter a reduction",
+    "boundary": "Two ops-nn fixes (2026-05) on shared and arch35 code; read, not reproduced. Elementwise ops whose padded lanes are never written back can pad with anything. An identity exists only for some reductions; see the aligned-tail reduction entry for the case where no pad value helps.",
+    "source_body": "cairn:v1:sha256:knowledge.payload.v1:f4b2879da9367abfeab2aa31c39bc7e6feb0590501ab97732462e5ade8c86eee"
+  },
+  {
+    "entry": "datacopypad-padding-values-are-dummy",
+    "revision": "cairn:v1:sha256:knowledge.entry-revision.v1:5eacadbbcd8ed4de7bc6b46278c299b3a27c2d528eb6f2ac0788730748a5555e",
+    "subject": "DataCopyPad GM-to-UB padding bytes",
+    "boundary": "Read from the asc-devkit DataCopyPad GM-to-UB documentation (CANN 9.1), for dav-3510 Normal mode and dav-c220; in dav-3510 Compact mode only the last block's right side is padded. GM to UB only; UB to GM discards the dummy bytes. Not exercised on hardware here.",
+    "source_body": "cairn:v1:sha256:knowledge.payload.v1:0cdc27e59ae94e115357ab4717949ca8e7231e214628d023cc54f97dcb7834ab"
+  }
+]

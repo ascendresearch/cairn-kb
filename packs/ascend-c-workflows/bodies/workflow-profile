@@ -1,0 +1,21 @@
+Choose the next optimization after correctness
+
+After correctness, measure where time goes before adding double buffering. Separate copy time, vector compute and scalar setup; a per-element GetValue/SetValue loop is a different bottleneck from exposed copies. Two buffers can help overlap independent pipelines but can make a small one-pass workload slower. Preserve the correct candidate, compare representative large and small workloads on the same target, and retain numerical checks after each change.
+
+Sources (inspect their applicability and provenance; these links do not grant trust):
+[
+  {
+    "entry": "guide-double-buffer-when-it-does-not-pay",
+    "revision": "cairn:v1:sha256:knowledge.entry-revision.v1:4a5e98b559436a2f03ccbf71fc3340f81fbfef3ce15921592514b951b5c7706b",
+    "subject": "DoubleBuffer (two buffers per queue or ping-pong slots)",
+    "boundary": "Concept page with no product list and no measured numbers; the mechanism (independent MTE and vector queues) holds on dav-3510 and dav-c220. The vendor's measured 950 sample in devkit-commits-double-buffer-gain-depends-on-balance gained most (27%) in the case it calls compute-dominated, which does not fit case (1) as stated; the copy there was evidently still exposed. Not measured here.",
+    "source_body": "cairn:v1:sha256:knowledge.payload.v1:ae3b3ec49bdba0a85be16b80b6ca56b1ca2d5784cc7aa8bf6e3cde4084ba5a56"
+  },
+  {
+    "entry": "sync-scalar-loop-cost",
+    "revision": "cairn:v1:sha256:knowledge.entry-revision.v1:235be1567d84d44115a027f52de9edf47bc4fd31ae9f339a40aead84ef76e467",
+    "subject": "Per-element GetValue/SetValue loop",
+    "boundary": "The vendor guide does not name the architecture of its measurement, and its kernel is a simple elementwise tutorial. The 240x-529x figures are dav-c220 (910B3) measurements whose reported vector-path bandwidths are implausible, so only the order of magnitude is reliable. The community scalar-fallback operators record no timing. Small scalar seeds followed by a vector expansion (Arange-style progressions, periodic tables) are legitimate. Not measured on dav-3510 or on this deployment.",
+    "source_body": "cairn:v1:sha256:knowledge.payload.v1:e8dcc258a10c20d834572aa3928c493aa398f55665771556737f3e9608858460"
+  }
+]

@@ -1,0 +1,14 @@
+Diagnose off-by-one quantization near half-way values
+
+If quantized values differ by one near half-way points, inspect every intermediate conversion and its rounding mode. Converting fp32 through fp16 before int8 can round twice. Build discriminating inputs just below, at and just above a half-way value, including both signs. Round at the intended precision before an exact integer conversion when the contract calls for that behavior; do not hide a changed rounding rule by widening tolerance.
+
+Sources (inspect their applicability and provenance; these links do not grant trust):
+[
+  {
+    "entry": "cbs-double-rounding-two-stage-cast",
+    "revision": "cairn:v1:sha256:knowledge.entry-revision.v1:629ff8580162b09ad5379e31f86e9c0ab7c7fdba9048d0f91e7a01e60cb3e329",
+    "subject": "fp32 to int8 through an fp16 intermediate",
+    "boundary": "From one DynamicQuant development review (2026-04-10) recorded as a vendor debug hypothesis; the percentages depend on the input distribution. Stated for dav-3510 and dav-c220, CANN 9.x; the 910B magic-number rounding trick (adding 2^23) is noted as not applying.",
+    "source_body": "cairn:v1:sha256:knowledge.payload.v1:aa604b092f190879b1b51c1c16c78bf7c2491df5ac9872cd93be227c933a4a0a"
+  }
+]

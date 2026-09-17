@@ -1,0 +1,14 @@
+Plan a histogram with block-local accumulation
+
+For a histogram, separate correctness of initialization and barrier placement from the cost of contended atomics. If a block-local histogram fits in UB, initialize it cooperatively, synchronize, accumulate with UB atomics, synchronize again, and merge into the global histogram with GM atomics. Ensure the global output is initialized before any block accumulates. Compare skewed and uniform inputs: fewer counts indicate a correctness defect, while serialization explains latency.
+
+Sources (inspect their applicability and provenance; these links do not grant trust):
+[
+  {
+    "entry": "apitpl-arch35-simt-atomics-hierarchical",
+    "revision": "cairn:v1:sha256:knowledge.entry-revision.v1:49d7e3d459467b9e930f06b23750c696157255b75de11317b28b9efd0433dcf8",
+    "subject": "SIMT atomics on one GM address from every thread",
+    "boundary": "Vendor guide and sample on dav-3510 with CANN 9.1; applies when the partial result fits in UB. The half and bfloat16 atomic-add return values are documented as inaccurate. Not re-measured on this deployment.",
+    "source_body": "cairn:v1:sha256:knowledge.payload.v1:5bf81c70ce25c92a3484d89d9fc4c0dfa6b9606b0c6e7f0ea5310faeea9607c0"
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "target": {
+    "architecture": "dav-3510",
+    "cann": "9.1.0-beta.1",
+    "soc": "ascend-950pr"
+  },
+  "interface": {
+    "shape": "elementwise-contiguous",
+    "arguments": [
+      {
+        "name": "x",
+        "role": "input",
+        "element": "f32"
+      },
+      {
+        "name": "z",
+        "role": "output",
+        "element": "f32"
+      }
+    ]
+  },
+  "subject": {
+    "translation_units": [
+      "authored/example.asc"
+    ],
+    "files": [
+      "authored/example.asc"
+    ]
+  },
+  "reference": {
+    "derivation": "independent",
+    "implementation": {
+      "translation_units": [
+        "reference/example.cpp"
+      ],
+      "files": [
+        "reference/example.cpp"
+      ]
+    }
+  },
+  "assertion": {
+    "comparator": {
+      "kind": "exact-bytes"
+    },
+    "allowance_provenance": "not-applicable"
+  }
+}

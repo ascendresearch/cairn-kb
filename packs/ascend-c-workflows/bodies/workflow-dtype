@@ -1,0 +1,14 @@
+Diagnose failure of only one dtype
+
+If half succeeds but bfloat16 is entirely wrong, first inspect host dispatch and the kernel template actually selected. Equal element sizes do not mean equal dtypes. Carry the explicit dtype identity through tiling and dispatch, and verify each supported dtype independently before attributing the failure to numerical accuracy. Also check that the producer and consumer interpret the same byte width.
+
+Sources (inspect their applicability and provenance; these links do not grant trust):
+[
+  {
+    "entry": "cannops-dtype-tiling-key-never-set-accuracy-failure",
+    "revision": "cairn:v1:sha256:knowledge.entry-revision.v1:95af9b8190c56c838178571bfdf202ab149e671341cdf8f80cc13ad9dcf4541f",
+    "subject": "host dtype dispatch of the kernel template",
+    "boundary": "Host-side logic, independent of architecture. One fix commit in gitee ascend/cann-ops (2025) and one common error stated in the vendor's agent evaluation prompts without a logged failing run.",
+    "source_body": "cairn:v1:sha256:knowledge.payload.v1:94e7be27de2e52f0f79bc6e811234a38d1e9f2a4cd9e244355decdbd4094feb0"
+  }
+]

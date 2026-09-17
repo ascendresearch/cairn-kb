@@ -1,0 +1,440 @@
+index: 131 topics, 99 entries without one; withheld 424 (outside target 424, unresolved 0, exposure 0)
+  api.acl                             4
+  api.adv.activation                 34
+  api.adv.conv                       36
+  api.adv.conv-backprop              15
+  api.adv.filter                      2
+  api.adv.hccl                       25
+  api.adv.index                       3
+  api.adv.math                      152
+  api.adv.matmul                     79
+  api.adv.normalization              20
+  api.adv.pad                         6
+  api.adv.quantization               18
+  api.adv.reduce                     24
+  api.adv.select                      7
+  api.adv.sort                        6
+  api.adv.transpose                   5
+  api.adv.utils                       2
+  api.aicpu                           7
+  api.atomic                          5
+  api.block-sync                     10
+  api.c                             278
+  api.cache                           4
+  api.common                         22
+  api.conv2d                          1
+  api.cube-group                     11
+  api.cube-group-info                 2
+  api.data-copy                      16
+  api.determine-compute-sync          3
+  api.dump-tensor                     3
+  api.dump-tensor-intf                1
+  api.event                           3
+  api.fixpipe                         5
+  api.gemm                            1
+  api.general                        23
+  api.group-barrier                   3
+  api.kfc-comm                        1
+  api.layout                         15
+  api.limits                         12
+  api.list-tensor                     3
+  api.local-tensor                    1
+  api.mad                             1
+  api.mm                             23
+  api.mm-base                         1
+  api.mm-bitmode                     10
+  api.other                         184
+  api.platform                        2
+  api.pointer                         8
+  api.prof-trace                      2
+  api.proposal                       12
+  api.reg                             3
+  api.reg-compute-addrreg             1
+  api.reg-compute-common              2
+  api.reg-compute-copy                2
+  api.reg-compute-datacopy            8
+  api.reg-compute-histograms          1
+  api.reg-compute-maskreg             6
+  api.reg-compute-membar              1
+  api.reg-compute-struct              2
+  api.reg-compute-utils              35
+  api.reg-compute-vec-binary          2
+  api.reg-compute-vec-binary-scalar    2
+  api.reg-compute-vec-fused           1
+  api.scalar                         11
+  api.set-atomic                      5
+  api.simt                          299
+  api.struct-aipp                     8
+  api.struct-binary                   2
+  api.struct-brcb                     1
+  api.struct-conv2d                   4
+  api.struct-data-copy               15
+  api.struct-fixpipe                  6
+  api.struct-gather                   3
+  api.struct-mm                       5
+  api.struct-proposal                 2
+  api.struct-transpose                3
+  api.struct-vdeq                     1
+  api.swap-mem                        1
+  api.sys-var                        15
+  api.tensor                         36
+  api.tensor-base                     3
+  api.tpipe                          51
+  api.type                            2
+  api.utils                          47
+  api.utils-ceil-oom-que              2
+  api.utils-constants                 4
+  api.utils-macros                    7
+  api.utils-mode                      8
+  api.utils-mode-cpu                  1
+  api.utils-struct-confusion-pad      3
+  api.utils-struct-dma-params         3
+  api.utils-struct-norm-sort          2
+  api.vec-bilinearinterpolation       1
+  api.vec-binary                     35
+  api.vec-binary-scalar              20
+  api.vec-brcb                        1
+  api.vec-cmpsel                      8
+  api.vec-createvecindex              1
+  api.vec-duplicate                   3
+  api.vec-gather                      2
+  api.vec-gather-mask                 1
+  api.vec-mulcast                     1
+  api.vec-reduce                     11
+  api.vec-scatter                     1
+  api.vec-transpose                   1
+  api.vec-unary                      14
+  api.vec-vconv                       6
+  api.vec-vpadding                    1
+  arch35.porting                    132
+  arch35.programming-model          111
+  build.toolchain                    39
+  debug.method                       18
+  fusion.design                      40
+  matmul                              1
+  memory.alignment                   90
+  memory.copy                         1
+  memory.ub-budget                   40
+  numerics.precision                138
+  numerics.special-values            54
+  other                              45
+  perf.other                         37
+  perf.pipelining                     8
+  perf.vectorisation                 22
+  performance                         1
+  precision                           2
+  queue.lifecycle                    11
+  runtime                             1
+  sync.cross-core                    55
+  sync.intra-core                   219
+  tiling.core-split                   1
+  tiling.multicore                   40
+  tiling.tail                        44
+pass the withdrawn evaluation-side seed entry is not in supply: asked of the whole library
+pass a candidate build's link-language failure reaches the entry that answers it: returned 1 (0 named), 1181 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass an explorer writing a copy into a TBuf is shown how to order it: returned 32 (0 named), 50779 bytes, withheld 3346 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2922)
+pass an explorer is shown the copy alignment and tail rules every copy meets: returned 32 (0 named), 50779 bytes, withheld 3346 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2922)
+pass a refused build is shown the checks to run before the next one: returned 14 (0 named), 18443 bytes, withheld 3364 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2940)
+pass a run that did not complete is shown what hangs and faults a kernel: returned 8 (0 named), 13377 bytes, withheld 3370 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2946)
+pass a run wrong on every element is shown the missing-order recipe: returned 13 (0 named), 20546 bytes, withheld 3365 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2941)
+pass a run wrong only in its trailing elements is shown tail hazards and not the sync recipe: returned 16 (0 named), 25287 bytes, withheld 3362 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2938)
+pass a barrier on the copy pipe is answered with its correction: returned 20 (14 named), 13339 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 24, other request 2910), truncated
+pass error 107025 is looked up by its number: returned 9 (4 named), 9342 bytes, withheld 3369 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2945)
+pass a fp32 to fp16 cast finds the measured round modes: returned 20 (14 named), 13132 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 808, other request 2126), truncated
+pass a question about TBuf within its topic finds that a TBuf orders nothing: returned 20 (14 named), 14091 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 34, other request 2900), truncated
+pass symptom reaches advapi-507035-mte-ddr-address-out-of-range-means-gm-overrun: returned 1 (0 named), 2453 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches advapi-507035-mte-ddr-address-out-of-range-means-gm-overrun: returned 1 (0 named), 2453 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches advapi-507035-mte-ddr-address-out-of-range-means-gm-overrun: returned 1 (0 named), 2453 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches advapi-507035-mte-ddr-address-out-of-range-means-gm-overrun: returned 8 (0 named), 13931 bytes, withheld 3370 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2946)
+pass symptom reaches advapi-ub-overflow-surfaces-as-507035-vec-ub-out-of-bounds: returned 4 (0 named), 6857 bytes, withheld 3374 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2950)
+pass symptom reaches advapi-ub-overflow-surfaces-as-507035-vec-ub-out-of-bounds: returned 1 (0 named), 2073 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches apitpl-arch35-simt-register-spill-and-stack-overflow: returned 1 (0 named), 1731 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches arch-specific-workspace-size-mismatch-mte-out-of-range-long-seq-950: returned 8 (0 named), 13931 bytes, withheld 3370 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2946)
+pass symptom reaches blas-cann90-lacks-tensor-api-intrinsics-for-3510: returned 1 (0 named), 1469 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches blas-cann90-lacks-tensor-api-intrinsics-for-3510: returned 1 (0 named), 1469 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches cannbot-empty-tensor-launch-and-init-guard: returned 1 (0 named), 1444 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches cannot-find-binary-means-dtype-combo: returned 1 (0 named), 1538 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches catlass-950-examples-need-the-cann-9-0-0-release: returned 2 (0 named), 2909 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass symptom reaches catlass-950-examples-need-the-cann-9-0-0-release: returned 2 (0 named), 2909 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass symptom reaches catlass-case-507015-bias-table-overflow: returned 1 (0 named), 1553 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches catlass-disc-a2-to-950-migration-inventory: returned 1 (0 named), 1891 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches cbs-507035-errcode-subclasses: returned 2 (0 named), 3398 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass symptom reaches cbs-507035-errcode-subclasses: returned 5 (0 named), 8613 bytes, withheld 3373 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2949)
+pass symptom reaches cbs-507035-errcode-subclasses: returned 2 (0 named), 3136 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass symptom reaches cbs-507035-errcode-subclasses: returned 1 (0 named), 1979 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches cbs-507035-errcode-subclasses: returned 8 (0 named), 13931 bytes, withheld 3370 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2946)
+pass symptom reaches cbs-507035-errcode-subclasses: returned 2 (0 named), 3882 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass symptom reaches cbs-507035-errcode-subclasses: returned 1 (0 named), 1979 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches cbs-5070xx-hang-vs-fault-signatures: returned 1 (0 named), 1869 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches cbs-5070xx-hang-vs-fault-signatures: returned 1 (0 named), 1869 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches cbs-5070xx-hang-vs-fault-signatures: returned 1 (0 named), 1869 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches cbs-950-pipebarrier-s-for-setvalue-is-compile-error: returned 1 (0 named), 1236 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches cbs-950-traps-gm-overrun-910b-tolerated: returned 8 (0 named), 13931 bytes, withheld 3370 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2946)
+pass symptom reaches cbs-950-traps-gm-overrun-910b-tolerated: returned 1 (0 named), 1586 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches cbs-a5-soc-version-mismatch-507035-illegal-instruction: returned 5 (0 named), 8613 bytes, withheld 3373 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2949)
+pass symptom reaches cbs-a5-soc-version-mismatch-507035-illegal-instruction: returned 1 (0 named), 1875 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches cbs-a5-ub-l1-datacopy-pure-aiv-illegal-instruction: returned 5 (0 named), 8613 bytes, withheld 3373 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2949)
+pass symptom reaches cbs-a5-v220-guards-false-on-arch35: returned 1 (0 named), 1451 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches cbs-a5-vec-scope-induction-uint16-compile-error: returned 1 (0 named), 1294 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches cbs-a5-vec-scope-induction-uint16-compile-error: returned 1 (0 named), 1294 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches cbs-msaicerr-and-asys-usage-limits: returned 1 (0 named), 2202 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches cbs-msaicerr-and-asys-usage-limits: returned 3 (0 named), 5003 bytes, withheld 3375 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2951)
+pass symptom reaches cbs-skill-mssanitizer-order-and-reports: returned 1 (0 named), 2191 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches cbs-skill-mssanitizer-order-and-reports: returned 1 (0 named), 2191 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches cbs-skill-mssanitizer-order-and-reports: returned 1 (0 named), 2191 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches cbs-skill-mssanitizer-order-and-reports: returned 1 (0 named), 2191 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches cbs-skill-mssanitizer-order-and-reports: returned 1 (0 named), 2191 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches cbs-skill-mssanitizer-order-and-reports: returned 1 (0 named), 2191 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches cbs-skill-mssanitizer-order-and-reports: returned 1 (0 named), 2191 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches cbs-skill-plog-decode-fault: returned 1 (0 named), 1755 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches cbs-skill-plog-decode-fault: returned 2 (0 named), 3790 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass symptom reaches cbs-sticky-stream-after-device-exception: returned 2 (0 named), 3398 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass symptom reaches cbs-ub-overflow-only-at-widest-dtype: returned 2 (0 named), 3136 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass symptom reaches comm-cqe-count-must-match-drain-expectation: returned 2 (0 named), 2846 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass symptom reaches comm-hcomm-drain-return-codes-and-limits: returned 1 (0 named), 1502 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches comm-hcomm-drain-return-codes-and-limits: returned 2 (0 named), 2846 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass symptom reaches comm-protocol-is-fixed-by-the-link: returned 1 (0 named), 1752 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches comp-950-simt-complex-struct-no-viable-constructor: returned 1 (0 named), 1301 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches comp-case-950-c-api-docs-ahead-of-installed-toolkit: returned 1 (0 named), 1807 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches comp-case-asc-host-libm-and-std-min-in-aicore: returned 2 (0 named), 3071 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass symptom reaches comp-case-asc-host-libm-and-std-min-in-aicore: returned 1 (0 named), 1229 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches comp-mssanitizer-four-tools-usage: returned 1 (0 named), 1675 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches comp-mssanitizer-four-tools-usage: returned 1 (0 named), 1675 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches corrects-pipebarrier-v-as-scalar-vector-order: returned 1 (0 named), 1551 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches cstdint-not-found-when-bisheng-lacks-host-cxx-headers: returned 1 (0 named), 1545 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches cstdint-not-found-when-bisheng-lacks-host-cxx-headers: returned 1 (0 named), 1545 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches custom-op-unavailable-on-new-soc-until-opdef-and-build-list-include-it: returned 1 (0 named), 1826 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches cv-disc-161001-is-a-soc-mismatch: returned 1 (0 named), 1764 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches cv-disc-161001-is-a-soc-mismatch: returned 1 (0 named), 1764 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches datacopy-count-rounds-down-silently: returned 1 (0 named), 1812 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches datacopy-count-rounds-down-silently: returned 1 (0 named), 1812 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches device-error-strings-and-what-they-meant-in-resolved-threads: returned 1 (0 named), 1872 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches device-error-strings-and-what-they-meant-in-resolved-threads: returned 1 (0 named), 1872 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches device-error-strings-and-what-they-meant-in-resolved-threads: returned 2 (0 named), 3438 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass symptom reaches device-error-strings-and-what-they-meant-in-resolved-threads: returned 1 (0 named), 1872 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches devkit-commits-simt-stack-overflow-messages: returned 1 (0 named), 1184 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches devkit-commits-simt-stack-overflow-messages: returned 1 (0 named), 1184 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches devkit-commits-vector-precision-modes-3510: returned 1 (0 named), 1546 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches devkit-disc-simd-vf-must-be-a-free-function: returned 1 (0 named), 1575 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches devkit-disc-unsupported-cast-is-a-silent-noop: returned 1 (0 named), 1667 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches dot-caller-cann-and-source-version-mismatch: returned 1 (0 named), 1505 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches dot-caller-cann-and-source-version-mismatch: returned 1 (0 named), 1505 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches dot-caller-cann-and-source-version-mismatch: returned 1 (0 named), 1505 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches dot-caller-index-tensor-values-unchecked: returned 4 (0 named), 6857 bytes, withheld 3374 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2950)
+pass symptom reaches dot-co-resident-simt-kernel-shrinks-ub-hypothesis: returned 2 (0 named), 3514 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass symptom reaches dot-crosscore-flag-counter-max-15-pending: returned 3 (0 named), 5637 bytes, withheld 3375 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2951)
+pass symptom reaches dot-crosscore-flag-counter-max-15-pending: returned 3 (0 named), 5640 bytes, withheld 3375 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2951)
+pass symptom reaches dot-mssanitizer-triage: returned 2 (0 named), 3857 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass symptom reaches dot-mssanitizer-triage: returned 1 (0 named), 1833 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches dot-oom-package-exposes-gm-overreach: returned 2 (0 named), 3667 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass symptom reaches dot-sym-507057-is-usually-secondary: returned 1 (0 named), 1235 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches dot-sym-507057-is-usually-secondary: returned 1 (0 named), 1235 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches dot-sym-getworkspacesize-codes-are-host-side: returned 1 (0 named), 1289 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches dot-sym-getworkspacesize-codes-are-host-side: returned 1 (0 named), 1289 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches dot-sym-large-shape-only-failure-is-narrow-integer: returned 3 (0 named), 5993 bytes, withheld 3375 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2951)
+pass symptom reaches dot-sym-large-shape-only-failure-is-narrow-integer: returned 2 (0 named), 3514 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass symptom reaches dot-sym-vec-ub-out-of-bounds: returned 4 (0 named), 6857 bytes, withheld 3374 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2950)
+pass symptom reaches dot-sym-vec-ub-out-of-bounds: returned 2 (0 named), 3203 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass symptom reaches dot-tiling-struct-alignment-ccu-address-error: returned 1 (0 named), 1464 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches dot-zero-length-segments-hang-or-corrupt: returned 5 (0 named), 8484 bytes, withheld 3373 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2949)
+pass symptom reaches error-code-507xxx-symptom-index: returned 1 (0 named), 1531 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches localise-async-device-errors-launch-blocking-sync-probes-fault-address: returned 1 (0 named), 2081 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches localise-async-device-errors-launch-blocking-sync-probes-fault-address: returned 8 (0 named), 13931 bytes, withheld 3370 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2946)
+pass symptom reaches localise-async-device-errors-launch-blocking-sync-probes-fault-address: returned 1 (0 named), 2081 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches math-disc-kernel-name-collides-with-libm: returned 1 (0 named), 1432 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches msprof-bandwidth-columns-misscaled: returned 1 (0 named), 1317 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches multi-core-large-shape-hang-507034: returned 1 (0 named), 1663 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches nn-a35-binary-fold-reduce-zero-or-vec-error: returned 1 (0 named), 1566 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches nn-a35-simt-dcache-and-thread-count-conventions: returned 1 (0 named), 1315 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches nn-mem-ub-address-not-32b-aligned-errcode-340: returned 5 (0 named), 8613 bytes, withheld 3373 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2949)
+pass symptom reaches nn-mem-ub-address-not-32b-aligned-errcode-340: returned 1 (0 named), 2070 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches nn-mem-ub-address-not-32b-aligned-errcode-340: returned 2 (0 named), 3882 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass symptom reaches nn-mem-ub-address-not-32b-aligned-errcode-340: returned 1 (0 named), 2070 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches nn-mem-ub-address-not-32b-aligned-errcode-340: returned 1 (0 named), 2070 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches nn-perf-addrreg-vs-post-increment: returned 1 (0 named), 1743 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches nnd-case-build-switches-that-did-nothing: returned 1 (0 named), 1821 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches nnd-conv-load3d-limits-route-to-dma: returned 1 (0 named), 1479 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches nnd-cube-tile-align-up-overflows-l0: returned 1 (0 named), 1738 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches nnd-cube-tile-align-up-overflows-l0: returned 1 (0 named), 1738 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches nnd-hang-no-aic-error-flag-imbalance: returned 3 (0 named), 5637 bytes, withheld 3375 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2951)
+pass symptom reaches nnd-hang-no-aic-error-flag-imbalance: returned 1 (0 named), 1857 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches nnd-hang-no-aic-error-flag-imbalance: returned 3 (0 named), 5640 bytes, withheld 3375 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2951)
+pass symptom reaches nnd-hang-no-aic-error-flag-imbalance: returned 1 (0 named), 1857 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches nnd-hang-no-aic-error-flag-imbalance: returned 5 (0 named), 8484 bytes, withheld 3373 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2949)
+pass symptom reaches nnd-hang-no-aic-error-flag-imbalance: returned 1 (0 named), 1857 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches nnd-kernel-task-type-mix-for-cross-core-sync: returned 2 (0 named), 3446 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass symptom reaches nnd-l0c-ecc-error-is-buffer-conflict: returned 2 (0 named), 3288 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass symptom reaches nnd-l0c-ecc-error-is-buffer-conflict: returned 1 (0 named), 1482 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches nnd-l0c-ecc-error-is-buffer-conflict: returned 1 (0 named), 1482 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches nnd-mr-simt-gm-cross-thread-visibility: returned 1 (0 named), 1746 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches nnd-mr-simt-gm-cross-thread-visibility: returned 5 (0 named), 8484 bytes, withheld 3373 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2949)
+pass symptom reaches nnd-sym-950-errcode-cause-index: returned 2 (0 named), 3288 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass symptom reaches nnd-sym-950-errcode-cause-index: returned 1 (0 named), 1973 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches nnd-sym-950-errcode-cause-index: returned 1 (0 named), 1973 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches nnd-sym-950-errcode-cause-index: returned 8 (0 named), 13931 bytes, withheld 3370 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2946)
+pass symptom reaches nnd-sym-950-errcode-cause-index: returned 3 (0 named), 4942 bytes, withheld 3375 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2951)
+pass symptom reaches nnd-sym-950-errcode-cause-index: returned 1 (0 named), 1973 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches nnd-sym-950-errcode-cause-index: returned 1 (0 named), 1973 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches nnd-sym-950-errcode-cause-index: returned 5 (0 named), 8484 bytes, withheld 3373 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2949)
+pass symptom reaches nnd-sym-a2-310p-errorstr-cause-index: returned 5 (0 named), 8613 bytes, withheld 3373 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2949)
+pass symptom reaches nnd-sym-a2-310p-errorstr-cause-index: returned 1 (0 named), 1903 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches nnd-sym-a2-310p-errorstr-cause-index: returned 1 (0 named), 1903 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches nnd-sym-a2-310p-errorstr-cause-index: returned 4 (0 named), 6857 bytes, withheld 3374 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2950)
+pass symptom reaches nnd-vf-fusion-flag-by-kernel-shape: returned 1 (0 named), 1722 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches ot-moe-tiling-must-cap-rows-by-ub: returned 1 (0 named), 1733 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches samples-disc-most-sample-failures-are-version-skew: returned 1 (0 named), 1884 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches samples-disc-most-sample-failures-are-version-skew: returned 2 (0 named), 3726 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass symptom reaches samples-disc-most-sample-failures-are-version-skew: returned 1 (0 named), 1884 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches solver-verification-script-silently-passed-without-running: returned 1 (0 named), 1676 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tque-alloc-without-free-spins: returned 1 (0 named), 1726 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tque-alloc-without-free-spins: returned 1 (0 named), 1726 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tque-buffer-count-limit-hang: returned 1 (0 named), 1503 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-asctools-cpu-twin-api-check-messages: returned 1 (0 named), 1835 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-asctools-cpu-twin-api-check-messages: returned 1 (0 named), 1835 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-asctools-cpu-twin-api-check-messages: returned 1 (0 named), 1835 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-asctools-cpu-twin-api-check-messages: returned 1 (0 named), 1835 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-asctools-cpu-twin-api-check-messages: returned 1 (0 named), 1835 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-asctools-npuchk-memory-queue-error-codes: returned 1 (0 named), 2099 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-asctools-npuchk-sync-error-codes: returned 1 (0 named), 1739 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-asctools-npuchk-sync-error-codes: returned 1 (0 named), 1739 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-asctools-npuchk-sync-error-codes: returned 1 (0 named), 1739 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-asctools-npuchk-sync-error-codes: returned 1 (0 named), 1739 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-asctools-npuchk-sync-error-codes: returned 1 (0 named), 1739 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-docs-950-aicore-error-david-format-trap: returned 1 (0 named), 1782 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-docs-950-aicore-error-david-format-trap: returned 3 (0 named), 5282 bytes, withheld 3375 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2951)
+pass symptom reaches tt-docs-950-aicore-error-david-format-trap: returned 1 (0 named), 1782 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-docs-950-aicore-error-david-format-trap: returned 1 (0 named), 1782 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-docs-aicore-errorstr-symptom-index: returned 3 (0 named), 5993 bytes, withheld 3375 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2951)
+pass symptom reaches tt-docs-aicore-errorstr-symptom-index: returned 8 (0 named), 13931 bytes, withheld 3370 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2946)
+pass symptom reaches tt-docs-aicore-errorstr-symptom-index: returned 2 (0 named), 3667 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass symptom reaches tt-docs-aicore-errorstr-symptom-index: returned 1 (0 named), 1972 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-docs-aicore-errorstr-symptom-index: returned 1 (0 named), 1972 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-docs-aicore-errorstr-symptom-index: returned 2 (0 named), 3587 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass symptom reaches tt-docs-aicore-errorstr-symptom-index: returned 2 (0 named), 3596 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass symptom reaches tt-docs-aicore-errorstr-symptom-index: returned 5 (0 named), 8484 bytes, withheld 3373 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2949)
+pass symptom reaches tt-docs-arg-address-zero-or-host-pointer: returned 2 (0 named), 3446 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass symptom reaches tt-docs-arg-address-zero-or-host-pointer: returned 1 (0 named), 1941 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-docs-arg-address-zero-or-host-pointer: returned 1 (0 named), 1941 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-docs-args-changed-after-execute-means-kernel-overwrote-args: returned 1 (0 named), 1742 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-docs-dump-failed-means-invalid-io-address: returned 1 (0 named), 1440 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-docs-dump-failed-means-invalid-io-address: returned 1 (0 named), 1440 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-docs-error-code-anatomy-and-first-error: returned 1 (0 named), 1782 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-docs-error-code-anatomy-and-first-error: returned 1 (0 named), 1782 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-docs-hang-triage-stack-then-stream-trace: returned 1 (0 named), 1509 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-docs-hang-triage-stack-then-stream-trace: returned 1 (0 named), 1509 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-docs-index-kernels-skip-bounds-check-0x800000: returned 1 (0 named), 1561 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-docs-index-kernels-skip-bounds-check-0x800000: returned 8 (0 named), 13931 bytes, withheld 3370 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2946)
+pass symptom reaches tt-docs-msaicerr-flags-unpaired-set-flag-wait-flag: returned 2 (0 named), 3387 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass symptom reaches tt-docs-msaicerr-info-txt-pc-to-source-line: returned 1 (0 named), 1791 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-docs-msaicerr-info-txt-pc-to-source-line: returned 2 (0 named), 3596 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass symptom reaches tt-docs-msaicerr-verdict-strings: returned 2 (0 named), 3079 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass symptom reaches tt-docs-msaicerr-verdict-strings: returned 3 (0 named), 5527 bytes, withheld 3375 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2951)
+pass symptom reaches tt-docs-msaicerr-verdict-strings: returned 2 (0 named), 3765 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass symptom reaches tt-docs-msaicerr-verdict-strings: returned 1 (0 named), 1981 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-docs-msaicerr-verdict-strings: returned 1 (0 named), 1981 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-docs-msaicerr-verdict-strings: returned 1 (0 named), 1981 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-docs-msaicerr-verdict-strings: returned 2 (0 named), 3387 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass symptom reaches tt-docs-mssanitizer-product-scope-statement-conflicts: returned 1 (0 named), 1505 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-docs-rule-out-environment-before-blaming-kernel: returned 2 (0 named), 3713 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass symptom reaches tt-docs-rule-out-environment-before-blaming-kernel: returned 1 (0 named), 1929 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-pyasc-simulator-libruntime-symbol-clash: returned 1 (0 named), 1519 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-ttk-cosine-criterion-scale-blind-and-crashing: returned 1 (0 named), 1735 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-ttk-data-dependent-output-length-needs-valid-prefix: returned 1 (0 named), 1645 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-ttk-npusim-backend-scope-and-limits: returned 1 (0 named), 1807 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-ttk-npusim-backend-scope-and-limits: returned 1 (0 named), 1807 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches tt-ttk-npusim-backend-scope-and-limits: returned 1 (0 named), 1807 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches vas-aicore-timeout-dispatch-without-done: returned 1 (0 named), 1292 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches vas-aicore-timeout-dispatch-without-done: returned 1 (0 named), 1292 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches vas-api-lookup-gate-before-new-api: returned 1 (0 named), 2009 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches vas-api-lookup-gate-before-new-api: returned 1 (0 named), 2009 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches vas-atomic-add-overflow-vs-vm-fault: returned 1 (0 named), 1265 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches vas-atomic-add-overflow-vs-vm-fault: returned 1 (0 named), 1265 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches vas-ez9999-read-nested-fields-first-serial: returned 1 (0 named), 1604 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches vas-ez9999-read-nested-fields-first-serial: returned 2 (0 named), 3219 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass symptom reaches vas-ez9999-read-nested-fields-first-serial: returned 3 (0 named), 5003 bytes, withheld 3375 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2951)
+pass symptom reaches vas-msaicerr-workflow-and-single-op-repro: returned 2 (0 named), 3713 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass symptom reaches vas-msaicerr-workflow-and-single-op-repro: returned 1 (0 named), 1951 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches vas-msaicerr-workflow-and-single-op-repro: returned 1 (0 named), 1951 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches vas-params-struct-no-brace-init: returned 1 (0 named), 1180 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass no candidate that asserts a refuted or stale claim is in supply: asked of the whole library
+pass the explorer's live query in task 01a096a0, three API names no one entry holds, says each is held: returned 20 (14 named), 14964 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 86, other request 2848), truncated; words: globaltensor 76 [api.adv.matmul 9, api.data-copy 9, api.tensor 8, api.mm 7, sync.intra-core 7, perf.other 4]; gm_addr 23 [api.adv.hccl 7, api.cube-group 4, api.other 2, arch35.programming-model 2, build.toolchain 2, fusion.design 2]; setglobalbuffer 9 [arch35.porting 3, perf.other 2, api.tensor 1, arch35.programming-model 1, fusion.design 1, memory.ub-budget 1]
+pass the explorer's live query in task 01a096a0, eight keywords under a guessed topic, says every word is held somewhere: returned 20 (14 named), 17949 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 1130, other request 1804), truncated; words: datacopy 6 +108 outside the topic [sync.intra-core 27, memory.alignment 18, api.data-copy 10, arch35.programming-model 10, api.struct-data-copy 9, arch35.porting 6]; elementwise 4 +27 outside the topic [sync.intra-core 6, arch35.porting 4, memory.alignment 4, memory.ub-budget 4, arch35.programming-model 3, fusion.design 3]; exp 4 +51 outside the topic [numerics.precision 15, numerics.special-values 8, sync.intra-core 8, api.adv.math 5, arch35.porting 4, api.reg-compute-utils 3]; kernel 77 +710 outside the topic [sync.intra-core 134, api.adv.math 92, arch35.porting 77, numerics.precision 71, arch35.programming-model 60, build.toolchain 33]; ln 0 +18 outside the topic [numerics.precision 7, api.reg-compute-utils 3, numerics.special-values 3, api.vec-unary 2, api.c 1, api.simt 1]; sqrt 2 +29 outside the topic [numerics.precision 10, numerics.special-values 5, memory.ub-budget 4, api.reg-compute-utils 3, api.vec-unary 2, arch35.porting 2]; tque 1 +78 outside the topic [sync.intra-core 33, arch35.programming-model 7, memory.ub-budget 7, queue.lifecycle 7, api.tpipe 6, memory.alignment 6]; vector 33 +416 outside the topic [sync.intra-core 91, arch35.programming-model 42, numerics.precision 35, arch35.porting 33, memory.alignment 33, api.simt 26]
+pass the explorer's live query in task 01a096a0, queue calls under the programming-model topic, says where the queue words are: returned 20 (14 named), 18031 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 461, other request 2473), truncated; words: datacopy 10 +104 outside the topic [sync.intra-core 27, memory.alignment 18, api.data-copy 10, arch35.programming-model 10, api.struct-data-copy 9, arch35.porting 6]; deque 0 +39 outside the topic [sync.intra-core 22, queue.lifecycle 5, api.tpipe 3, memory.ub-budget 3, debug.method 2, memory.alignment 2]; enque 0 +36 outside the topic [sync.intra-core 21, queue.lifecycle 5, api.tpipe 3, memory.ub-budget 3, memory.alignment 2, perf.other 2]; example 6 +71 outside the topic [sync.intra-core 17, memory.alignment 9, tiling.multicore 9, arch35.porting 8, fusion.design 8, arch35.programming-model 6]; initbuffer 0 +41 outside the topic [sync.intra-core 13, memory.ub-budget 9, api.tpipe 7, memory.alignment 6, build.toolchain 2, perf.other 2]; tque 7 +72 outside the topic [sync.intra-core 33, arch35.programming-model 7, memory.ub-budget 7, queue.lifecycle 7, api.tpipe 6, memory.alignment 6]; vecin 1 +210 outside the topic [api.adv.math 49, api.vec-binary 17, api.adv.activation 13, api.adv.reduce 13, api.limits 10, sync.intra-core 10]; vecout 1 +215 outside the topic [api.adv.math 49, api.vec-binary 17, api.adv.activation 13, api.adv.reduce 13, api.limits 10, api.proposal 9]
+pass the explorer's live query in task 01a096a0, global-buffer calls under the porting topic, says each word is held: returned 20 (14 named), 16611 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 863, other request 2071), truncated; words: example 8 +69 outside the topic [sync.intra-core 17, memory.alignment 9, tiling.multicore 9, arch35.porting 8, fusion.design 8, arch35.programming-model 6]; globaltensor 3 +73 outside the topic [api.adv.matmul 9, api.data-copy 9, api.tensor 8, api.mm 7, sync.intra-core 7, perf.other 4]; kernel 77 +710 outside the topic [sync.intra-core 134, api.adv.math 92, arch35.porting 77, numerics.precision 71, arch35.programming-model 60, build.toolchain 33]; setglobalbuffer 3 +6 outside the topic [arch35.porting 3, perf.other 2, api.tensor 1, arch35.programming-model 1, fusion.design 1, memory.ub-budget 1]
+pass the explorer's live query in task 01a096a0, compare and select enums, says each word is held: returned 20 (14 named), 18549 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 73, other request 2861), truncated; words: cmpmode 9 [api.vec-cmpsel 6, api.utils-mode 1, arch35.porting 1, arch35.programming-model 1]; compare 55 [numerics.precision 10, sync.intra-core 10, arch35.programming-model 5, numerics.special-values 5, api.vec-cmpsel 4, arch35.porting 4]; select 49 [api.adv.select 7, numerics.precision 7, numerics.special-values 7, arch35.porting 6, arch35.programming-model 5, sync.intra-core 5]; selmode 5 [api.adv.select 2, api.utils-mode 1, api.vec-cmpsel 1, arch35.porting 1]
+pass a lookup of GetWithOffset returns its reference, which states its offset in bytes, 32-byte aligned, and its size in elements: returned 3 (2 named), 2331 bytes, withheld 3375 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2951)
+pass a lookup of PipeBarrier brings its reference and the correction that it does not order a copy against the vector pipe: returned 20 (4 named), 24554 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 24, other request 2910), truncated
+pass the explorer looked for Select for three experiments last run; a lookup reaches its reference: returned 20 (4 named), 30644 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 33, other request 2901), truncated
+pass an API the headers first declare at CANN 9.0.0-beta.1 is in supply for the deployed toolchain: asked of the whole library
+pass and it is not in supply for a task on CANN 8.5.0, while one declared since 8.5.0-beta.1 still is: asked of the whole library
+pass an explorer about to write a kernel on dav-3510 is shown how to choose its route from the source: returned 32 (0 named), 50779 bytes, withheld 3346 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2922)
+pass and an explorer on dav-2201, which has no SIMT route, is not: returned 2 (0 named), 3013 bytes, withheld 3376 (outside target 2703, unresolved 0, exposure 0, beyond limit 0, other request 673)
+pass a lookup of DataCopy returns the reference for copying between GM and UB, whose page has a Chinese file name: returned 20 (4 named), 37996 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 98, other request 2836), truncated
+pass a lookup of TQue returns its class reference, which a template declaration documents: returned 20 (4 named), 23190 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 63, other request 2871), truncated
+pass a lookup of TPipe returns its constructor reference: returned 20 (4 named), 25361 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 28, other request 2906), truncated
+pass an explorer read the installed data-copy struct header for DataCopyExtParams' fields and their order; a lookup reaches its declaration: returned 11 (4 named), 14198 bytes, withheld 3367 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2943)
+pass a lookup of DataCopyPadExtParams reaches its declaration and the vendor's field table: returned 9 (4 named), 11012 bytes, withheld 3369 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2945)
+pass an explorer widened a header grep four times looking for GM_ADDR; a lookup reaches the macro that defines it: returned 20 (4 named), 35292 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 7, other request 2927), truncated
+pass a lookup of SELMODE reaches the enumeration and its values: returned 9 (4 named), 12218 bytes, withheld 3369 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2945)
+pass a lookup of CMPMODE reaches the enumeration and its values: returned 13 (4 named), 22257 bytes, withheld 3365 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2941)
+pass a lookup of an enumerator, KERNEL_TYPE_AIV_ONLY, reaches the enumeration that declares it: returned 13 (4 named), 18902 bytes, withheld 3365 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2941)
+pass TPosition's page is only an enum in a fence and a table of its values; a lookup reaches it: returned 20 (4 named), 26733 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 228, other request 2706), truncated
+pass a host-side tiling header declares `using half = double`; a kernel never sees it and no entry says it: asked of the whole library
+pass on CANN 9.1.0-beta.1 a lookup of Destroy shows that TPipe::Destroy() does not drain there, and not the later behaviour: returned 8 (4 named), 6692 bytes, withheld 3370 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2946)
+pass on CANN 9.1.1 a lookup of Destroy shows that TPipe::Destroy() drains, and not the earlier behaviour: returned 8 (4 named), 6375 bytes, withheld 3370 (outside target 469, unresolved 0, exposure 0, beyond limit 0, other request 2901)
+pass the Destroy entry that left the release to the reader is not in supply: asked of the whole library
+pass explorers looked aclrtGetDeviceInfo up four times and got nothing; a lookup reaches its reference with the attribute values: returned 8 (4 named), 10634 bytes, withheld 3370 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2946)
+pass a lookup of an ACL device attribute value reaches its enumeration: returned 8 (4 named), 10769 bytes, withheld 3370 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2946)
+pass a lookup of aclrtGetDevice reaches its reference: returned 2 (1 named), 1578 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass a lookup of aclrtStream reaches its declaration: returned 1 (0 named), 1037 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass a lookup of Muls reaches the entry that a LocalTensor in its scalar slot is used as one element: returned 20 (4 named), 28208 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 6, other request 2928), truncated
+pass when some elements disagree, the flexible-scalar entry is pushed, and the view is not truncated: returned 9 (0 named), 14053 bytes, withheld 3369 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2945)
+pass symptom reaches guide-out-of-jump-imm-range-needs-jump-expand: returned 1 (0 named), 1712 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches guide-simt-device-qualifier-is-refused: returned 1 (0 named), 1444 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches guide-simt-enable-simt-cannot-include-kernel-operator-h: returned 1 (0 named), 1641 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches guide-simt-hybrid-file-needs-simt-api-header-for-dim3: returned 1 (0 named), 1596 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches guide-simt-hybrid-file-needs-simt-api-header-for-dim3: returned 2 (0 named), 3438 bytes, withheld 3376 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2952)
+pass symptom reaches guide-simt-hybrid-file-needs-simt-api-header-for-dim3: returned 1 (0 named), 1596 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches guide-simt-pure-kernel-needs-enable-simt: returned 1 (0 named), 1959 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches guide-simt-pure-kernel-needs-enable-simt: returned 1 (0 named), 1959 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass symptom reaches guide-simt-pure-kernel-needs-enable-simt: returned 1 (0 named), 1959 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass a pure SIMT kernel built without --enable-simt: the compiler's own first line reaches the entry that names the flag: returned 1 (0 named), 1959 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass kernel_operator.h under --enable-simt: the compiler's own line reaches the entry that says the two do not mix: returned 1 (0 named), 1641 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass dim3 undeclared in a hybrid file: the compiler's own line reaches the entry that names the missing header: returned 1 (0 named), 1596 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass CUDA's __device__ qualifier: the compiler's own line reaches the entry with the Ascend C spelling: returned 1 (0 named), 1444 bytes, withheld 3377 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2953)
+pass the explorer looked threadIdx up last round and got nothing; a lookup reaches the SIMT index built-ins: returned 11 (4 named), 11403 bytes, withheld 3367 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2943)
+pass a lookup of blockIdx reaches the built-ins and the measured y and z behaviour: returned 20 (4 named), 26223 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 1, other request 2933), truncated
+pass the explorer looked LAUNCH_BOUND up last round and got nothing; a lookup reaches the entry that says it is the same macro as __launch_bounds__: returned 11 (4 named), 12099 bytes, withheld 3367 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2943)
+pass a lookup of __launch_bounds__ reaches what a launch beyond it does: returned 9 (4 named), 9674 bytes, withheld 3369 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2945)
+pass a lookup of __device__ reaches the entry that Ascend C refuses it: returned 7 (4 named), 6085 bytes, withheld 3371 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2947)
+pass a lookup of dim3 reaches its declaration and the header a hybrid file needs for it: returned 20 (4 named), 26579 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 1, other request 2933), truncated
+pass a lookup of CUDA's __shfl_down_sync reaches its Ascend C name: returned 6 (4 named), 5012 bytes, withheld 3372 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2948)
+pass a lookup of --enable-simt reaches what it excludes and what needs it: returned 12 (4 named), 14297 bytes, withheld 3366 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2942)
+pass a lookup of __expf reaches its measured accuracy on the target: returned 6 (4 named), 4752 bytes, withheld 3372 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2948)
+pass the guide batches' duplicates dropped at reconciliation are not in supply: asked of the whole library
+pass a lookup of the deployment's card SKU reaches the 950PR platform table with its core counts: returned 8 (4 named), 8221 bytes, withheld 3370 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2946)
+pass a lookup of ub_size reaches the 950PR per-core platform parameters: returned 8 (4 named), 9246 bytes, withheld 3370 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2946)
+pass a lookup of the vector-core count attribute reaches the platform table beside its ACL reference: returned 8 (4 named), 10769 bytes, withheld 3370 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2946)
+pass the Atlas A2 platform table is not in supply for a 950PR task: asked of the whole library
+pass a lookup of fminf reaches the entry that it returns the number for a NaN argument on CUDA and Ascend SIMT: returned 9 (4 named), 10560 bytes, withheld 3369 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2945)
+pass a lookup of -use_fast_math reaches what it changes in a CUDA build: returned 6 (4 named), 4577 bytes, withheld 3372 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2948)
+pass a lookup of __expf reaches the CUDA intrinsic's measured error beside the Ascend measurement: returned 6 (4 named), 4752 bytes, withheld 3372 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2948)
+pass a lookup of __fdividef reaches its zero result for very large divisors: returned 5 (4 named), 3195 bytes, withheld 3373 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2949)
+pass a lookup of atomicAdd reaches the entry that a float atomic sum varies run to run: returned 18 (4 named), 25788 bytes, withheld 3360 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2936)
+pass a lookup of asc_shfl_down reaches the out-of-range behaviour measured on both devices: returned 7 (4 named), 7523 bytes, withheld 3371 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2947)
+pass a query about dividing by zero reaches the entry that CUDA and Ascend SIMT differ: returned 20 (14 named), 14197 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 700, other request 2234), truncated
+pass a query about casting float to int reaches the saturation entry: returned 20 (14 named), 15771 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 1397, other request 1537), truncated; words: float 614 [api.simt 155, api.c 72, api.adv.math 48, numerics.precision 39, api.other 35, api.vec-binary 20]; int 221 [api.simt 139, api.other 48, api.layout 5, api.adv.matmul 3, arch35.programming-model 3, numerics.precision 3]; saturates 8 [numerics.precision 3, arch35.porting 2, numerics.special-values 2, arch35.programming-model 1, sync.intra-core 1]; to 747 [sync.intra-core 141, numerics.precision 107, arch35.porting 94, arch35.programming-model 77, memory.alignment 57, numerics.special-values 43]
+pass a query about fused multiply-add reaches the contraction entry: returned 20 (14 named), 14421 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 137, other request 2797), truncated
+pass a lookup of __DAV_C310__ reaches the measured macros of a dav-3510 build: returned 4 (1 named), 4408 bytes, withheld 3374 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2950)
+pass an explorer asked threadIdx under api.simt and got nothing; the answer reaches the SIMT index built-ins under another topic: returned 11 (5 named), 10790 bytes, withheld 3367 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2943); words: threadidx 0 +7 outside the topic [arch35.programming-model 6, build.toolchain 1, sync.cross-core 1, tiling.multicore 1]
+pass SetGlobalBuffer asked under api.common reaches its reference filed under api.tensor: returned 13 (7 named), 11592 bytes, withheld 3365 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2941); words: setglobalbuffer 0 +9 outside the topic [arch35.porting 3, perf.other 2, api.tensor 1, arch35.programming-model 1, fusion.design 1, memory.ub-budget 1]
+pass an API page's reference to the general address-overlap rule now reaches the rule itself: returned 20 (14 named), 18902 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 305, other request 2629), truncated; words: 叠约 2 [api.c 1, api.general 1]; 地址 292 [api.c 72, api.vec-binary 16, api.simt 15, api.other 11, api.tensor 11, api.adv.hccl 10]; 址重 3 [api.c 2, api.general 1]; 约束 46 [api.vec-binary-scalar 9, api.other 7, api.general 6, api.c 5, api.mm 5, api.adv.math 4]; 重叠 4 [api.c 2, api.general 2]
+pass the general alignment rule answers what alignment a buffer needs: returned 20 (14 named), 20340 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 717, other request 2217), truncated; words: ub 439 [sync.intra-core 73, memory.alignment 48, arch35.porting 41, arch35.programming-model 33, memory.ub-budget 32, api.simt 26]; 地址 292 [api.c 72, api.vec-binary 16, api.simt 15, api.other 11, api.tensor 11, api.adv.hccl 10]; 址对 8 [api.adv.normalization 3, api.c 1, api.cube-group 1, api.general 1, api.group-barrier 1, api.tensor 1]; 对齐 162 [api.c 17, api.vec-binary 16, api.adv.reduce 13, api.limits 10, api.adv.normalization 9, api.proposal 8]; 要求 23 [api.adv.reduce 5, api.adv.normalization 3, api.adv.activation 2, api.c 2, api.mm 2, api.tensor 2]; 齐要 6 [api.adv.reduce 3, api.c 1, api.general 1, api.tensor 1]
+pass the pipeline types behind manual synchronisation are reachable: returned 20 (14 named), 17883 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 1030, other request 1904), truncated
+pass the mask rules of the high-dimension slicing APIs are reachable: returned 17 (11 named), 19209 bytes, withheld 3361 (outside target 424, unresolved 0, exposure 0, beyond limit 988, other request 1949), truncated; words: 掩码 115 [api.c 112, api.adv.select 1, api.other 1, api.vec-gather-mask 1]; 操作 1003 [api.simt 292, api.c 210, api.adv.math 89, api.other 62, api.vec-binary 35, api.adv.activation 25]; 码操 1 [api.c 1]
+pass a lookup of Gather reaches the page the assembler used to drop: returned 20 (4 named), 26759 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 36, other request 2898), truncated
+pass the built-in floating-point types are reachable: returned 17 (11 named), 15678 bytes, withheld 3361 (outside target 424, unresolved 0, exposure 0, beyond limit 1321, other request 1616), truncated
+pass a lookup of Matmul reaches the class's template parameters, not only A_TYPE: returned 20 (4 named), 26186 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 192, other request 2742), truncated
+pass a lookup of TQue says what its template parameters mean: returned 20 (4 named), 23190 bytes, withheld 3358 (outside target 424, unresolved 0, exposure 0, beyond limit 63, other request 2871), truncated
+pass a lookup of PairReduceSum names the general alignment rule its page points at: returned 8 (4 named), 8446 bytes, withheld 3370 (outside target 424, unresolved 0, exposure 0, beyond limit 0, other request 2946)
+307 of 307 read cases pass

@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "definition": {
+    "schema_version": 1,
+    "target": {
+      "architecture": "dav-3510",
+      "cann": "9.1.0-beta.1",
+      "soc": "ascend-950pr"
+    },
+    "interface": {
+      "shape": "elementwise-contiguous",
+      "arguments": [
+        {
+          "name": "x",
+          "role": "input",
+          "element": "f32"
+        },
+        {
+          "name": "z",
+          "role": "output",
+          "element": "f32"
+        }
+      ]
+    },
+    "subject": {
+      "translation_units": [
+        "authored/example.asc"
+      ],
+      "files": [
+        "authored/example.asc"
+      ]
+    },
+    "reference": {
+      "derivation": "independent",
+      "implementation": {
+        "translation_units": [
+          "reference/example.cpp"
+        ],
+        "files": [
+          "reference/example.cpp"
+        ]
+      }
+    },
+    "assertion": {
+      "comparator": {
+        "kind": "exact-bytes"
+      },
+      "allowance_provenance": "not-applicable"
+    }
+  },
+  "files": {
+    "authored/example.asc": "#include \"kernel_operator.h\"\nusing namespace AscendC;\nconstexpr uint32_t TILE = 256;\nclass CopyPipeline {\n    TPipe pipe;\n    TQue<QuePosition::VECIN, 1> in;\n    TQue<QuePosition::VECOUT, 1> out;\n    GlobalTensor<float> x, z;\npublic:\n    __aicore__ inline void Run(GM_ADDR src, GM_ADDR dst, uint64_t n) {\n        // Partition 32-byte units; keep each block's GM start aligned, including short inputs.\n        const uint64_t units = (n + 7) / 8;\n        const uint64_t begin = units * GetBlockIdx() / GetBlockNum() * 8;\n        const uint64_t limit = units * (GetBlockIdx() + 1) / GetBlockNum() * 8;\n        const uint64_t end = limit < n ? limit : n;\n        if (begin >= end) return;\n        x.SetGlobalBuffer((__gm__ float*)src + begin, end - begin);\n        z.SetGlobalBuffer((__gm__ float*)dst + begin, end - begin);\n        pipe.InitBuffer(in, 2, TILE * sizeof(float));\n        pipe.InitBuffer(out, 2, TILE * sizeof(float));\n        for (uint64_t off = 0; off < end - begin; off += TILE) {\n            const uint32_t count = static_cast<uint32_t>((end - begin - off) < TILE ? (end - begin - off) : TILE);\n            LocalTensor<float> input = in.AllocTensor<float>();\n            DataCopyExtParams copy{1, count * uint32_t(sizeof(float)), 0, 0, 0};\n            DataCopyPadExtParams<float> pad{true, 0, 0, 0.0f};\n            DataCopyPad(input, x[off], copy, pad);\n            in.EnQue(input);\n            input = in.DeQue<float>();\n            LocalTensor<float> output = out.AllocTensor<float>();\n            Abs(output, input, count);\n            out.EnQue(output);\n            in.FreeTensor(input);\n            output = out.DeQue<float>();\n            DataCopyPad(z[off], output, copy);\n            out.FreeTensor(output);\n        }\n    }\n};\n__global__ __aicore__ void absolute_pipeline(GM_ADDR x, GM_ADDR z, uint64_t n) {\n    KERNEL_TASK_TYPE_DEFAULT(KERNEL_TYPE_AIV_ONLY);\n    CopyPipeline pipeline;\n    pipeline.Run(x,z,n);\n}\nextern \"C\" int32_t cairn_operator_launch(void* stream, void* const* args, uint64_t n) {\n    absolute_pipeline<<<4, nullptr, stream>>>((GM_ADDR)args[0], (GM_ADDR)args[1], n);\n    return 0;\n}\n",
+    "reference/example.cpp": "#include <cmath>\n#include <cstdint>\nextern \"C\" int32_t cairn_operator_reference(void* const* args, uint64_t n) {\n    const float* x = static_cast<const float*>(args[0]);\n    float* z = static_cast<float*>(args[1]);\n    for (uint64_t i=0; i<n; ++i) z[i] = std::fabs(x[i]);\n    return 0;\n}\n"
+  }
+}

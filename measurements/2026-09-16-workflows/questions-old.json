@@ -1,0 +1,1496 @@
+{
+ "schema_version": 1,
+ "target": {
+  "architecture": "dav-3510",
+  "cann": "9.1.0-beta.1",
+  "soc": "ascend-950pr"
+ },
+ "exposure": [
+  "organic-reasoning-safe"
+ ],
+ "cases": [
+  {
+   "name": "q000",
+   "request": {
+    "kind": "query",
+    "text": "elementwise vector kernel TQue DataCopy Exp Ln Sqrt",
+    "topic": "arch35.porting"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q001",
+   "request": {
+    "kind": "query",
+    "text": "InitBuffer TQue VECIN VECOUT EnQue DeQue DataCopy example",
+    "topic": "arch35.programming-model"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q002",
+   "request": {
+    "kind": "query",
+    "text": "SetGlobalBuffer GlobalTensor GM_ADDR"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q003",
+   "request": {
+    "kind": "query",
+    "text": "GlobalTensor SetGlobalBuffer example kernel",
+    "topic": "arch35.porting"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q004",
+   "request": {
+    "kind": "query",
+    "text": "SELMODE CMPMODE Select Compare"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q005",
+   "request": {
+    "kind": "query",
+    "text": "vector Exp Ln Sqrt Abs",
+    "topic": "arch35.programming-model"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q006",
+   "request": {
+    "kind": "query",
+    "text": "elementwise kernel",
+    "topic": "arch35.porting"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q007",
+   "request": {
+    "kind": "query",
+    "text": "DataCopyPad exact",
+    "topic": "tiling.tail"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q008",
+   "request": {
+    "kind": "query",
+    "text": "TQue VECIN VECOUT"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q009",
+   "request": {
+    "kind": "query",
+    "text": "DataCopyPad DataCopyExtParams"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q010",
+   "request": {
+    "kind": "query",
+    "text": "Exp LocalTensor"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q011",
+   "request": {
+    "kind": "query",
+    "text": "TPipe InitBuffer TQue"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q012",
+   "request": {
+    "kind": "query",
+    "text": "GlobalTensor LocalTensor GM_ADDR"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q013",
+   "request": {
+    "kind": "query",
+    "text": "kernel_operator.h example"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q014",
+   "request": {
+    "kind": "query",
+    "text": "SELMODE CMPMODE"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q015",
+   "request": {
+    "kind": "query",
+    "text": "Select SELMODE"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q016",
+   "request": {
+    "kind": "subject",
+    "name": "DataCopy"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q017",
+   "request": {
+    "kind": "subject",
+    "name": "DataCopyPad"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q018",
+   "request": {
+    "kind": "subject",
+    "name": "Exp"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q019",
+   "request": {
+    "kind": "subject",
+    "name": "Ln"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q020",
+   "request": {
+    "kind": "subject",
+    "name": "Sqrt"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q021",
+   "request": {
+    "kind": "subject",
+    "name": "Abs"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q022",
+   "request": {
+    "kind": "subject",
+    "name": "Select"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q023",
+   "request": {
+    "kind": "subject",
+    "name": "Compare"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q024",
+   "request": {
+    "kind": "subject",
+    "name": "exp"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q025",
+   "request": {
+    "kind": "subject",
+    "name": "ln"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q026",
+   "request": {
+    "kind": "subject",
+    "name": "log"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q027",
+   "request": {
+    "kind": "subject",
+    "name": "Adds"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q028",
+   "request": {
+    "kind": "subject",
+    "name": "Muls"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q029",
+   "request": {
+    "kind": "subject",
+    "name": "Div"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q030",
+   "request": {
+    "kind": "query",
+    "text": "count-form tail"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q031",
+   "request": {
+    "kind": "query",
+    "text": "Level-2 count"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q032",
+   "request": {
+    "kind": "query",
+    "text": "vector count mask"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q033",
+   "request": {
+    "kind": "subject",
+    "name": "Mul"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q034",
+   "request": {
+    "kind": "subject",
+    "name": "Sub"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q035",
+   "request": {
+    "kind": "query",
+    "text": "DataCopyExtParams blockLen"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q036",
+   "request": {
+    "kind": "query",
+    "text": "DataCopy blockLen bytes"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q037",
+   "request": {
+    "kind": "subject",
+    "name": "InitBuffer"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q038",
+   "request": {
+    "kind": "query",
+    "text": "TPipe InitBuffer bytes"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q039",
+   "request": {
+    "kind": "query",
+    "text": "operand overlap vector API"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q040",
+   "request": {
+    "kind": "query",
+    "text": "address overlap constraint"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q041",
+   "request": {
+    "kind": "query",
+    "text": "in-place vector operation"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q042",
+   "request": {
+    "kind": "query",
+    "text": "Ln dav-3510 precision"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q043",
+   "request": {
+    "kind": "query",
+    "text": "vector Ln accuracy"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q044",
+   "request": {
+    "kind": "query",
+    "text": "Exp default precision"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q045",
+   "request": {
+    "kind": "query",
+    "text": "Adds dst src"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q046",
+   "request": {
+    "kind": "query",
+    "text": "Muls dst src"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q047",
+   "request": {
+    "kind": "query",
+    "text": "vector dst src overlap"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q048",
+   "request": {
+    "kind": "query",
+    "text": "TQue VECIN VECOUT race"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q049",
+   "request": {
+    "kind": "query",
+    "text": "multiple TQue queues"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q050",
+   "request": {
+    "kind": "query",
+    "text": "TQue FreeTensor wait"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q051",
+   "request": {
+    "kind": "query",
+    "text": "count-based vector wrong"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q052",
+   "request": {
+    "kind": "query",
+    "text": "Level-2 vector wrong result"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q053",
+   "request": {
+    "kind": "query",
+    "text": "vector API count semantics"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q054",
+   "request": {
+    "kind": "query",
+    "text": "Ln precision dav"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q055",
+   "request": {
+    "kind": "query",
+    "text": "Log precision vector"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q056",
+   "request": {
+    "kind": "query",
+    "text": "Sqrt precision dav"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q057",
+   "request": {
+    "kind": "query",
+    "text": "in-place Adds"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q058",
+   "request": {
+    "kind": "query",
+    "text": "same source destination"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q059",
+   "request": {
+    "kind": "query",
+    "text": "Level-2 API overlap"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q060",
+   "request": {
+    "kind": "subject",
+    "name": "Duplicate"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q061",
+   "request": {
+    "kind": "query",
+    "text": "SetGlobalBuffer bufferSize"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q062",
+   "request": {
+    "kind": "query",
+    "text": "GlobalTensor SetGlobalBuffer elements"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q063",
+   "request": {
+    "kind": "query",
+    "text": "VECIN queue event ID"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q064",
+   "request": {
+    "kind": "query",
+    "text": "multiple input queues"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q065",
+   "request": {
+    "kind": "subject",
+    "name": "asc_vf_call"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q066",
+   "request": {
+    "kind": "subject",
+    "name": "expf"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q067",
+   "request": {
+    "kind": "query",
+    "text": "__simt_vf__ helper",
+    "topic": "api.simt"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q068",
+   "request": {
+    "kind": "subject",
+    "name": "TQue"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q069",
+   "request": {
+    "kind": "query",
+    "text": "DataCopy",
+    "topic": "api.data-copy"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q070",
+   "request": {
+    "kind": "subject",
+    "name": "sqrt"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q071",
+   "request": {
+    "kind": "subject",
+    "name": "fabs"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q072",
+   "request": {
+    "kind": "subject",
+    "name": "GetValue"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q073",
+   "request": {
+    "kind": "subject",
+    "name": "Add"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q074",
+   "request": {
+    "kind": "query",
+    "text": "asc_vf_call",
+    "topic": "api.simt"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q075",
+   "request": {
+    "kind": "query",
+    "text": "__simt_vf__",
+    "topic": "api.simt"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q076",
+   "request": {
+    "kind": "query",
+    "text": "SIMT",
+    "topic": "arch35.programming-model"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q077",
+   "request": {
+    "kind": "subject",
+    "name": "fabsf"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q078",
+   "request": {
+    "kind": "subject",
+    "name": "logf"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q079",
+   "request": {
+    "kind": "query",
+    "text": "vector count multiple",
+    "topic": "memory.alignment"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q080",
+   "request": {
+    "kind": "subject",
+    "name": "CompareScalar"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q081",
+   "request": {
+    "kind": "subject",
+    "name": "TBuf"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q082",
+   "request": {
+    "kind": "subject",
+    "name": "TPipe"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q083",
+   "request": {
+    "kind": "subject",
+    "name": "GlobalTensor"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q084",
+   "request": {
+    "kind": "subject",
+    "name": "Subs"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q085",
+   "request": {
+    "kind": "subject",
+    "name": "Neg"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q086",
+   "request": {
+    "kind": "query",
+    "text": "TBufPool bufIDSize",
+    "topic": "api.tpipe"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q087",
+   "request": {
+    "kind": "query",
+    "text": "InitBuffer TBuf number",
+    "topic": "api.tpipe"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q088",
+   "request": {
+    "kind": "query",
+    "text": "Muls",
+    "topic": "api.vec-binary-scalar"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q089",
+   "request": {
+    "kind": "query",
+    "text": "TQue",
+    "topic": "api.tpipe"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q090",
+   "request": {
+    "kind": "subject",
+    "name": "SetGlobalBuffer"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q091",
+   "request": {
+    "kind": "query",
+    "text": "GlobalTensor operator",
+    "topic": "api.tensor"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q092",
+   "request": {
+    "kind": "query",
+    "text": "DataCopyPad paddingValue",
+    "topic": "api.data-copy"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q093",
+   "request": {
+    "kind": "query",
+    "text": "TBuf",
+    "topic": "memory.ub-budget"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q094",
+   "request": {
+    "kind": "query",
+    "text": "AllocTensor FreeTensor",
+    "topic": "queue.lifecycle"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q095",
+   "request": {
+    "kind": "query",
+    "text": "TBuf",
+    "topic": "api.tpipe"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q096",
+   "request": {
+    "kind": "query",
+    "text": "950PR UB size",
+    "topic": "memory.ub-budget"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q097",
+   "request": {
+    "kind": "query",
+    "text": "UB 245760"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q098",
+   "request": {
+    "kind": "subject",
+    "name": "DataCopyPadExtParams"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q099",
+   "request": {
+    "kind": "query",
+    "text": "DataCopyPadExtParams isPad",
+    "topic": "api.data-copy"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q100",
+   "request": {
+    "kind": "query",
+    "text": "DataCopyPadExtParams"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q101",
+   "request": {
+    "kind": "query",
+    "text": "paddingValue leftPadding rightPadding"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q102",
+   "request": {
+    "kind": "query",
+    "text": "CompareScalar",
+    "topic": "api.vec-cmpsel"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q103",
+   "request": {
+    "kind": "query",
+    "text": "CompareScalar count 256"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q104",
+   "request": {
+    "kind": "query",
+    "text": "Compare",
+    "topic": "api.vec-cmpsel"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q105",
+   "request": {
+    "kind": "subject",
+    "name": "GetBlockNum"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q106",
+   "request": {
+    "kind": "subject",
+    "name": "LocalTensor"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q107",
+   "request": {
+    "kind": "subject",
+    "name": "DataCopyExtParams"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q108",
+   "request": {
+    "kind": "subject",
+    "name": "DataCopyPadParams"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q109",
+   "request": {
+    "kind": "subject",
+    "name": "aclrtGetDeviceInfo"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q110",
+   "request": {
+    "kind": "subject",
+    "name": "ACL_DEV_ATTR_VECTOR_CORE_NUM"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q111",
+   "request": {
+    "kind": "subject",
+    "name": "GetBlockIdx"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q112",
+   "request": {
+    "kind": "subject",
+    "name": "aclrtGetDevice"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q113",
+   "request": {
+    "kind": "subject",
+    "name": "aclrtStream"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q114",
+   "request": {
+    "kind": "subject",
+    "name": "PipeBarrier"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q115",
+   "request": {
+    "kind": "subject",
+    "name": "GM_ADDR"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q116",
+   "request": {
+    "kind": "subject",
+    "name": "EnQue"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q117",
+   "request": {
+    "kind": "query",
+    "text": "SIMT kernel",
+    "topic": "arch35.programming-model"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q118",
+   "request": {
+    "kind": "subject",
+    "name": "SELMODE"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q119",
+   "request": {
+    "kind": "subject",
+    "name": "CMPMODE"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q120",
+   "request": {
+    "kind": "query",
+    "text": "SetGlobalBuffer",
+    "topic": "api.common"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q121",
+   "request": {
+    "kind": "subject",
+    "name": "Compares"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q122",
+   "request": {
+    "kind": "query",
+    "text": "AllocTensor FreeTensor TQue hang",
+    "topic": "queue.lifecycle"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q123",
+   "request": {
+    "kind": "query",
+    "text": "TQue DeQue FreeTensor",
+    "topic": "sync.intra-core"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q124",
+   "request": {
+    "kind": "query",
+    "text": "UB size 950PR",
+    "topic": "memory.ub-budget"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q125",
+   "request": {
+    "kind": "query",
+    "text": "TQue multiple queues event id hang",
+    "topic": "queue.lifecycle"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q126",
+   "request": {
+    "kind": "query",
+    "text": "SetLocalMemorySize asc_vf_call SIMT data cache",
+    "topic": "api.simt"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q127",
+   "request": {
+    "kind": "subject",
+    "name": "SetLocalMemorySize"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q128",
+   "request": {
+    "kind": "query",
+    "text": "SetLocalMemorySize"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q129",
+   "request": {
+    "kind": "subject",
+    "name": "AllocTensor"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q130",
+   "request": {
+    "kind": "subject",
+    "name": "KERNEL_TASK_TYPE_DEFAULT"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q131",
+   "request": {
+    "kind": "subject",
+    "name": "KERNEL_TYPE_AIV_ONLY"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q132",
+   "request": {
+    "kind": "query",
+    "text": "Exp Ln Sqrt",
+    "topic": "api.vec-unary"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q133",
+   "request": {
+    "kind": "query",
+    "text": "expf",
+    "topic": "api.simt"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q134",
+   "request": {
+    "kind": "query",
+    "text": "DataCopyPad",
+    "topic": "api.data-copy"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q135",
+   "request": {
+    "kind": "query",
+    "text": "logf sqrtf fabsf",
+    "topic": "api.simt"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q136",
+   "request": {
+    "kind": "query",
+    "text": "__simt_vf__",
+    "topic": "arch35.programming-model"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q137",
+   "request": {
+    "kind": "subject",
+    "name": "__simt_vf__"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q138",
+   "request": {
+    "kind": "subject",
+    "name": "threadIdx"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q139",
+   "request": {
+    "kind": "subject",
+    "name": "LAUNCH_BOUND"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q140",
+   "request": {
+    "kind": "subject",
+    "name": "sqrtf"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q141",
+   "request": {
+    "kind": "query",
+    "text": "logf",
+    "topic": "api.simt"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q142",
+   "request": {
+    "kind": "query",
+    "text": "fabsf",
+    "topic": "api.simt"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q143",
+   "request": {
+    "kind": "query",
+    "text": "threadIdx",
+    "topic": "api.simt"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q144",
+   "request": {
+    "kind": "query",
+    "text": "ACL_DEV_ATTR_VECTOR_CORE_NUM",
+    "topic": "api.acl"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q145",
+   "request": {
+    "kind": "query",
+    "text": "expf logf sqrtf fabsf",
+    "topic": "api.simt"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q146",
+   "request": {
+    "kind": "subject",
+    "name": "TPosition"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q147",
+   "request": {
+    "kind": "subject",
+    "name": "VF_CALL"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q148",
+   "request": {
+    "kind": "query",
+    "text": "InitBuffer AllocTensor EnQue",
+    "topic": "api.tpipe"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "q149",
+   "request": {
+    "kind": "subject",
+    "name": "DeQue"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "s000",
+   "request": {
+    "kind": "subject",
+    "name": "ReduceSum"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "s001",
+   "request": {
+    "kind": "subject",
+    "name": "__shfl_down_sync"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "s002",
+   "request": {
+    "kind": "query",
+    "text": "block reduction shared memory"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "s003",
+   "request": {
+    "kind": "query",
+    "text": "cross-core reduction"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "s004",
+   "request": {
+    "kind": "query",
+    "text": "sum differs between runs"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "s005",
+   "request": {
+    "kind": "subject",
+    "name": "__shfl_up_sync"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "s006",
+   "request": {
+    "kind": "subject",
+    "name": "CumSum"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "s007",
+   "request": {
+    "kind": "query",
+    "text": "prefix scan"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "s008",
+   "request": {
+    "kind": "query",
+    "text": "warp scan"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "s009",
+   "request": {
+    "kind": "query",
+    "text": "scan wrong after first block"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "s010",
+   "request": {
+    "kind": "subject",
+    "name": "Transpose"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "s011",
+   "request": {
+    "kind": "query",
+    "text": "matrix transpose tile"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "s012",
+   "request": {
+    "kind": "query",
+    "text": "strided copy rows"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "s013",
+   "request": {
+    "kind": "query",
+    "text": "bank conflict"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "s014",
+   "request": {
+    "kind": "query",
+    "text": "transpose wrong last tile"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "s015",
+   "request": {
+    "kind": "subject",
+    "name": "atomicAdd"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "s016",
+   "request": {
+    "kind": "subject",
+    "name": "asc_atomic_add"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "s017",
+   "request": {
+    "kind": "query",
+    "text": "histogram atomics"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "s018",
+   "request": {
+    "kind": "query",
+    "text": "shared memory atomic"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "s019",
+   "request": {
+    "kind": "query",
+    "text": "histogram counts too low"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "s020",
+   "request": {
+    "kind": "subject",
+    "name": "Mmad"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "s021",
+   "request": {
+    "kind": "subject",
+    "name": "Matmul"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "s022",
+   "request": {
+    "kind": "query",
+    "text": "matmul tiling L1 L0"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "s023",
+   "request": {
+    "kind": "query",
+    "text": "float matmul cube"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "s024",
+   "request": {
+    "kind": "query",
+    "text": "matmul result precision"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "s025",
+   "request": {
+    "kind": "query",
+    "text": "halo tile"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "s026",
+   "request": {
+    "kind": "query",
+    "text": "constant memory"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "s027",
+   "request": {
+    "kind": "subject",
+    "name": "GetValue"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "s028",
+   "request": {
+    "kind": "query",
+    "text": "boundary clamp"
+   },
+   "must_surface": []
+  },
+  {
+   "name": "s029",
+   "request": {
+    "kind": "query",
+    "text": "last columns wrong"
+   },
+   "must_surface": []
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+Isolate failures after a device exception
+
+If all tests after the first device exception fail, rerun the reference and the suspect case in fresh processes before counting later failures as separate kernel defects. A poisoned stream can make otherwise valid cases fail. Preserve the first diagnostic and distinguish environment startup failure from an executed kernel failure. Tear down dependent library handles before destroying their streams; a successful run on one target does not prove cleanup order portable.
+
+Sources (inspect their applicability and provenance; these links do not grant trust):
+[
+  {
+    "entry": "cbs-sticky-stream-after-device-exception",
+    "revision": "cairn:v1:sha256:knowledge.entry-revision.v1:35e2e87392957921f7bdf94bc35ecdcac004fccc4252c4b812d87b97042a8385",
+    "subject": "NPU stream after a vector core exception",
+    "boundary": "Observed with torch_npu on Ascend950PR, CANN 9.0.0, in a vendor port-orchestrator knowledge file; the source did not test whether aclrtResetDevice recovers the stream without a process restart. Not reproduced on this deployment.",
+    "source_body": "cairn:v1:sha256:knowledge.payload.v1:4d64a26a040c13ced758b8adea774837de4c5e6ae697d56684dafa341407ccd6"
+  },
+  {
+    "entry": "blas-destroy-handle-before-stream",
+    "revision": "cairn:v1:sha256:knowledge.entry-revision.v1:537ecaf9937c44825db055627d8bef62d4661f1774fcb45b154268c14f3133a0",
+    "subject": "Host teardown of a library handle and its stream",
+    "boundary": "Host-side test harness only (ops-blas, 2026-06/07, CANN 9.0-9.1); the crash was seen on A2 only and kernels were not involved.",
+    "source_body": "cairn:v1:sha256:knowledge.payload.v1:8fe4b4947b23cc6450d2b74b8b459427122856097cda9be3447f9f7795c1d8d9"
+  }
+]

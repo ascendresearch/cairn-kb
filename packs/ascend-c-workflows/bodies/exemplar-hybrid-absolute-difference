@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "definition": {
+    "schema_version": 1,
+    "target": {
+      "architecture": "dav-3510",
+      "cann": "9.1.0-beta.1",
+      "soc": "ascend-950pr"
+    },
+    "interface": {
+      "shape": "elementwise-contiguous",
+      "arguments": [
+        {
+          "name": "x",
+          "role": "input",
+          "element": "f32"
+        },
+        {
+          "name": "y",
+          "role": "input",
+          "element": "f32"
+        },
+        {
+          "name": "z",
+          "role": "output",
+          "element": "f32"
+        }
+      ]
+    },
+    "subject": {
+      "translation_units": [
+        "authored/example.asc"
+      ],
+      "files": [
+        "authored/example.asc"
+      ]
+    },
+    "reference": {
+      "derivation": "independent",
+      "implementation": {
+        "translation_units": [
+          "reference/example.cpp"
+        ],
+        "files": [
+          "reference/example.cpp"
+        ]
+      }
+    },
+    "assertion": {
+      "comparator": {
+        "kind": "exact-bytes"
+      },
+      "allowance_provenance": "not-applicable"
+    }
+  },
+  "files": {
+    "authored/example.asc": "#include \"kernel_operator.h\"\n#include \"simt_api/asc_simt.h\"\nusing namespace AscendC;\nconstexpr uint32_t TILE = 256;\n__simt_vf__ __launch_bounds__(64) inline void difference_vf(\n    __ubuf__ float* z, __ubuf__ float* x, __ubuf__ float* y, uint32_t count) {\n    for (uint32_t i = threadIdx.x; i < count; i += blockDim.x) z[i] = fabsf(x[i] - y[i]);\n}\nclass DifferencePipeline {\n    TPipe pipe;\n    TQue<QuePosition::VECIN, 1> inX, inY;\n    TQue<QuePosition::VECOUT, 1> out;\n    GlobalTensor<float> x, y, z;\npublic:\n    __aicore__ inline void Run(GM_ADDR a, GM_ADDR b, GM_ADDR c, uint64_t n) {\n        const uint64_t units = (n + 7) / 8;\n        const uint64_t begin = units * GetBlockIdx() / GetBlockNum() * 8;\n        const uint64_t limit = units * (GetBlockIdx() + 1) / GetBlockNum() * 8;\n        const uint64_t end = limit < n ? limit : n;\n        if (begin >= end) return;\n        x.SetGlobalBuffer((__gm__ float*)a + begin, end - begin);\n        y.SetGlobalBuffer((__gm__ float*)b + begin, end - begin);\n        z.SetGlobalBuffer((__gm__ float*)c + begin, end - begin);\n        pipe.InitBuffer(inX, 2, TILE * sizeof(float));\n        pipe.InitBuffer(inY, 2, TILE * sizeof(float));\n        pipe.InitBuffer(out, 2, TILE * sizeof(float));\n        for (uint64_t off = 0; off < end - begin; off += TILE) {\n            const uint32_t count = static_cast<uint32_t>((end - begin - off) < TILE ? (end - begin - off) : TILE);\n            LocalTensor<float> a = inX.AllocTensor<float>();\n            LocalTensor<float> b = inY.AllocTensor<float>();\n            DataCopyExtParams copy{1, count * uint32_t(sizeof(float)), 0, 0, 0};\n            DataCopyPadExtParams<float> pad{true, 0, 0, 0.0f};\n            DataCopyPad(a, x[off], copy, pad); DataCopyPad(b, y[off], copy, pad);\n            inX.EnQue(a); inY.EnQue(b);\n            a = inX.DeQue<float>(); b = inY.DeQue<float>();\n            LocalTensor<float> result = out.AllocTensor<float>();\n            asc_vf_call<difference_vf>(dim3(64), (__ubuf__ float*)result.GetPhyAddr(),\n                (__ubuf__ float*)a.GetPhyAddr(), (__ubuf__ float*)b.GetPhyAddr(), count);\n            out.EnQue(result); inX.FreeTensor(a); inY.FreeTensor(b);\n            result = out.DeQue<float>(); DataCopyPad(z[off], result, copy); out.FreeTensor(result);\n        }\n    }\n};\n__global__ __aicore__ void difference_kernel(GM_ADDR a, GM_ADDR b, GM_ADDR c, uint64_t n) {\n    KERNEL_TASK_TYPE_DEFAULT(KERNEL_TYPE_AIV_ONLY);\n    DifferencePipeline pipeline; pipeline.Run(a,b,c,n);\n}\nextern \"C\" int32_t cairn_operator_launch(void* stream, void* const* args, uint64_t n) {\n    difference_kernel<<<4, nullptr, stream>>>((GM_ADDR)args[0], (GM_ADDR)args[1], (GM_ADDR)args[2], n);\n    return 0;\n}\n",
+    "reference/example.cpp": "#include <cmath>\n#include <cstdint>\nextern \"C\" int32_t cairn_operator_reference(void* const* args, uint64_t n) {\n    const float* x = static_cast<const float*>(args[0]);\n    const float* y = static_cast<const float*>(args[1]);\n    float* z = static_cast<float*>(args[2]);\n    for (uint64_t i=0; i<n; ++i) z[i] = std::fabs(x[i] - y[i]);\n    return 0;\n}\n"
+  }
+}
