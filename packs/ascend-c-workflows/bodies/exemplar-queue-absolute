@@ -46,6 +46,47 @@
         "kind": "exact-bytes"
       },
       "allowance_provenance": "not-applicable"
+    },
+    "measurement_plan": {
+      "points": [
+        {
+          "elements": 1,
+          "warmups": 1,
+          "samples": 3
+        },
+        {
+          "elements": 7,
+          "warmups": 1,
+          "samples": 3
+        },
+        {
+          "elements": 4095,
+          "warmups": 1,
+          "samples": 3
+        },
+        {
+          "elements": 4096,
+          "warmups": 1,
+          "samples": 3
+        },
+        {
+          "elements": 4097,
+          "warmups": 1,
+          "samples": 3
+        },
+        {
+          "elements": 12305,
+          "warmups": 1,
+          "samples": 3
+        },
+        {
+          "elements": 98317,
+          "warmups": 1,
+          "samples": 3
+        }
+      ],
+      "execution_budget": 28,
+      "input_byte_limit": 67108864
     }
   },
   "files": {

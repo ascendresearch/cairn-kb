@@ -111,6 +111,7 @@ for slug,source,inputs,math in [('queue-absolute',a,['x'],'std::fabs(x[i])'),('h
  files={'authored/example.asc':source,'reference/example.cpp':ref}
  for path,text in files.items():(directory/path).write_text(text)
  definition={'schema_version':1,'target':{'architecture':'dav-3510','cann':'9.1.0-beta.1','soc':'ascend-950pr'},'interface':{'shape':'elementwise-contiguous','arguments':[{'name':name,'role':'input','element':'f32'} for name in inputs]+[{'name':'z','role':'output','element':'f32'}]},'subject':{'translation_units':['authored/example.asc'],'files':['authored/example.asc']},'reference':{'derivation':'independent','implementation':{'translation_units':['reference/example.cpp'],'files':['reference/example.cpp']}},'assertion':{'comparator':{'kind':'exact-bytes'},'allowance_provenance':'not-applicable'}}
+ definition['measurement_plan']={'points':[{'elements':n,'warmups':1,'samples':3} for n in [1,7,4095,4096,4097,12305,98317]],'execution_budget':28,'input_byte_limit':67108864}
  (directory/'definition.json').write_text(json.dumps(definition,indent=2)+'\n')
  with (directory/'sources.tar.gz').open('wb') as output, gzip.GzipFile(fileobj=output,mode='wb',filename='',mtime=0) as zipped, tarfile.open(fileobj=zipped,mode='w') as tar:
   for path,text in sorted(files.items()):
