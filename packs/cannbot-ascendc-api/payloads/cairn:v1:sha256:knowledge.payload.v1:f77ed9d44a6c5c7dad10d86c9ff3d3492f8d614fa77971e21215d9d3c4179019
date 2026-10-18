@@ -1,0 +1,87 @@
+> Imported from cannbot-knowledge `simt_api/math_functions/bfloat16_type/bfloat16x2_compare_functions/_hmaxx2.md` at commit `ef37bed1bbec2782cb07d2b086e80361fc0ea3c0`.
+> type=API; status=stable; platforms=['950']; cann_versions=not declared.
+> sources: cann-docs-raw/asc-devkit/docs/zh/api/SIMT-API/math_functions/bfloat16_type/bfloat16x2_compare_functions/__hmaxx2.md (primary)
+
+# \_\_hmaxx2
+
+## 功能说明
+
+头文件路径为：`"simt_api/asc_bf16.h"`。
+
+获取两个bfloat16x2_t类型数据各分量的最大值。
+
+## 函数原型
+
+```cpp
+bfloat16x2_t __hmaxx2(const bfloat16x2_t x, const bfloat16x2_t y)
+```
+
+## 参数说明
+
+**表1**  参数说明
+
+| 参数名 | 输入/输出 | 描述 |
+| --- | --- | --- |
+| x | 输入 | 源操作数。 |
+| y | 输入 | 源操作数。 |
+
+## 返回值说明
+
+输入数据各分量的最大值。比较的分量x和y特殊值满足：
+
+| x分量值 | y分量值 | 返回值 |
+|---|---|---|
+| 0 | -0 | 0 |
+| -0 | 0 | 0 |
+| nan | 任意值 | nan |
+| 任意值 | nan | nan |
+| inf | 非nan | inf |
+| 非nan | inf | inf |
+
+## 约束说明
+
+无
+
+## 调用示例
+
+-   SIMT编程场景：
+
+    ```cpp
+    #include "simt_api/asc_bf16.h"
+
+    // 使用短向量可提升数据搬运效率
+    __global__ __launch_bounds__(1024) void simt_hmaxx2(bfloat16_t* x, bfloat16_t* y, bfloat16_t* dst, uint32_t input_total_length)
+    {
+        uint32_t idx = blockIdx.x * blockDim.x + threadIdx.x;
+        // 每个线程处理1个bfloat16x2_t类型的数据，即2个bfloat16_t类型的数据，因此idx >= input_total_length / 2的线程不处理数据
+        if (idx >= input_total_length / 2) {
+            return;
+        }
+        bfloat16x2_t* input1 = (bfloat16x2_t*)x;
+        bfloat16x2_t* input2 = (bfloat16x2_t*)y;
+        bfloat16x2_t* out = (bfloat16x2_t*)dst;
+        out[idx] = __hmaxx2(input1[idx], input2[idx]);
+    }
+    ```
+
+-   SIMD与SIMT混合编程场景：
+
+    ```cpp
+    #include "simt_api/asc_bf16.h"
+
+    // 使用短向量可提升数据搬运效率
+    __simt_vf__ __launch_bounds__(1024) inline void simt_hmaxx2(__gm__ bfloat16x2_t* x, __gm__ bfloat16x2_t* y, __gm__ bfloat16x2_t* dst, uint32_t input_total_length)
+    {
+        uint32_t idx = blockIdx.x * blockDim.x + threadIdx.x;
+        // 每个线程处理1个bfloat16x2_t类型的数据，即2个bfloat16_t类型的数据，因此idx >= input_total_length / 2的线程不处理数据
+        if (idx >= input_total_length / 2) {
+            return;
+        }
+        dst[idx] = __hmaxx2(x[idx], y[idx]);
+    }
+
+    __global__ __vector__ void compare_kernel(__gm__ bfloat16_t* x, __gm__ bfloat16_t* y, __gm__ bfloat16_t* dst, uint32_t input_total_length)
+    {
+        asc_vf_call<simt_hmaxx2>(dim3(1024), (__gm__ bfloat16x2_t*)x, (__gm__ bfloat16x2_t*)y, (__gm__ bfloat16x2_t*)dst, input_total_length);
+    }
+    ```

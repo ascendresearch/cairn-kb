@@ -1,0 +1,46 @@
+> Imported from cannbot-knowledge `simd_api/tensor_api/deprecated_interface/tensor_shape_deprecated.md` at commit `ef37bed1bbec2782cb07d2b086e80361fc0ea3c0`.
+> type=API; status=stable; platforms=['950']; cann_versions=not declared.
+> sources: cann-docs-raw/asc-devkit/docs/zh/api/SIMD-API/tensor_api/deprecated_interface/tensor_shape_deprecated.md (primary)
+
+# base_tensor::Shape（废弃）
+
+## 功能说明
+
+头文件路径为：`tensor_api/tensor.h`。
+
+**该接口已废弃，请使用[base_tensor::shape](../tensor/tensor.md#shape)替代。**
+
+获取Tensor所绑定Layout中的Shape信息。
+
+## 函数原型
+
+```cpp
+__aicore__ inline constexpr decltype(auto) Shape() const;
+```
+
+## 参数说明
+
+无
+
+## 返回值说明
+
+返回`layout().shape()`的结果。
+
+## 流水类型
+
+无
+
+## 约束说明
+
+无。
+
+## 调用示例
+
+```cpp
+#include "tensor_api/tensor.h"
+
+using namespace asc::te;
+
+const auto& old_shape = tensor.Shape();      // 废弃写法
+const auto& new_shape = tensor.shape();      // 替代写法
+```

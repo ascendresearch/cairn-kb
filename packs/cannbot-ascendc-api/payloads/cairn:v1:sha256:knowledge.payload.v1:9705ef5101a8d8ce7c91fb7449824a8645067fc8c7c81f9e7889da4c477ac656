@@ -1,0 +1,54 @@
+> Imported from cannbot-knowledge `simd_api/tensor_api/deprecated_interface/layout_stride_deprecated.md` at commit `ef37bed1bbec2782cb07d2b086e80361fc0ea3c0`.
+> type=API; status=stable; platforms=['950']; cann_versions=not declared.
+> sources: cann-docs-raw/asc-devkit/docs/zh/api/SIMD-API/tensor_api/deprecated_interface/layout_stride_deprecated.md (primary)
+
+# layout::Stride（废弃）
+
+## 功能说明
+
+头文件路径为：`tensor_api/tensor.h`。
+
+**该接口已废弃，请使用[layout::stride](../layout/layout.md#stride)替代。**
+
+获取Layout中的Stride对象或指定子维度对应的Stride子结构。
+
+## 函数原型
+
+```cpp
+template <size_t... I>
+__aicore__ inline constexpr decltype(auto) Stride();
+
+template <size_t... I>
+__aicore__ inline constexpr decltype(auto) Stride() const;
+```
+
+## 参数说明
+
+**表1**  模板参数说明
+
+| 参数名 | 输入/输出 | 描述 |
+| :--- | :---: | :--- |
+| I... | 输入 | 模板参数，表示需要访问的子维度索引序列。不指定时处理完整Layout。 |
+
+## 返回值说明
+
+返回Stride对象或其子结构的引用；const重载返回常量引用。
+
+## 流水类型
+
+无
+
+## 约束说明
+
+`I...`必须是Stride中的有效索引。
+
+## 调用示例
+
+```cpp
+#include "tensor_api/tensor.h"
+
+using namespace asc::te;
+
+auto& old_stride = layout.Stride();         // 废弃写法
+auto& new_stride = layout.stride();         // 替代写法
+```

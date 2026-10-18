@@ -1,0 +1,66 @@
+> Imported from cannbot-knowledge `simt_api/math_functions/data_type_conversion/type_conversion_functions/_float2float_rna.md` at commit `ef37bed1bbec2782cb07d2b086e80361fc0ea3c0`.
+> type=API; status=stable; platforms=['950']; cann_versions=not declared.
+> sources: cann-docs-raw/asc-devkit/docs/zh/api/SIMT-API/math_functions/data_type_conversion/type_conversion_functions/__float2float_rna.md (primary)
+
+# \_\_float2float\_rna
+
+## 功能说明
+
+头文件路径为：`"simt_api/device_functions.h"`。
+
+将浮点数四舍五入取整，并遵循CAST\_ROUND模式。
+
+## 函数原型
+
+```cpp
+inline float __float2float_rna(const float x)
+```
+
+## 参数说明
+
+**表1**  参数说明
+
+| 参数名 | 输入/输出 | 描述 |
+| --- | --- | --- |
+| x | 输入 | 源操作数。 |
+
+## 返回值说明
+
+输入遵循CAST\_ROUND模式取整后的浮点数。特殊值如下：
+
+| x值 | 返回值 |
+|---|---|
+| ±0 | 0 |
+| nan | nan |
+| inf | inf |
+| -inf | -inf |
+
+## 约束说明
+
+无
+
+## 调用示例
+
+-   SIMT编程场景：
+
+    ```cpp
+    #include "simt_api/device_functions.h"
+
+    __global__ __launch_bounds__(1024) void kernel__float2float_rna(float* dst, float* x)
+    {
+        int idx = threadIdx.x + blockIdx.x * blockDim.x;
+        dst[idx] = __float2float_rna(x[idx]);
+    }
+    ```
+
+-   SIMD与SIMT混合编程场景：
+
+    ```cpp
+    #include "simt_api/device_functions.h"
+
+    __simt_vf__ __launch_bounds__(1024) inline void kernel__float2float_rna(__gm__ float* dst, __gm__ float* x)
+    {
+        int idx = threadIdx.x + blockIdx.x * blockDim.x;
+        dst[idx] = __float2float_rna(x[idx]);
+    }
+    ```

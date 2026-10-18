@@ -1,0 +1,59 @@
+> Imported from cannbot-knowledge `simt_api/math_functions/integer_math_functions/llabs.md` at commit `ef37bed1bbec2782cb07d2b086e80361fc0ea3c0`.
+> type=API; status=stable; platforms=['950']; cann_versions=not declared.
+> sources: cann-docs-raw/asc-devkit/docs/zh/api/SIMT-API/math_functions/integer_math_functions/llabs.md (primary)
+
+# llabs
+
+## 功能说明
+
+头文件路径为：`"simt_api/math_functions.h"`。
+
+获取输入数据的绝对值。
+
+## 函数原型
+
+```cpp
+inline long long int llabs(long long int x)
+```
+
+## 参数说明
+
+**表1**  参数说明
+
+| 参数名 | 输入/输出 | 描述 |
+| --- | --- | --- |
+| x | 输入 | 源操作数。 |
+
+## 返回值说明
+
+输入数据的绝对值。
+
+## 约束说明
+
+无
+
+## 调用示例
+
+-   SIMT编程场景：
+
+    ```cpp
+    #include "simt_api/math_functions.h"
+
+    __global__ __launch_bounds__(1024) void KernelLlabs(long long int* dst, long long int* x)
+    {
+        int idx = threadIdx.x + blockIdx.x * blockDim.x;
+        dst[idx] = llabs(x[idx]);
+    }
+    ```
+
+-   SIMD与SIMT混合编程场景：
+
+    ```cpp
+    #include "simt_api/math_functions.h"
+
+    __simt_vf__ __launch_bounds__(1024) inline void KernelLlabs(__gm__ long long int* dst, __gm__ long long int* x)
+    {
+        int idx = threadIdx.x + blockIdx.x * blockDim.x;
+        dst[idx] = llabs(x[idx]);
+    }
+    ```

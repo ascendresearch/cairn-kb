@@ -129,6 +129,26 @@ stops startup rather than being imported.
 | `cairn-observed` | Toolchain facts about building Ascend C on `dav-3510` under CANN `9.1.0-beta.1` | This deployment's own recorded build receipts |
 | `ascend-factory-seed` | The predecessor project's platform constants, measurements and skills (99 entries since 2026-09-12, when an entry describing evaluation-side material was withdrawn) | ascend-factory `kb/` and `skills/`, as of 2026-07 |
 | `ascend-c-ecosystem` | Hazards, facts, cases and skills distilled from 36 Ascend C repositories and their issue, merge-request and comment histories, plus corrections of vendor claims that probes refuted. 1,038 entries under 18 topics; 31 pushed while a candidate is written, the rest pushed after a refusal of the matching kind or reached by query | The ascend-distill snapshot named in its `pack.json`; probes on the 950PR |
+| `cannbot-ascendc-api` | 558 stable Ascend C API cards applicable to the 950 family and CANN >=9.1.0-beta.1, imported from the community `cannbot-knowledge` repo. The first tranche is limited to API cards not already in `ascend-c-api-reference`; bodies retain the source page and its status/role metadata | `gitcode.com/cann/cannbot-knowledge` commit `ef37bed1bbec2782cb07d2b086e80361fc0ea3c0`, CANN 2.0 |
+
+## Cannbot import trial
+
+`packs/cannbot-ascendc-api` is a first, deliberately narrow projection of
+[`cannbot-knowledge`](https://gitcode.com/cann/cannbot-knowledge) into the current V1 entry format.
+It is not a replacement for `ascend-c-api-reference` and it is not a second format version:
+
+- only `status: stable`, `type: API`, Ascend C, platforms containing `950` or `agnostic`;
+- normalized API titles already present in `ascend-c-api-reference` are excluded;
+- every entry is projected to `ascend-950pr` and `cann >= 9.1.0-beta.1`; other platforms/versions
+  declared by the source card remain outside this first tranche;
+- the source card's `status`, `sources[].role`, `aliases`, `source_headers` and `cann_versions`
+  are retained in the body/boundary but are not yet first-class Cairn fields;
+- every entry remains unaudited. `pack verify` checks format, reach and manifest identity, not
+  technical correctness.
+
+The deployed trial composition is recorded in
+[`trials/2026-10-18-cannbot-trial.json`](trials/2026-10-18-cannbot-trial.json). The
+`ascend-c-workflows` pack remains in this repository but is not part of that trial tree.
 
 ## Task workflows and examples
 

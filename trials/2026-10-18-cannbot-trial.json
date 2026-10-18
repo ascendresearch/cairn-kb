@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "name": "2026-10-18-cannbot-trial",
+  "target": {
+    "architecture": "dav-3510",
+    "cann": "9.1.0-beta.1",
+    "soc": "ascend-950pr"
+  },
+  "exposure": [
+    "organic-reasoning-safe"
+  ],
+  "packs": [
+    {
+      "pack": "ascend-c-api-reference",
+      "version": "9.1.0-beta.1",
+      "manifest": "cairn:v1:sha256:knowledge.pack-manifest.v1:9211ed9f90fe9a9aab50f0cc1bb8cef469026ecd06e9067f3ebafca95653b6cb"
+    },
+    {
+      "pack": "ascend-c-ecosystem",
+      "version": "2026-09-15",
+      "manifest": "cairn:v1:sha256:knowledge.pack-manifest.v1:3848841d8ba537e37bf845f34eb1b19195d2cbd184e134dc8bfbc5200361b726"
+    },
+    {
+      "pack": "ascend-factory-seed",
+      "version": "2026-09-12",
+      "manifest": "cairn:v1:sha256:knowledge.pack-manifest.v1:3c63b1960678a70e9fb2d93b3e360f3708787d55e07ae6dd66d79e5b5b370078"
+    },
+    {
+      "pack": "cairn-observed",
+      "version": "2026-09-04",
+      "manifest": "cairn:v1:sha256:knowledge.pack-manifest.v1:1ccf022e91ef5bc8d0557a4b75fe97ccce955feefacf356db2ef2378e5959f24"
+    },
+    {
+      "pack": "cannbot-ascendc-api",
+      "version": "2026-10-18-v1",
+      "manifest": "cairn:v1:sha256:knowledge.pack-manifest.v1:fba295946c8c7d08dcc1cccfb9e7f367b722e1c168d6bfdd251bec608ed381c8"
+    }
+  ]
+}

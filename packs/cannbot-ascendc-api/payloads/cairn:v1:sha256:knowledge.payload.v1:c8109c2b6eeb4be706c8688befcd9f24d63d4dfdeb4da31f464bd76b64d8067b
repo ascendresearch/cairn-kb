@@ -1,0 +1,33 @@
+> Imported from cannbot-knowledge `utils_api/tuning_interface/asc_prof_stop.md` at commit `ef37bed1bbec2782cb07d2b086e80361fc0ea3c0`.
+> type=API; status=stable; platforms=['950', 'a2', 'a3']; cann_versions=not declared.
+> sources: cann-docs-raw/asc-devkit/docs/zh/api/Utils-API/tuning_interface/asc_prof_stop.md (primary)
+
+# asc\_prof\_stop
+
+## 功能说明
+
+SIMD场景下，设置性能数据采集信号停止，和asc\_prof\_start配合使用。使用msOpProf工具进行算子上板调优时，可在kernel侧代码段前后分别调用asc\_prof\_start和asc\_prof\_stop来指定需要调优的代码段范围。
+
+## 函数原型
+
+```
+__aicore__ inline void asc_prof_stop()
+```
+
+## 参数说明
+
+无
+
+## 返回值说明
+
+无
+
+## 约束说明
+
+无
+
+## 调用示例
+
+```
+asc_prof_stop();
+```

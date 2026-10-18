@@ -1,0 +1,75 @@
+> Imported from cannbot-knowledge `simt_api/warp_functions/lane_id_functions/lanemask_ge.md` at commit `ef37bed1bbec2782cb07d2b086e80361fc0ea3c0`.
+> type=API; status=stable; platforms=['950']; cann_versions=not declared.
+> sources: cann-docs-raw/asc-devkit/docs/zh/api/SIMT-API/Warp_functions/lane_id_functions/lanemask_ge.md (primary)
+
+# lanemask\_ge
+
+## 功能说明
+
+头文件路径为：`"simt_api/device_functions.h"`。
+
+获取当前线程的一个32位掩码，在当前线程所属的Warp中，将“Lane ID大于等于当前线程”的线程的对应位设为1，其余位为0。
+
+如Lane ID为0的线程，调用本接口获取到32位掩码：1111 1111 1111 1111 1111 1111 1111 1111。
+
+如Lane ID为31的线程，调用本接口获取到32位掩码：1000 0000 0000 0000 0000 0000 0000 0000。
+
+**图1**  lanemask\_ge示意图
+
+![](https://raw.gitcode.com/cann/asc-devkit/raw/639b2b5c1031188107d23d785d52b935f1b4f13b/docs/zh/api/figures/lanemask_ge.png "lanemask_ge图示")
+
+## 函数原型
+
+```cpp
+int32_t lanemask_ge()
+```
+
+## 参数说明
+
+无
+
+## 返回值说明
+
+返回一个32位整数的位掩码。
+
+## 约束说明
+
+无
+
+## 调用示例
+
+下面示例使用`lanemask_ge()`统计当前Lane及其之后的线程数，并据此判断当前线程位于Warp的上半区还是下半区，再通过`asc_shfl()`分别广播上下半Warp中指定Lane的数据。示例中使用[asc_shfl](../warp_shfl_functions/asc_shfl.md)，需另外包含`simt_api/device_warp_functions.h`头文件，其中`srcLane`的取值范围为[0, 15]。
+
+-   SIMT编程场景：
+
+    ```cpp
+    #include "simt_api/device_functions.h"
+    #include "simt_api/device_warp_functions.h"
+
+    __global__ __launch_bounds__(1024) void kernel_lanemask_ge(int32_t* src, int32_t* dst, int32_t srcLane)
+    {
+        int idx = threadIdx.x + blockIdx.x * blockDim.x;
+        int32_t lanes_from_current = __popc(static_cast<uint32_t>(lanemask_ge()));
+        int32_t group_leader_lane = (lanes_from_current > 16) ? srcLane : (srcLane + 16);
+        int32_t value = src[idx];
+        value = asc_shfl(value, group_leader_lane, 32);
+        dst[idx] = value;
+    }
+    ```
+
+-   SIMD与SIMT混合编程场景：
+
+    ```cpp
+    #include "simt_api/device_functions.h"
+    #include "simt_api/device_warp_functions.h"
+
+    __simt_vf__ __launch_bounds__(1024) void kernel_lanemask_ge(__gm__ int32_t* src, __gm__ int32_t* dst, int32_t srcLane)
+    {
+        int idx = threadIdx.x + blockIdx.x * blockDim.x;
+        int32_t lanes_from_current = __popc(static_cast<uint32_t>(lanemask_ge()));
+        int32_t group_leader_lane = (lanes_from_current > 16) ? srcLane : (srcLane + 16);
+        int32_t value = src[idx];
+        value = asc_shfl(value, group_leader_lane, 32);
+        dst[idx] = value;
+    }
+    ```

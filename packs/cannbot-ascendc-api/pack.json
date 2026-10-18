@@ -1,0 +1,12 @@
+{
+  "applies_to": [],
+  "license": "CANN Open Software License Agreement Version 2.0; converted excerpts retain upstream notice",
+  "pack": "cannbot-ascendc-api",
+  "provenance": {
+    "author": "Cairn builder, converting cannbot-knowledge",
+    "upstream": "gitcode.com/cann/cannbot-knowledge commit ef37bed1bbec2782cb07d2b086e80361fc0ea3c0; knowledge/ops/ascendc/apis"
+  },
+  "requested_exposure": "organic-reasoning-safe",
+  "schema_version": 1,
+  "version": "2026-10-18-v1"
+}

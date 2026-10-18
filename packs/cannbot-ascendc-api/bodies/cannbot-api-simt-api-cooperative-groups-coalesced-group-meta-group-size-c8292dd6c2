@@ -1,0 +1,67 @@
+> Imported from cannbot-knowledge `simt_api/cooperative_groups/coalesced_group/meta_group_size.md` at commit `ef37bed1bbec2782cb07d2b086e80361fc0ea3c0`.
+> type=API; status=stable; platforms=['950']; cann_versions=not declared.
+> sources: cann-docs-raw/asc-devkit/docs/zh/api/SIMT-API/cooperative_groups/coalesced_group/meta_group_size.md (primary)
+
+# meta_group_size
+
+## 功能说明
+
+头文件路径为：`"simt_api/cooperative_groups.h"`。
+
+获取当前线程所在协作组的直接父组被划分时创建的子组数量。
+
+## 函数原型
+
+```cpp
+unsigned int meta_group_size() const
+```
+
+## 参数说明
+
+无
+
+## 返回值说明
+
+直接父组被划分时创建的子组的数量。
+
+- 如果该组是通过`coalesced_threads`创建的，则`meta_group_size()`的返回值将为1。
+
+## 约束说明
+
+无
+
+## 调用示例
+
+- SIMT编程场景：
+
+    ```cpp
+    #include "simt_api/cooperative_groups.h"
+
+    using namespace cooperative_groups;
+    __global__ void simt_kernel(...)
+    {
+        ...
+        if (threadIdx.x % 2 == 0) {
+            coalesced_group active = coalesced_threads();
+            unsigned int group_size = active.meta_group_size(); // 返回1
+        }
+        ...
+    }
+    ```
+
+- SIMD与SIMT混合编程场景：
+
+    ```cpp
+    #include "simt_api/cooperative_groups.h"
+
+    using namespace cooperative_groups;
+    __simt_vf__ inline void simt_kernel(...)
+    {
+        ...
+        if (threadIdx.x % 2 == 0) {
+            coalesced_group active = coalesced_threads();
+            unsigned int group_size = active.meta_group_size(); // 返回1
+        }
+        ...
+    }
+    ```

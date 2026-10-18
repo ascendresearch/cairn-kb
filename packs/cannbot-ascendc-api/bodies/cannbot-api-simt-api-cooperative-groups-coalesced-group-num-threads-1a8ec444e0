@@ -1,0 +1,67 @@
+> Imported from cannbot-knowledge `simt_api/cooperative_groups/coalesced_group/num_threads.md` at commit `ef37bed1bbec2782cb07d2b086e80361fc0ea3c0`.
+> type=API; status=stable; platforms=['950']; cann_versions=not declared.
+> sources: cann-docs-raw/asc-devkit/docs/zh/api/SIMT-API/cooperative_groups/coalesced_group/num_threads.md (primary)
+
+# num_threads
+
+## 功能说明
+
+头文件路径为：`"simt_api/cooperative_groups.h"`。
+
+获取`coalesced_group`组内线程总数。
+
+## 函数原型
+
+```cpp
+unsigned int num_threads() const
+```
+
+## 参数说明
+
+无
+
+## 返回值说明
+
+`coalesced_group`组内线程总数。
+
+## 约束说明
+
+无
+
+## 调用示例
+
+示例代码中偶数id的线程使用`coalesced_group`进行协同，奇数线程独立执行业务，一个Warp中共有16个偶数id的线程。
+
+- SIMT编程场景：
+
+    ```cpp
+    #include "simt_api/cooperative_groups.h"
+
+    using namespace cooperative_groups;
+    __global__ void simt_kernel(...)
+    {
+        ...
+        if (threadIdx.x % 2 == 0) {
+            coalesced_group active = coalesced_threads();
+            unsigned int thread_num = active.num_threads(); // 返回16
+        }
+        ...
+    }
+    ```
+
+- SIMD与SIMT混合编程场景：
+
+    ```cpp
+    #include "simt_api/cooperative_groups.h"
+
+    using namespace cooperative_groups;
+    __simt_vf__ inline void simt_kernel(...)
+    {
+        ...
+        if (threadIdx.x % 2 == 0) {
+            coalesced_group active = coalesced_threads();
+            unsigned int thread_num = active.num_threads(); // 返回16
+        }
+        ...
+    }
+    ```

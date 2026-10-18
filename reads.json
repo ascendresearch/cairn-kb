@@ -3426,6 +3426,16 @@
    "must_surface": [
     "api-7a96dd-e3ae75"
    ]
+  },
+  {
+   "name": "the imported Cannbot Ascend C API page is reachable by name",
+   "request": {
+    "kind": "subject",
+    "name": "asc_dump"
+   },
+   "must_surface": [
+    "cannbot-api-utils-api-tuning-interface-asc-dump-502d07741e"
+   ]
   }
  ]
 }

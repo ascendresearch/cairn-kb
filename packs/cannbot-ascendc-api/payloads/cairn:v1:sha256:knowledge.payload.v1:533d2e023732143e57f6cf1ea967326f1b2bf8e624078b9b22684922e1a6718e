@@ -1,0 +1,62 @@
+> Imported from cannbot-knowledge `simt_api/math_functions/integer_math_functions/_uhadd.md` at commit `ef37bed1bbec2782cb07d2b086e80361fc0ea3c0`.
+> type=API; status=stable; platforms=['950']; cann_versions=not declared.
+> sources: cann-docs-raw/asc-devkit/docs/zh/api/SIMT-API/math_functions/integer_math_functions/__uhadd.md (primary)
+
+# \_\_uhadd
+
+## 功能说明
+
+头文件路径为：`"simt_api/device_functions.h"`。
+
+获取uint32类型数据`x`和`y`的平均值，避免中间求和溢出。
+
+![](https://raw.gitcode.com/cann/asc-devkit/raw/639b2b5c1031188107d23d785d52b935f1b4f13b/docs/zh/api/figures/zh-cn_formulaimage_0000002554985178.png)
+
+## 函数原型
+
+```cpp
+unsigned int __uhadd(unsigned int x, unsigned int y)
+```
+
+## 参数说明
+
+**表1**  参数说明
+
+| 参数名 | 输入/输出 | 描述 |
+| --- | --- | --- |
+| x | 输入 | 源操作数。 |
+| y | 输入 | 源操作数。 |
+
+## 返回值说明
+
+输入数据的平均值。
+
+## 约束说明
+
+无
+
+## 调用示例
+
+-   SIMT编程场景：
+
+    ```cpp
+    #include "simt_api/device_functions.h"
+
+    __global__ __launch_bounds__(1024) void KernelUhadd(unsigned int* dst, unsigned int* x, unsigned int* y)
+    {
+        int idx = threadIdx.x + blockIdx.x * blockDim.x;
+        dst[idx] = __uhadd(x[idx], y[idx]);
+    }
+    ```
+
+-   SIMD与SIMT混合编程场景：
+
+    ```cpp
+    #include "simt_api/device_functions.h"
+
+    __simt_vf__ __launch_bounds__(1024) inline void KernelUhadd(__gm__ unsigned int* dst, __gm__ unsigned int* x, __gm__ unsigned int* y)
+    {
+        int idx = threadIdx.x + blockIdx.x * blockDim.x;
+        dst[idx] = __uhadd(x[idx], y[idx]);
+    }
+    ```

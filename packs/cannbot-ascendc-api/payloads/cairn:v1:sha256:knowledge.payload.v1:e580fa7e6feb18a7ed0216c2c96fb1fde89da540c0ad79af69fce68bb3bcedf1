@@ -1,0 +1,73 @@
+> Imported from cannbot-knowledge `simt_api/math_functions/half_type/half_precision_conversion_functions/_short_as_half.md` at commit `ef37bed1bbec2782cb07d2b086e80361fc0ea3c0`.
+> type=API; status=stable; platforms=['950']; cann_versions=not declared.
+> sources: cann-docs-raw/asc-devkit/docs/zh/api/SIMT-API/math_functions/half_type/half_precision_conversion_functions/__short_as_half.md (primary)
+
+# \_\_short\_as\_half
+
+## 功能说明
+
+头文件路径为：`"simt_api/asc_fp16.h"`。
+
+将short int类型数据按位重新解释为half类型数据。
+
+## 函数原型
+
+```cpp
+inline half __short_as_half(const short int x)
+```
+
+## 参数说明
+
+**表1**  参数说明
+
+| 参数名 | 输入/输出 | 描述 |
+| --- | --- | --- |
+| x | 输入 | 源操作数。 |
+
+## 返回值说明
+
+输入整数中的位重新解释成的half类型数据。特殊值如下：
+
+| x值                            | 返回值  |
+|-------------------------------|------|
+| 0                             | 0    |
+| 31744(0x7C00)                 | inf  |
+| -1024(0xFC00)                 | -inf |
+| 31745(0x7C01) ~ 32767(0x7FFF) | nan  |
+| -1023(0xFC01) ~ -1(0xFFFF)    | nan  |
+
+## 约束说明
+
+无
+
+## 调用示例
+
+- SIMT编程场景：
+
+    ```cpp
+    #include "simt_api/asc_fp16.h"
+
+    __global__ __launch_bounds__(1024) void kernel___short_as_half(half* dst, short int* x, uint32_t input_total_length)
+    {
+        uint32_t idx = threadIdx.x + blockIdx.x * blockDim.x;
+        if (idx >= input_total_length) {
+            return;
+        }
+        dst[idx] = __short_as_half(x[idx]);
+    }
+    ```
+
+- SIMD与SIMT混合编程场景：
+
+    ```cpp
+    #include "simt_api/asc_fp16.h"
+
+    __simt_vf__ __launch_bounds__(1024) inline void kernel___short_as_half(__gm__ half* dst, __gm__ short int* x, uint32_t input_total_length)
+    {
+        uint32_t idx = threadIdx.x + blockIdx.x * blockDim.x;
+        if (idx >= input_total_length) {
+            return;
+        }
+        dst[idx] = __short_as_half(x[idx]);
+    }
+    ```

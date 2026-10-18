@@ -1,0 +1,69 @@
+> Imported from cannbot-knowledge `simt_api/cooperative_groups/coalesced_group/ballot.md` at commit `ef37bed1bbec2782cb07d2b086e80361fc0ea3c0`.
+> type=API; status=stable; platforms=['950']; cann_versions=not declared.
+> sources: cann-docs-raw/asc-devkit/docs/zh/api/SIMT-API/cooperative_groups/coalesced_group/ballot.md (primary)
+
+# ballot
+
+## 功能说明
+
+头文件路径为：`"simt_api/cooperative_groups.h"`。
+
+判断`coalesced_group`组内每个线程的输入是否非零。
+
+## 函数原型
+
+```cpp
+unsigned int ballot(int predicate) const
+```
+
+## 参数说明
+
+**表1**  参数说明
+
+| 参数名 | 输入/输出 | 描述 |
+| --- | --- | --- |
+| predicate | 输入 | 操作数。 |
+
+## 返回值说明
+
+32-bit的无符号整数：若`coalesced_group`组内线程输入的`predicate`不为0，则返回值中与线程`rank`对应的`bit`位为1，否则为0。
+
+## 约束说明
+
+无
+
+## 调用示例
+
+- SIMT编程场景：
+
+    ```cpp
+    #include "simt_api/cooperative_groups.h"
+
+    using namespace cooperative_groups;
+    __global__ void simt_kernel(...)
+    {
+        ...
+        if (threadIdx.x % 2 == 0) {
+            coalesced_group active = coalesced_threads();
+            uint32_t result = active.ballot(1); // 返回0xFFFF
+        }
+        ...
+    }
+    ```
+
+- SIMD与SIMT混合编程场景：
+
+    ```cpp
+    #include "simt_api/cooperative_groups.h"
+
+    using namespace cooperative_groups;
+    __simt_vf__ inline void simt_kernel(...)
+    {
+        ...
+        if (threadIdx.x % 2 == 0) {
+            coalesced_group active = coalesced_threads();
+            uint32_t result = active.ballot(1); // 返回0xFFFF
+        }
+        ...
+    }
+    ```

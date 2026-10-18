@@ -1,0 +1,69 @@
+> Imported from cannbot-knowledge `simt_api/cooperative_groups/coalesced_group/all.md` at commit `ef37bed1bbec2782cb07d2b086e80361fc0ea3c0`.
+> type=API; status=stable; platforms=['950']; cann_versions=not declared.
+> sources: cann-docs-raw/asc-devkit/docs/zh/api/SIMT-API/cooperative_groups/coalesced_group/all.md (primary)
+
+# all
+
+## 功能说明
+
+头文件路径为：`"simt_api/cooperative_groups.h"`。
+
+判断`coalesced_group`组内所有线程的输入是否均不为0。
+
+## 函数原型
+
+```cpp
+int all(int predicate) const
+```
+
+## 参数说明
+
+**表1**  参数说明
+
+| 参数名 | 输入/输出 | 描述 |
+| --- | --- | --- |
+| predicate | 输入 | 操作数。 |
+
+## 返回值说明
+
+当`coalesced_group`组内所有线程的输入均不为0，返回1，否则返回0。
+
+## 约束说明
+
+无
+
+## 调用示例
+
+- SIMT编程场景：
+
+    ```cpp
+    #include "simt_api/cooperative_groups.h"
+
+    using namespace cooperative_groups;
+    __global__ void simt_kernel(...)
+    {
+        ...
+        if (threadIdx.x % 2 == 0) {
+            coalesced_group active = coalesced_threads();
+            int result = active.all(1); // 返回1
+        }
+        ...
+    }
+    ```
+
+- SIMD与SIMT混合编程场景：
+
+    ```cpp
+    #include "simt_api/cooperative_groups.h"
+
+    using namespace cooperative_groups;
+    __simt_vf__ inline void simt_kernel(...)
+    {
+        ...
+        if (threadIdx.x % 2 == 0) {
+            coalesced_group active = coalesced_threads();
+            int result = active.all(1); // 返回1
+        }
+        ...
+    }
+    ```
