@@ -1,0 +1,23 @@
+> Imported from cannbot-knowledge `ol_65_fp16_cast_fp32_only_on_precision_fail.md` at commit `ef37bed1bbec2782cb07d2b086e80361fc0ea3c0`.
+> type=Optimization; status=stable; platforms=['950']; cann_versions=not declared.
+> sources: https://gitcode.com/cann/cannbot-skills/blob/bb96c9c595c7a8e96745d365291769dc48319c22/plugins-community/ascendc-port-orchestrator/kb/okf/runbooks/operator-optimization/ol-65-fp16-cast-fp32-only-on-precision-fail.md (primary)
+
+# fp16 complex math — Cast to fp32 only when precision fails (UPDATED)
+
+> 原 OKF v1 卡号：**OL-65**。
+
+## 优化点 / 选型
+
+**Trigger**: fp16 input + complex math (Exp, Div, Reciprocal, Erf, Tanh). Loaded by Generator.
+
+**Lesson (UPDATED 2026-04-15)**: the original conclusion "fp16 Cast to fp32 is faster" was
+*overturned* by a GELU re-test. The re-test showed that **native fp16 `Erf()`/`Tanh()` on
+Ascend950PR is correct and faster** — it saves 2 Cast ops (~20% improvement on large tensors).
+The original 0.65x regression was mainly due to insufficient TQue depth (see OL-63), not to
+direct fp16 compute.
+
+**Action**: for fp16 complex math, **try native compute first** by default. Only Cast to fp32
+when precision FAILs. bf16 still needs Cast (see PB-4).
+
+**Evidence**: GELU re-test 2026-04-15 — fp16 native `Erf()` PASSes precision and beats the Cast
+approach on perf. E3 level (measured).

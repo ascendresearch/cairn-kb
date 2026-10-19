@@ -1,0 +1,17 @@
+> Imported from cannbot-knowledge `ol_288_deterministic_variable_output_compaction.md` at commit `ef37bed1bbec2782cb07d2b086e80361fc0ea3c0`.
+> type=Optimization; status=stable; platforms=['a3', '950']; cann_versions=not declared.
+> sources: https://gitcode.com/cann/cannbot-skills/blob/bb96c9c595c7a8e96745d365291769dc48319c22/plugins-community/ascendc-port-orchestrator/kb/okf/runbooks/operator-optimization/ol-288-deterministic-variable-output-compaction.md (primary)
+
+# Deterministic variable-size output uses count, exclusive offsets, then ordered emit
+
+> 原 OKF v1 卡号：**OL-288**。
+
+`applies_to: soc=all; cann=all; op_class=stream compaction/data-dependent output; backend=ascendc`
+
+## Principle
+
+When output length depends on input values: (1) each fixed input partition writes its count; (2) compute an exclusive prefix over counts and allocate the exact output; (3) each partition recomputes its predicate and emits in local input order into its disjoint range. A single global atomic counter loses stable order and makes allocation schedule-dependent.
+
+The prefix may be a small host metadata operation or a dedicated device scan, but it must not delegate the input-to-output data path. During arch22→arch35 migration, preserve partition order and the count/emit predicate exactly. Validate empty output, all-selected, partition boundaries, ordering and rerun determinism. Cross-ref P-P80/P-P83 and P-P61.
+
+**Evidence / provenance**: derived from historical card TR-OL-25. An A3 22_Nonzero prototype measured on 2026-05-17 achieved Pass A 50/50, Pass B 10/10 bit-exact, determinism 50/50 and 1.094× using this decomposition. Historical device API details are not transferred; AscendC mechanics are grounded by P-P80/P-P83.

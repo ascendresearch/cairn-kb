@@ -1,0 +1,54 @@
+> Imported from cannbot-knowledge `compilation/aclnn_561000_autocontiguous.md` at commit `ef37bed1bbec2782cb07d2b086e80361fc0ea3c0`.
+> type=Runbook; status=stable; platforms=['950']; cann_versions=not declared.
+> sources: no source recorded
+
+# ACLNN 561000 非连续张量需 AutoContiguous
+
+## 现象
+
+在 ascend950 平台完成 Triu 算子 op_kernel 实现后，运行白盒 aclnn ST 时多个用例报 ACLNN 561000 运行时错误，覆盖连续张量与非连续 view（transpose/slice）两类：测试代码经 `aclCreateTensor(..., strides.data(), ...)` 显式传入 strides 后，框架在 kernel launch 前拒绝执行。从 plog 同时观测到 `errno[226808025]`（non-contiguous tensor, policy not configured）与升级后的 `errno[561000]`（NnopbaseExecutorRunWithWorkspace failed）。
+
+## 适用场景
+
+- **工程形态**：aclnn 算子仓开发（ops-registry-invoke 范式，`OpDef` + `aclnn<Op>` API），白盒 ST 经 `aclCreateTensor` 构造输入张量。
+- **API 路径**：`OpDef::Input("self").ParamType(...).DataType(...).Format(...)` → `OpParamDef::AutoContiguous()` / `OpParamDef::IgnoreContiguous()`。
+- **验证过的平台与 CANN 版本**：ascend950（dav-3510），CANN 9.1.0。
+- **适用粒度**：`platform_wide`（所有 aclnn 算子仓的 OpDef Input 均需声明连续性策略）。
+- **路线优先级**：`recommended_fastpath`（声明 `AutoContiguous()` 是框架设计的预期入口）。
+- **明确不适用或未验证场景**：a2/a3 平台未验证，推断可迁移（aclnn 框架行为应一致）；`IgnoreContiguous()` 路线（kernel 自行处理 strides）未验证。
+
+## 判别方法
+
+1. **触发信号**：白盒 aclnn ST 运行 `aclnn<Op>(workspace, workspaceSize, executor, stream)` 报 `ACLNN error 561000`，且失败集中在带显式 strides 的 ND 张量用例（含行主序连续但显式传入 strides 的用例），属系统性连续性策略缺失，非单 case 精度问题。
+2. **可执行探针**：`grep -E "226808025|561000" <plog_path>` 提取框架错误；核查 `op_host/*_def.cpp` 的 `this->Input("self")...` 链尾是否调用 `.AutoContiguous()` 或 `.IgnoreContiguous()`；确认 ST 是否经 `aclCreateTensor(..., strides.data(), ...)` 传入显式 strides。
+3. **原始观测**：plog 同时打印两条 errno（verbatim 取自 trace 的 bash grep plog tool_result）：
+   ```
+   [ERROR] ... [NNOP][NnopbaseExecutorPrintErrMsg] ... errno[226808025] OpName:[Triu_0] ... Parameter self of the operator is a non-contiguous tensor. A processing policy must be configured through the AutoContiguous() or IgnoreContiguous() API of the OpDef class.
+   [ERROR] ... [NNOP][NnopbaseExecutorRunWithWorkspace] ... errno[561000] OpName:[Triu_0] Check NnopbaseExecutorUpdateAddr(executor, workspace, workspaceLen) failed
+   ```
+   关键点：即使张量 strides 是行主序连续的（如 shape `{2,4,4}`、strides `{16,4,1}`），只要 `aclCreateTensor` 显式传入 strides，框架仍将其判为 non-contiguous 并触发检查；真正的非连续 view（transpose/slice）同理触发。
+4. **解释**：aclnn 框架在 `NnopbaseExecutorRunWithWorkspace` 执行前检查输入张量的连续性策略声明。OpDef Input 的 `OpParamDef` 链未声明 `AutoContiguous()`/`IgnoreContiguous()` 时，框架以 `errno 226808025`（policy not configured）拒绝执行并升级为 `errno 561000`（kernel launch 失败）。`AutoContiguous()` 是 `OpParamDef`（Input/Output 定义）的方法（`op_def.h` 声明 `OpParamDef &AutoContiguous()`），须在 `this->Input("self")` 返回的 `OpParamDef&` 链尾追加；在 `OpDef` 算子类上调用 `this->AutoContiguous()` 会编译报 `'class ops::<Op>' has no member named 'AutoContiguous'`。**排除项**：UB headroom（缩小 `ubSize` 留 headroom）不是 561000 根因——调整后同样用例仍 561000，证明根因是连续性策略声明缺失而非缓冲区溢出。
+
+## 验证信号
+
+- plog 打印 `errno[226808025]` "Parameter self ... is a non-contiguous tensor ... AutoContiguous() or IgnoreContiguous()"（来源平台：950；证据等级：tool_observed）
+- plog 打印 `errno[561000]` "NnopbaseExecutorRunWithWorkspace failed"（来源平台：950；证据等级：tool_observed）
+- 在 `Input("self")` 的 `OpParamDef` 链尾追加 `.AutoContiguous()` 后，非连续 view（transpose/slice）用例 ST 通过（来源平台：950；证据等级：tool_observed）
+
+## 失效边界
+
+- ascend950/CANN 9.1.0 实测；a2/a3 未验证，推断可迁移（aclnn 框架连续性检查机制跨平台一致）。
+- `IgnoreContiguous()` 路线未验证：若 kernel 需要原始 strides 做语义正确的 view 操作，`AutoContiguous()` 会丢失 view 语义；对按 view 行列定义掩码的算子（如 triu），AutoContiguous 将非连续 view 转为连续拷贝后 kernel 看到正确逻辑行列序；对 stride-sensitive 算子可能不适用。
+- 本卡诊断的是 aclnn 框架的连续性策略声明缺失；非 aclnn 路径（kernel 直调）不经 `NnopbaseExecutorRunWithWorkspace`，不触发本检查。
+
+## 预防
+
+- 所有 aclnn 算子仓的 `OpDef` Input，若 kernel 假设连续数据布局，**必须声明 `.AutoContiguous()`**（框架自动转连续）或 `.IgnoreContiguous()`（kernel 自行处理 strides）。
+- 即使测试用例传入连续张量，只要 `aclCreateTensor` 带显式 strides，框架仍触发连续性检查——不能以"张量实际连续"为由省略声明。
+- `AutoContiguous()` vs `IgnoreContiguous()`：kernel 处理线性存储且不感知 view strides 时用 `AutoContiguous()`；kernel 需要原始 strides 做语义正确的 view 操作时用 `IgnoreContiguous()`。
+
+## 坏实践
+
+- 在 `OpDef`（算子类）上调用 `this->AutoContiguous()`：API 不在 `OpDef` 上，编译报 `has no member named 'AutoContiguous'`；正确做法是在 `Input("self")` 返回的 `OpParamDef&` 链尾追加。
+- 用 `IgnoreContiguous()` 但 kernel 仍假设连续：非连续张量传入 kernel 后按线性偏移反推的 (i,j) 与 view 语义不符，产生精度错误。
+- 将 UB headroom 调整当作 561000 的修复——掩盖连续性策略声明缺失的真因。

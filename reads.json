@@ -3466,6 +3466,38 @@
    "must_surface": [
     "candidate-search-cbee70f6f82d688b"
    ]
+  },
+  {
+   "name": "a guide is reachable by its alias under the guide profile",
+   "request": {
+    "kind": "query",
+    "text": "asc-div",
+    "profile": "guide"
+   },
+   "must_surface": [
+    "cannbot-guide-regbase-asc-div-reference-contract-cb5074de9e"
+   ]
+  },
+  {
+   "name": "the same alias under the api profile does not surface a guide",
+   "request": {
+    "kind": "query",
+    "text": "asc-div",
+    "profile": "api"
+   },
+   "must_not_surface": [
+    "cannbot-guide-regbase-asc-div-reference-contract-cb5074de9e"
+   ]
+  },
+  {
+   "name": "a guide is reachable by its alias in a subject lookup",
+   "request": {
+    "kind": "subject",
+    "name": "asc-div"
+   },
+   "must_surface": [
+    "cannbot-guide-regbase-asc-div-reference-contract-cb5074de9e"
+   ]
   }
  ]
 }
