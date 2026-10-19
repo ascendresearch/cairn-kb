@@ -3436,6 +3436,36 @@
    "must_surface": [
     "cannbot-api-utils-api-tuning-interface-asc-dump-502d07741e"
    ]
+  },
+  {
+   "name": "empty submission experience is reachable",
+   "request": {
+    "kind": "query",
+    "text": "empty submission candidate search"
+   },
+   "must_surface": [
+    "candidate-search-11d9ca3705997617"
+   ]
+  },
+  {
+   "name": "repeated proposal experience is reachable",
+   "request": {
+    "kind": "query",
+    "text": "repeated proposal candidate search"
+   },
+   "must_surface": [
+    "candidate-search-b49655bf5b30f2f2"
+   ]
+  },
+  {
+   "name": "refused run experience is reachable",
+   "request": {
+    "kind": "query",
+    "text": "refused run agreed candidate search"
+   },
+   "must_surface": [
+    "candidate-search-cbee70f6f82d688b"
+   ]
   }
  ]
 }
